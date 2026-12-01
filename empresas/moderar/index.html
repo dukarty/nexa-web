@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Verificación de empresas · NYXA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  COLA DE VERIFICACIÓN DE EMPRESAS (moderación). No está enlazada desde ningún menú y no se indexa.
+
+  Usa la MISMA sesión de Supabase que el panel de empresas (mismo origen, misma clave de sesión en el
+  navegador): se entra desde /empresas/panel con la cuenta de moderación y se vuelve aquí.
+
+  Lee y resuelve por la Edge Function `resolverVerificacionNegocio` (NEXA-APP), que exige rol de
+  moderación en el servidor. Esta página no decide nada: si la cuenta no modera, el servidor dice 403
+  y aquí solo se cuenta.
+-->
+<style>
+:root{--granate:#A61E3C;--granate-press:#861830;--granate-soft:#F8E8EC;--papel:#FBF8F6;--tinta:#1A1216;--body:#4A3E44;--muted:#7A6D73;--line:#ECE3E5;--error:#B4531F;--errorbg:#FBEFE7;--ok:#12753F;--okbg:#E7F6EC;--s:"Archivo",system-ui,sans-serif;--t:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:400 15px/1.5 var(--t);-webkit-font-smoothing:antialiased;min-height:100vh}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--granate);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(18px,4vw,48px);border-bottom:1px solid var(--line)}
+.logo{font:900 22px/1 var(--s);letter-spacing:-.02em;text-decoration:none;color:var(--tinta);white-space:nowrap}.logo i{font-style:normal;color:var(--granate)}
+.logo small{font:700 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
+.quien{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+main{max-width:860px;margin:0 auto;padding:36px clamp(18px,4vw,48px) 80px}
+h1{font:900 clamp(30px,5vw,44px)/1 var(--s);text-transform:uppercase;letter-spacing:-.03em}
+.sub{color:var(--body);margin-top:12px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 15px/1 var(--t);min-height:48px;padding:0 22px;border-radius:99px;background:var(--granate);color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--granate-press)}
+.btn.g{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.g:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:13.5px}
+.btn[disabled]{opacity:.55;cursor:default}
+.aviso{margin-top:28px;padding:18px 20px;border-radius:24px;background:#fff;border:1.5px solid var(--line)}
+.aviso b{display:block;font-weight:800;margin-bottom:4px}
+.aviso .acciones{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.aviso.error{background:var(--errorbg);border-color:transparent;color:var(--error)}
+.aviso.error b{color:var(--error)}
+.cuenta{margin-top:28px;font-weight:700;color:var(--body)}
+.lista{list-style:none;margin-top:16px;display:grid;gap:14px}
+.caso{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:20px 22px}
+.caso h2{font:800 19px/1.25 var(--s)}
+.caso .cuando{font-size:13px;color:var(--muted);margin-top:2px}
+.datos{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin-top:14px;font-size:14px}
+.datos dt{color:var(--muted)}
+.datos dd{font-weight:700;overflow-wrap:anywhere}
+.datos a{color:var(--granate)}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.motivo{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.motivo label{font-weight:700;font-size:13px}
+.motivo textarea{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;min-height:84px;resize:vertical;width:100%}
+.motivo textarea:focus{border-color:var(--granate);outline:none}
+.motivo small{color:var(--muted);font-size:12.5px}
+.fallo{color:var(--error);font-size:13.5px;font-weight:600;margin-top:12px}
+.hecho{margin-top:12px;font-weight:700;font-size:14px;padding:10px 14px;border-radius:16px;background:var(--okbg);color:var(--ok)}
+.vacio{margin-top:28px;color:var(--body)}
+@media(max-width:560px){.datos{grid-template-columns:1fr}.datos dd{margin-bottom:6px}}
+</style>
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/empresas/" aria-label="NYXA Empresas">NY<i>✕</i>A<small>Moderación</small></a>
+  <div class="quien" id="quien" hidden></div>
+</header>
+
+<main>
+  <h1>Verificación de empresas</h1>
+  <p class="sub">Solicitudes pendientes, la más antigua primero. Aprobar enciende «Empresa verificada» y deja publicar planes. Verificar es comprobar que los datos cuadran con la actividad pública de la empresa, no avalar su calidad.</p>
+
+  <div id="estado" class="aviso" role="status" aria-live="polite"><b>Cargando…</b>Comprobando tu sesión.</div>
+  <p id="cuenta" class="cuenta" hidden></p>
+  <ul id="lista" class="lista" aria-label="Solicitudes pendientes"></ul>
+</main>
+
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+  const CFG = window.NEXA || {};
+  const FN = 'resolverVerificacionNegocio';
+  const $ = (id) => document.getElementById(id);
+  const estado = $('estado'), lista = $('lista'), cuenta = $('cuenta'), quien = $('quien');
+
+  /* Todo el texto que viene del servidor entra con textContent: nunca como HTML. */
+  function el(tag, attrs, ...hijos) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const h of hijos) if (h != null) n.append(h);
+    return n;
+  }
+
+  function aviso(titulo, texto, { error = false, acciones = [] } = {}) {
+    estado.hidden = false;
+    estado.className = 'aviso' + (error ? ' error' : '');
+    estado.replaceChildren(el('b', { text: titulo }), document.createTextNode(texto || ''));
+    if (acciones.length) estado.append(el('div', { class: 'acciones' }, ...acciones));
+  }
+  const irAlPanel = () => el('a', { class: 'btn sm', href: '/empresas/panel', text: 'Entrar desde el panel' });
+  const botonSalir = () => {
+    const b = el('button', { class: 'btn g sm', type: 'button', text: 'Salir' });
+    b.onclick = async () => { try { await sb.auth.signOut(); } catch (e) {} location.reload(); };
+    return b;
+  };
+
+  if (!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase)) {
+    aviso('No se ha podido cargar la conexión con NYXA.', ' Recarga la página. Si sigue igual, falta config.js o la librería de Supabase.', { error: true });
+    return;
+  }
+
+  // Misma configuración que el panel: así se comparte la sesión guardada en este navegador.
+  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+
+  async function llamar(cuerpo) {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return { status: 401, json: null };
+    let r;
+    try {
+      r = await fetch(CFG.SUPABASE_URL + '/functions/v1/' + FN, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + session.access_token,
+          'apikey': CFG.SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify(cuerpo)
+      });
+    } catch (e) {
+      return { status: 0, json: null };
+    }
+    let json = null;
+    try { json = await r.json(); } catch (e) {}
+    return { status: r.status, json };
+  }
+
+  /* Lo que pasó y cómo se arregla, sin códigos internos (salvo la referencia para buscarlo en el registro). */
+  function explicar(res) {
+    const msg = res.json && res.json.error;
+    const ref = res.json && res.json.ref ? ' (ref. ' + res.json.ref + ')' : '';
+    if (res.status === 0) return 'No hay conexión con el servidor. Comprueba la red y vuelve a intentarlo.';
+    if (res.status === 404 && !msg) return 'La función de moderación no está desplegada todavía (resolverVerificacionNegocio).';
+    return (msg || ('El servidor respondió ' + res.status)) + ref;
+  }
+
+  function fecha(iso) {
+    try {
+      return new Date(iso).toLocaleString('es-ES', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
+    } catch (e) { return iso || ''; }
+  }
+  const esWeb = (u) => /^https?:\/\//i.test(String(u || ''));
+
+  function tarjeta(c) {
+    const titulo = c.negocio ? (c.ciudad ? c.negocio + ' · ' + c.ciudad : c.negocio) : c.nombre_fiscal;
+    const enlace = esWeb(c.enlace)
+      ? el('a', { href: c.enlace, target: '_blank', rel: 'noopener noreferrer', text: c.enlace })
+      : document.createTextNode(c.enlace || '—');
+    const correo = c.correo ? el('a', { href: 'mailto:' + c.correo, text: c.correo }) : document.createTextNode('—');
+
+    const li = el('li', { class: 'caso', 'data-id': c.id });
+    const fallo = el('p', { class: 'fallo', role: 'alert', hidden: true });
+    const aprobar = el('button', { class: 'btn sm', type: 'button', text: 'Aprobar' });
+    const rechazar = el('button', { class: 'btn g sm', type: 'button', text: 'Rechazar' });
+
+    const idMotivo = 'motivo-' + c.id;
+    const caja = el('textarea', { id: idMotivo, maxlength: '500', placeholder: 'Ej.: el CIF no corresponde a la empresa del enlace.' });
+    const confirmar = el('button', { class: 'btn sm', type: 'button', text: 'Confirmar rechazo' });
+    const cancelar = el('button', { class: 'btn g sm', type: 'button', text: 'Cancelar' });
+    const motivo = el('div', { class: 'motivo', hidden: true },
+      el('label', { for: idMotivo, text: 'Motivo del rechazo (obligatorio)' }),
+      caja,
+      el('small', { text: 'Queda en el registro interno. Al negocio se le escribe aparte.' }),
+      el('div', { class: 'botones' }, confirmar, cancelar));
+
+    const ocupado = (si) => { for (const b of [aprobar, rechazar, confirmar, cancelar]) b.disabled = si; };
+    const mostrarFallo = (t) => { fallo.textContent = t; fallo.hidden = !t; };
+
+    async function resolver(decision, textoMotivo) {
+      mostrarFallo('');
+      ocupado(true);
+      const res = await llamar({ request_id: c.id, decision, motivo: textoMotivo || undefined });
+      if (res.status === 200 && res.json && res.json.success) {
+        li.replaceChildren(
+          el('h2', { text: titulo }),
+          el('p', { class: 'hecho', text: decision === 'aprobar'
+            ? 'Aprobada. «Empresa verificada» ya está encendido y puede publicar planes.'
+            : 'Rechazada. El motivo queda en el registro.' }));
+        setTimeout(() => { li.remove(); if (!lista.children.length) vacio(); }, 4000);
+        return;
+      }
+      ocupado(false);
+      if (res.status === 401) return sinSesion();
+      if (res.status === 403) return noModera();
+      mostrarFallo(explicar(res));
+    }
+
+    aprobar.onclick = () => {
+      if (!confirm('¿Aprobar la verificación de «' + titulo + '»? Podrá publicar planes.')) return;
+      resolver('aprobar');
+    };
+    rechazar.onclick = () => { motivo.hidden = false; caja.focus(); };
+    cancelar.onclick = () => { motivo.hidden = true; caja.value = ''; mostrarFallo(''); };
+    confirmar.onclick = () => {
+      const t = caja.value.trim();
+      if (t.length < 3) { mostrarFallo('Escribe el motivo del rechazo.'); caja.focus(); return; }
+      resolver('rechazar', t);
+    };
+
+    li.append(
+      el('h2', { text: titulo }),
+      el('p', { class: 'cuando', text: 'Pedida el ' + fecha(c.created_at) }),
+      el('dl', { class: 'datos' },
+        el('dt', { text: 'Nombre fiscal' }), el('dd', { text: c.nombre_fiscal || '—' }),
+        el('dt', { text: 'CIF / NIF' }), el('dd', { text: c.cif || '—' }),
+        el('dt', { text: 'Enlace público' }), el('dd', {}, enlace),
+        el('dt', { text: 'Correo del negocio' }), el('dd', {}, correo)),
+      el('div', { class: 'botones' }, aprobar, rechazar),
+      motivo,
+      fallo);
+    return li;
+  }
+
+  function vacio() {
+    lista.replaceChildren();
+    aviso('No hay solicitudes pendientes.', ' Cuando una empresa pida la verificación, llega un correo al buzón de empresa y aparece aquí.');
+  }
+  function sinSesion() {
+    lista.replaceChildren(); cuenta.hidden = true; quien.hidden = true;
+    aviso('No has entrado.', ' Entra en el panel de empresas con tu cuenta de moderación (te llega un enlace al correo) y vuelve a esta página.',
+      { acciones: [irAlPanel()] });
+  }
+  let correoSesion = '';
+  function noModera() {
+    lista.replaceChildren(); cuenta.hidden = true;
+    aviso('Esta cuenta no tiene permisos de moderación.',
+      ' Has entrado como ' + (correoSesion || 'una cuenta sin correo') + '. Solo una cuenta con rol de moderación puede ver y resolver esta cola. Sal y entra con la cuenta correcta.',
+      { error: true, acciones: [botonSalir()] });
+  }
+
+  async function cargar() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return sinSesion();
+    correoSesion = (session.user && session.user.email) || '';
+    quien.hidden = false;
+    quien.replaceChildren(el('span', { text: correoSesion }), botonSalir());
+
+    aviso('Cargando…', ' Pidiendo la cola al servidor.');
+    const res = await llamar({ action: 'listar' });
+    if (res.status === 401) return sinSesion();
+    if (res.status === 403) return noModera();
+    if (res.status !== 200 || !res.json || !Array.isArray(res.json.data)) {
+      lista.replaceChildren();
+      const otra = el('button', { class: 'btn g sm', type: 'button', text: 'Reintentar' });
+      otra.onclick = cargar;
+      return aviso('No se ha podido cargar la cola.', ' ' + explicar(res), { error: true, acciones: [otra] });
+    }
+    const casos = res.json.data;
+    if (!casos.length) return vacio();
+    estado.hidden = true;
+    cuenta.hidden = false;
+    cuenta.textContent = casos.length === 1 ? '1 solicitud pendiente' : casos.length + ' solicitudes pendientes';
+    lista.replaceChildren(...casos.map(tarjeta));
+  }
+
+  cargar();
+})();
+</script>
+</body>
+</html>
