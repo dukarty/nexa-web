@@ -787,8 +787,9 @@ const tipoTxt=(t,pct)=>{const x=TIPOS.find(y=>y[0]==t);return '<span>'+(x?x[1]:e
 const num0=v=>v==null||v===''?'':String(v);
 function declHTML(dc){
  if(!dc)return `<div class="box" style="margin-top:14px"><h2>Cuenta del mes</h2><p class="note" style="margin-top:6px">Nada que facturar ahora. Se abre el día 1 si el mes anterior se apuntó gente con NYXA.</p></div>`;
- const ls=dc.lineas||[],h=dc.reclamable_hasta?new Date(String(dc.reclamable_hasta).slice(0,10)+'T12:00'):null;
- const hasta=h&&!isNaN(h)?h.toLocaleDateString('es-ES',{day:'numeric',month:'long'}):'';
+ const ls=dc.lineas||[],h=dc.reclamable_hasta?new Date(dc.reclamable_hasta):null;
+ /* reclamable_hasta es el instante en que se cierra (06/12 00:00): el último día incluido es el anterior, en hora de Madrid. */
+ const hasta=h&&!isNaN(h)?new Date(h.getTime()-1).toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'}):'';
  const fila=l=>{const pct=Number(l.pct)||0,n=k=>Number(l[k])||0;
   return `<tr><td class="t"><b>${esc(l.titulo||'Plan')}</b><small>${l.fecha?esc(fmtD(String(l.fecha).slice(0,10),{day:'numeric',month:'short'})):''}</small></td>
   <td data-l="Precio">${l.precio_cents?eur(cent(l.precio_cents)):'Gratis'}</td><td data-l="Tipo">${tipoTxt(l.tipo_comision,pct)}</td><td data-l="Apuntadas"><b>${n('apuntadas_nyxa')}</b></td><td data-l="Entraron (check-in)">${n('check_in')}</td>
@@ -797,7 +798,7 @@ function declHTML(dc){
  return `<div class="box" style="margin-top:14px"><div class="bh"><div><h2>Cuenta de ${esc(MESL(dc.mes))}</h2><p>Lo calcula NYXA con su registro: quién se apuntó, quién entró con su código y quién dijo en la app que no fue. Se cobra sola el día 10.</p></div>${estTag(dc.estado)}</div>
  <div class="tw" style="margin-top:10px"><table class="fz"><thead><tr><th>Plan</th><th>Precio</th><th>Tipo</th><th>Apuntadas</th><th>Entraron (check-in)</th><th>Dijeron en la app que no fueron</th><th>Se facturan</th><th>Base</th><th class="r">Comisión</th></tr></thead><tbody>${ls.map(fila).join('')}</tbody></table></div>
  <div class="fz-tot"><p class="note" style="margin:0;display:block">Total del mes: <b class="nw">${eur(tot)}</b></p></div>
- <p class="note" style="display:block">¿Algo no cuadra? Escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>${hasta?' antes del '+esc(hasta):''}.</p></div>`}
+ <p class="note" style="display:block">¿Algo no cuadra? Escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>${hasta?' hasta el '+esc(hasta)+' incluido':''}.</p></div>`}
 function facturasHTML(fs){
  const cab='<div class="box" style="margin-top:14px"><h2>Facturas</h2>';
  if(!fs||!fs.length)return cab+'<p class="note" style="margin-top:6px">Aún no hay facturas. La primera sale el día 10, por las plazas del mes anterior.</p></div>';
