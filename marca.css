@@ -29,3 +29,10 @@ main h1,main h2,.ph h1,.feat h2,.sec2 h2,.bz-hd h2,.bz-cta h2,.faq h2,body.legal
 .pie a:focus-visible,.legal-indice a:focus-visible{outline-color:var(--granate)}
 .legal-indice__lista a[aria-current]{border-left-color:var(--granate)}
 ::selection{background:var(--granate);color:#fff}
+
+/* Menú de arriba (1-dic): a la derecha, «Acceso empresas» discreto y el botón granate «Descarga la app». */
+.nav-der{display:flex;align-items:center;gap:18px}
+.nav .acceso{font:600 14px var(--t);color:var(--body,#4A3E44);text-decoration:none;white-space:nowrap}
+.nav .acceso:hover{color:var(--granate);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1080px){.nav .acceso{display:none}}
+.mnav .mnav-peq{font:700 18px/1.4 var(--t);letter-spacing:0;margin-top:14px;color:var(--body,#4A3E44)}
