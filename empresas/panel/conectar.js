@@ -533,7 +533,7 @@
 
     const precio = Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null;
 
-    const { data, error } = await sb.rpc('crear_plan_negocio', {
+    const args = {
       p_title:       String(plan.t).slice(0, 80),
       p_starts_at:   cuando.toISOString(),
       p_capacity:    Math.max(1, Math.min(200, parseInt(plan.p) || 1)),
@@ -544,10 +544,86 @@
       p_description: plan.desc || null,
       p_price_cents: precio,
       p_currency:    'EUR'
-    });
-    if (error) return { ok: false, motivo: error.message };
+    };
+    /* Tipo de plan = comisión (cobro 1-dic-2026). Si el servidor aún no
+       conoce el parámetro (PGRST202), se reintenta sin él: publicar sigue
+       funcionando como hasta ahora. */
+    const TIPOS_OK = ['clubs', 'experiencias', 'viajes', 'premium'];
+    const conTipo = TIPOS_OK.includes(plan.tc);
+    let { data, error } = await sb.rpc('crear_plan_negocio', conTipo ? { ...args, p_tipo_comision: plan.tc } : args);
+    if (error && conTipo && ausente(error)) ({ data, error } = await sb.rpc('crear_plan_negocio', args));
+    if (error) {
+      const m = String(error.message || '');
+      const cobro = /forma de pago/i.test(m) ? 'falta' : /factura sin pagar/i.test(m) ? 'bloqueado' : '';
+      return cobro ? { ok: false, motivo: m, cobro } : { ok: false, motivo: m };
+    }
     return { ok: true, id: (data && (data.id || data.plan_id)) || null };
   };
+
+  /* ── Facturación: cobro de la comisión (1-dic-2026) ──────────────────────
+     Contrato: SPEC-COBRO-COMISION-EMPRESAS.md §3. Todo devuelve
+     {ok:true, ...} o {ok:false, ausente:true} (el servidor aún no lo tiene)
+     o {ok:false, motivo}. Nunca lanza. Nada de datos personales en URLs. */
+  const ausente = e => !!e && (e.code === 'PGRST202' || e.status === 404 || e.code === '42883'
+    || /could not find the function|schema cache/i.test(String(e.message || '')));
+
+  API.facturacion = async function () {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    try {
+      const { data, error } = await sb.rpc('facturacion_estado');
+      if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
+      return { ok: true, data: data || {} };
+    } catch (e) { return { ok: false, motivo: 'No hay conexión.' }; }
+  };
+
+  API.guardarDatosFiscales = async function (d) {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    const { error } = await sb.rpc('guardar_datos_fiscales', {
+      p_razon_social: d.razon_social, p_cif: d.cif, p_direccion: d.direccion,
+      p_cp: d.cp, p_ciudad: d.ciudad, p_email: d.email
+    });
+    if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
+    return { ok: true };
+  };
+
+  API.confirmarDeclaracion = async function (id, lineas) {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    const { error } = await sb.rpc('confirmar_declaracion', { p_id: id, p_lineas: lineas });
+    if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
+    return { ok: true };
+  };
+
+  /* Domiciliación: la Edge Function devuelve la URL de Stripe Checkout (modo
+     setup). La clave secreta vive solo en el servidor. */
+  API.pagoEmpresa = async function () {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
+    let r;
+    try {
+      r = await fetch(CFG.SUPABASE_URL + '/functions/v1/crearPagoEmpresa', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': CFG.SUPABASE_ANON_KEY },
+        body: '{}'
+      });
+    } catch (e) { return { ok: false, motivo: 'No se ha podido contactar con el servidor de pagos.' }; }
+    if (r.status === 404) return { ok: false, ausente: true };
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j || !j.url) return { ok: false, motivo: (j && (j.error || j.message)) || ('El servidor de pagos respondió ' + r.status) };
+    if (!/^https:\/\//.test(j.url)) return { ok: false, motivo: 'La dirección de pago no es válida.' };
+    location.href = j.url;
+    return { ok: true, url: j.url };
+  };
+
+  /* Vuelta de Stripe: ?cobro=ok | cancelado. Se apunta, se limpia la URL y el
+     panel enseña el aviso dentro de «Facturación». */
+  function volverDeCobro() {
+    const p = new URLSearchParams(location.search).get('cobro');
+    if (!p) return;
+    history.replaceState({}, '', location.pathname);
+    if (p !== 'ok' && p !== 'cancelado') return;
+    API.cobroAviso = p;
+    try { irFacturacion(); } catch (e) { console.warn('[NYXA] no se pudo abrir Facturación:', e); }
+  }
 
   /* ── Pagar la cuota ───────────────────────────────────────────────────
      Llama a la Edge Function crear-checkout, que devuelve la URL de Stripe
@@ -686,7 +762,8 @@
       setTimeout(() => entrar(altaMia && alta.e ? alta.e : ''), 120);
     }
     await volverDeStripe();
-    if (API.conectado) pintar();
+    volverDeCobro();
+    if (API.conectado) { pintar(); try { cargarFac(); } catch (e) {} }
   }
 
   if (document.readyState === 'loading')
