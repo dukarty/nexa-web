@@ -437,6 +437,7 @@ a:focus-visible,button:focus-visible,.pchip:focus-visible,.fq:focus-visible,.chi
 <!-- Arreglos de móvil para las páginas de ciudad. Van en hoja aparte porque
      estas páginas no cargan s.css: quitando esta línea vuelve todo atrás. -->
 <link rel="stylesheet" href="/ciudades.css">
+<link rel="stylesheet" href="/pie.css">
 </head>
 <body>
 
@@ -616,56 +617,34 @@ a:focus-visible,button:focus-visible,.pchip:focus-visible,.fq:focus-visible,.chi
 </section>
 </main>
 
-<footer class="nf">
-  <div class="nf__in">
-    <div class="nf__top">
-      <div>
-        <div class="nf__logo">NY<i aria-hidden="true">✕</i>A</div>
-        <p class="nf__tag">Que no se te escape la vida. Experiencias reales, en persona.</p>
-        <a class="nf__as" href="https://apps.apple.com/es/app/nyxa/id6800325033" target="_blank" rel="noopener" aria-label="Descargar NYXA en la App Store">
-          <svg width="132" height="44" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-            <rect width="120" height="40" rx="7" fill="#0A0C11"/>
-            <path fill="#fff" transform="translate(11,8.5) scale(0.95)" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.63 5.98.32 7.11-.61 1.35-1.46 2.7-2.31 3.99l-.06.11M12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25"/>
-            <text x="38" y="16" fill="#fff" font-family="-apple-system,'Plus Jakarta Sans',sans-serif" font-size="6.5" font-weight="400">Descárgalo en el</text>
-            <text x="37.5" y="30.5" fill="#fff" font-family="-apple-system,'Plus Jakarta Sans',sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.4">App Store</text>
-          </svg>
-        </a>
-      </div>
-      <nav class="nf__cols" aria-label="Enlaces del pie">
-        <div class="nf__col"><h4>Producto</h4>
-          <a href="index.html#gesto">Cómo funciona</a>
-          <a href="ciudades.html">Ciudades</a>
-          <a href="momentos.html">Momentos</a>
-          <a href="descargar.html">Descargar la app</a>
-          <a href="conocer-gente-valencia.html">Conocer gente en Valencia</a>
-          <a href="conocer-gente-barcelona.html">Conocer gente en Barcelona</a>
-          <a href="conocer-gente-madrid.html">Conocer gente en Madrid</a>
-        </div>
-        <div class="nf__col"><h4>Empresa</h4>
-          <a href="manifiesto.html">Quiénes somos</a>
-          <a href="empresas.html">NYXA para empresas</a>
-        </div>
-        <div class="nf__col"><h4>Confianza</h4>
-          <a href="seguridad.html">Seguridad</a>
-          <a href="soporte.html">Ayuda</a>
-        </div>
-        <div class="nf__col"><h4>Legal</h4>
-          <a href="privacidad.html">Privacidad</a>
-          <a href="terminos.html">Términos</a>
-          <a href="normas.html">Normas</a>
-          <a href="aviso-legal.html">Aviso legal</a>
-        </div>
-      </nav>
-    </div>
-    <div class="nf__bottom">
-      <span>NYXA · Valencia · © 2026</span>
-      <div class="nf__soc">
-        <a href="https://instagram.com/nyxa.app" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>Instagram</a>
-        <a href="mailto:holanyxa@gmail.com" aria-label="Escríbenos por email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="4.8" width="18.8" height="14.4" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 6.6l8.6 6 8.6-6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>holanyxa@gmail.com</a>
-        <span class="nf__lang"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.5 2.6 15 0 18M12 3c-2.6 2.5-2.6 15 0 18" stroke="currentColor" stroke-width="1.7"/></svg>Español (España)</span>
-      </div>
-    </div>
+<footer class="pie" id="descargar" aria-label="Pie de página">
+ <div class="pie__in">
+  <div class="pie__arriba">
+   <nav class="pie__col" aria-label="Legal"><h4>Legal</h4>
+    <a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/aviso-legal">Aviso legal</a><a href="/seguridad/">Normas de la comunidad</a>
+   </nav>
+   <nav class="pie__col" aria-label="NYXA"><h4>NYXA</h4>
+    <a href="/producto/">Cómo funciona</a><a href="/nyxas/">Los NYXAs</a><a href="/seguridad/">Seguridad</a><a href="/descarga/">Descarga la app</a>
+   </nav>
+   <nav class="pie__col" aria-label="Para quién"><h4>Para quién</h4>
+    <a href="/empresas/">Empresas</a><a href="/universidades/">Universidades</a><a href="/ayuda/">Ayuda</a><a href="mailto:hola@holanyxa.com">Contacto</a>
+   </nav>
+   <nav class="pie__col" aria-label="Ciudades"><h4>Ciudades</h4>
+    <a href="/conocer-gente-valencia">Valencia</a><a href="/conocer-gente-madrid">Madrid</a><a href="/conocer-gente-barcelona">Barcelona</a>
+   </nav>
+   <div class="pie__col"><h4>Redes sociales</h4>
+    <div class="pie__redes"><a href="https://instagram.com/nyxa.app" target="_blank" rel="noopener" aria-label="NYXA en Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a></div>
+   </div>
+   <div class="pie__app"><h4>¡Descarga la app!</h4><p>Tengo amigos, pero no para todo.</p>
+    <a class="pie__store" href="https://apps.apple.com/es/app/nyxa/id6800325033" target="_blank" rel="noopener" aria-label="Descargar NYXA en la App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.63 5.98.32 7.11-.61 1.35-1.46 2.7-2.31 3.99l-.06.11M12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25"/></svg><span><small>Descárgala en el</small><b>App Store</b></span></a>
+   </div>
   </div>
+  <p class="pie__texto">NYXA es la app para conocer gente en persona. Alguien propone un plan, tú te apuntas y quedáis: un concierto, una ruta, unas cañas, un partido de pádel. Está pensada para quien tiene amigos, pero no para todo. Nació en Valencia y la puedes descargar en iPhone. ¿Buscas planes? Mira los <a href="/planes-fin-de-semana-valencia">planes de fin de semana en Valencia</a>, cómo <a href="/hacer-amigos-en-valencia">hacer amigos en Valencia</a> o los <a href="/planes-para-conocer-gente-en-valencia">planes para conocer gente</a>.</p>
+  <div class="pie__abajo">
+   <div class="pie__legal"><a href="/ayuda/">Preguntas frecuentes</a><a href="/seguridad/">Consejos de seguridad</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a></div>
+   <div class="pie__marca"><span class="pie__logo">NY✕A</span><span>© 2026 NYXA · Valencia</span></div>
+  </div>
+ </div>
 </footer>
 <script>
 (function(){var b=document.querySelector('.burger'),m=document.getElementById('mmenu');if(!b||!m)return;

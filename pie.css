@@ -1,0 +1,35 @@
+/* ═══ EL PIE DE PÁGINA, el mismo en toda la web (David 1-dic-2026: «como Tinder, con cada sección»).
+   Fondo blanco, columnas con su título, enlaces en gris, la descarga a la derecha, un párrafo sobre NYXA
+   y una línea final con los legales y el ©. Estilos propios (prefijo .pie) para no chocar con los de cada página. */
+.pie{--pie-tinta:#111318;--pie-gris:#5B6270;--pie-linea:#E6E8EC;
+  background:#fff;color:var(--pie-tinta);border-top:1px solid var(--pie-linea);
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;position:relative;z-index:5}
+.pie *{box-sizing:border-box}
+.pie__in{max-width:1140px;margin:0 auto;padding:56px 24px 28px}
+.pie__arriba{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 1.3fr;gap:32px 24px;align-items:start}
+.pie__col h4{margin:0 0 14px;font-size:15px;font-weight:800;color:var(--pie-tinta);letter-spacing:-.01em}
+.pie__col a{display:block;margin:0 0 10px;font-size:14.5px;line-height:1.35;font-weight:500;color:var(--pie-gris);text-decoration:none}
+.pie__col a:hover{color:var(--pie-tinta);text-decoration:underline;text-underline-offset:3px}
+.pie__redes{display:flex;gap:10px;margin-top:2px}
+.pie__redes a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;border-radius:999px;border:1px solid var(--pie-linea);color:var(--pie-tinta)}
+.pie__redes a:hover{background:#F4F5F7;text-decoration:none}
+.pie__redes svg{width:18px;height:18px}
+.pie__app h4{margin:0 0 6px;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.pie__app p{margin:0 0 16px;font-size:14.5px;color:var(--pie-gris);line-height:1.45}
+.pie__store{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 14px;border-radius:12px;background:#111318;color:#fff;text-decoration:none}
+.pie__store svg{width:22px;height:22px;flex:none}
+.pie__store small{display:block;font-size:10.5px;line-height:1.1;opacity:.85}
+.pie__store b{display:block;font-size:17px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.pie__texto{margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--pie-linea);font-size:14px;line-height:1.65;color:var(--pie-gris);max-width:none}
+.pie__texto a{color:var(--pie-gris);text-decoration:underline;text-underline-offset:3px}
+.pie__abajo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px;padding-top:20px;border-top:1px solid var(--pie-linea)}
+.pie__marca{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--pie-gris)}
+.pie__logo{font-weight:900;font-size:20px;letter-spacing:-.05em;color:var(--pie-tinta)}
+.pie__legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.pie__legal a{font-size:13.5px;font-weight:600;color:var(--pie-gris);text-decoration:none}
+.pie__legal a:hover{color:var(--pie-tinta);text-decoration:underline;text-underline-offset:3px}
+.pie a:focus-visible{outline:2px solid var(--pie-tinta);outline-offset:3px;border-radius:6px}
+@media (max-width:1000px){.pie__arriba{grid-template-columns:repeat(3,minmax(0,1fr))}.pie__app{grid-column:1/-1;order:-1}}
+@media (max-width:600px){.pie__in{padding:40px 16px 24px}.pie__arriba{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  .pie__abajo{flex-direction:column;align-items:flex-start}}
