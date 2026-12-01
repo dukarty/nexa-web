@@ -238,9 +238,11 @@
   function entrar() { pasoCorreo(''); }
 
   /* ── Dar de alta el negocio de verdad ────────────────────────────────
-     El servidor ya lo permite desde el 23-jul: una cuenta autenticada puede
-     crear SU negocio si el email coincide. El plan y el "verificado" los
-     congela el servidor, no se mandan desde aquí.
+     Una cuenta autenticada puede crear SU negocio: la política de alta exige
+     owner_user_id = la cuenta de la sesión (antes era por correo; la columna
+     owner_email ya NO existe en producción y el alta fallaba con «column does
+     not exist»). El tramo nace en 'alta' (gratis) por defecto, y el plan, el
+     "verificado" y el tramo los congela el servidor.
      Devuelve {ok:true} o {ok:false, motivo:'...'} — nunca lanza. */
   API.altaNegocio = async function () {
     const S = elEstado();
@@ -266,7 +268,7 @@
     }
 
     const { error } = await sb.from('businesses').insert({
-      owner_email: email,
+      owner_user_id: session.user.id,   // lo exige la política de alta (= auth.uid())
       name: nombre,
       city_id: S.biz.c || null,
       category: S.biz.s || null,
