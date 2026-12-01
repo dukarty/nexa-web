@@ -188,7 +188,7 @@ table.t-def th{white-space:normal;width:34%;min-width:150px}
   <ul>
   <li>Tu correo electrónico y, en su caso, tu ciudad, así como el contenido de tus mensajes.</li>
   </ul>
-  <p><strong>Lo que no tratamos:</strong> no accedemos a tus contactos, no usamos el identificador publicitario de tu iPhone, no te rastreamos en otras aplicaciones o webs, no mostramos publicidad y no usamos reconocimiento facial: en la primera foto de tu perfil solo comprobamos que se vea una cara, sin identificar de quién es. Si en una foto parece salir una persona menor de edad, la revisa una persona del equipo; esa comprobación nunca bloquea la foto por sí sola ni guarda rasgos de tu cara.</p>
+  <p><strong>Lo que no tratamos:</strong> no accedemos a tus contactos, no usamos el identificador publicitario de tu iPhone, no te rastreamos en otras aplicaciones o webs, no mostramos publicidad y no usamos reconocimiento facial: nunca identificamos a nadie por su cara ni comparamos caras entre fotos. Lo que sí hacemos es un análisis automático de cada foto al subirla: que en la primera de tu perfil se vea una cara, y si alguna cara parece de una persona menor de 18 años. Si lo parece, la foto se publica igualmente y la revisa una persona del equipo, que es quien decide. De la cara no guardamos nada; solo la edad estimada, dentro de ese caso de revisión, que se conserva como el resto de casos de moderación.</p>
 
   <h2 id="finalidades">Para qué los usamos y con qué base jurídica</h2>
   <div class="tabla"><table>
@@ -201,9 +201,9 @@ table.t-def th{white-space:normal;width:34%;min-width:150px}
   <tr><td>Mostrar a qué distancia estás</td><td>Zona aproximada</td><td>Tu consentimiento, que das al conceder el permiso de ubicación (art. 6.1.a)</td></tr>
   <tr><td>Ordenar las personas y los planes que te mostramos, incluido el aprendizaje a partir de tu actividad</td><td>Perfil, preferencias, actividad</td><td>Ejecución del contrato (art. 6.1.b) y, para el aprendizaje a partir de tu actividad, interés legítimo (art. 6.1.f), al que puedes oponerte</td></tr>
   <tr><td>Moderar el contenido, tramitar denuncias, aplicar las normas y prevenir abusos y fraudes</td><td>Contenido, denuncias, actividad, datos técnicos</td><td>Obligación legal (art. 6.1.c, Reglamento de Servicios Digitales) e interés legítimo en la seguridad de la comunidad (art. 6.1.f)</td></tr>
-  <tr><td>Revisar automáticamente cada fotografía en el momento de subirla (desnudos explícitos, violencia, símbolos de odio, datos de contacto escritos en la imagen y, en la primera foto del perfil, que se vea una cara)</td><td>Fotografía</td><td>Interés legítimo en la seguridad de la comunidad (art. 6.1.f)</td></tr>
+  <tr><td>Revisar automáticamente cada fotografía en el momento de subirla (desnudos explícitos, violencia, símbolos de odio, datos de contacto escritos en la imagen; en la primera foto del perfil, que se vea una cara, y en todas, si alguna cara parece de menor de edad, lo que siempre decide una persona)</td><td>Fotografía y, en ese caso, la edad estimada</td><td>Interés legítimo en la seguridad de la comunidad y en la protección de menores (art. 6.1.f)</td></tr>
   <tr><td>Enviarte avisos necesarios del servicio (nueva invitación, mensajes, cambios en tus planes) por notificación o correo</td><td>Cuenta, actividad</td><td>Ejecución del contrato (art. 6.1.b)</td></tr>
-  <tr><td>Contarte novedades de NYXA por notificación (puedes quitarlas en <em>Ajustes &gt; Notificaciones</em>)</td><td>Identificador de notificaciones</td><td>Interés legítimo en informar a quien ya usa NYXA (art. 6.1.f y art. 21.2 LSSI)</td></tr>
+  <tr><td>Contarte novedades de la propia NYXA por notificación, nunca publicidad de otras empresas (puedes quitarlas al darte de alta o cuando quieras en <em>Ajustes &gt; Notificaciones</em>)</td><td>Identificador de notificaciones</td><td>Interés legítimo en informar a quien ya usa NYXA (art. 6.1.f y art. 21.2 LSSI)</td></tr>
   <tr><td>Enviarte promociones y novedades por correo, solo si las activas</td><td>Correo, identificador de notificaciones</td><td>Tu consentimiento (art. 6.1.a)</td></tr>
   <tr><td>Medir el uso de la aplicación para mejorarla</td><td>Datos de uso sin nombre ni correo (unidos a tu cuenta 13 meses como máximo)</td><td>Interés legítimo en mejorar el servicio (art. 6.1.f), al que puedes oponerte</td></tr>
   <tr><td>Conservar pruebas tras el borrado de una cuenta (denuncias, decisiones, aceptación de condiciones)</td><td>Los indicados en la sección de conservación</td><td>Interés legítimo en la defensa frente a reclamaciones y obligación legal (arts. 6.1.c, 6.1.f y 17.3.e)</td></tr>
@@ -260,7 +260,7 @@ table.t-def th{white-space:normal;width:34%;min-width:150px}
   <tbody>
   <tr><td>Supabase</td><td>Base de datos, inicio de sesión, almacenamiento de archivos y funciones de servidor</td><td>Todos los datos del servicio</td><td>Unión Europea (Irlanda). Matriz en EE.&nbsp;UU.: cláusulas contractuales tipo</td></tr>
   <tr><td>Vercel</td><td>Alojamiento de la web</td><td>Dirección IP y datos de navegación de la web</td><td>EE.&nbsp;UU.: Marco de Privacidad de Datos UE-EE.&nbsp;UU. o cláusulas contractuales tipo</td></tr>
-  <tr><td>Amazon Web Services (Rekognition)</td><td>Revisión automática de cada fotografía al subirla</td><td>Solo la imagen (sin tu nombre, correo ni ubicación). No la guarda ni la usa para entrenar sus sistemas</td><td>Unión Europea (Fráncfort, Alemania)</td></tr>
+  <tr><td>Amazon Web Services (Rekognition)</td><td>Revisión automática de cada fotografía al subirla: contenido, texto escrito y caras (que se vea una y su edad aparente, sin identificar a nadie)</td><td>Solo la imagen (sin tu nombre, correo ni ubicación). No la guarda ni la usa para entrenar sus sistemas</td><td>Unión Europea (Fráncfort, Alemania)</td></tr>
   <tr><td>Resend</td><td>Envío de correos electrónicos</td><td>Correo y contenido del aviso</td><td>EE.&nbsp;UU.: cláusulas contractuales tipo</td></tr>
   <tr><td>Apple (servicio de notificaciones)</td><td>Entrega de notificaciones en iPhone</td><td>Identificador de notificaciones y contenido del aviso</td><td>EE.&nbsp;UU.: Marco de Privacidad de Datos UE-EE.&nbsp;UU.</td></tr>
   <tr><td>Google (Workspace)</td><td>Correo electrónico de atención (@holanyxa.com) y verificación de empresas</td><td>Mensajes que nos envías y datos de verificación de empresas</td><td>EE.&nbsp;UU./UE: Marco de Privacidad de Datos UE-EE.&nbsp;UU.</td></tr>
@@ -345,7 +345,7 @@ table.t-def th{white-space:normal;width:34%;min-width:150px}
   <h2 id="notificaciones">Notificaciones y comunicaciones</h2>
   <ul>
   <li><strong>Avisos del servicio:</strong> te avisamos de invitaciones, mensajes y cambios en tus planes por notificación y, si una notificación no llega, por correo. Puedes ajustar qué avisos recibes en <em>Ajustes &gt; Notificaciones</em>.</li>
-  <li><strong>Novedades de NYXA (notificaciones):</strong> te contamos lo nuevo de la aplicación. Vienen activadas y puedes quitarlas en <em>Ajustes &gt; Notificaciones</em>.</li>
+  <li><strong>Novedades de NYXA (notificaciones):</strong> te contamos lo nuevo de la propia aplicación (nunca publicidad de otras empresas: eso va en Promociones). Vienen activadas y puedes quitarlas al darte de alta o cuando quieras en <em>Ajustes &gt; Notificaciones</em>.</li>
   <li><strong>Promociones, y novedades por correo:</strong> solo te las enviamos si las activas tú. Puedes quitarlas en <em>Ajustes &gt; Notificaciones</em> o con el enlace de baja de cada correo.</li>
   </ul>
 
