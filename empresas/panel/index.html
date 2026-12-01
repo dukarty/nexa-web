@@ -465,6 +465,7 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 /* ---------- FACTURACIÓN (cobro de la comisión) ---------- */
 .fac-est{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .fac-est b{font:800 16px var(--t);color:var(--ink)}.fac-est p{margin-top:3px;color:var(--body);font-size:14px}
+.estado.oky b{color:var(--blue)}
 .fac-est.ko{background:#FFF4E0;box-shadow:none}.fac-est.bad{background:var(--badbg)}
 .fz{width:100%;border-collapse:collapse;font-size:14px}
 .fz th{font:700 10px var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
@@ -706,7 +707,7 @@ function bindPlans(root,after){root.innerHTML=plansHTML();root.querySelectorAll(
 /* ---------- FACTURACIÓN · cobro de la comisión (1-dic-2026) ----------
    Contrato con el servidor: SPEC-COBRO-COMISION-EMPRESAS.md §3. La lógica
    de red vive en conectar.js (API.facturacion, guardarDatosFiscales,
-   confirmarDeclaracion, pagoEmpresa). Si el servidor aún no lo tiene, el
+   reclamarNoPresentados, pagoEmpresa). Si el servidor aún no lo tiene, el
    estado pasa a «ausente» y aquí solo se enseña «Muy pronto»: nada se rompe.
    La comisión que se calcula aquí es solo orientación; la fija el servidor. */
 const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,
@@ -767,31 +768,31 @@ function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
  if(FAC.estado=='sin'||FAC.estado=='error')cargarFac();
  if(FAC.estado=='ausente'){b.innerHTML=MUY_PRONTO;hecho();return}
  if(FAC.estado!='ok'){b.innerHTML='<p class="note">Cargando…</p>';hecho();return}
- if(FAC.cobroListo()){b.innerHTML='<div class="estado ok"><b>✓ Domiciliación lista.</b><p>Ya puedes publicar planes.</p></div>';hecho();return}
+ if(FAC.cobroListo()){b.innerHTML='<div class="estado oky"><b>✓ Domiciliación lista.</b><p>Ya puedes publicar planes.</p></div>';hecho();return}
  b.innerHTML=fiscalHTML('zg')+'<div class="act"><button type="button" class="btn" id="zgPay">Añadir domiciliación</button></div><p class="note">Te llevamos a Stripe, que guarda tus datos de pago. NYXA no los ve.</p>';
  sig.textContent='Guardar datos y seguir';sig.className='btn g';
  b.oninput=()=>guardaBorrador('zg');
  $('#zgPay').onclick=()=>domiciliar('zg',$('#eP'),$('#zgPay'))}
 /* Vista «Facturación» */
-const EST_L={pendiente:'Por confirmar',estimada:'Estimada',confirmada:'Confirmada',facturada:'Facturada',pagada:'Pagada',fallida:'Pago fallido',anulada:'Anulada'};
-const EST_C={pagada:'a',fallida:'xx',facturada:'c',confirmada:'c',pendiente:'p',estimada:'p',anulada:'b'};
+const EST_L={abierta:'Abierta',cerrada:'Cerrada',pendiente:'Por confirmar',estimada:'Estimada',confirmada:'Confirmada',facturada:'Facturada',pagada:'Pagada',fallida:'Pago fallido',anulada:'Anulada'};
+const EST_C={abierta:'p',cerrada:'c',pagada:'a',fallida:'xx',facturada:'c',confirmada:'c',pendiente:'p',estimada:'p',anulada:'b'};
 const estTag=e=>`<span class="tag ${EST_C[e]||'b'}">${EST_L[e]||esc(e||'')}</span>`;
 const tipoTxt=(t,pct)=>{const x=TIPOS.find(y=>y[0]==t);return '<span>'+(x?x[1]:esc(t||''))+' · <span class="nw">'+(Number(pct)||0)+'&nbsp;%</span></span>'};
 const num0=v=>v==null||v===''?'':String(v);
 function declHTML(dc){
- if(!dc)return `<div class="box" style="margin-top:14px"><h2>Declaración del mes</h2><p class="note" style="margin-top:6px">Nada que confirmar ahora. Se abre el día 1 si el mes anterior se apuntó gente con NYXA.</p></div>`;
- const ed=['pendiente','estimada'].includes(dc.estado),ls=dc.lineas||[];
- const fila=l=>{const ap=Number(l.apuntadas_nyxa)||0,pct=Number(l.pct)||0;
-  const cel=(k,v,max)=>ed?`<input type="number" min="0" ${max!=null?'max="'+max+'" ':''}step="${k=='pl'?1:0.01}" inputmode="${k=='pl'?'numeric':'decimal'}" data-k="${k}" value="${esc(num0(v))}" aria-label="${k=='pl'?'Plazas cobradas':k=='im'?'Importe cobrado en euros':'Devuelto en euros'}">`:(v==null?'—':(k=='pl'?v:eur(v)));
-  const comis=Math.max(0,cent(l.importe_cobrado_cents)-cent(l.reembolsado_cents))*pct/100;
-  return `<tr data-p="${esc(l.plan_id)}" data-ap="${ap}" data-pct="${pct}"><td class="t"><b>${esc(l.titulo||'Plan')}</b><small>${l.fecha?esc(fmtD(String(l.fecha).slice(0,10),{day:'numeric',month:'short'})):''}</small></td>
-  <td data-l="Precio">${l.precio_cents?eur(cent(l.precio_cents)):'Gratis'}</td><td data-l="Tipo">${tipoTxt(l.tipo_comision,pct)}</td><td data-l="Apuntadas por NYXA"><b>${ap}</b></td>
-  <td data-l="Plazas cobradas">${cel('pl',l.plazas_cobradas,ap)}</td><td data-l="Importe cobrado (€)">${cel('im',l.importe_cobrado_cents==null?null:cent(l.importe_cobrado_cents))}</td><td data-l="Devuelto (€)">${cel('dv',l.reembolsado_cents==null?null:cent(l.reembolsado_cents))}</td>
-  <td class="r" data-l="Comisión"><b data-c class="nw">${eur(comis)}</b></td></tr>`};
- return `<div class="box" style="margin-top:14px"><div class="bh"><div><h2>Declaración de ${esc(MESL(dc.mes))}</h2><p>${ed?'Confirma del 1 al 5 cuántas plazas cobraste por NYXA.':'Ya está confirmada.'}</p></div>${estTag(dc.estado)}</div>
- ${dc.estado=='estimada'?'<p class="note">Estimada: apuntadas × precio × %. Puedes corregirla.</p>':''}
- <div class="tw" style="margin-top:10px"><table class="fz"><thead><tr><th>Plan</th><th>Precio</th><th>Tipo</th><th>Apuntadas por NYXA</th><th>Plazas cobradas</th><th>Importe cobrado</th><th>Devuelto</th><th class="r">Comisión</th></tr></thead><tbody>${ls.map(fila).join('')}</tbody></table></div>
- ${ed?`<div class="fz-tot"><p class="note" style="margin:0;display:block">Comisión orientativa: <b id="facTot" class="nw">0 €</b>. La cifra final la calcula NYXA.</p><button class="btn" id="facConf">Confirmar declaración</button></div><p class="err" id="facErr" role="alert"></p>`:''}</div>`}
+ if(!dc)return `<div class="box" style="margin-top:14px"><h2>Cuenta del mes</h2><p class="note" style="margin-top:6px">Nada que facturar ahora. Se abre el día 1 si el mes anterior se apuntó gente con NYXA.</p></div>`;
+ const ls=dc.lineas||[],hasta=dc.reclamable_hasta?new Date(String(dc.reclamable_hasta).slice(0,10)+'T23:59:59'):null;
+ const ed=!!hasta&&!isNaN(hasta)&&hasta>=new Date()&&['abierta','pendiente'].includes(dc.estado)&&FAC.reclamar!==false;
+ const fila=l=>{const ap=Number(l.apuntadas_nyxa)||0,pct=Number(l.pct)||0,mx=Math.max(0,Number(l.max_no_vinieron)||0),nv=Number(l.no_vinieron)||0;
+  return `<tr data-p="${esc(l.plan_id)}" data-ap="${ap}" data-pct="${pct}" data-pr="${Number(l.precio_cents)||0}" data-max="${mx}"><td class="t"><b>${esc(l.titulo||'Plan')}</b><small>${l.fecha?esc(fmtD(String(l.fecha).slice(0,10),{day:'numeric',month:'short'})):''}</small></td>
+  <td data-l="Precio">${l.precio_cents?eur(cent(l.precio_cents)):'Gratis'}</td><td data-l="Tipo">${tipoTxt(l.tipo_comision,pct)}</td><td data-l="Apuntadas por NYXA"><b>${ap}</b></td><td data-l="Confirmaron que fueron">${Number(l.confirmadas)||0}</td>
+  <td data-l="No vinieron">${ed?`<input type="number" min="0" max="${mx}" step="1" inputmode="numeric" data-k="nv" value="${nv}" aria-label="No vinieron, de 0 a ${mx}">`:nv}</td>
+  <td data-l="Plazas que se facturan" data-pf><b>${Number(l.plazas_facturables)||0}</b></td><td data-l="Base" class="nw" data-b>${eur(cent(l.base_cents))}</td><td class="r" data-l="Comisión"><b data-c class="nw">${eur(cent(l.comision_cents))}</b></td></tr>`};
+ const tot=dc.total_comision_cents!=null?cent(dc.total_comision_cents):ls.reduce((t,l)=>t+cent(l.comision_cents),0);
+ return `<div class="box" style="margin-top:14px"><div class="bh"><div><h2>Cuenta de ${esc(MESL(dc.mes))}</h2><p>Se factura sola el día 10. Si alguien no vino, márcalo antes del día 5.</p></div>${estTag(dc.estado)}</div>
+ <div class="tw" style="margin-top:10px"><table class="fz"><thead><tr><th>Plan</th><th>Precio</th><th>Tipo</th><th>Apuntadas por NYXA</th><th>Confirmaron que fueron</th><th>No vinieron</th><th>Plazas que se facturan</th><th>Base</th><th class="r">Comisión</th></tr></thead><tbody>${ls.map(fila).join('')}</tbody></table></div>
+ <div class="fz-tot"><p class="note" style="margin:0;display:block">Total del mes: <b id="facTot" class="nw">${eur(tot)}</b></p>${ed?'<button class="btn" id="facConf">Guardar</button>':''}</div>
+ ${ed?'<p class="note">A quien confirmó en la app que fue, no se le puede quitar.</p>':'<p class="note">El plazo para marcar ya ha pasado.</p>'}<p class="err" id="facErr" role="alert"></p></div>`}
 function facturasHTML(fs){
  const cab='<div class="box" style="margin-top:14px"><h2>Facturas</h2>';
  if(!fs||!fs.length)return cab+'<p class="note" style="margin-top:6px">Aún no hay facturas. La primera sale el día 10, por las plazas del mes anterior.</p></div>';
@@ -806,9 +807,9 @@ function vFacturacion(){
  if(FAC.estado=='error')return cab+`<div class="estado ko"><b>No hemos podido cargarlo.</b><p>${esc(motivoHumano(FAC.motivo))}</p></div><div class="act"><button class="btn g" id="facRe">Probar otra vez</button></div>`;
  if(FAC.estado!='ok')return cab+'<div class="box"><p class="note">Cargando…</p></div>';
  const d=FAC.data||{},listo=FAC.cobroListo(),blq=!!d.cobro_bloqueado;
- const av=FAC.aviso=='ok'?`<div class="estado ok" style="margin-bottom:14px"><b>${listo?'✓ Domiciliación lista.':'Domiciliación añadida.'}</b><p>${listo?'Ya puedes publicar planes.':'Stripe nos lo confirma en unos segundos.'}</p></div>`:FAC.aviso=='cancelado'?'<div class="estado ko" style="margin-bottom:14px"><b>Has cancelado.</b><p>No se ha guardado ninguna forma de pago.</p></div>':'';
+ const av=FAC.aviso=='ok'?`<div class="estado oky" style="margin-bottom:14px"><b>${listo?'✓ Domiciliación lista.':'Domiciliación añadida.'}</b><p>${listo?'Ya puedes publicar planes.':'Stripe nos lo confirma en unos segundos.'}</p></div>`:FAC.aviso=='cancelado'?'<div class="estado ko" style="margin-bottom:14px"><b>Has cancelado.</b><p>No se ha guardado ninguna forma de pago.</p></div>':'';
  const met=d.cobro_metodo=='sepa'?'Domiciliación SEPA':d.cobro_metodo=='card'?'Tarjeta':'Domiciliación';
- const est=listo?`<div class="estado ok fac-est"><div><b>✓ ${met} lista.</b><p>Cobramos ahí la factura de cada mes.</p></div><span class="tag a">Listo</span></div>`
+ const est=listo?`<div class="estado oky fac-est"><div><b>✓ ${met} lista.</b><p>Cobramos ahí la factura de cada mes.</p></div><span class="tag a">Listo</span></div>`
   :`<div class="estado ko fac-est"><div><b>Falta tu forma de pago.</b><p>Sin ella no puedes publicar planes. Los borradores sí.</p></div><span class="tag p">Falta</span></div>`;
  const bq=blq?'<div class="estado fac-est bad"><div><b>Tienes una factura sin pagar.</b><p>No puedes publicar planes nuevos. Los ya vendidos siguen. Paga la factura y se desbloquea.</p></div><span class="tag xx">Bloqueado</span></div>':'';
  return cab+av+est+bq+(listo?'':fiscalBox(false))+declHTML(d.declaracion_abierta)+facturasHTML(d.facturas)+(listo?fiscalBox(true):'')}
@@ -824,20 +825,19 @@ function afterFacturacion(){
   fb.onclick=async()=>{const e=$('#facFe'),fin=ocupado(fb,'Guardando…');const ok=await guardarFiscal('zf',e);fin();if(ok){e.textContent='';toast('Datos guardados')}};
   $('#facPay').onclick=()=>domiciliar('zf',$('#facFe'),$('#facPay'))}
  const filas=$$('.fz tbody tr[data-p]'),tot=$('#facTot');
- const calc=()=>{let t=0;filas.forEach(tr=>{const im=parseFloat((tr.querySelector('[data-k=im]')||{}).value)||0,dv=parseFloat((tr.querySelector('[data-k=dv]')||{}).value)||0,c=Math.max(0,im-dv)*(+tr.dataset.pct)/100;t+=c;const b=tr.querySelector('[data-c]');if(b)b.textContent=eur(c)});if(tot)tot.textContent=eur(t)};
- if(tot){$$('.fz input').forEach(i=>i.addEventListener('input',calc));calc()}
+ const calc=()=>{let t=0;filas.forEach(tr=>{const i=tr.querySelector('[data-k=nv]');if(!i)return;
+  const mx=+tr.dataset.max,ap=+tr.dataset.ap,nv=Math.min(mx,Math.max(0,parseInt(i.value)||0)),pf=ap-nv,b=pf*(+tr.dataset.pr)/100,c=b*(+tr.dataset.pct)/100;t+=c;
+  tr.querySelector('[data-pf]').innerHTML='<b>'+pf+'</b>';tr.querySelector('[data-b]').textContent=eur(b);tr.querySelector('[data-c]').textContent=eur(c)});
+  if(tot)tot.textContent=eur(t)};
+ if($('#facConf')){$$('.fz input').forEach(i=>i.addEventListener('input',calc));calc()}
  const cf=$('#facConf');
  if(cf)cf.onclick=async()=>{const e=$('#facErr'),dc=FAC.data.declaracion_abierta,ls=[];e.textContent='';
-  for(const tr of filas){const g=k=>(tr.querySelector('[data-k='+k+']')||{}).value,ap=+tr.dataset.ap;
-   const pl=g('pl'),im=g('im'),dv=g('dv')===''||g('dv')==null?0:parseFloat(g('dv')),imn=parseFloat(im);
-   const nom=(tr.querySelector('b')||{}).textContent||'el plan';
-   if(pl===''||!/^\d+$/.test(pl)||+pl>ap){e.textContent='«'+nom+'»: las plazas cobradas van de 0 a '+ap+'.';return}
-   if(im===''||!(imn>=0)){e.textContent='«'+nom+'»: pon el importe cobrado (0 si no cobraste nada).';return}
-   if(!(dv>=0)||dv>imn){e.textContent='«'+nom+'»: lo devuelto no puede pasar de lo cobrado.';return}
-   ls.push({plan_id:tr.dataset.p,plazas_cobradas:+pl,importe_cobrado_cents:Math.round(imn*100),reembolsado_cents:Math.round(dv*100)})}
-  const fin=ocupado(cf,'Confirmando…');const r=await APIx().confirmarDeclaracion(dc.id,ls);fin();
-  if(r.ok){toast('Declaración confirmada');cargarFac(true);return}
-  if(r.ausente){FAC.estado='ausente';repintaFac();return}
+  for(const tr of filas){const v=(tr.querySelector('[data-k=nv]')||{}).value,mx=+tr.dataset.max,nom=(tr.querySelector('b')||{}).textContent||'el plan';
+   if(v===''||!/^\d+$/.test(v)||+v>mx){e.textContent='«'+nom+'»: de 0 a '+mx+'.';return}
+   ls.push({plan_id:tr.dataset.p,no_vinieron:+v})}
+  const fin=ocupado(cf,'Guardando…');const r=await APIx().reclamarNoPresentados(dc.id,ls);fin();
+  if(r.ok){toast('Guardado');cargarFac(true);return}
+  if(r.ausente){FAC.reclamar=false;repintaFac();return}
   e.textContent=motivoHumano(r.motivo)}}
 
 /* ---------- GUÍA DE LA PRIMERA VEZ (1-dic) ----------
@@ -1340,7 +1340,7 @@ show();
      nunca en producción, y el panel se quedó siempre en modo ejemplo. -->
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
-<script src="/empresas/panel/visita.js?v=2"></script>
-<script src="/empresas/panel/conectar.js?v=8"></script>
+<script src="/empresas/panel/visita.js?v=4"></script>
+<script src="/empresas/panel/conectar.js?v=9"></script>
 </body>
 </html>

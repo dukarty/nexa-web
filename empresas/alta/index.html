@@ -286,7 +286,7 @@
   const MAX_FALLOS = 5;       // códigos mal puestos antes de pedir uno nuevo
   const MIN_MS = 3000;        // nadie rellena esto en menos de 3 s; un robot, sí
   const BORRADOR = 'nyxa_alta_borrador';
-  const CONDICIONES = '2026-12-01';   // versión de /empresas/condiciones/ que acepta
+  const CONDICIONES = '2026-12-01-v2';   // versión de /empresas/condiciones/ que acepta
   const t0 = Date.now();
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
