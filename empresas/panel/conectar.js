@@ -509,7 +509,7 @@
       p_plan_id: planId,
       p_dias: Number(dias) > 0 ? Math.min(30, Math.round(Number(dias))) : 7,
     });
-    if (error) return { ok: false, motivo: API.error(error) };
+    if (error) return { ok: false, motivo: error.message || "No se ha podido guardar." };
     return { ok: true, hasta: data && data.hasta };
   };
 
@@ -517,7 +517,7 @@
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
     if (!planId) return { ok: false, motivo: 'Falta el plan.' };
     const { error } = await sb.rpc('quitar_destacado_plan_negocio', { p_plan_id: planId });
-    if (error) return { ok: false, motivo: API.error(error) };
+    if (error) return { ok: false, motivo: error.message || "No se ha podido guardar." };
     return { ok: true };
   };
 
