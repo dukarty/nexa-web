@@ -1,4 +1,4 @@
 /* Páginas de ciudades, al estilo del resto de la web (David 1-dic-2026, «todas las páginas como Tinder»):
    fondo blanco, títulos sin mayúsculas forzadas y tarjetas redondeadas sin borde. */
 body{background:#fff!important}
-h1,h2{text-transform:none!important;letter-spacing:-.04em}
+h1,h2{letter-spacing:-.035em}

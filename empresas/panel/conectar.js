@@ -124,7 +124,7 @@
       banda.innerHTML = '<b>' + esc(API.negocio.nombre || 'Tu negocio') + '</b>'
         + ' · datos reales de NYXA.'
         + ' <button id="salirEmp">Salir</button>';
-      banda.style.background = '#0b2a6b';
+      banda.style.background = '#6E1428';
       const b = document.getElementById('salirEmp');
       if (b) b.onclick = async () => { await sb.auth.signOut(); location.reload(); };
       return;
@@ -139,7 +139,7 @@
         + ' Todavía no tienes tu negocio en NYXA.'
         + '<button id="altaEmp" class="cta">Dar de alta mi negocio</button>'
         + '<button id="salirEmp">Salir</button>';
-      banda.style.background = '#1b46c2';
+      banda.style.background = '#861830';
       const a = document.getElementById('altaEmp');
       if (a) a.onclick = () => {
         const S = elEstado();

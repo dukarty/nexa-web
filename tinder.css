@@ -2,7 +2,7 @@
    Va DESPUÉS de s.css y solo cambia el aspecto: fondo blanco en todas las páginas, nada de bloques oscuros ni azules de fondo,
    tarjetas redondeadas en gris muy claro, títulos más contenidos y botones en píldora. El contenido y el orden no cambian.
    El color de marca sale de --blue: cuando la web pase al granate, basta con cambiar esa variable. */
-:root{--tt-gris:#F5F5F7;--tt-gris2:#EDEEF1}
+:root{--tt-gris:#F6F0F1;--tt-gris2:#F1E8EA}
 body{background:#fff}
 .nav,.nav.s{background:rgba(255,255,255,.92)}
 
@@ -73,9 +73,9 @@ body{background:#fff}
 
 /* Los tonos crema y azulados de fondo pasan a gris muy claro o blanco (portada incluida). */
 .emp,.demo,.duo{background:var(--tt-gris)}
-section[style*="#FBF9F4"],section[style*="#EDF3FF"]{background:var(--tt-gris)!important}
-.ph[style*="#EDF3FF"]{background:#fff!important}
+section[style*="#FBF8F6"],section[style*="#F8E8EC"]{background:var(--tt-gris)!important}
+.ph[style*="#F8E8EC"]{background:#fff!important}
 .pl{background:var(--tt-gris);box-shadow:none}
 .descarga-ph,.ph.dk[style]{background:#fff!important}
 /* Botón de la tienda: negro como el de Apple, sobre fondo claro. */
-.store{background:#111318;color:#fff}
+.store{background:#1A1216;color:#fff}
