@@ -434,57 +434,112 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 
 /* Las notas al pie de las secciones dejaban la última frase colgando. */
 .note{text-wrap:balance}
+/* ---------- GUÍA DE LA PRIMERA VEZ (1-dic) ---------- */
+.ob h1{text-transform:uppercase}
+.ob-top p{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.ob-prog{margin-top:34px;max-width:720px}
+.ob-prog b{font:700 11.5px var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ob-prog .prog{margin:10px 0 0}.ob-prog .prog i{transition:width .3s var(--e)}
+.ob .stepper{margin:16px 0 30px}
+.ob-aviso{max-width:640px;margin:0 0 24px;padding:14px 16px;border-radius:16px;background:var(--soft);color:var(--body);font-size:14px;line-height:1.5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ob .form{margin-top:26px}
+.ob .f small{line-height:1.4}
+.f.falta label:after{content:"Falta";margin-left:8px;font:700 10.5px var(--t);color:var(--blue);background:var(--soft);padding:2px 8px;border-radius:99px;vertical-align:1px}
+.f.falta input:not([type=file]),.f.falta select,.f.falta textarea{border-color:#E6B3BF}
+.fot{display:flex;align-items:center;gap:14px;min-width:0}.fot input{min-width:0}
+.fot-v{width:64px;height:64px;border-radius:50%;flex:none;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font:900 24px var(--s);color:var(--blue)}
+.estado{max-width:640px;margin-top:22px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.estado b{font:800 15.5px var(--t);color:var(--ink)}.estado.ok b{color:var(--blue)}
+.estado p{margin-top:4px;color:var(--body);font-size:14px}
+.estado.ko{background:var(--soft);box-shadow:none}
+.gratis{max-width:640px;margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--soft)}
+.gratis b{display:block;font:900 17px/1.2 var(--s);text-transform:uppercase;letter-spacing:-.01em;color:var(--blue)}
+.gratis p{margin-top:6px;color:var(--body);font-size:14.5px}
+.ob-res{max-width:640px;margin-top:22px}
+.ob-res div{align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.ob-res div.dn span{text-decoration:none;color:var(--body)}
+.ob-res span{flex:1;min-width:0;line-height:1.45}.ob-res span b{color:var(--ink)}
+.ob-res .btn.ln{flex:none}
+@media(max-width:560px){.ob-l{padding:24px 16px 48px}.ob .act .btn:not(.ln){flex:1 1 auto}.ob-r{padding:32px 16px}.ob h1{font-size:30px}}
+/* ---------- VISITA GUIADA (1-dic) · ver visita.js ---------- */
+.tour{position:fixed;inset:0;z-index:9000}
+/* Mientras dura la visita, sitio de sobra abajo: así cualquier elemento puede subir por encima de la tarjeta. */
+body.en-visita{padding-bottom:70vh}
+.tour-luz{position:fixed;border-radius:16px;pointer-events:none;box-shadow:0 0 0 3px var(--blue),0 0 0 9999px rgba(26,18,22,.42);transition:top .3s var(--e),left .3s var(--e),width .3s var(--e),height .3s var(--e)}
+.tour-card{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border-radius:20px;padding:18px 18px 16px;box-shadow:0 18px 50px -20px rgba(26,18,22,.45),inset 0 0 0 1px var(--line);outline:none}
+.tour-card:focus-visible{box-shadow:0 18px 50px -20px rgba(26,18,22,.45),0 0 0 3px var(--blue)}
+.tour-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tour-n{font:700 11px var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.tour-saltar{all:unset;cursor:pointer;font:700 13px var(--t);color:var(--body);text-decoration:underline;text-underline-offset:3px;padding:4px}
+.tour-saltar:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+.tour-card h3{font:900 19px/1.15 var(--s);text-transform:uppercase;letter-spacing:-.01em;margin-top:10px;color:var(--ink)}
+.tour-card p{margin-top:6px;color:var(--body);font-size:14.5px;line-height:1.5}
+.tour-card .tour-ej{margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--ink)}
+.tour-bar{height:4px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}.tour-bar i{display:block;height:100%;background:var(--blue);transition:width .3s var(--e)}
+.tour-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.tour .btn[disabled]{opacity:.45;cursor:default;transform:none}
+@media(max-width:560px){.tour-card{width:auto;padding:16px}.tour-card h3{font-size:17px}.tour-act .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.tour-luz,.tour-bar i{transition:none}}
+.como-op{display:grid;gap:10px;margin-top:18px}
+.como-op button{all:unset;cursor:pointer;display:block;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.como-op button:hover,.como-op button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.como-op b{display:block;font:800 15px var(--t);color:var(--ink)}.como-op span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
 <body>
 <div class="demo"><b>Vista previa</b> · datos de ejemplo<a class="cta" href="/empresas/alta/">Quiero mi panel</a><button id="reset">Reiniciar</button></div>
 
-<!-- ONBOARDING -->
+<!-- GUÍA DE LA PRIMERA VEZ (1-dic). Sustituye al alta de 4 pasos con plan de
+     pago y «Cobros», que no existen. Usa el mismo molde (#ob, .stp, S.step). -->
 <section class="ob" id="ob" hidden>
  <div class="ob-l">
-  <div class="ob-top"><a class="logo" href="/empresas/">NY<i>✕</i>A<small>Empresas</small></a><p>¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></p></div>
-  <div class="stepper"><div>Tu negocio</div><div>Tu plan NYXA</div><div>Tu primer plan</div><div>Cobros</div></div>
+  <div class="ob-top"><a class="logo" href="/empresas/">NY<i>✕</i>A<small>Empresas</small></a><p><span id="obDemo">¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></span><button class="btn ln" id="obLuego">Lo hago luego</button></p></div>
+  <div class="ob-prog"><b id="obPaso">Paso 1 de 4</b><div class="prog" aria-hidden="true"><i id="obBar"></i></div></div>
+  <div class="stepper"><div>Tu ficha</div><div>Verifica tu negocio</div><div>Tu primer plan</div><div>Listo</div></div>
+  <p class="ob-aviso" id="obAviso" hidden></p>
 
   <div class="stp" data-s="0">
-   <h1>Crea tu cuenta de <em>empresa.</em></h1>
-   <p class="sub">En dos minutos estás dentro. Sin llamadas y sin permanencia.</p>
+   <h1>Tu <em>ficha.</em></h1>
+   <p class="sub" id="sub0">Es lo que ve la gente en NYXA antes de apuntarse a tus planes.</p>
    <div class="form">
-    <div class="f full"><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" placeholder="Viatges Jet Lag"></div>
-    <div class="f"><label for="fs">Sector</label><select id="fs"></select></div>
-    <div class="f"><label for="fc">Ciudad</label><input id="fc" value="Valencia"></div>
-    <div class="f"><label for="fe">Email</label><input id="fe" type="email" autocomplete="email" placeholder="hola@tunegocio.com"></div>
-    <div class="f"><label for="ft">Teléfono</label><input id="ft" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
-    <div class="f full"><label for="fd">Cuéntale a la gente qué hacéis</label><textarea id="fd" maxlength="160" placeholder="Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas."></textarea><small>Sale en tu perfil de empresa dentro de NYXA.</small></div>
+    <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"><small>Tal y como lo conoce tu gente.</small></div>
+    <div class="f" data-req><label for="fs">Sector</label><select id="fs"></select><small>Para enseñarte a quien le encaja.</small></div>
+    <div class="f" data-req><label for="fc">Ciudad</label><input id="fc" value="Valencia" maxlength="60"><small>Donde organizas tus planes.</small></div>
+    <div class="f full" data-req><label for="fd">Qué hacéis</label><textarea id="fd" maxlength="200" placeholder="Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas."></textarea><small>Una frase: qué vive la gente contigo.</small></div>
+    <div class="f full" data-req="foto"><label for="ffile">Foto</label><div class="fot"><span class="fot-v" id="fotV" aria-hidden="true"></span><input type="file" id="ffile" accept="image/*"></div><small id="ffmsg">Tu logo o una foto de lo que hacéis. Hasta 8 MB.</small></div>
    </div>
    <p class="err" id="e0" role="alert"></p>
-   <div class="act"><button class="btn" data-next>Continuar</button></div>
+   <div class="act"><button class="btn" id="ob0">Guardar y seguir</button></div>
   </div>
 
   <div class="stp" data-s="1" hidden>
-   <h1>Elige cuánta <em>presencia quieres.</em></h1>
-   <p class="sub">Puedes cambiar de plan cuando quieras. Sin permanencia.</p>
-   <div class="pls" id="pls"></div>
-   <div class="com"><b id="comv"></b><p id="comt"></p></div>
-   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" data-next>Continuar</button></div>
+   <h1>Verifica tu <em>negocio.</em></h1>
+   <p class="sub">Así sabemos que existes de verdad y nadie publica en tu nombre. Lo revisa una persona, normalmente el mismo día. Mientras, puedes preparar tu primer plan.</p>
+   <div id="vEstado"></div>
+   <div class="form" id="vForm">
+    <div class="f full" data-req><label for="vnf">Razón social</label><input id="vnf" maxlength="120" placeholder="Viatges Jet Lag S.L."><small>El nombre que sale en tu CIF o en tu alta de autónomo.</small></div>
+    <div class="f" data-req><label for="vcif">CIF o NIF</label><input id="vcif" maxlength="20" placeholder="B12345678" autocapitalize="characters"><small>El de tus facturas. Comprobamos la letra de control.</small></div>
+    <div class="f" data-req><label for="vurl">Un enlace público</label><input id="vurl" inputmode="url" maxlength="300" placeholder="instagram.com/tunegocio"><small>Tu ficha de Google Maps, tu Instagram, Facebook, TikTok o tu web. Sin acortadores.</small></div>
+   </div>
+   <p class="err" id="e1" role="alert"></p>
+   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="ob1">Pedir verificación</button><button class="btn ln" data-skip>Saltar este paso</button></div>
   </div>
 
   <div class="stp" data-s="2" hidden>
-   <h1>Publica tu <em>primer plan.</em></h1>
-   <p class="sub">A la derecha ves cómo lo verá la gente en la app.</p>
+   <h1>Tu primer <em>plan.</em></h1>
+   <p class="sub" id="sub2"></p>
    <div class="form" id="pform"></div>
    <p class="err" id="e2" role="alert"></p>
-   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" data-next>Continuar</button></div>
+   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="ob2">Guardar mi plan</button><button class="btn ln" data-skip>Saltar este paso</button></div>
   </div>
 
   <div class="stp" data-s="3" hidden>
-   <h1>Conecta tus <em>cobros.</em></h1>
-   <p class="sub">Los pagos van por Stripe. El dinero llega a tu cuenta con la comisión ya descontada.</p>
-   <div class="stripe"><b>Qué te pedirá Stripe</b><ol><li>Los datos de tu negocio y tu CIF o NIF.</li><li>La cuenta bancaria donde quieres cobrar.</li><li>Un documento de identidad del titular.</li></ol>
-    <div class="act"><button class="btn k" id="stripe">Conectar con Stripe</button></div>
-    <p class="okk" id="sok">✓ Cobros conectados</p></div>
-   <p class="err" id="e3" role="alert"></p>
-   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" data-next>Publicar mi plan</button></div>
+   <h1>Listo. <em>Ya estás dentro.</em></h1>
+   <p class="sub">Esto es lo que tienes y lo que falta. Lo que falte lo encuentras en tu panel.</p>
+   <div class="chk ob-res" id="obRes"></div>
+   <div class="gratis"><b>Gratis hasta el 31 de marzo de 2027</b><p>Sin cuota y sin comisión. Hasta 10 planes publicados a la vez.</p></div>
+   <div class="act"><button class="btn" id="obFin">Ir a mi panel</button></div>
   </div>
  </div>
  <div class="ob-r"><div class="pv" id="pv"></div></div>
@@ -496,7 +551,7 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 <section class="db" id="db" hidden>
  <aside class="sb">
   <a class="logo" href="/empresas/" style="color:#fff">NY<i>✕</i>A<small style="color:rgba(255,255,255,.5)">Empresas</small></a>
-  <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><select class="msel" id="msel" aria-label="Ir a"></select><nav id="nav"></nav>
+  <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><button class="bell como" id="comoBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>¿Cómo funciona?</button><select class="msel" id="msel" aria-label="Ir a"></select><nav id="nav"></nav>
   <div class="meter" id="meter"></div><div class="me"><span class="av" id="meA">N</span><div><b id="meN">Tu negocio</b><span id="meP">Plan</span></div></div>
  </aside>
  <main class="mn" id="main"></main>
@@ -509,10 +564,11 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SECT=[['viajes','Viajes y escapadas'],['turismo','Turismo activo'],['catas','Catas y bodegas'],['talleres','Talleres'],['clases','Escuelas de baile y clases'],['cenas','Restaurantes y cenas temáticas'],['ocio','Ocio nocturno y eventos'],['deporte','Deporte social']];
+const SECT=[['viajes','Viajes y escapadas'],['turismo','Turismo activo'],['catas','Catas y bodegas'],['talleres','Talleres'],['clases','Escuelas de baile y clases'],['cenas','Restaurantes y cenas temáticas'],['ocio','Ocio nocturno y eventos'],['deporte','Deporte social'],['otra','Otra cosa']];
 const COM={viajes:{p:.15,t:'15 % sobre lo reservado. La persona paga 25 € de señal en NYXA y el resto te lo paga a ti; tú nos liquidas la comisión pendiente.'},turismo:{p:.15,t:'15 % solo sobre lo reservado.'},catas:{p:.15,t:'15 % solo sobre lo reservado.'},talleres:{p:.15,t:'15 % solo sobre lo reservado.'},clases:{p:.10,t:'10 % solo sobre lo reservado.'},cenas:{p:.15,t:'15 % solo sobre lo reservado.'},ocio:{p:.18,t:'18 % solo sobre lo reservado.'},deporte:{p:.15,t:'15 % solo sobre lo reservado.'}};
 const EX={viajes:[['Escapada a la nieve · finde',189,20,'/i/nat.webp'],['Ruta y baño en el Montgó',45,15,'/i/tra.webp'],['Interrail en grupo · julio',690,12,'/i/cul.webp']],turismo:[['Kayak al atardecer',35,14,'/i/nat.webp'],['Ruta de barrancos',49,12,'/i/tra.webp'],['Paddle surf en Pinedo',28,16,'/i/dep.webp']],catas:[['Cata de vinos valencianos',32,18,'/i/noc.webp'],['Vermut y quesos',24,20,'/i/mer.webp'],['Cata a ciegas',29,16,'/i/com.webp']],talleres:[['Cerámica para principiantes',38,10,'/i/cul.webp'],['Fotografía analógica',30,12,'/i/caf.webp'],['Pintura y vino',27,14,'/i/noc.webp']],clases:[['Bachata desde cero',12,20,'/i/noc.webp'],['Salsa · nivel 1',12,20,'/i/com2.webp'],['Swing en la calle',10,24,'/i/dep.webp']],cenas:[['Cena con 8 desconocidos',35,8,'/i/com.webp'],['Paella frente al mar',28,16,'/i/mer.webp'],['Cena temática japonesa',42,12,'/i/com2.webp']],ocio:[['Fiesta de bienvenida',12,120,'/i/noc.webp'],['Concierto en Benimaclet',15,80,'/i/cul.webp'],['Karaoke y tapas',10,40,'/i/com2.webp']],deporte:[['Pádel: partidos mixtos',8,16,'/i/dep.webp'],['Running 7 km por el Turia',5,30,'/i/tra.webp'],['Vóley playa',6,24,'/i/nat.webp']]};
-const DESEOS={viajes:['Viajar en grupo','Escapada de finde','Senderismo','Conocer gente nueva','Interrail'],turismo:['Aire libre','Deportes de agua','Senderismo','Conocer gente nueva','Escapada de finde'],catas:['Catas','Planes tranquilos','Conocer gente nueva','Gastronomía','Planes de tarde'],talleres:['Aprender algo nuevo','Planes creativos','Conocer gente nueva','Arte','Planes tranquilos'],clases:['Bailar','Conocer gente nueva','Planes de noche','Música','Hacer deporte'],cenas:['Cenas largas','Conocer gente nueva','Gastronomía','Planes de noche','Probar sitios nuevos'],ocio:['Salir de fiesta','Conciertos','Conocer gente nueva','Planes de noche','Música'],deporte:['Hacer deporte','Conocer gente nueva','Running','Pádel','Aire libre']};
+const DESEOS={viajes:['Viajar en grupo','Escapada de finde','Senderismo','Conocer gente nueva','Interrail'],turismo:['Aire libre','Deportes de agua','Senderismo','Conocer gente nueva','Escapada de finde'],catas:['Catas','Planes tranquilos','Conocer gente nueva','Gastronomía','Planes de tarde'],talleres:['Aprender algo nuevo','Planes creativos','Conocer gente nueva','Arte','Planes tranquilos'],clases:['Bailar','Conocer gente nueva','Planes de noche','Música','Hacer deporte'],cenas:['Cenas largas','Conocer gente nueva','Gastronomía','Planes de noche','Probar sitios nuevos'],ocio:['Salir de fiesta','Conciertos','Conocer gente nueva','Planes de noche','Música'],deporte:['Hacer deporte','Conocer gente nueva','Running','Pádel','Aire libre'],otra:['Conocer gente nueva','Probar sitios nuevos','Aprender algo nuevo','Planes de tarde','Planes tranquilos']};
+EX.otra=EX.talleres;
 const PLANS=[['dentro','Entrar',0,'Gratis, siempre',['Perfil y panel de empresa','Publicas tus planes','Apareces cuando encajas','Sin cuota y sin permanencia']],['premium','Premium',99,'Próximamente',['Todo lo de Entrar','Segmentas tu público','Datos en vivo','Planes ilimitados']],['ultra','Ultra',290,'',['Todo lo de Premium','Exclusiva de categoría o zona','Gestor dedicado','Prioridad permanente']]];
 const PICS=['/i/nat.webp','/i/dep.webp','/i/cul.webp','/i/com.webp','/i/noc.webp','/i/tra.webp','/i/caf.webp','/i/mer.webp'];
 const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
@@ -529,8 +585,10 @@ const planOf=k=>PLANS.find(p=>p[0]==k)||PLANS[1];
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const blank=()=>({step:0,biz:{n:'',s:'viajes',c:'Valencia',e:'',t:'',d:'',web:'',ig:''},plan:'dentro',draft:{t:'',d:'',h:'10:00',l:'',p:15,pr:290,c:'f',img:PICS[0],desc:''},stripe:false,stage:'ob',plans:[],book:[],notif:{res:true,wait:true,week:true,can:true},view:'resumen',range:30,demo:false,promos:[],reviews:[],qs:[],team:[],prof:{hl:[0,1,2,3],gal:[]},feat:{},last:{},calM:0,seen:0,club:{on:false,d:10},pref:false,boost:{}});
+const blank=()=>({step:0,biz:{n:'',s:'viajes',c:'Valencia',e:'',t:'',d:'',web:'',ig:''},plan:'dentro',draft:{t:'',d:'',h:'10:00',l:'',p:15,pr:0,c:'f',img:PICS[0],desc:''},vdraft:{},stripe:false,stage:'ob',plans:[],book:[],notif:{res:true,wait:true,week:true,can:true},view:'resumen',range:30,demo:false,promos:[],reviews:[],qs:[],team:[],prof:{hl:[0,1,2,3],gal:[]},feat:{},last:{},calM:0,seen:0,club:{on:false,d:10},pref:false,boost:{}});
 if(!S||!S.biz)S=blank();{const d=blank();for(const k in d)if(S[k]===undefined)S[k]=d[k]}
+/* Hoy sólo existe un plan: gratis hasta el 31-mar-2027, sin cuota ni comisión, 10 planes a la vez. */
+S.plan='dentro';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* `businesses.category` es texto libre: un negocio real puede traer
    "Discoteca / Ocio nocturno" y no uno de estos ocho códigos. Antes eso
@@ -546,15 +604,14 @@ const comLabel=()=>{const c=comDe();return c.f?c.f+' €':Math.round(c.p*100)+' 
 /* ---------- ONBOARDING ---------- */
 $('#fs').innerHTML=SECT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
 function planFormHTML(pre){return `
- <div class="f full"><label for="${pre}t">Qué organizas</label><input id="${pre}t" maxlength="60" placeholder="Pirineos de aventura · 3 días"></div>
- <div class="f"><label for="${pre}d">Fecha</label><input id="${pre}d" type="date"></div>
- <div class="f"><label for="${pre}h">Hora</label><input id="${pre}h" type="time"></div>
- <div class="f"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"></div>
- <div class="f"><label for="${pre}p">Plazas</label><input id="${pre}p" type="number" min="1" max="500"></div>
- <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5"></div>
- <div class="f"><label for="${pre}c">Cancelación</label><select id="${pre}c"><option value="f">Gratis hasta 48 h antes</option><option value="e">Sin reembolso a menos de 48 h</option></select></div>
-<div class="f"><label for="${pre}cat">Actividad</label><select id="${pre}cat"><option value="">Elige…</option></select><small>Es la que usa NYXA para enseñárselo a quien le encaja.</small></div>
- <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="240" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea></div>
+ <div class="f full" data-req><label for="${pre}t">Título</label><input id="${pre}t" maxlength="80" placeholder="Pirineos de aventura · 3 días"><small>Lo primero que lee la gente. Corto y concreto.</small></div>
+ <div class="f" data-req><label for="${pre}d">Fecha</label><input id="${pre}d" type="date"><small>El día que quedáis.</small></div>
+ <div class="f"><label for="${pre}h">Hora</label><input id="${pre}h" type="time"><small>A qué hora empieza.</small></div>
+ <div class="f" data-req><label for="${pre}p">Aforo</label><input id="${pre}p" type="number" min="1" max="200" inputmode="numeric"><small>Cuántas personas caben.</small></div>
+ <div class="f" data-req><label for="${pre}cat">Actividad</label><select id="${pre}cat"><option value="">Elige…</option></select><small>Con ella NYXA se lo enseña a quien le encaja.</small></div>
+ <div class="f"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"><small>Dónde quedáis.</small></div>
+ <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><small>Lo que cuesta ir. Pon 0 si es gratis.</small></div>
+ <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="240" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
  <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div>`}
 $('#pform').innerHTML=planFormHTML('o');
 /* 'cat' es la categoría del catálogo real de NYXA: el servidor la exige
@@ -571,40 +628,97 @@ async function llenarCats(pre,valor){const el=$('#'+pre+'cat');if(!el)return;
  el.disabled=false;
  el.innerHTML='<option value="">Elige…</option>'+cs.map(c=>`<option value="${esc(c.id)}">${esc(c.label||c.id)}</option>`).join('');
  if(valor)el.value=valor}
+/* Una sola puerta para cambiar la foto de un plan (1-dic). Antes cada botón
+   llevaba su propio onclick: la foto subida actualizaba el dato pero NO la
+   vista previa, que sólo salía al volver a entrar. Ahora cualquier miniatura
+   (la nuestra o la subida) pasa por aquí: guarda, marca y repinta al momento. */
+const fotoObj={};
+function ponerFoto(pre,url){const o=pre==='o'?S.draft:fotoObj[pre];if(!o||!url)return;o.img=url;
+ $$('#'+pre+'pics button').forEach(b=>{const on=b.dataset.p===url;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ if(pre==='o'){save();preview()}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.pics button');if(!b||!b.dataset.p)return;
+ const box=b.closest('.pics');if(!box||!/pics$/.test(box.id))return;e.preventDefault();ponerFoto(box.id.slice(0,-4),b.dataset.p)});
 /* Cablea el campo de subir foto de un formulario de plan (pre='e' en el
-   cajon, pre='o' en el alta). La foto del negocio manda sobre las nuestras:
-   en cuanto sube una, se queda seleccionada y se deselecciona el catalogo. */
-function cableaFoto(pre,obj){const inp=$('#'+pre+'file');if(!inp)return;
+   cajon, pre='o' en la guía). La foto del negocio manda sobre las nuestras:
+   en cuanto sube una, se queda seleccionada y se ve en la vista previa. */
+function cableaFoto(pre,obj){fotoObj[pre]=obj;const inp=$('#'+pre+'file');if(!inp)return;
  const msg=$('#'+pre+'fmsg');const API=window.NYXA_API;
  if(!API||!API.subirFoto||!API.conectado){if(msg)msg.textContent='Entra con tu cuenta para subir tu propia foto.';inp.disabled=true;return}
  inp.disabled=false;
  inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
   if(msg)msg.textContent='Subiendo…';inp.disabled=true;
   const r=await API.subirFoto(f);
-  inp.disabled=false;
+  inp.disabled=false;inp.value='';
   if(!r.ok){if(msg)msg.textContent=r.motivo;return}
-  obj.img=r.url;
   if(msg)msg.textContent='Lista. Es la que se verá.';
-  $$('#'+pre+'pics button').forEach(b=>b.classList.remove('on'));
-  const prev=$('#'+pre+'pics .subida');if(prev)prev.remove();
-  const b=document.createElement('button');b.type='button';b.className='subida on';
-  b.style.backgroundImage='url('+r.url+')';b.dataset.p=r.url;b.setAttribute('aria-label','Tu foto');
-  b.onclick=()=>{obj.img=r.url;$$('#'+pre+'pics button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
-  $('#'+pre+'pics').prepend(b)};
+  const vieja=$('#'+pre+'pics .subida');if(vieja)vieja.parentNode.removeChild(vieja);
+  const b=document.createElement('button');b.type='button';b.className='subida';
+  b.style.backgroundImage='url("'+r.url+'")';b.dataset.p=r.url;b.setAttribute('aria-label','Tu foto');
+  $('#'+pre+'pics').prepend(b);
+  ponerFoto(pre,r.url)};
 }
 function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o)}
 function getPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let v=el.value;if(k=='p')v=Math.max(1,parseInt(v)||1);if(k=='pr')v=Math.max(0,parseFloat(v)||0);if(typeof v=='string')v=v.trim();o[k]=v})}
 function plansHTML(){return PLANS.map(p=>`<button type="button" class="pl${S.plan==p[0]?' on':''}" data-pl="${p[0]}" aria-pressed="${S.plan==p[0]}">${p[0]=='dentro'?'<span class="tg">Ahora mismo</span>':'<span class="tg" style="background:var(--grey);color:var(--muted)">Próximamente</span>'}<h3>${p[1]}</h3><div class="pr">${eur(p[2])} <span>al mes</span></div>${p[3]?`<p class="fr">${p[3]}</p>`:''}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}
 function comText(){return 'Tu comisión como '+sectName(S.biz.s).toLowerCase()+': '+COM[S.biz.s].t+' Si no se reserva, no hay comisión.'}
 function bindPlans(root,after){root.innerHTML=plansHTML();root.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{if(b.dataset.pl=='dentro'&&activeN()>3){toast('Tienes '+activeN()+' planes publicados. Con Estar dentro caben 3: pausa alguno antes de cambiar.');return}S.plan=b.dataset.pl;save();bindPlans(root,after);after&&after()})}
-function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value;b.c=$('#fc').value.trim();b.e=$('#fe').value.trim();b.t=$('#ft').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);save()}
-function fillOB(){const b=S.biz;$('#fn').value=b.n;$('#fs').value=b.s;$('#fc').value=b.c;$('#fe').value=b.e;$('#ft').value=b.t;$('#fd').value=b.d;setPF('o',S.draft)}
+/* ---------- GUÍA DE LA PRIMERA VEZ (1-dic) ----------
+   Cuatro pasos: 1 Tu ficha · 2 Verifica tu negocio · 3 Tu primer plan · 4 Listo.
+   Nada bloquea: «Lo hago luego» sale al panel y la guía vuelve a abrirse desde
+   «¿Cómo funciona?». Lo que se escribe se guarda en S, así que salir y volver
+   no pierde nada. Lo de verdad (crear la ficha, pedir la verificación,
+   publicar) lo hace conectar.js; sin sesión la guía se deja ver, y para
+   guardar pide entrar con el código del correo. */
+const GUIA_KEY='nyxa_guia_vista_v1',PASOS_N=4;
+function guiaVista(){try{return localStorage.getItem(GUIA_KEY)==='1'}catch(e){return false}}
+function marcarGuia(){try{localStorage.setItem(GUIA_KEY,'1')}catch(e){}}
+const APIx=()=>window.NYXA_API||null;
+const conSesion=()=>{const A=APIx();return !!(A&&A.sesion)};
+const conNegocio=()=>{const A=APIx();return !!(A&&A.conectado)};
+const verificado=()=>['verificado','aprobada'].includes(S.verif||'');
+const planGuia=()=>S.plans.find(x=>x.id===S.guiaPlan)||(!S.demo&&S.plans.find(x=>x.status!='pasado'))||null;
+function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
+function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
+function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
+function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fs').value=b.s||'viajes';$('#fc').value=b.c||'';$('#fd').value=b.d||'';setPF('o',S.draft);fillVerif();pintaFoto()}
+/* Lo que falta se marca en la etiqueta («Falta»), campo a campo. */
+function marcaFaltas(){$$('#ob .f[data-req]').forEach(f=>{let vac;if(f.dataset.req==='foto')vac=!S.biz.logo;else{const el=f.querySelector('input:not([type=file]),select,textarea');vac=!el||!String(el.value||'').trim()}f.classList.toggle('falta',vac)})}
+function pintaFoto(){const v=$('#fotV');if(!v)return;v.style.backgroundImage=S.biz.logo?'url("'+S.biz.logo+'")':'';v.textContent=S.biz.logo?'':(S.biz.n||'N')[0].toUpperCase()}
+function cableaFotoFicha(){const inp=$('#ffile'),msg=$('#ffmsg'),A=APIx();if(!inp)return;
+ if(!A||!A.subirFoto||!conSesion()){inp.disabled=true;msg.textContent='Cuando entres con tu correo, sube aquí tu logo o una foto.';return}
+ inp.disabled=false;if(!S.biz.logo)msg.textContent='Tu logo o una foto de lo que hacéis. Hasta 8 MB.';
+ inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;msg.textContent='Subiendo…';inp.disabled=true;
+  const r=await A.subirFoto(f);inp.disabled=false;if(!r.ok){msg.textContent=r.motivo;return}
+  S.biz.logo=r.url;save();msg.textContent='Lista. Es la que verá la gente.';pintaFoto();marcaFaltas();preview();
+  if(A.guardarLogo&&conNegocio())A.guardarLogo(r.url)}}
+function pasoHecho(i){if(i==0)return (conNegocio()||S.demo)&&!!S.biz.d&&!!S.biz.logo;if(i==1)return verificado()||S.verif=='pendiente';if(i==2)return !!planGuia();return false}
+function pasoPendiente(){for(let i=0;i<3;i++)if(!pasoHecho(i))return i;return 3}
+function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesion();
+ if(conSesion()||!A||!A.entrar){a.hidden=true;return}
+ a.hidden=false;a.innerHTML='<span>Para guardar tu ficha y publicar, entra con tu correo. Te mandamos un código, sin contraseñas.</span><button class="btn sm" id="obEntrar">Entrar</button>';
+ $('#obEntrar').onclick=()=>{readOB();A.entrar(S.biz.e||'')}}
+function pintaVerif(){const v=S.verif||'',form=$('#vForm');let h='';
+ if(verificado()){h='<div class="estado ok"><b>✓ Tu negocio está verificado.</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
+ else if(v=='pendiente'){h='<div class="estado ok"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan.</p></div>';form.hidden=true}
+ else{if(v=='rechazada')h='<div class="estado ko"><b>La última solicitud no pasó.</b><p>Revisa los datos y vuelve a pedirla. Si tienes dudas, escríbenos a hola@holanyxa.com.</p></div>';form.hidden=false}
+ $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación';$('[data-s="1"] [data-skip]').hidden=form.hidden}
+function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();
+ $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':'Se publica en cuanto tu negocio esté verificado. Hasta entonces lo guardamos como borrador y no tendrás que volver a escribirlo.';
+ $('#ob2').textContent=ya&&ya.status=='activo'?'Seguir':(ver?'Publicar mi plan':'Guardar mi plan')}
+function pintaResumen(){const pl=planGuia(),b=S.biz;
+ const ficha=conNegocio()?(b.d&&b.logo?'Creada y completa.':'Creada. '+(!b.logo?'Falta la foto.':'Falta contar qué hacéis.')):(conSesion()?'Sin guardar todavía.':'Sin guardar: entra con tu correo para guardarla.');
+ const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
+ const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':'Guardado como borrador: «'+pl.t+'». Sale en cuanto estés verificado.'):'Sin preparar.';
+ const it=[['Tu ficha',ficha,pasoHecho(0),0],['Verificación',ver,pasoHecho(1),1],['Tu primer plan',plan,pasoHecho(2),2]];
+ $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
+ $$('#obRes [data-ir]').forEach(x=>x.onclick=()=>go(+x.dataset.ir))}
+const avSt=()=>S.biz.logo?` style="background:center/cover url('${esc(S.biz.logo)}');color:transparent"`:'';
 const ICO={heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',save:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',msg:'<path d="M4 4h16v12H7l-3 3z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 const vf='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#A61E3C"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const igBar='<div class="ig-sb"><span>9:41</span><span>●●● 100%</span></div>';
 const igTab=`<div class="ig-tab">${ic('home')}${ic('search')}<span class="x">✕</span>${ic('msg')}${ic('user')}</div>`;
-const HL={viajes:['viajes','bici','sol','pin'],turismo:['bici','sol','pin','camara'],catas:['estrella','fiesta','corazon','camara'],talleres:['camara','estrella','corazon','fiesta'],clases:['fiesta','luna','corazon','estrella'],cenas:['fiesta','corazon','luna','estrella'],ocio:['fiesta','luna','entradas','estrella'],deporte:['bici','sol','reloj','pin']};
+const HL={viajes:['viajes','bici','sol','pin'],turismo:['bici','sol','pin','camara'],catas:['estrella','fiesta','corazon','camara'],talleres:['camara','estrella','corazon','fiesta'],clases:['fiesta','luna','corazon','estrella'],cenas:['fiesta','corazon','luna','estrella'],ocio:['fiesta','luna','entradas','estrella'],deporte:['bici','sol','reloj','pin'],otra:['estrella','corazon','fiesta','camara']};
 function igProfile(){const b=S.biz,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio'),user=esc((b.n||'tunegocio').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,''))||'tunegocio';
  const des=DESEOS[b.s],hic=HL[b.s].map(x=>x=='viajes'?'pin':x),hl=(S.prof.hl||[0,1,2,3]).slice(0,4);/* Lo que sale en el perfil de un negocio son SUS PLANES, no fotos sueltas.
    Antes esta cuadrícula se rellenaba con PICS —el catálogo de archivo— hasta
@@ -617,33 +731,74 @@ const gal=S.plans.filter(p=>p.status!='borrador').map(p=>({img:p.img,t:p.t}))
   .slice(0,6);
  /* Era Math.max(1, …): con cero planes ponía «1 planes». */
 const np=S.plans.filter(p=>p.status!='borrador').length,went=S.book.filter(x=>x.status=='confirmada'&&(S.plans.find(p=>p.id==x.pid)||{}).status=='pasado').reduce((a,x)=>a+x.seats,0),rv=S.reviews.length?(S.reviews.reduce((a,r)=>a+r.s,0)/S.reviews.length).toFixed(1).replace('.',','):'—';
- return `<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>${user}</b><span>${ic('plus')}${ic('more')}</span></div><div class="ig-prof"><div class="ig-row"><span class="ring"><span class="av">${ini}</span></span><div class="ig-st"><div><b>${np}</b><span>planes</span></div><div><b>${went}</b><span>han ido</span></div><div><b>${rv}</b><span>valoración</span></div></div></div><p class="ig-nm">${nm} ${vf}</p><p class="ig-cat">${esc(sectName(b.s))} · ${esc(b.c||'Valencia')}</p><p class="ig-bio">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><div class="ig-bt"><span>Seguir</span><span>Ver planes</span></div><div class="ig-hl">${hl.map(i=>`<div><i style="background-image:url(/o/${hic[i%4]}.png)"></i>${esc(des[i])}</div>`).join('')}</div></div><div class="ig-tabs"><span>Planes</span><span>Vividos</span></div>${gal.length?`<div class="ig-grid">${gal.map(x=>`<i style="background-image:url(${x.img})">${x.t?`<em>${esc(x.t)}</em>`:''}</i>`).join('')}</div>`:`<p class="ig-vac">Aquí saldrán tus planes.</p>`}${igTab}</div></div>`}
-function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio'),user=esc((b.n||'tunegocio').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,''))||'tunegocio';let h='';
- if(S.step==0){h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
- else if(S.step==1){const pl=planOf(S.plan);h=`<div class="sumc" style="width:300px"><small>Tu plan NYXA</small><b>${pl[1]}</b><p>${eur(pl[2])} al mes${pl[3]?' · '+pl[3].toLowerCase():''}</p><div class="ln2"><span>Comisión</span><b style="font:800 14px var(--t);margin:0">${comLabel()}</b></div><div class="ln2"><span>Si no se reserva</span><span>0 € de comisión</span></div><div class="ln2"><span>Permanencia</span><span>Ninguna</span></div></div><p class="cap">Lo que pagas</p>`}
- else if(S.step==2){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>NY<i>✕</i>A</b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av">${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url(${p.img})"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${eur(p.pr)}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
- else{const full=p.pr*p.p,c=comFor(p.pr,p.p);h=`<div class="sumc" style="width:300px"><small>Si llenas tu plan</small><b>${eur(full-c)}</b><p>te llegan a ti</p><div class="ln2"><span>${p.p} plazas × ${eur(p.pr)}</span><span>${eur(full)}</span></div><div class="ln2"><span>Comisión NYXA (${comLabel()})</span><span>− ${eur(c)}</span></div>${S.biz.s=='viajes'?'<div class="ln2"><span>Señal en NYXA</span><span>25 € por persona</span></div>':''}<div class="ln2"><span>Pago</span><span>Automático, por Stripe</span></div></div><p class="cap">Lo que te llega</p>`}
+ return `<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>${user}</b><span>${ic('plus')}${ic('more')}</span></div><div class="ig-prof"><div class="ig-row"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div class="ig-st"><div><b>${np}</b><span>planes</span></div><div><b>${went}</b><span>han ido</span></div><div><b>${rv}</b><span>valoración</span></div></div></div><p class="ig-nm">${nm} ${vf}</p><p class="ig-cat">${esc(sectName(b.s))} · ${esc(b.c||'Valencia')}</p><p class="ig-bio">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><div class="ig-bt"><span>Seguir</span><span>Ver planes</span></div><div class="ig-hl">${hl.map(i=>`<div><i style="background-image:url(/o/${hic[i%4]}.png)"></i>${esc(des[i])}</div>`).join('')}</div></div><div class="ig-tabs"><span>Planes</span><span>Vividos</span></div>${gal.length?`<div class="ig-grid">${gal.map(x=>`<i style="background-image:url(${x.img})">${x.t?`<em>${esc(x.t)}</em>`:''}</i>`).join('')}</div>`:`<p class="ig-vac">Aquí saldrán tus planes.</p>`}${igTab}</div></div>`}
+function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
+ if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
+ else if(S.step==2){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>NY<i>✕</i>A</b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
+ else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
-function go(n){S.step=n;save();$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));if(n==1){bindPlans($('#pls'),preview);$('#comv').textContent=comLabel();$('#comt').textContent=comText()}preview();window.scrollTo(0,0)}
-function valid(n){const b=S.biz,p=S.draft;let m='';
- if(n==0){if(!b.n)m='Pon el nombre de tu negocio.';else if(!/^\S+@\S+\.\S+$/.test(b.e))m='Revisa el email: tiene que ser del tipo hola@tunegocio.com.';else if(b.t.replace(/\D/g,'').length<9)m='Revisa el teléfono: faltan números.'}
- if(n==2){if(!p.t)m='Escribe qué organizas.';else if(!p.d)m='Elige una fecha.';else if(new Date(p.d+'T23:59')<today)m='La fecha ya ha pasado. Elige una a partir de hoy.'}
- if(n==3&&!S.stripe)m='Conecta tus cobros con Stripe para poder publicar.';
- const e=$('#e'+n);if(e)e.textContent=m;return !m}
-$$('[data-next]').forEach(b=>b.onclick=()=>{readOB();if(!valid(S.step))return;if(S.step<3)go(S.step+1);else finishOB()});
+function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+ $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
+ $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
+ if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
+  $('#ob0').textContent=!conSesion()&&A&&A.entrar?'Entrar para guardarla':(conNegocio()?'Guardar y seguir':'Crear mi ficha');cableaFotoFicha();pintaFoto()}
+ if(n==1)pintaVerif();if(n==2)pintaPlanPaso();if(n==3)pintaResumen();
+ marcaFaltas();preview();window.scrollTo(0,0)}
+/* «¿Cómo funciona?»: la visita por el panel o la guía de 4 pasos. */
+function comoFunciona(){openDrw(`<h2>¿Cómo funciona?</h2><p class="sub">Elige cómo quieres verlo.</p><div class="como-op"><button type="button" id="comoVis"><b>Visita guiada del panel</b><span>Te enseñamos cada cosa importante y cómo rellenarla. Dos minutos.</span></button><button type="button" id="comoGuia"><b>Guía de 4 pasos</b><span>Tu ficha, la verificación y tu primer plan, uno detrás de otro.</span></button></div>`);
+ $('#comoVis').onclick=()=>{closeDrw();if(window.NYXA_VISITA)NYXA_VISITA.empezar()};$('#comoGuia').onclick=()=>{closeDrw();abrirGuia(0)}}
+function abrirGuia(n){S.stage='ob';S.step=n==null?pasoPendiente():n;save();show()}
+function salirGuia(msg){readOB();marcarGuia();S.stage='db';save();show();
+ /* La primera vez, al acabar (o saltar) la guía, la visita del panel arranca sola. */
+ const V=window.NYXA_VISITA;if(V&&!V.vista()){setTimeout(()=>V.empezar(),350);return}
+ if(msg)toast(msg)}
 $$('[data-prev]').forEach(b=>b.onclick=()=>{readOB();go(S.step-1)});
-$$('#ob input,#ob select,#ob textarea').forEach(i=>i.addEventListener('input',()=>{$$('.err').forEach(x=>x.textContent='');readOB();preview()}));
-$$('#opics button').forEach(x=>x.onclick=()=>{S.draft.img=x.dataset.p;save();setPF('o',S.draft);preview()});
-$('#stripe').onclick=()=>{const b=$('#stripe');b.textContent='Conectando…';b.disabled=true;setTimeout(()=>{S.stripe=true;save();b.hidden=true;$('#sok').classList.add('on');$('#e3').textContent='';preview()},900)};
+$$('[data-skip]').forEach(b=>b.onclick=()=>{readOB();go(S.step+1)});
+$('#ob').addEventListener('input',e=>{if(e.target.type==='file')return;$$('#ob .err').forEach(x=>x.textContent='');readOB();marcaFaltas();preview()});
+/* Lo que dice el servidor, en palabras normales. «Termina de crear tu perfil»
+   sale de cuenta_operativa() (22-oct) si la cuenta no tiene perfil completo de
+   la app: una empresa recién llegada puede toparse con él (pendiente de servidor). */
+function motivoHumano(m){const t=String(m||'');
+ if(/cif|nif/i.test(t)&&/(duplicate|unique|23505|ya existe|ya est)/i.test(t))return 'Ese CIF ya está en otra cuenta. Escríbenos a hola@holanyxa.com y lo vemos.';
+ if(/duplicate|unique|23505/i.test(t))return 'Eso ya está dado de alta en otra cuenta. Escríbenos a hola@holanyxa.com.';
+ if(/Termina de crear tu perfil|no puede hacer esto|ya no existe/i.test(t))return 'Tu cuenta todavía no está lista para esto. Escríbenos a hola@holanyxa.com y lo resolvemos contigo.';
+ if(/failed to fetch|network|load failed/i.test(t))return 'No hay conexión. Lo que has escrito está guardado: prueba otra vez cuando tengas red.';
+ if(/jwt|token|not authenticated|Entra con tu cuenta|Inicia sesión/i.test(t))return 'Tu sesión ha caducado. Entra otra vez con tu correo.';
+ if(/permission|policy|row-level|42501/i.test(t))return 'El servidor no nos deja guardarlo. Escríbenos a hola@holanyxa.com y lo hacemos contigo.';
+ return t?t.replace(/\.?$/,'.'):'Algo ha fallado. Prueba otra vez.'}
+const VAL=()=>window.NYXA_VALIDAR||{limpio:x=>String(x||'').trim(),nombre:x=>String(x||'').trim().length<2?'Pon el nombre.':'',cif:()=>'',enlace:()=>'',enlaceNormal:x=>x,documento:x=>({valor:String(x||'').toUpperCase()})};
+const ocupado=(b,t)=>{const a=b.textContent;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.textContent=a}};
+/* 1 · La ficha. Con sesión se crea (o se actualiza) de verdad en NYXA. */
+$('#ob0').onclick=async()=>{readOB();const A=APIx();const mn=VAL().nombre(S.biz.n);if(mn){$('#e0').textContent=mn;$('#fn').focus();return}S.biz.n=VAL().limpio(S.biz.n);S.biz.d=VAL().limpio(S.biz.d).slice(0,200);
+ if(!conSesion()){if(A&&A.entrar)A.entrar(S.biz.e||'');else go(1);return}
+ const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio();fin();
+ if(!r||!r.ok){$('#e0').textContent='No hemos podido guardar tu ficha. '+motivoHumano(r&&r.motivo);return}
+ if(S.biz.logo&&A.guardarLogo)A.guardarLogo(S.biz.logo);toast(r.creado?'Ficha creada':'Ficha guardada');go(1)};
+/* 2 · La verificación. Los tres datos son los que exige solicitar_verificacion_negocio. */
+$('#ob1').onclick=async()=>{readOB();if($('#vForm').hidden){go(2);return}
+ const A=APIx(),v=S.vdraft||{},e=$('#e1'),Vd=VAL();let m;
+ if((m=Vd.nombre(v.vnf,'tu negocio en el CIF'))){e.textContent=m.replace('Dinos cómo se llama tu negocio en el CIF.','Pon la razón social: el nombre que sale en tu CIF o NIF.');$('#vnf').focus();return}
+ if((m=Vd.cif(v.vcif))){e.textContent=m;$('#vcif').focus();return}
+ if((m=Vd.enlace(v.vurl))){e.textContent=m;$('#vurl').focus();return}
+ const cif=Vd.documento(v.vcif).valor,url=Vd.enlaceNormal(v.vurl);$('#vcif').value=cif;$('#vurl').value=url;v.vcif=cif;v.vurl=url;save();
+ if(!conSesion()){e.textContent='Para pedir la verificación, entra con tu correo.';if(A&&A.entrar)A.entrar(S.biz.e||'');return}
+ if(!conNegocio()){e.textContent='Primero guarda tu ficha (paso 1).';return}
+ const fin=ocupado($('#ob1'),'Enviando…');const r=await A.pedirVerificacion(Vd.limpio(v.vnf),cif,url);fin();
+ if(!r.ok){e.textContent='No hemos podido pedirla. '+motivoHumano(r.motivo);return}
+ S.verif='pendiente';save();toast('Verificación pedida. Te avisamos en cuanto esté.');go(2)};
+/* 3 · El primer plan. Verificado → se publica (crear_plan_negocio). Si no, borrador. */
+$('#ob2').onclick=async()=>{readOB();const p=S.draft,ya=planGuia(),e=$('#e2');if(ya&&ya.status=='activo'){go(3);return}
+ let m='';if(!p.t)m='Ponle un título a tu plan.';else if(!p.d)m='Elige la fecha.';else if(new Date(p.d+'T23:59')<today)m='Esa fecha ya ha pasado. Elige una a partir de hoy.';else if(!(p.p>0))m='Pon cuántas personas caben.';
+ const cat=$('#ocat');if(!m&&cat&&!cat.disabled&&!p.cat&&verificado())m='Elige la actividad.';
+ if(m){e.textContent=m;marcaFaltas();return}
+ const A=APIx();let remoto=null;
+ if(verificado()&&conNegocio()&&A.publicarPlan){if(activeN()>=L().plans){openUp('plans');return}const fin=ocupado($('#ob2'),'Publicando…');const r=await A.publicarPlan(p,S.biz.c);fin();if(!r.ok){e.textContent=motivoHumano(r.motivo);return}remoto=r.id||'si'}
+ const datos={...p,status:remoto?'activo':'borrador',remoto:remoto||undefined,views:0,created:iso(today)};
+ if(ya&&ya.status=='borrador')Object.assign(ya,datos);else{const id=newId();S.plans.push({...datos,id});S.guiaPlan=id}
+ save();toast(remoto?'Plan publicado en NYXA':'Plan guardado como borrador');go(3)};
+$('#obFin').onclick=()=>salirGuia();
+$('#obLuego').onclick=()=>salirGuia('La guía está en «¿Cómo funciona?» cuando quieras.');
 function newId(){return 'p'+Math.random().toString(36).slice(2,8)}
-async function finishOB(){const p={...S.draft,id:newId(),status:'activo',views:0,created:iso(today)};S.plans=[p];S.book=[];S.stage='ok';save();show();
- $('#okt').textContent='"'+p.t+'" ya está publicado. En cuanto alguien reserve, lo verás en tu panel.';
- /* Con sesion de empresa, el negocio se crea de verdad en NYXA. Sin sesion
-    el panel sigue siendo un prototipo, igual que antes. */
- const API=window.NYXA_API;
- if(API&&API.altaNegocio){const r=await API.altaNegocio();
-  if(r&&r.ok) $('#okt').textContent='"'+p.t+'" está publicado y tu negocio ya está dado de alta en NYXA.';
-  else if(r&&r.motivo&&!/Entra con tu cuenta/.test(r.motivo)) toast(r.motivo);}}
 $('#toDash').onclick=()=>{S.stage='db';save();show()};
 $('#seeDemo').onclick=()=>{readOB();if(!S.biz.n){S.biz.n='Viatges Jet Lag';S.biz.s='viajes';S.biz.d='Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas.';S.biz.e='hola@ejemplo.es';S.biz.t='600000000'}if(!S.draft.t){S.draft={t:'Pirineos de aventura · 3 días',d:iso(+today+18*DAY),h:'08:00',l:'Salida desde Valencia',p:15,pr:290,c:'f',img:'/i/tra.webp',desc:'Transporte, alojamiento y actividades. Grupo reducido.'}}S.stripe=true;S.plans=[{...S.draft,id:newId(),status:'activo',views:0,created:iso(today)}];seedDemo();S.stage='db';save();show()};
 
@@ -698,7 +853,7 @@ function withTable(box,head,rows){const b=box.querySelector('.tvb');if(!b)return
 
 /* ---------- DASHBOARD ---------- */
 const IC2={oportunidades:'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/>',programas:'<path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/>',resumen:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',calendario:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>',planes:'<path d="M4 5h16v14H4z"/><path d="M4 9h16M9 13h6"/>',reservas:'<path d="M4 7h16M4 12h16M4 17h10"/>',checkin:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 12l3 3 5-6"/>',promos:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',publico:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-6"/>',resenas:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',preguntas:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',ingresos:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',cuenta:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',equipo:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',ayuda:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};
-const NAVG=[['Operación',[['resumen','Resumen'],['calendario','Calendario'],['planes','Planes'],['reservas','Reservas'],['checkin','Check-in']]],['Vender más',[['oportunidades','Oportunidades'],['programas','Programas NYXA'],['promos','Promociones'],['publico','Público'],['resenas','Valoraciones'],['preguntas','Preguntas']]],['Tu negocio',[['perfil','Perfil en NYXA'],['ingresos','Ingresos'],['cuenta','Plan y facturación'],['equipo','Equipo'],['ajustes','Ajustes'],['ayuda','Ayuda']]]];
+const NAVG=[['Operación',[['resumen','Resumen'],['calendario','Calendario'],['planes','Planes'],['reservas','Reservas'],['checkin','Check-in']]],['Vender más',[['oportunidades','Oportunidades'],['promos','Promociones'],['publico','Público'],['resenas','Valoraciones'],['preguntas','Preguntas']]],['Tu negocio',[['perfil','Perfil en NYXA'],['cuenta','Tu plan'],['equipo','Equipo'],['ajustes','Ajustes'],['ayuda','Ayuda']]]];
 function badge(v){if(v=='oportunidades'){const n=opps().length;return n?`<span class="bd">${n}</span>`:''}if(v=='preguntas'){const n=S.qs.filter(q=>!q.a).length;return n?`<span class="bd">${n}</span>`:''}if(v=='checkin'){const n=S.plans.filter(p=>p.status=='activo'&&p.d==iso(today)).length;return n?'<span class="bd">Hoy</span>':''}return ''}
 function notifs(){const L=[];S.book.slice().sort((a,b)=>b.at-a.at).slice(0,6).forEach(b=>{const p=S.plans.find(x=>x.id==b.pid)||{t:''};L.push({at:b.at,i:b.status=='cancelada'?'✕':b.status=='espera'?'⏳':'✓',t:b.status=='cancelada'?'Reserva cancelada':b.status=='espera'?'Alguien entra en lista de espera':`Nueva reserva de ${b.seats} plaza${b.seats>1?'s':''}`,d:p.t})});S.qs.filter(q=>!q.a).forEach(q=>L.push({at:q.at,i:'?',t:'Nueva pregunta',d:q.q}));S.reviews.forEach(r=>L.push({at:r.at,i:'★',t:`Nueva valoración de ${r.s} estrellas`,d:r.c}));return L.sort((a,b)=>b.at-a.at).slice(0,12)}
 function renderNav(){$('#nav').innerHTML=NAVG.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(n=>`<button data-v="${n[0]}" class="${S.view==n[0]?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC2[n[0]]}</svg>${n[1]}${badge(n[0])}</button>`).join('')).join('');
@@ -706,7 +861,7 @@ function renderNav(){$('#nav').innerHTML=NAVG.map(g=>`<div class="grp">${g[0]}</
  $('#msel').innerHTML=NAVG.map(g=>`<optgroup label="${g[0]}">${g[1].map(n=>`<option value="${n[0]}" ${S.view==n[0]?'selected':''}>${n[1]}</option>`).join('')}</optgroup>`).join('');$('#msel').onchange=e=>{S.view=e.target.value;save();renderDash();window.scrollTo(0,0)};
  const nn=notifs().filter(n=>n.at>(S.seen||0)).length;$('#bellN').textContent=nn;$('#bellN').hidden=!nn;
  $('#bell').onclick=()=>{openDrw('<h2>Avisos</h2><div style="margin-top:14px">'+(notifs().map(n=>`<div class="nt"><i>${n.i}</i><div><b>${esc(n.t)}</b><p>${esc(n.d)} · ${new Date(n.at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div></div>`).join('')||'<p class="empty">No tienes avisos.</p>')+'</div>');S.seen=Date.now();save();$('#bellN').hidden=true};
- renderMeter();$('#meA').textContent=(S.biz.n||'N')[0].toUpperCase();$('#meN').textContent=S.biz.n||'Tu negocio';$('#meP').textContent='Plan '+planOf(S.plan)[1]}
+ renderMeter();$('#meA').textContent=(S.biz.n||'N')[0].toUpperCase();$('#meN').textContent=S.biz.n||'Tu negocio';$('#meP').textContent='Gratis hasta marzo de 2027'}
 const demoPill=()=>S.demo?'<span class="pill2" title="Estas cifras son de ejemplo para enseñar el panel">Datos de ejemplo</span>':'';
 const statusTag=s=>({activo:'<span class="tag a">Publicado</span>',pausado:'<span class="tag p">Pausado</span>',borrador:'<span class="tag b">Borrador</span>',pasado:'<span class="tag c">Terminado</span>',lleno:'<span class="tag c">Completo</span>'}[s]||'');
 function pStatus(p){if(p.status=='activo'&&seatsOf(p)>=p.p)return 'lleno';return p.status}
@@ -728,7 +883,7 @@ function vResumen(){const R=S.range,cur=inRange(R),prev=inRange(R,1);const cs=cu
  const next=act.slice().sort((a,b)=>a.d<b.d?-1:1);
  return `<div class="mh"><div><h1>Hola, ${esc(S.biz.n)}</h1><p>Así van tus planes en NYXA. ${demoPill()}</p></div><div class="ctl"><div class="seg" id="rng">${[7,30,90].map(d=>`<button data-d="${d}" class="${R==d?'on':''}">${d} días</button>`).join('')}</div><button class="btn sm" data-new>Nuevo plan</button></div></div>
  ${w?`<div class="alert"><p>${waitOf(w)} personas quieren plaza en "${esc(w.t)}" y no caben. ¿Abrimos otra fecha?</p><button class="btn sm" data-dup="${w.id}">Abrir otra fecha</button></div>`:''}
- ${stepsBox()}${tipsBox()}<div class="grid g4"><div class="box kpi bl"><small>Plazas reservadas</small><b>${num(cs)}</b><p class="dl">${delta(cs,ps)}</p></div><div class="box kpi"><small>Te llega a ti</small><b>${eur(gross-com)}</b><p class="dl">${delta(gross,pg)}</p></div><div class="box kpi"><small>Ocupación</small><b>${pct(occ)}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Conversión</small><b>${views?(Math.round(conv*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visitas a reserva</p></div></div>
+ ${stepsBox()}${tipsBox()}<div class="grid g4"><div class="box kpi bl"><small>Plazas reservadas</small><b>${num(cs)}</b><p class="dl">${delta(cs,ps)}</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${pct(occ)}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Conversión</small><b>${views?(Math.round(conv*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visitas a reserva</p></div></div>
  <div class="grid g21" style="margin-top:14px"><div class="box" id="bxLine"><div class="bh"><div><h2>Plazas reservadas por día</h2><p>Últimos ${R} días</p></div><button class="tvb">Ver como tabla</button></div><div class="chart" id="chLine"></div><div class="tvh"></div></div>
  <div class="box"><div class="bh"><div><h2>Del vistazo a la reserva</h2><p>Todos tus planes</p></div></div><div class="fn" id="fnl"></div></div></div>
  <div class="grid g2" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${next.length?next.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
@@ -759,7 +914,7 @@ function rFiltered(){const q=rQ.toLowerCase();return S.book.filter(b=>(rSt=='tod
 function afterReservas(){const draw=()=>{$('#rbox').innerHTML=bookTable(rFiltered())};draw();$('#rq').oninput=e=>{rQ=e.target.value;draw()};$$('#rst button').forEach(b=>b.onclick=()=>{rSt=b.dataset.s;$$('#rst button').forEach(x=>x.classList.toggle('on',x==b));draw()});
  $('#csv').onclick=()=>{const rows=[['Reserva','Plan','Plazas','Importe','Estado','Reservada']].concat(rFiltered().map(b=>[b.code,(S.plans.find(p=>p.id==b.pid)||{t:''}).t,b.seats,b.amount,b.status,new Date(b.at).toISOString()]));const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='reservas-nyxa.csv';a.click();toast('Descargando reservas')}}
 
-function vPublico(){if(!L().pub)return `<div class="mh"><div><h1>Público</h1><p>Quién reserva tus planes.</p></div></div><div class="blurw"><div class="inner">${vPublicoInner()}</div><div class="lockc"><div><img src="/o/abrazo.png" alt="" style="width:64px;margin:0 auto 10px"><h2>Conoce a tu público</h2><p>Edades, cuándo reservan, si repiten y qué quieren vivir. Llegará con Premium.</p><button class="btn" data-up="pub" disabled title="Todavía no está disponible">Próximamente</button></div></div></div>`;return vPublicoInner()}
+function vPublico(){if(!L().pub)return `<div class="mh"><div><h1>Público</h1><p>Quién reserva tus planes.</p></div></div><div class="blurw"><div class="inner">${vPublicoInner()}</div><div class="lockc"><div><img src="/o/abrazo.png" alt="" style="width:64px;margin:0 auto 10px"><h2>Conoce a tu público</h2><p>Edades, cuándo reservan, si repiten y qué quieren vivir. Todavía no está disponible.</p><button class="btn" data-up="pub" disabled title="Todavía no está disponible">Próximamente</button></div></div></div>`;return vPublicoInner()}
 function vPublicoInner(){const c=S.book.filter(conf);if(!c.length)return `<div class="mh"><div><h1>Público</h1><p>Quién reserva tus planes, siempre en datos agregados.</p></div></div>`+emptyBox('Cuando alguien reserve, aquí verás edades, a qué hora reservan y cuántos repiten. Nunca nombres ni contactos.',accPlan());
  const nw=c.filter(b=>b.isNew).length/c.length;
  return `<div class="mh"><div><h1>Público</h1><p>Quién reserva tus planes. ${demoPill()}</p></div></div>
@@ -787,23 +942,14 @@ function afterIngresos(){const rb=$('#repBtn');rb&&(rb.onclick=()=>L().rep?toast
  const wk=[];for(let k=0;k<6;k++){const end=+today-k*7*DAY,st=end-7*DAY;const l=S.book.filter(x=>x.at>=st&&x.at<end);const v=grossOf(l)-comOfList(l);if(v>0)wk.push({d:iso(end+2*DAY),v,st:k==0?'En camino':'Pagado'})}
  $('#liq').innerHTML=wk.length?`<div class="tw"><table class="tbl"><tr><th>Fecha</th><th class="r">Importe</th><th>Estado</th></tr>${wk.map(w=>`<tr><td>${fmtD(w.d,{day:'numeric',month:'long'})}</td><td class="r"><b>${eur(w.v)}</b></td><td>${w.st=='Pagado'?'<span class="tag a">Pagado</span>':'<span class="tag c">En camino</span>'}</td></tr>`).join('')}</table></div>`:vacio('Aún no hay liquidaciones. Después de cada plan, NYXA te ingresa lo cobrado con la comisión ya descontada, y aquí queda el detalle.',accPlan())}
 
-function vCuenta(){const pl=planOf(S.plan);const Y='<span class="y">✓</span>',N='<span class="n">—</span>';const rows=[['Planes publicados a la vez','3','Sin límite','Sin límite'],['Perfil de empresa y panel',Y,Y,Y],['Check-in, calendario y reservas',Y,Y,Y],['Códigos de descuento','1','Hasta 10','Sin límite'],['Destacar planes',N,Y,Y],['Público y datos en vivo',N,Y,Y],['Informes mensuales',N,Y,Y],['Personas del equipo','1','3','Sin límite'],['Impulso de visibilidad','+5 puntos','+5 puntos','+3 puntos'],['Exclusiva de tu categoría o zona',N,N,Y],['Gestor de NYXA para ti',N,N,Y],['Acceso antes que nadie a lo nuevo',N,N,Y]];const cmp=`<div class="box" style="margin-top:14px"><div class="bh"><h2>Compara los planes</h2></div><div class="tw"><table class="cmp"><tr><th></th>${PLANS.map(p=>`<th class="${p[0]==S.plan?'hi':''}">${p[1]}<small>${eur(p[2])}/mes${p[3]?' · '+p[3].toLowerCase():''}</small></th>`).join('')}</tr>${rows.map(r=>`<tr><td>${r[0]}</td>${[1,2,3].map(i=>`<td class="${PLANS[i-1][0]==S.plan?'hi':''}">${r[i]}</td>`).join('')}</tr>`).join('')}<tr><td></td>${PLANS.map(p=>`<td class="${p[0]==S.plan?'hi':''}">${p[0]==S.plan?'<span class="tag a">Tu plan</span>':`<button class="btn sm" data-setplan="${p[0]}"${p[0]=='dentro'?'':' disabled title="Todavía no está disponible"'}>${p[0]=='dentro'?'Tu plan':'Próximamente'}</button>`}</td>`).join('')}</tr></table></div></div>`;const avg=S.plans.length?Math.round(S.plans.reduce((a,p)=>a+p.pr,0)/S.plans.length):30;const roi=`<div class="box" style="margin-top:14px"><div class="bh"><div><h2>¿Te sale a cuenta subir de plan?</h2><p>Calcúlalo con tus números</p></div></div><div class="roi"><div><div class="f"><label for="roiP">Precio medio de tus planes: <b id="roiPv">${eur(avg)}</b></label><input type="range" id="roiP" min="5" max="800" step="5" value="${avg}"></div><div class="f" style="margin-top:16px"><label for="roiT">Pasar a</label><select id="roiT"><option value="premium">Premium</option><option value="ultra" selected>Ultra</option></select></div></div><div class="out" id="roiO"></div></div></div>`;const inv=[];for(let k=0;k<4;k++){const d=new Date(today.getFullYear(),today.getMonth()-k,1);inv.push({d:iso(d),v:k==0&&S.plan=='premium'&&!S.demo?0:pl[2]})}
- return `<div class="mh"><div><h1>Plan y facturación</h1><p>Cambia de plan cuando quieras. Sin permanencia.</p></div></div>
- <div class="pls" id="pls2" style="max-width:none;margin-top:0"></div><div class="com" style="max-width:none"><b>${comLabel()}</b><p>${comText()}</p></div>
- ${cmp}${roi}<div class="grid g2" style="margin-top:14px"><div class="box"><div class="bh"><h2>Cobros</h2><span class="tag a">Conectado</span></div><p style="color:var(--body)">Stripe ingresa en tu cuenta lo que se confirma, con la comisión ya descontada. NYXA asume el coste de la pasarela.</p></div>
- <div class="box"><div class="bh"><h2>Tus facturas</h2></div><div class="tw"><table class="tbl"><tr><th>Mes</th><th class="r">Importe</th><th></th></tr>${inv.map(i=>`<tr><td>${fmtD(i.d,{month:'long',year:'numeric'})}</td><td class="r">${eur(i.v)}</td><td class="r"><button class="btn ln" data-inv>PDF</button></td></tr>`).join('')}</table></div></div></div>`}
-function afterCuenta(){$$('[data-setplan]').forEach(b=>b.onclick=async()=>{const pl=b.dataset.setplan;
-  if(pl=='dentro'&&activeN()>3){toast('Tienes '+activeN()+' planes publicados. Con Estar dentro caben 3: pausa alguno antes de cambiar.');return}
-  /* Con sesion de empresa se va a pagar de verdad; sin ella el panel sigue
-     cambiando el plan de mentira, como hasta ahora. */
-  /* Mientras el alta la abrimos nosotros a mano, elegir plan aquí no cobra:
-     lleva a dejarnos los datos. */
-  const API=window.NYXA_API;
-  if(!(API&&API.conectado)){location.href='/empresas/alta/';return}
-  if(API.suscribir){toast('Te llevamos a pagar…');const r=await API.suscribir(pl);if(r&&!r.ok)toast(r.motivo);return}
-  S.plan=pl;save();renderDash();toast('Ya tienes '+planOf(S.plan)[1])});const ro=()=>{const pr=+$('#roiP').value,to=$('#roiT').value;$('#roiPv').textContent=eur(pr);const diff=planOf(to)[2]-planOf(S.plan)[2];const c=COM[S.biz.s];const net=pr*(1-(c.p||0));if(diff<=0){$('#roiO').innerHTML='<p>Ya tienes este plan o uno superior.</p>';return}const n=Math.ceil(diff/net);$('#roiO').innerHTML=`<p>Con ${n} reserva${n>1?'s':''} más al mes</p><b>se paga solo</b><p>${planOf(to)[1]} cuesta ${eur(diff)} más al mes. Cada reserva te deja unos ${eur(net)} con tu comisión actual.</p>`};$('#roiP').oninput=ro;$('#roiT').onchange=ro;ro();bindPlans($('#pls2'),async()=>{const API=window.NYXA_API;
-  if(API&&API.conectado&&API.suscribir){toast('Te llevamos a pagar…');const r=await API.suscribir(S.plan);if(r&&!r.ok)toast(r.motivo);return}
-  renderNav();toast('Plan cambiado a '+planOf(S.plan)[1]);renderDash()});$$('[data-inv]').forEach(b=>b.onclick=()=>toast('En el panel real se descarga la factura en PDF'))}
+/* «Tu plan». Antes: elegir entre Entrar, Premium (99 €) y Ultra (290 €),
+   comparativa, calculadora, «Cobros · Stripe conectado» y facturas. Nada de
+   eso existe: hoy hay un plan, gratis hasta el 31-mar-2027. */
+function vCuenta(){const a=activeN();
+ return `<div class="mh"><div><h1>Tu plan</h1><p>Lo que tienes hoy en NYXA.</p></div></div>
+ <div class="box"><span class="pill2">Lanzamiento</span><h2 style="margin-top:12px">Gratis hasta el 31 de marzo de 2027</h2><p style="color:var(--body);margin-top:6px">Sin cuota y sin comisión. Hasta 10 planes publicados a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
+ <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver quién reserva, siempre en datos agregados</li><li>Sin permanencia</li></ul></div>`}
+function afterCuenta(){}
 
 function vAjustes(){const b=S.biz,n=S.notif;const tg=(k,t,d)=>`<div class="tgl"><div><b>${t}</b><p>${d}</p></div><button class="sw ${n[k]?'on':''}" data-sw="${k}" role="switch" aria-checked="${!!n[k]}" aria-label="${t}"></button></div>`;
  return `<div class="mh"><div><h1>Ajustes</h1><p>Tu perfil de empresa y tus avisos.</p></div></div>
@@ -816,17 +962,16 @@ function afterAjustes(){$$('[data-sw]').forEach(s=>s.onclick=()=>{const k=s.data
 /* El primer paso es verificarse, porque sin eso NO se puede publicar nada:
    crear_plan_negocio() lo comprueba antes que nada. Antes no estaba en la
    lista y un negocio se quedaba parado sin saber que le faltaba esto. */
-function steps(){const b=S.biz;const vr=S.verif||'';
- return [['Verifica tu negocio',vr=='verificado'||vr=='aprobada','__verif'],
-  ['Completa tu perfil en NYXA',!!(b.d&&(S.prof.gal||[]).length),'perfil'],['Publica tu primer plan',S.plans.some(p=>p.status!='borrador'),'planes'],['Conecta tus cobros',!!S.stripe,'cuenta'],['Crea un código de descuento',S.promos.length>0,'promos'],['Invita a alguien de tu equipo',S.team.length>1,'equipo']]}
+function steps(){return [['Completa tu ficha',pasoHecho(0),0],['Verifica tu negocio',verificado(),1],['Prepara tu primer plan',pasoHecho(2),2]]}
+const chkHTML=st=>st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]}</span>${s[1]?'':`<button class="btn ln" data-guia="${s[2]}" style="margin-left:auto">${s[2]==1&&S.verif=='pendiente'?'Ver estado':'Hacerlo'}</button>`}</div>`).join('');
 /* Pedir la verificación. Los tres datos son los que exige el servidor
    (solicitar_verificacion_negocio): nombre fiscal, CIF y un enlace que
    permita comprobar que el negocio existe de verdad. */
 function openVerif(){const v=S.verif||'';
  if(v=='verificado'||v=='aprobada'){openDrw('<h2>Negocio verificado</h2><p class="sub">Ya puedes publicar planes en NYXA.</p>');return}
  if(v=='pendiente'){openDrw('<h2>Verificación pedida</h2><p class="sub">La estamos revisando. Te avisamos en cuanto esté: normalmente el mismo día. Mientras tanto puedes dejar tu ficha y tus planes preparados como borrador.</p>');return}
- openDrw(`<h2>Verifica tu negocio</h2><p class="sub">Es lo que nos deja publicar tus planes ante la gente. Una vez y ya.</p>`
-  +`<div class="form"><div class="f full"><label for="vnf">Nombre fiscal</label><input id="vnf" maxlength="120" placeholder="Nombre que aparece en el CIF"></div>`
+ openDrw(`<h2>Verifica tu negocio</h2><p class="sub">Es lo que nos deja publicar tus planes ante la gente. Lo revisa una persona, normalmente el mismo día.</p>`
+  +`<div class="form"><div class="f full"><label for="vnf">Razón social</label><input id="vnf" maxlength="120" placeholder="Nombre que aparece en el CIF"></div>`
   +`<div class="f"><label for="vcif">CIF o NIF</label><input id="vcif" maxlength="20" placeholder="B12345678"></div>`
   +`<div class="f"><label for="vurl">Enlace que os acredite</label><input id="vurl" placeholder="https://instagram.com/tunegocio"></div></div>`
   +`<p class="err" id="verr" role="alert"></p><div class="act"><button class="btn" id="vsend">Pedir verificación</button></div>`);
@@ -839,12 +984,10 @@ function openVerif(){const v=S.verif||'';
   b.disabled=false;b.textContent='Pedir verificación';
   if(!r.ok){$('#verr').textContent=r.motivo;return}
   S.verif='pendiente';save();closeDrw();renderDash();toast('Verificación pedida. Te avisamos en cuanto esté.')}}
-function stepsBox(){const st=steps(),n=st.filter(s=>s[1]).length;if(n==st.length)return '';return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Pon tu negocio a punto</h2><p>${n} de ${st.length} hechos. Cuanto más completo, más reservas.</p></div></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]}</span>${s[1]?'':(s[2]=='__verif'?`<button class="btn ln" data-verif style="margin-left:auto">${S.verif=='pendiente'?'Ver estado':'Hacerlo'}</button>`:`<button class="btn ln" data-go="${s[2]}" style="margin-left:auto">Hacerlo</button>`)}</div>`).join('')}</div></div>`}
+function stepsBox(){if(S.demo)return '';const st=steps(),n=st.filter(s=>s[1]).length;if(n==st.length)return '';return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Pon tu negocio a punto</h2><p>${n} de ${st.length} hechos. ${S.verif=='pendiente'&&!verificado()?'Tu verificación la está revisando una persona.':'Sin verificar no se publica nada.'}</p></div><button class="btn ln" data-como>¿Cómo funciona?</button></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${chkHTML(st)}</div></div>`}
 function tips(){const T=[];const act=S.plans.filter(p=>p.status=='activo');
  act.forEach(p=>{const d=(new Date(p.d+'T12:00')-today)/DAY,o=seatsOf(p)/p.p;if(d>=0&&d<=21&&o<.6&&!(S.last[p.id]))T.push(['reloj',`"${p.t}" va al ${pct(o)} y es en ${Math.max(0,Math.round(d))} días.`,'Activa una oferta de última hora para las plazas libres.','Activar oferta',`data-lastm="${p.id}"`])});
  const q=S.qs.filter(x=>!x.a).length;if(q)T.push(['carta',`Tienes ${q} pregunta${q>1?'s':''} sin responder.`,'Quien pregunta suele estar a punto de reservar. Contesta pronto.','Responder','data-go="preguntas"']);
- if(S.plan=='dentro')T.push(['estrella','Destaca tus planes ante quien ya quiere lo que haces.','Con Premium apareces primero, segmentas tu público y ves los datos en vivo. El primer mes es gratis.','Ver Premium','data-go="cuenta"']);
- else if(act.some(p=>!S.feat[p.id]))T.push(['estrella','Tienes planes sin destacar.','Destacarlos va incluido en tu plan. Te ponen delante de la gente que encaja.','Destacar','data-go="promos"']);
  if(!S.promos.length)T.push(['ticket','Crea tu primer código de descuento.','Compártelo en tus redes para que tu gente reserve por NYXA.','Crear código','data-newpromo']);
  if(S.reviews.length&&S.reviews.some(r=>!r.rep))T.push(['corazon','Hay valoraciones sin respuesta.','Dar las gracias en público genera confianza en quien está mirando.','Responder','data-go="resenas"']);
  return T.slice(0,3)}
@@ -872,14 +1015,13 @@ function afterCheckin(){const s=$('#ciSel');if(!s)return;s.onchange=e=>{ciP=e.ta
 
 function vPromos(){const prem=L().feat;const act=S.plans.filter(p=>p.status=='activo');const usedRes=S.promos.reduce((a,x)=>a+x.used,0);
  return `<div class="mh"><div><h1>Promociones</h1><p>Herramientas para llenar más y antes. ${demoPill()}</p></div><button class="btn sm" data-newpromo>Nuevo código</button></div>
- <div class="grid g3"><div class="box kpi bl"><small>Códigos activos</small><b>${S.promos.filter(x=>x.on).length}</b><p class="dl">en tus planes</p></div><div class="box kpi"><small>Reservas con código</small><b>${usedRes}</b><p class="dl">desde que los creaste</p></div><div class="box kpi"><small>Planes destacados</small><b>${act.filter(p=>S.feat[p.id]).length} / ${act.length}</b><p class="dl">de tus planes publicados</p></div></div>
+ <div class="grid g3"><div class="box kpi bl"><small>Códigos activos</small><b>${S.promos.filter(x=>x.on).length}</b><p class="dl">en tus planes</p></div><div class="box kpi"><small>Reservas con código</small><b>${usedRes}</b><p class="dl">desde que los creaste</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length} / 10</b><p class="dl">a la vez, como máximo</p></div></div>
  <div class="box" style="margin-top:14px"><div class="bh"><div><h2>Códigos de descuento</h2><p>Compártelos en tus redes, con tus clientes o en tu local.</p></div></div>${S.promos.length?`<div class="tw"><table class="tbl"><tr><th>Código</th><th>Descuento</th><th>Plan</th><th>Usos</th><th>Hasta</th><th>Activo</th></tr>${S.promos.map((x,i)=>`<tr><td><b>${esc(x.code)}</b></td><td>${x.type=='%'?x.v+' %':eur(x.v)}</td><td>${x.pid?esc((S.plans.find(p=>p.id==x.pid)||{t:'—'}).t):'Todos'}</td><td>${x.used} / ${x.max}</td><td>${fmtD(x.until,{day:'numeric',month:'short'})}</td><td><button class="sw ${x.on?'on':''}" data-pr="${i}" role="switch" aria-checked="${x.on}" aria-label="Activar ${esc(x.code)}"></button></td></tr>`).join('')}</table></div>`:vacio('Todavía no tienes códigos. Un descuento sirve para llenar las plazas que se quedan sueltas.','<button class="btn sm" data-newpromo>Crear un código</button>')}</div>
- <div class="box" style="margin-top:14px"><div class="bh"><div><h2>Destacar en NYXA</h2><p>Tu plan aparece primero ante la gente que encaja con él.</p></div></div>${prem?act.map(p=>`<div class="rowf"><div class="nm"><div class="th" style="background-image:url(${p.img})"></div><div><h3>${esc(p.t)}</h3><p>${seatsOf(p)} de ${p.p} plazas · ${fmtD(p.d)}</p></div></div><button class="sw ${S.feat[p.id]?'on':''}" data-ft="${p.id}" role="switch" aria-checked="${!!S.feat[p.id]}" aria-label="Destacar ${esc(p.t)}"></button></div>`).join('')||vacio('Destacar pone un plan tuyo delante de quien encaja con él.',accPlan()):`<div class="lock"><div><b>Llegará con Premium</b><p>Destacar pondrá tus planes ante quien ya quiere lo que haces. Todavía no está disponible.</p></div><button class="btn" data-up="feat" disabled title="Todavía no está disponible">Próximamente</button></div>`}</div>
  <div class="box" style="margin-top:14px"><div class="bh"><div><h2>Oferta de última hora</h2><p>Si a 48 h del plan quedan plazas libres, NYXA las ofrece con descuento a quien encaja.</p></div></div>${act.map(p=>`<div class="rowf"><div class="nm"><div class="th" style="background-image:url(${p.img})"></div><div><h3>${esc(p.t)}</h3><p>${S.last[p.id]?S.last[p.id]+' % de descuento en las plazas libres':'Desactivada'}</p></div></div><select class="srch" style="width:auto" data-lm="${p.id}" aria-label="Descuento de última hora">${[0,10,15,20,30].map(v=>`<option value="${v}" ${(S.last[p.id]||0)==v?'selected':''}>${v?v+' %':'No'}</option>`).join('')}</select></div>`).join('')||vacio('La oferta de última hora rebaja las plazas que queden libres cuando se acerca la fecha.',accPlan())}</div>`}
 function afterPromos(){$$('[data-pr]').forEach(x=>x.onclick=()=>{const pr=S.promos[+x.dataset.pr];pr.on=!pr.on;save();renderDash()});
  $$('[data-ft]').forEach(x=>x.onclick=()=>{S.feat[x.dataset.ft]=!S.feat[x.dataset.ft];save();renderDash();toast(S.feat[x.dataset.ft]?'Plan destacado':'Ya no está destacado')});
  $$('[data-lm]').forEach(x=>x.onchange=()=>{S.last[x.dataset.lm]=+x.value;save();renderDash();toast(+x.value?'Oferta de última hora activada':'Oferta desactivada')})}
-function openPromo(){if(S.promos.length>=L().codes){openUp('codes');return}const act=S.plans.filter(p=>p.status=='activo');openDrw(`<h2>Nuevo código</h2><div class="form"><div class="f full"><label for="pcC">Código</label><input id="pcC" maxlength="16" placeholder="VERANO15" style="text-transform:uppercase"></div><div class="f"><label for="pcT">Tipo</label><select id="pcT"><option value="%">Porcentaje</option><option value="€">Euros</option></select></div><div class="f"><label for="pcV">Descuento</label><input id="pcV" type="number" min="1" value="10"></div><div class="f"><label for="pcP">Plan</label><select id="pcP"><option value="">Todos mis planes</option>${act.map(p=>`<option value="${p.id}">${esc(p.t)}</option>`).join('')}</select></div><div class="f"><label for="pcM">Usos máximos</label><input id="pcM" type="number" min="1" value="50"></div><div class="f full"><label for="pcU">Válido hasta</label><input id="pcU" type="date" value="${iso(+today+30*DAY)}"></div></div><p class="note" style="margin-top:14px">El descuento sale de tu precio. La comisión de NYXA se calcula sobre lo que paga la persona.</p><p class="err" id="pcE" role="alert"></p><div class="act"><button class="btn" id="pcS">Crear código</button></div>`);
+function openPromo(){if(S.promos.length>=L().codes){openUp('codes');return}const act=S.plans.filter(p=>p.status=='activo');openDrw(`<h2>Nuevo código</h2><div class="form"><div class="f full"><label for="pcC">Código</label><input id="pcC" maxlength="16" placeholder="VERANO15" style="text-transform:uppercase"></div><div class="f"><label for="pcT">Tipo</label><select id="pcT"><option value="%">Porcentaje</option><option value="€">Euros</option></select></div><div class="f"><label for="pcV">Descuento</label><input id="pcV" type="number" min="1" value="10"></div><div class="f"><label for="pcP">Plan</label><select id="pcP"><option value="">Todos mis planes</option>${act.map(p=>`<option value="${p.id}">${esc(p.t)}</option>`).join('')}</select></div><div class="f"><label for="pcM">Usos máximos</label><input id="pcM" type="number" min="1" value="50"></div><div class="f full"><label for="pcU">Válido hasta</label><input id="pcU" type="date" value="${iso(+today+30*DAY)}"></div></div><p class="note" style="margin-top:14px">El descuento sale de tu precio.</p><p class="err" id="pcE" role="alert"></p><div class="act"><button class="btn" id="pcS">Crear código</button></div>`);
  $('#pcS').onclick=()=>{const c=$('#pcC').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<3){$('#pcE').textContent='El código necesita al menos 3 letras o números.';return}if(S.promos.some(x=>x.code==c)){$('#pcE').textContent='Ya tienes un código con ese nombre.';return}S.promos.push({code:c,type:$('#pcT').value,v:Math.max(1,+$('#pcV').value||1),pid:$('#pcP').value,max:Math.max(1,+$('#pcM').value||1),used:0,until:$('#pcU').value,on:true});save();closeDrw();S.view='promos';renderDash();toast('Código '+c+' creado')}}
 
 function vResenas(){const R=S.reviews;if(!R.length)return `<div class="mh"><div><h1>Valoraciones</h1><p>Lo que dice la gente que ha ido.</p></div></div>`+emptyBox('Después de cada plan, NYXA le pide una valoración a quien fue. Las que te dejen aparecen aquí.',accPlan());
@@ -909,37 +1051,32 @@ function afterPerfil(){const up=()=>{const b=S.biz;b.n=$('#pfN').value.trim()||b
 
 function vEquipo(){return `<div class="mh"><div><h1>Equipo</h1><p>Da acceso a tu gente, cada uno con lo que necesita.</p></div></div>
  <div class="grid g21"><div class="box"><div class="bh"><h2>Personas con acceso</h2></div>${S.team.map((m,i)=>`<div class="rowf"><div class="nm"><span class="av">${esc((m.e||'?')[0].toUpperCase())}</span><div><h3>${esc(m.e)}</h3><p>${esc(m.r)}</p></div></div><span class="tag ${m.st=='Activo'?'a':'p'}">${m.st}</span></div>`).join('')}</div>
- <div class="box"><h2>Invitar</h2><div class="form" style="grid-template-columns:1fr;max-width:none;margin-top:16px"><div class="f"><label for="tmE">Email</label><input id="tmE" type="email" placeholder="persona@tunegocio.com"></div><div class="f"><label for="tmR">Rol</label><select id="tmR"><option>Administrador</option><option>Operaciones</option><option>Finanzas</option></select><small>Operaciones: planes, reservas y check-in. Finanzas: ingresos y facturas.</small></div></div><p class="err" id="tmX" role="alert"></p><div class="act"><button class="btn" id="tmS">Enviar invitación</button></div></div></div>`}
+ <div class="box"><h2>Invitar</h2><div class="form" style="grid-template-columns:1fr;max-width:none;margin-top:16px"><div class="f"><label for="tmE">Email</label><input id="tmE" type="email" placeholder="persona@tunegocio.com"></div><div class="f"><label for="tmR">Rol</label><select id="tmR"><option>Administrador</option><option>Operaciones</option><option>Finanzas</option></select><small>Operaciones: planes, reservas y check-in. Finanzas: las cifras del panel.</small></div></div><p class="err" id="tmX" role="alert"></p><div class="act"><button class="btn" id="tmS">Enviar invitación</button></div></div></div>`}
 function afterEquipo(){$('#tmS').onclick=()=>{if(S.team.length>=L().team){openUp('team');return}const e=$('#tmE').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){$('#tmX').textContent='Revisa el email.';return}S.team.push({e,r:$('#tmR').value,st:'Invitación enviada'});save();renderDash();toast('En el panel real le llega la invitación por email')}}
 
-function vAyuda(){const st=steps(),n=st.filter(s=>s[1]).length;const G=[['camara','Fotos que venden','Luz natural, gente disfrutando y el sitio de verdad. Cuatro fotos mínimo.'],['ticket','Cómo poner precio','Mira lo que cobran planes parecidos y piensa en el +1: muchos vienen de dos en dos.'],['reloj','Cuándo publicar','Publica con 2 o 3 semanas de margen y activa la oferta de última hora.'],['trato','Cancelaciones y cobros','Qué pasa en cada caso y cuándo te llega el dinero.']];
+function vAyuda(){const st=steps(),n=st.filter(s=>s[1]).length;const G=[['camara','Fotos que venden','Luz natural, gente disfrutando y el sitio de verdad. Cuatro fotos mínimo.'],['ticket','Cómo poner precio','Mira lo que cobran planes parecidos y piensa en el +1: muchos vienen de dos en dos.'],['reloj','Cuándo publicar','Publica con 2 o 3 semanas de margen y activa la oferta de última hora.'],['trato','Cómo se verifica','Razón social, CIF y un enlace. Lo revisa una persona, normalmente el mismo día.']];
  return `<div class="mh"><div><h1>Ayuda</h1><p>Estamos para que te vaya bien. Si te va bien a ti, nos va bien a nosotros.</p></div></div>
- <div class="grid g21"><div><div class="box"><div class="bh"><div><h2>Tus primeros pasos</h2><p>${n} de ${st.length} hechos</p></div></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]}</span>${s[1]?'':`<button class="btn ln" data-go="${s[2]}" style="margin-left:auto">Hacerlo</button>`}</div>`).join('')}</div></div>
+ <div class="grid g21"><div><div class="box"><div class="bh"><div><h2>Tus primeros pasos</h2><p>${n} de ${st.length} hechos</p></div></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${chkHTML(st)}</div><div class="act" style="margin-top:16px"><button class="btn sm g" data-como>¿Cómo funciona? Visita o guía</button></div></div>
  <div class="box" style="margin-top:14px"><div class="bh"><h2>Guías rápidas</h2></div><div class="guide">${G.map(g=>`<button data-guide><img src="/o/${g[0]}.png" alt=""><b>${g[1]}</b><p>${g[2]}</p></button>`).join('')}</div></div></div>
- <div class="box"><h2>${S.plan=='ultra'?'Tu gestor dedicado':'Habla con NYXA'}</h2><p style="color:var(--body);margin-top:8px">${S.plan=='ultra'?'Tienes una persona de NYXA para ti: te ayuda a montar planes, precios y campañas.':'Te respondemos en horario laboral. Con Ultra tienes un gestor dedicado.'}</p><div class="act"><button class="btn" data-contact>Escribir a NYXA</button>${S.plan=='ultra'?'':'<button class="btn g" data-go="cuenta">Ver Ultra</button>'}</div></div></div>`}
+ <div class="box"><h2>Habla con NYXA</h2><p style="color:var(--body);margin-top:8px">Te ayudamos a montar tu ficha y tus planes. Te respondemos en horario laboral.</p><div class="act"><a class="btn" href="mailto:hola@holanyxa.com?subject=${encodeURIComponent('Panel de empresas')}">Escribir a NYXA</a></div></div></div>`}
 function afterAyuda(){$$('[data-guide]').forEach(b=>b.onclick=()=>toast('En el panel real se abre la guía completa'));$$('[data-contact]').forEach(b=>b.onclick=()=>toast('Pendiente: email de empresas de NYXA'))}
 
 
-const LIM={dentro:{plans:3,codes:1,team:1,pub:false,feat:false,rep:false,excl:false},premium:{plans:Infinity,codes:10,team:3,pub:true,feat:true,rep:true,excl:false},ultra:{plans:Infinity,codes:Infinity,team:Infinity,pub:true,feat:true,rep:true,excl:true}};
-const L=()=>LIM[S.plan]||LIM.premium;
+const LIM={dentro:{plans:10,codes:1,team:1,pub:false,feat:false,rep:false,excl:false},premium:{plans:Infinity,codes:10,team:3,pub:true,feat:true,rep:true,excl:false},ultra:{plans:Infinity,codes:Infinity,team:Infinity,pub:true,feat:true,rep:true,excl:true}};
+const L=()=>LIM.dentro;
 const activeN=()=>S.plans.filter(p=>p.status=='activo').length;
 const fmtLim=v=>v===Infinity?'sin límite':v;
-function renderMeter(){const l=L(),a=activeN();let h=`<b>Plan ${planOf(S.plan)[1]}</b>`;
- if(l.plans!==Infinity){const r=Math.min(1,a/l.plans);h+=`<div class="mb"><i class="${r>=.66?'w':''}" style="width:${r*100}%"></i></div>${a} de ${l.plans} planes publicados${a>=l.plans?' · has llegado al límite':''}<button data-up="plans" disabled title="Todavía no está disponible">Más planes, próximamente</button>`}
- else if(S.plan=='premium')h+=`<p style="margin-top:6px">Planes sin límite. Con Ultra, la exclusiva de tu categoría.</p><button data-up="excl">Ver Ultra</button>`;
- else h+='<p style="margin-top:6px">Tienes todo NYXA. Tu gestor está en Ayuda.</p>';
- $('#meter').innerHTML=h;$$('#meter [data-up]').forEach(b=>b.onclick=()=>openUp(b.dataset.up))}
-const UPC={plans:['Publica sin límite','Con Estar dentro puedes tener 3 planes publicados a la vez. Con Premium, todos los que quieras.','premium'],codes:['Más códigos de descuento','Con tu plan tienes 1 código. Premium te deja crear hasta 10; Ultra, sin límite.','premium'],team:['Trae a tu equipo','Con tu plan solo hay un acceso. Premium te deja invitar a 3 personas; Ultra, a todas.','premium'],pub:['Conoce a tu público','Edades, cuándo reservan, si repiten y qué quieren vivir. Para que sepas qué plan montar después.','premium'],feat:['Destaca tus planes','Aparece primero ante la gente que ya quiere lo que haces.','premium'],rep:['Informes de tu negocio','Descarga cada mes tus ventas, reservas y asistencia para tu gestoría o tu equipo.','premium'],excl:['La exclusiva de tu zona','Con Ultra eres la única empresa de tu categoría con prioridad en tu zona, tienes un gestor de NYXA para ti y pagas menos por cada impulso.','ultra']};
-function openUp(k){const c=UPC[k]||UPC.plans,pl=planOf(c[2]);openDrw(`<span class="pill2">Mejora tu plan</span><h2 style="margin-top:12px">${c[0]}</h2><p style="color:var(--body);margin-top:8px">${c[1]}</p><div class="up" style="margin-top:20px"><div class="pp2"><h3>${pl[1]}</h3><div class="pr">${eur(pl[2])} <span>al mes</span></div>${pl[3]?`<p class="fr" style="color:var(--blue);font-weight:700;margin-top:4px">${pl[3]}</p>`:''}<ul class="ben" style="list-style:none;display:grid;gap:6px;margin-top:12px">${pl[4].map(x=>`<li>✓ ${x}</li>`).join('')}</ul></div></div><div class="act"><button class="btn" id="upGo" disabled title="Todavía no está disponible">Próximamente</button><button class="btn g" id="upCmp">Comparar planes</button></div><p class="note" style="margin-top:12px">Sin permanencia. Cambias o cancelas cuando quieras.</p>`);
- $('#upGo').onclick=()=>{S.plan=c[2];save();closeDrw();renderDash();toast('Ya tienes '+pl[1])};$('#upCmp').onclick=()=>{closeDrw();S.view='cuenta';save();renderDash();window.scrollTo(0,0)}}
+function renderMeter(){const a=activeN(),r=Math.min(1,a/10);
+ $('#meter').innerHTML=`<b>Gratis hasta el 31 de marzo de 2027</b><p style="margin-top:4px">Sin cuota y sin comisión.</p><div class="mb"><i class="${r>=.8?'w':''}" style="width:${r*100}%"></i></div>${a} de 10 planes publicados${a>=10?' · has llegado al tope':''}`}
+const UPC={codes:['Más códigos de descuento','Ahora puedes tener un código a la vez.'],team:['Trae a tu equipo','Ahora hay un acceso por negocio.'],pub:['Conoce a tu público','Edades, cuándo reservan, si repiten y qué quieren vivir.'],feat:['Destacar tus planes','Aparecer primero ante la gente que ya quiere lo que haces.'],rep:['Informes de tu negocio','Tus reservas y tu asistencia de cada mes, en un PDF.']};
+/* Antes era «Mejora tu plan» con Premium a 99 € y Ultra a 290 €, que no existen.
+   Ahora: el tope de 10 planes se explica, y lo demás se dice que aún no está. */
+function openUp(k){if(k==='plans'||!UPC[k]){openDrw(`<h2>Has llegado a 10 planes</h2><p style="color:var(--body);margin-top:8px">Puedes tener hasta 10 planes publicados a la vez. Pausa o termina alguno y publica el siguiente.</p><div class="gratis"><b>Gratis hasta el 31 de marzo de 2027</b><p>Sin cuota y sin comisión.</p></div><div class="act"><button class="btn" id="upGo">Ver mis planes</button></div>`);$('#upGo').onclick=()=>{closeDrw();S.view='planes';save();renderDash();window.scrollTo(0,0)};return}
+ const c=UPC[k];openDrw(`<span class="pill2">Próximamente</span><h2 style="margin-top:12px">${c[0]}</h2><p style="color:var(--body);margin-top:8px">${c[1]}</p><p class="note" style="margin-top:14px">Todavía no está disponible. Lo estamos construyendo.</p><div class="act"><button class="btn g" id="upOk">Entendido</button></div>`);$('#upOk').onclick=closeDrw}
 function opps(){const O=[];const act=S.plans.filter(p=>p.status=='activo');
  act.forEach(p=>{const w=waitOf(p);if(w)O.push({ic:'abrazo',t:`Abre otra fecha de "${p.t}"`,d:`${w} personas están en lista de espera y no caben.`,v:w*p.pr,b:'Abrir fecha',a:`data-dup="${p.id}"`})});
  act.forEach(p=>{const dd=(new Date(p.d+'T12:00')-today)/DAY,free=p.p-seatsOf(p);if(dd>=0&&dd<=21&&free>0&&seatsOf(p)/p.p<.8&&!S.last[p.id])O.push({ic:'reloj',t:`Llena las plazas libres de "${p.t}"`,d:`Quedan ${free} plazas y es en ${Math.round(dd)} días. Activa la oferta de última hora.`,v:free*p.pr*.85,b:'Activar oferta',a:`data-lastm="${p.id}"`})});
- if(L().feat)act.filter(p=>!S.feat[p.id]).forEach(p=>O.push({ic:'estrella',t:`Destaca "${p.t}"`,d:'Va incluido en tu plan. Te pone delante de la gente que encaja.',v:0,b:'Destacar',a:`data-feat="${p.id}"`}));
- else if(act.length)O.push({ic:'estrella',t:'Destacar, próximamente',d:'Podrás aparecer primero ante la gente que ya quiere lo que haces. Aún no está; entrar y publicar es gratis.',v:0,b:'Próximamente',a:'data-up="feat" disabled'});
- if(!S.club.on)O.push({ic:'corazon',t:'Únete al Club NYXA',d:'Ofrece un descuento a quien más planes vive en NYXA y gana la etiqueta Club y más visibilidad.',v:0,b:'Ver programa',a:'data-go="programas"'});
  const q=S.qs.filter(x=>!x.a).length;if(q)O.push({ic:'carta',t:`Responde ${q} pregunta${q>1?'s':''}`,d:'Quien pregunta suele estar a punto de reservar.',v:0,b:'Responder',a:'data-go="preguntas"'});
- if(S.plan=='premium')O.push({ic:'trato',t:'Hazte con la exclusiva de tu zona',d:'Con Ultra eres la única empresa de tu categoría con prioridad en tu zona, y tienes gestor propio.',v:0,b:'Ver Ultra',a:'data-up="excl"'});
  if(!(S.biz.d&&(S.prof.gal||[]).length))O.push({ic:'camara',t:'Completa tu perfil',d:'Bio y fotos. Es lo primero que mira la gente antes de reservar.',v:0,b:'Completar',a:'data-go="perfil"'});
  return O.sort((a,b)=>b.v-a.v)}
 function vOportunidades(){const O=opps(),tot=O.reduce((a,o)=>a+o.v,0);
@@ -963,8 +1100,10 @@ function afterProgramas(){const c=$('#clubOn');c&&(c.onclick=()=>{S.club.on=!S.c
  $$('[data-boost]').forEach(b=>b.onclick=()=>{const id=b.dataset.boost;if(S.boost[id])delete S.boost[id];else S.boost[id]=iso(+today+7*DAY);save();renderDash();toast(S.boost[id]?'Impulso activado 7 días':'Impulso parado')})}
 
 const VIEWS={oportunidades:[vOportunidades,afterOportunidades],programas:[vProgramas,afterProgramas],calendario:[vCalendario,afterCalendario],checkin:[vCheckin,afterCheckin],promos:[vPromos,afterPromos],resenas:[vResenas,afterResenas],preguntas:[vPreguntas,afterPreguntas],perfil:[vPerfil,afterPerfil],equipo:[vEquipo,afterEquipo],ayuda:[vAyuda,afterAyuda],resumen:[vResumen,afterResumen],planes:[vPlanes,afterPlanes],reservas:[vReservas,afterReservas],publico:[vPublico,afterPublico],ingresos:[vIngresos,afterIngresos],cuenta:[vCuenta,afterCuenta],ajustes:[vAjustes,afterAjustes]};
-function renderDash(){renderNav();const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=v[0]();v[1]();bindCommon()}
-function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-feat]').forEach(b=>b.onclick=async()=>{const id=b.dataset.feat;if(window.API&&API.conectado&&!S.demo){const r=await API.destacarPlan(id);if(!r.ok){toast(r.motivo||'No se pudo destacar');return}}S.feat[id]=true;save();renderDash();toast('Plan destacado')});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+/* Ingresos (comisiones, cuota, liquidaciones de Stripe) y Programas (puntos de comisión) no existen hoy: fuera del menú. */
+const OCULTAS=['ingresos','programas'];
+function renderDash(){if(OCULTAS.includes(S.view))S.view='resumen';renderNav();const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=v[0]();v[1]();bindCommon()}
+function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-feat]').forEach(b=>b.onclick=async()=>{const id=b.dataset.feat;if(window.API&&API.conectado&&!S.demo){const r=await API.destacarPlan(id);if(!r.ok){toast(r.motivo||'No se pudo destacar');return}}S.feat[id]=true;save();renderDash();toast('Plan destacado')});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-guia]').forEach(b=>b.onclick=()=>abrirGuia(+b.dataset.guia));$$('[data-como]').forEach(b=>b.onclick=()=>comoFunciona());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
  $$('[data-go]').forEach(b=>b.onclick=()=>{S.view=b.dataset.go;save();renderDash();window.scrollTo(0,0)});
  $$('[data-pause]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.pause);p.status='pausado';save();renderDash();toast('Plan pausado. Ya no aparece en la app.')});
  $$('[data-pub]').forEach(b=>b.onclick=()=>{if(activeN()>=L().plans){openUp('plans');return}const p=S.plans.find(x=>x.id==b.dataset.pub);p.status='activo';save();renderDash();toast('Plan publicado')});
@@ -977,7 +1116,7 @@ function closeDrw(){$('#drw').classList.remove('on');$('#drw').setAttribute('ari
 $('#drwX').onclick=closeDrw;$('#drw').onclick=e=>{if(e.target.id=='drw')closeDrw()};addEventListener('keydown',e=>{if(e.key=='Escape')closeDrw()});
 function openEdit(id){const p=id?S.plans.find(x=>x.id==id):{t:'',d:'',h:'10:00',l:S.biz.c,p:15,pr:30,c:'f',img:PICS[0],desc:''};
  openDrw(`<h2>${id?'Editar plan':'Nuevo plan'}</h2>${id&&p.remoto?`<p class="avisoR">Este plan ya está publicado en NYXA. Lo que cambies aquí <b>todavía no llega a la app</b>: el servidor sabe crear planes, pero aún no editarlos.</p>`:''}<div class="form">${planFormHTML('e')}</div><p class="err" id="ee" role="alert"></p><div class="act"><button class="btn" id="esv">${id?'Guardar cambios':'Publicar plan'}</button>${id?'':'<button class="btn g" id="edr">Guardar borrador</button>'}</div>`);
- const tmp={...p};setPF('e',tmp);$$('#epics button').forEach(x=>x.onclick=()=>{tmp.img=x.dataset.p;setPF('e',{...tmp,...(getPF('e',tmp),tmp)})});
+ const tmp={...p};setPF('e',tmp);
  const sv=async st=>{getPF('e',tmp);if(st=='activo'&&(!id||p.status!='activo')&&activeN()>=L().plans){closeDrw();openUp('plans');return}if(!tmp.t){$('#ee').textContent='Escribe qué organizas.';return}if(st!='borrador'&&!tmp.d){$('#ee').textContent='Elige una fecha.';return}if(st=='activo'&&new Date(tmp.d+'T23:59')<today){$('#ee').textContent='La fecha ya ha pasado. Elige una a partir de hoy.';return}if(id&&tmp.p<seatsOf(p)){$('#ee').textContent='Ya tienes '+seatsOf(p)+' plazas reservadas. No puedes poner menos plazas.';return}
   
  /* PUBLICAR DE VERDAD. Hasta ahora esto guardaba el plan en el navegador y
@@ -999,13 +1138,14 @@ function openEdit(id){const p=id?S.plans.find(x=>x.id==id):{t:'',d:'',h:'10:00',
  $('#esv').onclick=()=>sv(id?p.status:'activo');const d=$('#edr');if(d)d.onclick=()=>sv('borrador')}
 function openDetail(id){const p=S.plans.find(x=>x.id==id);if(!p)return;const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
- <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Plazas</small><b>${s} / ${p.p}</b><p class="dl">${waitOf(p)?waitOf(p)+' en lista de espera':'ocupación '+pct(s/p.p)}</p></div><div class="box kpi"><small>Te llega</small><b>${eur(g-c)}</b><p class="dl">de ${eur(g)} vendidos</p></div><div class="box kpi"><small>Visitas</small><b>${num(p.views)}</b><p class="dl">personas lo vieron</p></div><div class="box kpi"><small>Conversión</small><b>${p.views?(Math.round(res/p.views*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visita a reserva</p></div></div>
+ <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Plazas</small><b>${s} / ${p.p}</b><p class="dl">${waitOf(p)?waitOf(p)+' en lista de espera':'ocupación '+pct(s/p.p)}</p></div><div class="box kpi"><small>Reservado</small><b>${eur(g)}</b><p class="dl">en plazas confirmadas</p></div><div class="box kpi"><small>Visitas</small><b>${num(p.views)}</b><p class="dl">personas lo vieron</p></div><div class="box kpi"><small>Conversión</small><b>${p.views?(Math.round(res/p.views*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visita a reserva</p></div></div>
  <div class="box" style="margin-top:14px"><h2>Reservas de este plan</h2><div style="margin-top:10px">${bookTable(bl.slice().sort((a,b)=>b.at-a.at),true)}</div></div>
  <div class="act"><button class="btn" data-edit="${p.id}">Editar</button><button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-pause="${p.id}">Pausar</button>`:''}</div>`);bindCommon()}
 
 /* ---------- ROUTER ---------- */
 function show(){$('#ob').hidden=S.stage!='ob';$('#okv').hidden=S.stage!='ok';$('#db').hidden=S.stage!='db';if(S.stage=='ob'){fillOB();go(S.step)}if(S.stage=='db')renderDash();window.scrollTo(0,0)}
 $('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$('#comoBtn').onclick=()=>comoFunciona();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
 show();
 </script>
@@ -1018,6 +1158,9 @@ show();
      /empresas/panel SIN barra final, así que una ruta relativa se
      resolvía contra /empresas/ y daba 404: conectar.js no se ejecutó
      nunca en producción, y el panel se quedó siempre en modo ejemplo. -->
-<script src="/empresas/panel/conectar.js?v=4"></script>
+<script src="/empresas/codigo.js"></script>
+<script src="/empresas/validar.js"></script>
+<script src="/empresas/panel/visita.js?v=1"></script>
+<script src="/empresas/panel/conectar.js?v=6"></script>
 </body>
 </html>
