@@ -1,0 +1,81 @@
+/* ═══ TODA LA WEB COMO TINDER, con lo de NYXA (David 1-dic-2026).
+   Va DESPUÉS de s.css y solo cambia el aspecto: fondo blanco en todas las páginas, nada de bloques oscuros ni azules de fondo,
+   tarjetas redondeadas en gris muy claro, títulos más contenidos y botones en píldora. El contenido y el orden no cambian.
+   El color de marca sale de --blue: cuando la web pase al granate, basta con cambiar esa variable. */
+:root{--tt-gris:#F5F5F7;--tt-gris2:#EDEEF1}
+body{background:#fff}
+.nav,.nav.s{background:rgba(255,255,255,.92)}
+
+/* Cabeceras de página: blancas, título grande pero sin pasarse, como las de Tinder. */
+.ph,.ph.bl,.ph.dk,.ph.s{background:#fff!important;color:var(--ink)}
+.ph{padding:clamp(128px,14vw,176px) var(--pad) clamp(44px,6vw,76px)}
+.ph h1{font-size:clamp(40px,6.2vw,92px);max-width:15ch}
+.ph.bl .lbl,.ph.bl p,.ph.dk .lbl,.ph.dk p{color:var(--muted)}
+.ph.bl h1 em,.ph.dk h1 em,.bz-h h1 em{color:var(--blue)}
+.ph .lbl{font:700 12px var(--h);letter-spacing:.16em;text-transform:uppercase}
+.bz-h .pill.w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bz-h .pill.w:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* Bloques: blanco o gris muy claro, alternando. Nada de negro ni azul de fondo. */
+.feat,.feat.w,.feat.p{background:#fff;color:var(--ink)}
+.feat.b,.feat.k,.feat.s{background:var(--tt-gris);color:var(--ink)}
+.feat h2{font-size:clamp(36px,4.6vw,68px)}
+.feat h2 em,.feat.b h2 em,.feat.k h2 em{color:var(--blue)}
+.feat p{opacity:1;color:var(--body)}
+.feat .lbl{opacity:1;color:var(--muted)}
+.feat .fv,.feat.s .fv,.feat.p .fv,.feat.w .fv{background:var(--tt-gris)}
+.feat.b .fv,.feat.k .fv,.feat.s .fv{background:#fff}
+.sec2 h2{font-size:clamp(34px,4.2vw,60px)}
+.story{background:#fff}
+
+/* Tarjetas: redondeadas, gris claro, sin borde. */
+.c3,.c3.b,.c3.k{background:var(--tt-gris);color:var(--ink);box-shadow:none;border-radius:28px}
+.c3.b .n,.c3 .n{color:var(--blue)}
+.c3.b p,.c3.k p{color:var(--body)}
+.tip,.bz-k,.chips span{background:var(--tt-gris);box-shadow:none}
+.tip{border-radius:22px}
+.bz-k{border-radius:24px}
+
+/* Empresas. */
+.bz,.bz-w{background:#fff}
+.bz:nth-of-type(even){background:var(--tt-gris)}
+.bz-cta{background:var(--tt-gris);color:var(--ink)}
+.bz-cta h2 em{color:var(--blue)}
+.bz-cta p{opacity:1;color:var(--body)}
+.bz-cta .pill.w{background:var(--blue);color:#fff}
+
+/* La franja de preguntas (portada): gris claro en vez de azul. */
+.faq{background:var(--tt-gris);color:var(--ink)}
+.faq h2 em{color:var(--blue)}
+.faq .acc details{border-color:var(--line)}
+.faq .acc p{color:var(--body)}
+.faq .pill.w{background:var(--ink);color:#fff}
+
+/* Botones en píldora, el principal en el color de marca. */
+.pill{font-weight:700}
+.pill.k,.pill.b{background:var(--blue);color:#fff}
+
+/* ═══ AYUDA como el centro de ayuda de Tinder: buscador arriba, temas en tarjetas y preguntas por tema. */
+.ay-buscar{max-width:620px;margin:28px auto 0;position:relative}
+.ay-buscar input{width:100%;font:500 17px var(--t);padding:18px 22px 18px 54px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.ay-buscar input:focus{border-color:var(--ink)}
+.ay-buscar svg{position:absolute;left:20px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--muted)}
+.ay-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto clamp(40px,6vw,70px)}
+.ay-temas a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:var(--tt-gris);text-decoration:none;color:var(--ink);transition:background .2s}
+.ay-temas a:hover{background:var(--tt-gris2)}
+.ay-temas b{font:800 19px/1.15 var(--s);letter-spacing:-.015em}
+.ay-temas span{font-size:14px;color:var(--muted)}
+.ay-nada{display:none;max-width:820px;padding:24px 0;color:var(--body)}
+.ay-nada a{color:var(--blue);font-weight:700}
+.grp[hidden]{display:none}
+@media(max-width:700px){.ay-temas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grp{scroll-margin-top:96px}
+
+/* Los tonos crema y azulados de fondo pasan a gris muy claro o blanco (portada incluida). */
+.emp,.demo,.duo{background:var(--tt-gris)}
+section[style*="#FBF9F4"],section[style*="#EDF3FF"]{background:var(--tt-gris)!important}
+.ph[style*="#EDF3FF"]{background:#fff!important}
+.pl{background:var(--tt-gris);box-shadow:none}
+.descarga-ph,.ph.dk[style]{background:#fff!important}
+/* Botón de la tienda: negro como el de Apple, sobre fondo claro. */
+.store{background:#111318;color:#fff}
