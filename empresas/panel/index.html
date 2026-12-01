@@ -538,7 +538,7 @@ body.en-visita{padding-bottom:70vh}
    <h1>Listo. <em>Ya estás dentro.</em></h1>
    <p class="sub">Esto es lo que tienes y lo que falta. Lo que falte lo encuentras en tu panel.</p>
    <div class="chk ob-res" id="obRes"></div>
-   <div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo pagas una comisión por cada plaza que te llega por NYXA (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes publicados a la vez.</p></div>
+   <div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo pagas por plaza vendida (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p></div>
    <div class="act"><button class="btn" id="obFin">Ir a mi panel</button></div>
   </div>
  </div>
@@ -947,7 +947,7 @@ function afterIngresos(){const rb=$('#repBtn');rb&&(rb.onclick=()=>L().rep?toast
    eso existe: hoy hay un plan: sin cuota, solo comisión por plaza vendida. */
 function vCuenta(){const a=activeN();
  return `<div class="mh"><div><h1>Tu plan</h1><p>Lo que tienes hoy en NYXA.</p></div></div>
- <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas una comisión por cada plaza que te llega por NYXA: 10&nbsp;% clubs y bajo coste, 15&nbsp;% experiencias y viajes, 18&nbsp;% ocio premium (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes publicados a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
+ <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas por plaza vendida: del 10 al 18&nbsp;% según el plan (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
  <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver quién reserva, siempre en datos agregados</li><li>Sin permanencia</li></ul></div>`}
 function afterCuenta(){}
 

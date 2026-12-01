@@ -117,7 +117,7 @@
   <div class="rv intro">
    <span class="eye">NYXA para empresas</span>
    <h1>Cuéntanos <em>qué hacéis.</em></h1>
-   <p class="lead">Rellena esto y entras ya en tu panel. Sin cuota ni permanencia: solo pagas una comisión por cada plaza que NYXA te vende.</p>
+   <p class="lead">Rellena esto y entras ya en tu panel. Sin cuota ni permanencia: solo pagas por plaza vendida.</p>
   </div>
 
   <div class="rv">
@@ -184,7 +184,7 @@
      </div>
 
      <div class="fld acepto" id="w-acepto">
-      <label class="chk"><input type="checkbox" id="acepto" name="acepto" required> <span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones para empresas</a>: sin cuota, y una comisión del 10&nbsp;al&nbsp;18&nbsp;% por cada plaza vendida a través de NYXA.</span></label>
+      <label class="chk"><input type="checkbox" id="acepto" name="acepto" required> <span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>: sin cuota, y del 10 al 18&nbsp;% por plaza vendida con NYXA.</span></label>
       <div class="mal" id="e-acepto"></div>
      </div>
 
@@ -348,7 +348,7 @@
     }
     if ((m = V.telefono(d.tel)))    ok = fallo('tel', m);
     if (d.que.length < 10)          ok = fallo('que', 'Cuéntanos un poco más (mínimo 10 letras).');
-    if (!d.acepto)                  ok = fallo('acepto', 'Para entrar, acepta las condiciones (sin cuota; solo comisión por plaza vendida).');
+    if (!d.acepto)                  ok = fallo('acepto', 'Marca la casilla para aceptar las condiciones.');
     return ok;
   }
 
