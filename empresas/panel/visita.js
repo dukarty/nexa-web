@@ -58,7 +58,7 @@
     { vista: 'reservas', el: primero('#rbox', '#main .mh'), t: 'Quién se apunta',
       d: 'Cada reserva con sus plazas y su estado. Siempre en datos agregados: nunca verás nombres ni contactos.' },
     { vista: 'facturacion', el: primero('#main .mh'), t: 'Facturación',
-      d: 'Cada mes confirmas cuántas plazas cobraste por NYXA. De ahí sale tu factura, el día 10.' },
+      d: 'Se factura sola el día 10. Si alguien no vino, márcalo antes del día 5.' },
     { vista: 'resumen', el: primero('#main .grid.g4', '#main .mh'), t: 'Tus cifras',
       d: 'Plazas reservadas, planes publicados, ocupación y conversión, de un vistazo. Cambia entre 7, 30 y 90 días.' },
     { vista: 'resumen', el: primero('#comoBtn', '#msel'), t: '¿Dudas?',

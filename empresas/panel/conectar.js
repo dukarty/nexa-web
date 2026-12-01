@@ -586,9 +586,9 @@
     return { ok: true };
   };
 
-  API.confirmarDeclaracion = async function (id, lineas) {
+  API.reclamarNoPresentados = async function (id, lineas) {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
-    const { error } = await sb.rpc('confirmar_declaracion', { p_id: id, p_lineas: lineas });
+    const { error } = await sb.rpc('reclamar_no_presentados', { p_id: id, p_lineas: lineas });
     if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
     return { ok: true };
   };
