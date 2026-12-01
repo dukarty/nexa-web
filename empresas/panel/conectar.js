@@ -279,6 +279,14 @@
      not exist»). El tramo nace en 'alta' (gratis) por defecto, y el plan, el
      "verificado" y el tramo los congela el servidor.
      Devuelve {ok:true} o {ok:false, motivo:'...'} — nunca lanza. */
+
+  /* La ciudad se guarda como clave en minúsculas y sin tildes ('valencia'), igual que el resto de NYXA:
+     con «Valencia» tal cual, el negocio no salía al filtrar por ciudad. Sin ciudad, la base pone 'valencia'. */
+  const ciudadId = (c) => {
+    const t = String(c || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return t || 'valencia';
+  };
+
   API.altaNegocio = async function () {
     const S = elEstado();
     if (!S || !S.biz) return { ok:false, motivo:'El panel no está listo.' };
@@ -295,7 +303,7 @@
     const d = await traer();
     if (d && d.negocio && d.negocio.id) {
       const { error } = await sb.from('businesses')
-        .update({ name: nombre, city_id: S.biz.c || null, category: S.biz.s || null })
+        .update({ name: nombre, city_id: ciudadId(S.biz.c), category: S.biz.s || null })
         .eq('id', d.negocio.id);
       if (error) return { ok:false, motivo: error.message };
       volcar(await traer()); avisar();
@@ -305,7 +313,7 @@
     const { error } = await sb.from('businesses').insert({
       owner_user_id: session.user.id,   // lo exige la política de alta (= auth.uid())
       name: nombre,
-      city_id: S.biz.c || null,
+      city_id: ciudadId(S.biz.c),
       category: S.biz.s || null,
       plan: 'verificada',   // lo exige la política de alta
       verified: false       // lo exige la política de alta
