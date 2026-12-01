@@ -33,3 +33,17 @@
 @media (max-width:1000px){.pie__arriba{grid-template-columns:repeat(3,minmax(0,1fr))}.pie__app{grid-column:1/-1;order:-1}}
 @media (max-width:600px){.pie__in{padding:40px 16px 24px}.pie__arriba{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
   .pie__abajo{flex-direction:column;align-items:flex-start}}
+
+/* ═══ Extras del pie (David 1-dic): franja para negocios, redes con @, QR para el App Store y la marca en grande al final. */
+.pie__negocio{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 44px;padding:18px 22px;border-radius:18px;background:#F5F5F7;color:var(--pie-tinta);text-decoration:none;font-size:15px;line-height:1.4}
+.pie__negocio b{font-weight:800}
+.pie__negocio i{font-style:normal;font-size:20px;font-weight:800;transition:transform .2s}
+.pie__negocio:hover{background:#EDEEF1}.pie__negocio:hover i{transform:translateX(4px)}
+.pie__arroba{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--pie-gris)}
+.pie__bajar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pie__qr{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.3;color:var(--pie-gris)}
+.pie__qr-img{width:76px;height:76px;padding:6px;border-radius:10px;border:1px solid var(--pie-linea);background:#fff;color:#111318;flex:none}
+.pie__gigante{overflow:hidden;text-align:center;font:900 clamp(90px,21vw,300px)/.8 "Archivo","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.06em;color:#F1F2F4;user-select:none;padding-top:8px;margin-bottom:-.06em;white-space:nowrap}
+.pie__gigante span{color:#E7E8EB}
+@media (max-width:1000px){.pie__qr{display:none}}
+@media (max-width:600px){.pie__negocio{font-size:14px;padding:16px 18px;margin-bottom:32px}}
