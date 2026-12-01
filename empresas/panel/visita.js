@@ -33,7 +33,7 @@
     { vista: 'reservas', el: primero('#rbox', '#main .mh'), t: 'Quién se apunta',
       d: 'Cada persona que se apunta por NYXA te aparece aquí, con sus plazas.' },
     { vista: 'facturacion', el: primero('#main .mh'), t: 'Facturación',
-      d: 'Se factura sola el día 10. Si alguien no vino, márcalo antes del día 5.' },
+      d: 'Lo calcula NYXA y se cobra solo el día 10.' },
     { vista: 'resumen', el: primero('#main .grid.g4', '#main .mh'), t: 'Tus cifras',
       d: 'Reservas, planes y ocupación de un vistazo. Repite esta visita desde «¿Cómo funciona?».' }
   ];

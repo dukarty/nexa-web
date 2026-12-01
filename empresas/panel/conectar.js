@@ -586,11 +586,15 @@
     return { ok: true };
   };
 
-  API.reclamarNoPresentados = async function (id, lineas) {
+  /* Check-in de entrada: la RPC devuelve {ok, ya_estaba, plazas_dentro}. */
+  API.checkInEntrada = async function (planId, codigo) {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
-    const { error } = await sb.rpc('reclamar_no_presentados', { p_id: id, p_lineas: lineas });
-    if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
-    return { ok: true };
+    const { data, error } = await sb.rpc('check_in_entrada', { p_plan_id: planId, p_codigo: codigo });
+    if (error) {
+      if (ausente(error)) return { ok: false, ausente: true };
+      return { ok: false, motivo: error.message, invalido: /c[oó]digo|invalid/i.test(String(error.message || '')) };
+    }
+    return { ok: true, data: data || {} };
   };
 
   /* Domiciliación: la Edge Function devuelve la URL de Stripe Checkout (modo
