@@ -53,7 +53,7 @@
      nocturno"), y el panel la usa como clave de su tabla de comisiones. Si no
      se traduce, no encuentra nada. Mismo criterio que en la base: lo que no se
      reconoce se queda sin tocar y la comisión cae al 15 %. */
-  const SLUGS = ['viajes','turismo','catas','talleres','clases','cenas','ocio','deporte'];
+  const SLUGS = ['viajes','turismo','catas','talleres','clases','cenas','ocio','deporte','otra'];
   const PISTAS = [
     [/viaj|escapad|finde/, 'viajes'], [/turismo|aventura|ruta|senderis/, 'turismo'],
     [/cata|bodega|vino|cervez/, 'catas'], [/taller|curso|manualidad/, 'talleres'],
@@ -75,6 +75,7 @@
     const n = d.negocio || {}, p = d.plan || {}, m = d.mes || {};
     if (n.nombre)   S.biz.n = n.nombre;
     if (n.ciudad)   S.biz.c = n.ciudad;
+    if (n.logo_url) S.biz.logo = n.logo_url;
     if (n.categoria) { const cod = aCodigo(n.categoria); if (cod) S.biz.s = cod; }
     if (p.tier && p.tier !== 'alta') S.biz.tier = p.tier;
     // 'dentro' | 'premium' | 'ultra' son los mismos slugs que usa el panel.
@@ -120,6 +121,21 @@
   function avisar() {
     const banda = document.querySelector('.demo');
     if (!banda) return;
+    /* Hay una sesión de OTRA cuenta (el alta se hizo con otro correo en este
+       navegador): que lo sepa antes de tocar nada. */
+    if (API.sesion && API.altaAjena) {
+      const correo = (API.sesion.user && API.sesion.user.email) || 'otra cuenta';
+      banda.innerHTML = '<b>Has entrado como ' + esc(correo) + '.</b> ¿Es tu negocio? '
+        + 'Te diste de alta con ' + esc(API.altaAjena) + '.'
+        + '<button id="otraEmp" class="cta">Salir y usar otro correo</button>'
+        + '<button id="sigoEmp">Sí, es el mío</button>';
+      banda.style.background = '#861830';
+      const o = document.getElementById('otraEmp');
+      if (o) o.onclick = async () => { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} location.href = location.pathname + '?entrar=1'; };
+      const g = document.getElementById('sigoEmp');
+      if (g) g.onclick = () => { try { localStorage.removeItem('nyxa_alta_v1'); } catch (e) {} API.altaAjena = ''; avisar(); };
+      return;
+    }
     if (API.conectado) {
       banda.innerHTML = '<b>' + esc(API.negocio.nombre || 'Tu negocio') + '</b>'
         + ' · datos reales de NYXA.'
@@ -137,14 +153,11 @@
       const correo = (API.sesion.user && API.sesion.user.email) || 'tu cuenta';
       banda.innerHTML = '<b>Has entrado como ' + esc(correo) + '.</b>'
         + ' Todavía no tienes tu negocio en NYXA.'
-        + '<button id="altaEmp" class="cta">Dar de alta mi negocio</button>'
+        + '<button id="altaEmp" class="cta">Crear mi ficha</button>'
         + '<button id="salirEmp">Salir</button>';
       banda.style.background = '#861830';
       const a = document.getElementById('altaEmp');
-      if (a) a.onclick = () => {
-        const S = elEstado();
-        if (S) { S.stage = 'ob'; S.step = 0; guardar(); pintar(); }
-      };
+      if (a) a.onclick = () => { try { abrirGuia(0); } catch (e) {} };
       const s = document.getElementById('salirEmp');
       if (s) s.onclick = async () => { await sb.auth.signOut(); location.reload(); };
       return;
@@ -160,6 +173,7 @@
     if (r) r.onclick = () => { try { localStorage.removeItem('nyxa_panel_v2'); } catch (x) {} location.reload(); };
   }
 
+  API.repintarBanda = () => avisar();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   /* ── Entrar: enlace por correo, sin contraseñas ──────────────────────── */
@@ -174,28 +188,39 @@
   const abrirDrw  = h => { try { openDrw(h); return true; } catch (e) { return false; } };
   const cerrarDrw = () => { try { closeDrw(); } catch (e) {} };
 
+  /* Ayudas compartidas con el alta (/empresas/codigo.js). Si no cargara, se
+     sigue funcionando con lo mínimo. */
+  const COD = window.NYXA_CODIGO || {
+    LARGO: 8, MINIMO: 6,
+    limpiar: v => String(v || '').replace(/\D/g, '').slice(0, 8),
+    humano: (e) => (e && e.message) || 'No ha funcionado. Prueba otra vez.'
+  };
+
   function pasoCorreo(valor, aviso) {
     const ok = abrirDrw(
       '<h2>Entrar en tu panel</h2>'
-      + '<p class="sub">Te mandamos un acceso por correo. Sin contraseñas.</p>'
+      + '<p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>'
       + '<div class="form"><div class="f full">'
       +   '<label for="emEnt">Tu correo de empresa</label>'
       +   '<input id="emEnt" type="email" autocomplete="email" placeholder="hola@tunegocio.com" value="' + esc(valor || '') + '">'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
-      + '<div class="act"><button class="btn" id="pedirAcc">Enviarme el acceso</button></div>'
+      + '<div class="act"><button class="btn" id="pedirAcc">Mandarme el código</button></div>'
     );
     if (!ok) return;
     const campo = document.getElementById('emEnt');
     const boton = document.getElementById('pedirAcc');
     const pedir = async () => {
-      const email = (campo.value || '').trim();
-      if (!/.+@.+\..+/.test(email)) { campo.focus(); return pasoCorreo(email, 'Escribe un correo válido.'); }
+      const email = (campo.value || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { campo.focus(); return pasoCorreo(email, 'Ese correo no parece válido. Revísalo.'); }
       boton.disabled = true; boton.textContent = 'Enviando…';
-      const { error } = await sb.auth.signInWithOtp({
-        email, options: { emailRedirectTo: location.origin + '/empresas/panel/' }
-      });
-      if (error) return pasoCorreo(email, error.message);
+      let error = null;
+      try {
+        ({ error } = await sb.auth.signInWithOtp({
+          email, options: { emailRedirectTo: location.origin + '/empresas/panel/' }
+        }));
+      } catch (e) { error = e; }
+      if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
       pasoCodigo(email);
     };
     boton.onclick = pedir;
@@ -205,37 +230,47 @@
   function pasoCodigo(email, aviso) {
     const ok = abrirDrw(
       '<h2>Mira tu correo</h2>'
-      + '<p class="sub">Te hemos escrito a <b>' + esc(email) + '</b>.</p>'
+      + '<p class="sub">Te hemos mandado un código a <b>' + esc(email) + '</b>.</p>'
       + '<div class="form"><div class="f full">'
       +   '<label for="codEnt">Pega aquí el código</label>'
-      +   '<input id="codEnt" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456">'
-      +   '<small>Si el correo trae un botón en vez de un código, púlsalo y entras directo.</small>'
+      +   '<input id="codEnt" inputmode="numeric" autocomplete="one-time-code" maxlength="24" placeholder="12345678">'
+      +   '<small>8 cifras. El asunto llega en inglés: «Your sign-in link». Si no lo ves, mira en spam.</small>'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
       + '<div class="act">'
-      +   '<button class="btn g" id="otroCorreo">Es otro correo</button>'
       +   '<button class="btn" id="okCod">Entrar</button>'
+      +   '<button class="btn g" id="otroCorreo">¿Correo equivocado? Cámbialo</button>'
       + '</div>'
     );
     if (!ok) return;
     const campo = document.getElementById('codEnt');
     const boton = document.getElementById('okCod');
     const otro  = document.getElementById('otroCorreo');
+    let yendo = false;
     const ir = async () => {
-      const token = (campo.value || '').replace(/\D/g, '');
-      if (token.length < 6) { campo.focus(); return; }
-      boton.disabled = true; boton.textContent = 'Comprobando…';
-      const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
-      if (error) return pasoCodigo(email, error.message);
+      if (yendo) return;
+      const token = COD.limpiar(campo.value);
+      if (token.length < COD.MINIMO) { campo.focus(); return; }
+      yendo = true; boton.disabled = true; boton.textContent = 'Comprobando…';
+      let error = null;
+      try { ({ error } = await sb.auth.verifyOtp({ email, token, type: 'email' })); }
+      catch (e) { error = e; }
+      if (error) return pasoCodigo(email, COD.humano(error, 'comprobar'));
       cerrarDrw();
       location.reload();   // con la sesión puesta, el panel arranca de cero
     };
+    campo.oninput = () => {
+      const d = COD.limpiar(campo.value);
+      if (/\D/.test(campo.value)) campo.value = d;   // pegado con espacios o con texto
+      if (d.length === COD.LARGO) ir();
+    };
     boton.onclick = ir;
-    otro.onclick  = () => pasoCorreo('');
+    otro.onclick  = () => pasoCorreo(email);
     campo.onkeydown = ev => { if (ev.key === 'Enter') ir(); };
   }
 
-  function entrar() { pasoCorreo(''); }
+  function entrar(correo) { pasoCorreo(typeof correo === 'string' ? correo : ''); }
+  API.entrar = entrar;
 
   /* ── Dar de alta el negocio de verdad ────────────────────────────────
      Una cuenta autenticada puede crear SU negocio: la política de alta exige
@@ -282,6 +317,21 @@
     return { ok:true, creado:true };
   };
 
+
+  /* ── La foto de la ficha ────────────────────────────────────────────────
+     `businesses.logo_url` existe desde el 23-jul y la política de UPDATE deja
+     al dueño tocar su fila (el trigger sólo congela plan/verified/tramo). Si
+     falla, la foto se queda en el panel y no se rompe nada. */
+  API.guardarLogo = async function (url) {
+    if (!API.conectado || !API.negocio || !API.negocio.id) return { ok: false };
+    const limpia = API.portadaValida(url);
+    if (!limpia) return { ok: false };
+    try {
+      const { error } = await sb.from('businesses').update({ logo_url: limpia }).eq('id', API.negocio.id);
+      if (error) { console.warn('[NYXA] no se pudo guardar la foto de la ficha:', error.message); return { ok: false }; }
+      return { ok: true };
+    } catch (e) { return { ok: false }; }
+  };
 
   /* ── Las categorías de verdad ────────────────────────────────────────────
      El servidor exige que el plan traiga una categoría que exista en
@@ -535,38 +585,81 @@
   }
 
   /* ── Lo que escribió en el alta, para no pedírselo dos veces ─────────── */
-  function traerDelAlta() {
+  function leerAlta() {
+    try { return JSON.parse(localStorage.getItem('nyxa_alta_v1') || 'null'); } catch (e) { return null; }
+  }
+  /* Si venía de mirar el panel de ejemplo, eso se va: lo suyo manda. */
+  function limpiarDemo(S) {
+    if (!S || !S.demo) return;
+    S.demo = false;
+    S.plans = []; S.book = []; S.reviews = []; S.promos = []; S.qs = [];
+    S.feat = {}; S.last = {}; S.prof = { hl: [0, 1, 2, 3], gal: [] }; S.biz.logo = '';
+  }
+  /* forzar: lo del alta pisa lo que hubiera (sesión nueva sin negocio, o datos
+     de ejemplo). Si no, sólo rellena huecos. Sector y ciudad traen un valor
+     por defecto del panel que nadie ha elegido: ésos se pisan siempre. */
+  function traerDelAlta(a, forzar) {
     const S = elEstado();
-    if (!S || !S.biz) return;
-    let a = null;
-    try { a = JSON.parse(localStorage.getItem('nyxa_alta_v1') || 'null'); } catch (e) {}
-    if (!a) return;
-    /* Sector y ciudad vienen con un valor por defecto del panel ('viajes',
-       'Valencia') que nadie ha elegido: ésos sí se pisan con lo que escribió
-       en el alta. El resto sólo rellena huecos. */
-    ['n','e','t','d'].forEach(k => { if (!S.biz[k] && a[k]) S.biz[k] = a[k]; });
+    if (!S || !S.biz || !a) return false;
+    if (S.demo) { forzar = true; limpiarDemo(S); }
+    ['n','e','t','d'].forEach(k => { if (a[k] && (forzar || !S.biz[k])) S.biz[k] = a[k]; });
     ['s','c'].forEach(k => { if (a[k]) S.biz[k] = a[k]; });
     guardar();
-    // El panel ya dibujó el formulario vacío antes de que esto corriera.
-    if (S.stage === 'ob') pintar();
+    return true;
   }
 
   /* ── Arranque ────────────────────────────────────────────────────────── */
-  async function arrancar() {
+  let enMarcha = null, autoIntentado = false;
+  function arrancar() {
+    if (!enMarcha) enMarcha = arrancarYa().finally(() => { enMarcha = null; });
+    return enMarcha;
+  }
+  async function arrancarYa() {
     const { data: { session } } = await sb.auth.getSession();
     API.sesion = session;
-    traerDelAlta();
+    const alta = leerAlta();
+    const correo = ((session && session.user && session.user.email) || '').toLowerCase();
+    /* El alta sólo vale para ESTA cuenta (mismo correo): en un ordenador
+       compartido no se le monta a nadie la ficha de otro. */
+    const altaMia = !!(alta && (!session || !alta.e || String(alta.e).toLowerCase() === correo));
+    API.altaAjena = (alta && session && !altaMia) ? String(alta.e) : '';
+
+    if (altaMia) traerDelAlta(alta, false);
     if (session) {
       const d = await traer();
       if (d) volcar(d);
+      else if (API.error === 'sin-negocio') {
+        limpiarDemo(elEstado());
+        if (altaMia) traerDelAlta(alta, true);
+        /* Entra directamente con lo que escribió: la ficha se crea sola. */
+        const S = elEstado();
+        if (altaMia && S && S.biz && S.biz.n && !autoIntentado) {
+          autoIntentado = true;
+          API.autoFicha = await API.altaNegocio();
+          if (API.autoFicha && !API.autoFicha.ok)
+            console.warn('[NYXA] no se pudo crear la ficha sola:', API.autoFicha.motivo);
+        }
+      }
     }
     avisar();
+    try {
+      const m = sessionStorage.getItem('nyxa_aviso_panel');
+      if (m && session) { sessionStorage.removeItem('nyxa_aviso_panel'); setTimeout(() => { try { toast(m); } catch (e) {} }, 400); }
+    } catch (e) {}
+
+    /* La guía de la primera vez: se abre sola hasta que la ve (o la salta). */
+    const S = elEstado();
+    const vista = (() => { try { return guiaVista(); } catch (e) { return true; } })();
+    if (S && !vista && (session || altaMia)) {
+      try { abrirGuia(session && API.conectado && !(API.autoFicha && API.autoFicha.creado) ? undefined : 0); } catch (e) {}
+    } else if (S && S.stage === 'ob') pintar();
+
     /* «Iniciar sesión» de las páginas de empresas llega aquí con ?entrar=1:
        la ventana se abre sola, sin que haya que buscar un botón pequeño
        dentro de la banda. */
     if (!session && /[?&]entrar=1/.test(location.search)) {
       history.replaceState({}, '', location.pathname);
-      setTimeout(entrar, 120);
+      setTimeout(() => entrar(altaMia && alta.e ? alta.e : ''), 120);
     }
     await volverDeStripe();
     if (API.conectado) pintar();
