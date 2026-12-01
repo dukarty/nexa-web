@@ -1,0 +1,40 @@
+/* ═══ LAS PÁGINAS LEGALES, por dentro como las de Tinder (David 1-dic-2026), con lo de NYXA.
+   Fondo blanco, título grande sin mayúsculas forzadas, la fecha como etiqueta, índice fijo a la izquierda y el texto a la derecha.
+   Lo monta legal.js; sin JavaScript la página se lee igual, solo que sin índice. */
+body.legal{background:#fff}
+body.legal .nav{background:rgba(255,255,255,.86)}
+.legal-grid{max-width:1140px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start}
+.legal-grid .w{max-width:720px;margin:0;padding:0 0 120px}
+body.legal header.doc{padding:clamp(112px,14vw,150px) 0 28px}
+body.legal h1{text-transform:none;font-size:clamp(2.3rem,5.2vw,3.6rem);line-height:1.04;letter-spacing:-.045em}
+body.legal .fecha{display:inline-block;margin-top:18px;padding:6px 12px;border-radius:999px;background:#F2F3F5;color:#3D4350;font-size:.84rem;font-weight:700}
+body.legal h2{scroll-margin-top:96px}
+
+.legal-indice{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:clamp(112px,14vw,150px) 0 24px;font-size:.92rem}
+.legal-indice details summary{list-style:none;cursor:default;margin:0 0 12px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B6270}
+.legal-indice details summary::-webkit-details-marker{display:none}
+.legal-indice__lista{list-style:none;margin:0;padding:0;border-left:1px solid #E6E8EC}
+.legal-indice__lista li{margin:0}
+.legal-indice__lista a{display:block;padding:7px 0 7px 14px;margin-left:-1px;border-left:2px solid transparent;color:#5B6270;font-weight:600;line-height:1.35;text-decoration:none}
+.legal-indice__lista a:hover{color:#111318}
+.legal-indice__lista a[aria-current]{color:#111318;font-weight:800;border-left-color:#111318}
+.legal-indice__otros{margin-top:28px;padding-top:20px;border-top:1px solid #E6E8EC}
+.legal-indice__otros p{margin:0 0 10px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B6270}
+.legal-indice__otros ul{list-style:none;margin:0;padding:0}
+.legal-indice__otros li{margin:0}
+.legal-indice__otros a{display:block;padding:6px 0;color:#5B6270;font-weight:600;text-decoration:none}
+.legal-indice__otros a:hover{color:#111318}
+.legal-indice__otros a[aria-current]{color:#111318;font-weight:800}
+
+@media (max-width:900px){
+  .legal-grid{display:block;padding:0}
+  .legal-grid .w{max-width:680px;margin:0 auto;padding:0 var(--pad,20px) 120px}
+  .legal-indice{position:static;max-height:none;overflow:visible;padding:96px var(--pad,20px) 0;max-width:680px;margin:0 auto}
+  .legal-indice details{border:1px solid #E6E8EC;border-radius:14px;padding:14px 16px;background:#fff}
+  .legal-indice details summary{cursor:pointer;margin:0;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+  .legal-indice details summary::after{content:"+";font-size:1.2rem;font-weight:700;letter-spacing:0}
+  .legal-indice details[open] summary::after{content:"−"}
+  .legal-indice details[open] summary{margin-bottom:10px}
+  .legal-indice__otros{display:none}
+  .legal-indice--dentro{padding:0 0 8px;max-width:none}
+}
