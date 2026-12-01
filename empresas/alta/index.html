@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Entra en NYXA · Empresas</title>
-<meta name="description" content="Da de alta tu negocio en NYXA y entra ya en tu panel. Sin cuota y sin comisión hasta el 31 de marzo de 2027.">
+<meta name="description" content="Da de alta tu negocio en NYXA y entra ya en tu panel. Sin cuota ni permanencia: solo pagas comisión por plaza vendida.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://holanyxa.com/empresas/alta">
 <meta property="og:type" content="website">
@@ -92,6 +92,9 @@
 .alta .btn.sm{padding:11px 18px;font-size:14px}
 .cod-ok{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grey);color:var(--ink);font:600 14px/1.5 var(--t)}
 .aviso-ko{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grey);color:var(--body);font-size:13.5px;line-height:1.5;text-align:left}
+.alta .acepto{margin:6px 0 14px}.alta .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer;color:var(--body,#4A3E44)}
+.alta .chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#A61E3C}.alta .chk a{color:#A61E3C;font-weight:700}
+.alta .acepto.ko .chk{color:#c8401c}
 </style>
 <link rel="stylesheet" href="/pie.css">
 <link rel="stylesheet" href="/marca.css">
@@ -114,7 +117,7 @@
   <div class="rv intro">
    <span class="eye">NYXA para empresas</span>
    <h1>Cuéntanos <em>qué hacéis.</em></h1>
-   <p class="lead">Rellena esto y entras ya en tu panel. Gratis hasta el 31 de marzo de 2027: sin cuota y sin comisión.</p>
+   <p class="lead">Rellena esto y entras ya en tu panel. Sin cuota ni permanencia: solo pagas una comisión por cada plaza que NYXA te vende.</p>
   </div>
 
   <div class="rv">
@@ -180,6 +183,11 @@
       <div class="pie"><small><span id="cnt">0</span>/200</small><div class="mal" id="e-que"></div></div>
      </div>
 
+     <div class="fld acepto" id="w-acepto">
+      <label class="chk"><input type="checkbox" id="acepto" name="acepto" required> <span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones para empresas</a>: sin cuota, y una comisión del 10&nbsp;al&nbsp;18&nbsp;% por cada plaza vendida a través de NYXA.</span></label>
+      <div class="mal" id="e-acepto"></div>
+     </div>
+
      <button class="btn enviar" id="enviar" type="submit">Entrar en mi panel</button>
      <p class="mal mal-env" id="e-enviar" role="alert"></p>
      <p class="nota">Te mandamos un código a ese correo para entrar. Sin contraseñas — <a href="/privacidad">privacidad</a>.</p>
@@ -212,7 +220,7 @@
 
 <footer class="pie" id="descargar" aria-label="Pie de página">
  <div class="pie__in">
-  <a class="pie__negocio" href="/empresas/"><span><b>¿Tienes un negocio en Valencia?</b> Publica tus planes en NYXA gratis hasta el 31 de marzo de 2027.</span><i aria-hidden="true">→</i></a>
+  <a class="pie__negocio" href="/empresas/"><span><b>¿Tienes un negocio en Valencia?</b> Publica tus planes en NYXA: sin cuota, solo pagas por plaza vendida.</span><i aria-hidden="true">→</i></a>
   <div class="pie__arriba">
    <nav class="pie__col" aria-label="Legal"><h4>Legal</h4>
     <a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/aviso-legal">Aviso legal</a><a href="/seguridad/">Normas de la comunidad</a>
@@ -278,6 +286,7 @@
   const MAX_FALLOS = 5;       // códigos mal puestos antes de pedir uno nuevo
   const MIN_MS = 3000;        // nadie rellena esto en menos de 3 s; un robot, sí
   const BORRADOR = 'nyxa_alta_borrador';
+  const CONDICIONES = '2026-12-01';   // versión de /empresas/condiciones/ que acepta
   const t0 = Date.now();
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -288,6 +297,16 @@
   const CAMPOS = ['negocio', 'sector', 'ciudad', 'email', 'tel', 'que'];
   const b0 = leer(BORRADOR);
   if (b0) CAMPOS.forEach(k => { if (b0[k] && $('#' + k)) $('#' + k).value = b0[k]; });
+  /* El enlace de nuestros correos trae el nombre, el tipo y qué hacen, para que solo
+     tenga que repasarlo y poner su correo y su teléfono (estos nunca van en el enlace). */
+  try {
+    const q = new URLSearchParams(location.search);
+    [['negocio', 'negocio'], ['sector', 'sector'], ['que', 'que'], ['ciudad', 'ciudad']].forEach(([p, k]) => {
+      const v = (q.get(p) || '').slice(0, k === 'que' ? 200 : 80);
+      const el = $('#' + k);
+      if (v && el && !(b0 && b0[k])) el.value = v;
+    });
+  } catch (e) {}
   $('#cnt').textContent = $('#que').value.length;
   f.addEventListener('input', () => {
     const b = {}; CAMPOS.forEach(k => b[k] = $('#' + k).value); escribir(BORRADOR, b);
@@ -329,6 +348,7 @@
     }
     if ((m = V.telefono(d.tel)))    ok = fallo('tel', m);
     if (d.que.length < 10)          ok = fallo('que', 'Cuéntanos un poco más (mínimo 10 letras).');
+    if (!d.acepto)                  ok = fallo('acepto', 'Para entrar, acepta las condiciones (sin cuota; solo comisión por plaza vendida).');
     return ok;
   }
 
@@ -542,7 +562,8 @@
       sectorCod: sel.value,
       ciudad: V.limpio($('#ciudad').value).slice(0, 60),
       email: V.limpio($('#email').value).toLowerCase(),
-      tel: $('#tel').value, que: V.limpio($('#que').value).slice(0, 200)
+      tel: $('#tel').value, que: V.limpio($('#que').value).slice(0, 200),
+      acepto: $('#acepto').checked
     };
     if (!valida(d)) { document.querySelector('.fld.ko')?.scrollIntoView({block:'center',behavior:'smooth'}); return; }
     d.tel = V.telefonoNormal(d.tel);
@@ -560,7 +581,8 @@
     /* Antes de enviar nada, lo escrito queda guardado: para el panel (que no
        se lo vuelva a pedir) y por si se corta la red. `e` sirve para no
        usarlo con otra cuenta en el mismo equipo. */
-    escribir('nyxa_alta_v1', { n: d.negocio, s: d.sectorCod, c: d.ciudad, e: d.email, t: d.tel, d: d.que, at: Date.now() });
+    escribir('nyxa_alta_v1', { n: d.negocio, s: d.sectorCod, c: d.ciudad, e: d.email, t: d.tel, d: d.que, at: Date.now(),
+                               cond: { v: CONDICIONES, at: new Date().toISOString() } });
 
     enviando = true; btn.disabled = true;
     const antes = btn.textContent;

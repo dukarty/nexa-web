@@ -7,6 +7,7 @@
     ['/terminos', 'Términos de uso'],
     ['/aviso-legal', 'Aviso legal'],
     ['/seguridad/', 'Normas de la comunidad'],
+    ['/empresas/condiciones/', 'Condiciones para empresas'],
   ];
   function slug(t) {
     return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')

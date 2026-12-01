@@ -47,7 +47,7 @@
       d: 'Cuántas personas caben, qué tipo de plan es (así se lo enseñamos a quien le encaja) y lo que cuesta ir. Pon 0 si es gratis.',
       ej: '12 plazas · Kayak · 25 € por persona' },
     { guia: 2, el: primero('#ob2'), t: 'Guardar o publicar',
-      d: 'Hasta que estés verificado, tu plan se guarda como borrador. En cuanto lo estés, se publica. Gratis hasta el 31 de marzo de 2027, hasta 10 planes a la vez.' },
+      d: 'Hasta que estés verificado, tu plan se guarda como borrador. En cuanto lo estés, se publica. Sin cuota: solo pagas comisión por las plazas que te llegan por NYXA. Hasta 10 planes a la vez.' },
     { vista: 'planes', el: primero('#main .mh'), t: 'Tus planes',
       d: 'Aquí están todos: publicados, borradores y terminados. Desde aquí creas uno nuevo, lo editas, lo pausas o abres otra fecha.' },
     { vista: 'reservas', el: primero('#rbox', '#main .mh'), t: 'Quién se apunta',

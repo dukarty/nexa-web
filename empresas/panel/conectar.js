@@ -320,6 +320,22 @@
     });
     if (error) return { ok:false, motivo: error.message };
 
+    /* Las condiciones que aceptó en el alta (versión y fecha), en la ficha. Aparte del alta
+       para que, si esto fallase, la ficha quede creada igual: se avisa en consola y ya. */
+    const alta = leerAlta();
+    if (alta && alta.cond && alta.cond.v) {
+      try {
+        const n0 = await traer();
+        const id = n0 && n0.negocio && n0.negocio.id;
+        if (id) {
+          const { error: e2 } = await sb.from('businesses')
+            .update({ meta: { condiciones: { version: String(alta.cond.v), aceptadas_at: String(alta.cond.at || new Date().toISOString()) } } })
+            .eq('id', id);
+          if (e2) console.warn('[NYXA] no se guardó la aceptación de condiciones:', e2.message);
+        }
+      } catch (e) { console.warn('[NYXA] no se guardó la aceptación de condiciones'); }
+    }
+
     const nuevo = await traer();
     if (nuevo) { volcar(nuevo); avisar(); }
     return { ok:true, creado:true };
