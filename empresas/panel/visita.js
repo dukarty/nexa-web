@@ -4,7 +4,7 @@
    Lo que pidió David: «dentro del panel, una intro de cada cosa importante que
    tiene que rellenar el negocio». Se oscurece el resto (tinta translúcida, no
    negro), se ilumina un elemento y una tarjeta dice qué es, cómo rellenarlo
-   bien y un ejemplo. Siguiente / Atrás / Saltar y «3 de 12».
+   bien y un ejemplo. Siguiente / Atrás / Saltar y «2 de 4». Solo DENTRO del panel y solo 4 pasos (David, 1-dic): lo de rellenar ya lo explica la guía.
 
    - Se lanza sola la primera vez que se termina (o se salta) la guía de 4
      pasos, y se recuerda en localStorage (nyxa_visita_vista_v1).
@@ -28,41 +28,14 @@
   /* Cada paso: dónde está (guia: paso de la guía / vista: sección del panel),
      qué se ilumina y qué se cuenta. Textos en «tú», cortos. */
   const PASOS = [
-    { guia: 0, el: campo('#fn'), t: 'El nombre de tu negocio',
-      d: 'Tal y como te busca la gente. Sin «S.L.» ni eslóganes.', ej: 'Kayak Albufera' },
-    { guia: 0, el: primero(() => q('.fot') && q('.fot').closest('.f')), t: 'Tu logo o una foto',
-      d: 'Es lo primero que se ve de ti. Mejor una foto real de lo que hacéis, con luz natural.', ej: 'tu logo cuadrado, o un grupo en plena ruta' },
-    { guia: 0, el: campo('#fd'), t: 'Qué hacéis',
-      d: 'Una frase sobre lo que vive la gente contigo, no sobre lo que vendes.', ej: 'Rutas en kayak al atardecer por la Albufera, en grupos de 8.' },
-    { guia: 0, el: varios(campo('#fs'), campo('#fc')), t: 'Sector y ciudad',
-      d: 'Con ellos te enseñamos a la gente a la que le encaja lo que haces, en tu ciudad.', ej: 'Turismo activo · Valencia' },
-    { guia: 1, el: primero('#pagoBox', '#main .mh'), t: 'Tu forma de pago',
-      d: 'Sin cuota. Solo comisión por plaza vendida. Se cobra por domiciliación. Sin ella no se publica.', ej: 'SEPA o tarjeta, a nombre de tu negocio' },
-    { guia: 2, el: primero(() => (!q('#vForm') || q('#vForm').hidden) ? null : q('#vForm'), '#vEstado .estado'), t: 'Verifica tu negocio',
-      d: 'Razón social, CIF o NIF y un enlace donde se te vea. Lo revisa una persona, normalmente el mismo día. Sin verificar no se publica nada.',
-      ej: 'Kayak Albufera S.L. · B12345674 · instagram.com/kayakalbufera' },
-    { guia: 3, el: campo('#ofile'), t: 'La foto del plan',
-      d: 'Sube la tuya: funciona mejor que las nuestras. Al elegirla, la ves al momento en la vista previa.', ej: 'la gente en el kayak, no el kayak solo' },
-    { guia: 3, el: varios(campo('#ot'), campo('#od'), campo('#oh')), t: 'Título, fecha y hora',
-      d: 'Un título corto que diga qué vais a hacer, y cuándo quedáis.', ej: 'Kayak al atardecer · sábado 14 · 18:30' },
-    { guia: 3, el: varios(campo('#op'), campo('#ocat'), campo('#opr')), t: 'Aforo, actividad y precio',
-      d: 'Cuántas personas caben, qué actividad es (así se lo enseñamos a quien le encaja) y lo que cuesta ir. Pon 0 si es gratis.',
-      ej: '12 plazas · Kayak · 25 € por persona' },
-    { guia: 3, el: campo('#otc'), t: 'Tipo de plan',
-      d: 'Fija tu comisión por plaza vendida. Te proponemos uno según el precio.',
-      ej: 'Hasta 15 €: clubs, 10 %. Desde 60 €: ocio premium, 18 %.' },
-    { guia: 3, el: primero('#ob2'), t: 'Guardar o publicar',
-      d: 'Para publicar necesitas estar verificado y tener tu forma de pago. Antes, se guarda como borrador. Hasta 10 planes a la vez.' },
     { vista: 'planes', el: primero('#main .mh'), t: 'Tus planes',
-      d: 'Aquí están todos: publicados, borradores y terminados. Desde aquí creas uno nuevo, lo editas, lo pausas o abres otra fecha.' },
+      d: 'Aquí creas y publicas tus planes: fecha, plazas, precio y tipo. Hasta 10 a la vez.' },
     { vista: 'reservas', el: primero('#rbox', '#main .mh'), t: 'Quién se apunta',
-      d: 'Cada reserva con sus plazas y su estado. Siempre en datos agregados: nunca verás nombres ni contactos.' },
+      d: 'Cada persona que se apunta por NYXA te aparece aquí, con sus plazas.' },
     { vista: 'facturacion', el: primero('#main .mh'), t: 'Facturación',
-      d: 'Cada mes confirmas cuántas plazas cobraste por NYXA. De ahí sale tu factura, el día 10.' },
+      d: 'Tu forma de pago y tus facturas. Solo pagas por las plazas que te llegan por NYXA.' },
     { vista: 'resumen', el: primero('#main .grid.g4', '#main .mh'), t: 'Tus cifras',
-      d: 'Plazas reservadas, planes publicados, ocupación y conversión, de un vistazo. Cambia entre 7, 30 y 90 días.' },
-    { vista: 'resumen', el: primero('#comoBtn', '#msel'), t: '¿Dudas?',
-      d: 'Desde «¿Cómo funciona?» repites esta visita o la guía cuando quieras. Y si algo no sale, escríbenos a hola@holanyxa.com.' }
+      d: 'Reservas, planes y ocupación de un vistazo. Repite esta visita desde «¿Cómo funciona?».' }
   ];
 
   function visible(el) {
