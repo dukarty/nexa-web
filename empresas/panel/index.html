@@ -538,7 +538,7 @@ body.en-visita{padding-bottom:70vh}
    <h1>Listo. <em>Ya estás dentro.</em></h1>
    <p class="sub">Esto es lo que tienes y lo que falta. Lo que falte lo encuentras en tu panel.</p>
    <div class="chk ob-res" id="obRes"></div>
-   <div class="gratis"><b>Gratis hasta el 31 de marzo de 2027</b><p>Sin cuota y sin comisión. Hasta 10 planes publicados a la vez.</p></div>
+   <div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo pagas por plaza vendida (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p></div>
    <div class="act"><button class="btn" id="obFin">Ir a mi panel</button></div>
   </div>
  </div>
@@ -587,7 +587,7 @@ function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const blank=()=>({step:0,biz:{n:'',s:'viajes',c:'Valencia',e:'',t:'',d:'',web:'',ig:''},plan:'dentro',draft:{t:'',d:'',h:'10:00',l:'',p:15,pr:0,c:'f',img:PICS[0],desc:''},vdraft:{},stripe:false,stage:'ob',plans:[],book:[],notif:{res:true,wait:true,week:true,can:true},view:'resumen',range:30,demo:false,promos:[],reviews:[],qs:[],team:[],prof:{hl:[0,1,2,3],gal:[]},feat:{},last:{},calM:0,seen:0,club:{on:false,d:10},pref:false,boost:{}});
 if(!S||!S.biz)S=blank();{const d=blank();for(const k in d)if(S[k]===undefined)S[k]=d[k]}
-/* Hoy sólo existe un plan: gratis hasta el 31-mar-2027, sin cuota ni comisión, 10 planes a la vez. */
+/* Un solo plan: sin cuota, comisión por plaza vendida (10-18 %, desde el alta, decisión de David 1-dic-2026) y 10 planes a la vez. */
 S.plan='dentro';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* `businesses.category` es texto libre: un negocio real puede traer
@@ -944,10 +944,10 @@ function afterIngresos(){const rb=$('#repBtn');rb&&(rb.onclick=()=>L().rep?toast
 
 /* «Tu plan». Antes: elegir entre Entrar, Premium (99 €) y Ultra (290 €),
    comparativa, calculadora, «Cobros · Stripe conectado» y facturas. Nada de
-   eso existe: hoy hay un plan, gratis hasta el 31-mar-2027. */
+   eso existe: hoy hay un plan: sin cuota, solo comisión por plaza vendida. */
 function vCuenta(){const a=activeN();
  return `<div class="mh"><div><h1>Tu plan</h1><p>Lo que tienes hoy en NYXA.</p></div></div>
- <div class="box"><span class="pill2">Lanzamiento</span><h2 style="margin-top:12px">Gratis hasta el 31 de marzo de 2027</h2><p style="color:var(--body);margin-top:6px">Sin cuota y sin comisión. Hasta 10 planes publicados a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
+ <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas por plaza vendida: del 10 al 18&nbsp;% según el plan (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
  <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver quién reserva, siempre en datos agregados</li><li>Sin permanencia</li></ul></div>`}
 function afterCuenta(){}
 
@@ -1067,11 +1067,11 @@ const L=()=>LIM.dentro;
 const activeN=()=>S.plans.filter(p=>p.status=='activo').length;
 const fmtLim=v=>v===Infinity?'sin límite':v;
 function renderMeter(){const a=activeN(),r=Math.min(1,a/10);
- $('#meter').innerHTML=`<b>Gratis hasta el 31 de marzo de 2027</b><p style="margin-top:4px">Sin cuota y sin comisión.</p><div class="mb"><i class="${r>=.8?'w':''}" style="width:${r*100}%"></i></div>${a} de 10 planes publicados${a>=10?' · has llegado al tope':''}`}
+ $('#meter').innerHTML=`<b>Sin cuota ni permanencia</b><p style="margin-top:4px">Solo comisión por plaza vendida.</p><div class="mb"><i class="${r>=.8?'w':''}" style="width:${r*100}%"></i></div>${a} de 10 planes publicados${a>=10?' · has llegado al tope':''}`}
 const UPC={codes:['Más códigos de descuento','Ahora puedes tener un código a la vez.'],team:['Trae a tu equipo','Ahora hay un acceso por negocio.'],pub:['Conoce a tu público','Edades, cuándo reservan, si repiten y qué quieren vivir.'],feat:['Destacar tus planes','Aparecer primero ante la gente que ya quiere lo que haces.'],rep:['Informes de tu negocio','Tus reservas y tu asistencia de cada mes, en un PDF.']};
 /* Antes era «Mejora tu plan» con Premium a 99 € y Ultra a 290 €, que no existen.
    Ahora: el tope de 10 planes se explica, y lo demás se dice que aún no está. */
-function openUp(k){if(k==='plans'||!UPC[k]){openDrw(`<h2>Has llegado a 10 planes</h2><p style="color:var(--body);margin-top:8px">Puedes tener hasta 10 planes publicados a la vez. Pausa o termina alguno y publica el siguiente.</p><div class="gratis"><b>Gratis hasta el 31 de marzo de 2027</b><p>Sin cuota y sin comisión.</p></div><div class="act"><button class="btn" id="upGo">Ver mis planes</button></div>`);$('#upGo').onclick=()=>{closeDrw();S.view='planes';save();renderDash();window.scrollTo(0,0)};return}
+function openUp(k){if(k==='plans'||!UPC[k]){openDrw(`<h2>Has llegado a 10 planes</h2><p style="color:var(--body);margin-top:8px">Puedes tener hasta 10 planes publicados a la vez. Pausa o termina alguno y publica el siguiente.</p><div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo comisión por plaza vendida.</p></div><div class="act"><button class="btn" id="upGo">Ver mis planes</button></div>`);$('#upGo').onclick=()=>{closeDrw();S.view='planes';save();renderDash();window.scrollTo(0,0)};return}
  const c=UPC[k];openDrw(`<span class="pill2">Próximamente</span><h2 style="margin-top:12px">${c[0]}</h2><p style="color:var(--body);margin-top:8px">${c[1]}</p><p class="note" style="margin-top:14px">Todavía no está disponible. Lo estamos construyendo.</p><div class="act"><button class="btn g" id="upOk">Entendido</button></div>`);$('#upOk').onclick=closeDrw}
 function opps(){const O=[];const act=S.plans.filter(p=>p.status=='activo');
  act.forEach(p=>{const w=waitOf(p);if(w)O.push({ic:'abrazo',t:`Abre otra fecha de "${p.t}"`,d:`${w} personas están en lista de espera y no caben.`,v:w*p.pr,b:'Abrir fecha',a:`data-dup="${p.id}"`})});
@@ -1161,6 +1161,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=1"></script>
-<script src="/empresas/panel/conectar.js?v=6"></script>
+<script src="/empresas/panel/conectar.js?v=7"></script>
 </body>
 </html>

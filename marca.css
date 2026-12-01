@@ -36,3 +36,8 @@ main h1,main h2,.ph h1,.feat h2,.sec2 h2,.bz-hd h2,.bz-cta h2,.faq h2,body.legal
 .nav .acceso:hover{color:var(--granate);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1080px){.nav .acceso{display:none}}
 .mnav .mnav-peq{font:700 18px/1.4 var(--t);letter-spacing:0;margin-top:14px;color:var(--body,#4A3E44)}
+
+/* Empresas: la comisión «10–18 %» en una sola línea (1-dic-2026). */
+/* Ya no es «próximamente»: se cobra desde el alta, así que la tarjeta va en color y sin atenuar. */
+.pl.pr-ox{opacity:1}
+.pl.pr-ox .pr b{white-space:nowrap;font-size:clamp(40px,3.8vw,54px);color:var(--ink,#1A1216)}
