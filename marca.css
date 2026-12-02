@@ -41,3 +41,8 @@ main h1,main h2,.ph h1,.feat h2,.sec2 h2,.bz-hd h2,.bz-cta h2,.faq h2,body.legal
 /* Ya no es «próximamente»: se cobra desde el alta, así que la tarjeta va en color y sin atenuar. */
 .pl.pr-ox{opacity:1}
 .pl.pr-ox .pr b{white-space:nowrap;font-size:clamp(40px,3.8vw,54px);color:var(--ink,#1A1216)}
+
+/* El menú móvil se esconde subiéndolo una pantalla entera. Si su contenido es más alto que la pantalla
+   (móvil apaisado, ventana baja), el último enlace («Acceso empresas») asomaba encima del logo.
+   Con scroll propio el contenido se queda dentro de su caja. */
+.mnav{overflow-y:auto;overscroll-behavior:contain}
