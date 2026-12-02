@@ -108,7 +108,14 @@
     });
 
     if (n.id) {
-      API.misPlanes(n.id).then(reales => {
+      API.misPlanes(n.id).then(async reales => {
+        const cifras = await API.plazas();
+        if (cifras) reales.forEach(p => {
+          const c = cifras[p.remoto];
+          p.apuntadas = c ? c.apuntadas : 0;
+          p.dentro    = c ? c.dentro : 0;
+          p.dijeronNo = c ? c.dijeron_no : 0;
+        });
         const S2 = elEstado(); if (!S2) return;
         const borradores = (S2.plans || []).filter(x => x.status === 'borrador' && !x.remoto);
         S2.plans = reales.concat(borradores);
@@ -453,7 +460,7 @@
   API.misPlanes = async function (businessId) {
     if (!businessId) return [];
     const { data, error } = await sb.from('plans')
-      .select('id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at')
+      .select('id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at,tipo_comision')
       .eq('business_id', businessId)
       .order('starts_at', { ascending: false });
     if (error || !data) return [];
@@ -474,6 +481,7 @@
         img:     r.cover_url || '/i/nat.webp',
         desc:    r.description || '',
         cat:     r.category_id || '',
+        tc:      r.tipo_comision || '',
         c:       'f',
         status:  pasado ? 'pasado' : 'activo',
         cancelado: !!r.cancelled_at,
@@ -481,6 +489,79 @@
         created: (r.starts_at || '').slice(0, 10)
       };
     });
+  };
+
+  /* ── Cuánta gente va a cada plan ─────────────────────────────────────────
+     `panel_plazas_negocio()` (migración 20270311100000) da por plan de mis
+     negocios: apuntadas, dentro (check-in) y dijeron_no. Solo cifras, nunca
+     personas. Cuenta con las mismas funciones que la factura. Si el servidor
+     aún no la tiene, devuelve null y las tarjetas se quedan como estaban. */
+  API.plazas = async function () {
+    if (!API.conectado) return null;
+    try {
+      const { data, error } = await sb.rpc('panel_plazas_negocio');
+      if (error || !Array.isArray(data)) return null;
+      const m = {};
+      data.forEach(r => { m[r.plan_id] = { apuntadas: r.apuntadas | 0, dentro: r.dentro | 0, dijeron_no: r.dijeron_no | 0 }; });
+      return m;
+    } catch (e) { return null; }
+  };
+
+  /* Los errores de editar o cancelar ya vienen en castellano de los guardianes
+     del servidor (plans_guardar_edicion, t_plans_cobro, t_plans_precio_empresa).
+     Lo técnico se traduce. */
+  const motivoEdicion = (error) => {
+    const m = String((error && error.message) || '');
+    if (/row-level security|permission denied|42501.*policy/i.test(m)) return 'Este plan no es de tu negocio, o tu sesión ha caducado. Sal y vuelve a entrar.';
+    if (/failed to fetch|network/i.test(m)) return 'No hay conexión. Prueba otra vez en un momento.';
+    return m || 'No se han podido guardar los cambios. Prueba otra vez.';
+  };
+
+  /* ── Editar un plan publicado ────────────────────────────────────────────
+     El dueño puede actualizar su plan (policy p_plans_write). El servidor
+     protege el resto: columnas internas, aforo por debajo de los apuntados,
+     días ya pasados, tipo de plan y bajar el precio con gente dentro. Avisa
+     solo a los apuntados si cambia cuándo, dónde o el coste. */
+  API.editarPlan = async function (id, plan) {
+    if (!API.conectado) return { ok: false, motivo: 'Entra con tu correo para guardar los cambios.' };
+    if (!id) return { ok: false, motivo: 'Falta el plan.' };
+    if (!plan || !plan.t) return { ok: false, motivo: 'Escribe qué organizas.' };
+    if (!plan.d) return { ok: false, motivo: 'Elige una fecha.' };
+    const cuando = new Date(plan.d + 'T' + (plan.h || '10:00'));
+    if (isNaN(cuando)) return { ok: false, motivo: 'Revisa la fecha y la hora.' };
+    const cambios = {
+      title:       String(plan.t).slice(0, 80),
+      starts_at:   cuando.toISOString(),
+      capacity:    Math.max(1, Math.min(200, parseInt(plan.p) || 1)),
+      place:       plan.l || null,
+      description: plan.desc || null,
+      price_cents: Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null
+    };
+    if (plan.cat) cambios.category_id = plan.cat;
+    const portada = API.portadaValida(plan.img);
+    if (portada) cambios.cover_url = portada;
+    try {
+      const { data, error } = await sb.from('plans').update(cambios).eq('id', id).select('id');
+      if (error) return { ok: false, motivo: motivoEdicion(error) };
+      if (!data || !data.length) return { ok: false, motivo: 'No hemos podido guardar los cambios. Sal del panel, vuelve a entrar y prueba otra vez.' };
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
+  };
+
+  /* ── Cancelar un plan ────────────────────────────────────────────────────
+     Marca cancelled_at; el servidor avisa a los apuntados (notif_plan_cambios).
+     Un plan cancelado después de empezar se factura igual (el cobro mira
+     cancelled_at >= starts_at): cancelar no sirve para no pagar. */
+  API.cancelarPlan = async function (id) {
+    if (!API.conectado) return { ok: false, motivo: 'Entra con tu correo para cancelar el plan.' };
+    if (!id) return { ok: false, motivo: 'Falta el plan.' };
+    try {
+      const { data, error } = await sb.from('plans').update({ cancelled_at: new Date().toISOString() })
+        .eq('id', id).is('cancelled_at', null).select('id');
+      if (error) return { ok: false, motivo: motivoEdicion(error) };
+      if (!data || !data.length) return { ok: false, motivo: 'Este plan ya estaba cancelado.' };
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
   };
 
   /* ── Publicar un plan DE VERDAD ──────────────────────────────────────────
