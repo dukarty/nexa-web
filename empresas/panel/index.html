@@ -710,6 +710,20 @@ function getPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let
 function plansHTML(){return PLANS.map(p=>`<button type="button" class="pl${S.plan==p[0]?' on':''}" data-pl="${p[0]}" aria-pressed="${S.plan==p[0]}">${p[0]=='dentro'?'<span class="tg">Ahora mismo</span>':'<span class="tg" style="background:var(--grey);color:var(--muted)">Próximamente</span>'}<h3>${p[1]}</h3><div class="pr">${eur(p[2])} <span>al mes</span></div>${p[3]?`<p class="fr">${p[3]}</p>`:''}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}
 function comText(){return 'Tu comisión como '+sectName(S.biz.s).toLowerCase()+': '+COM[S.biz.s].t+' Si no se reserva, no hay comisión.'}
 function bindPlans(root,after){root.innerHTML=plansHTML();root.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{if(b.dataset.pl=='dentro'&&activeN()>3){toast('Tienes '+activeN()+' planes publicados. Con Estar dentro caben 3: pausa alguno antes de cambiar.');return}S.plan=b.dataset.pl;save();bindPlans(root,after);after&&after()})}
+/* ---------- CONDICIONES v3 (2-dic-2026) ----------
+   Aviso corto para quien aceptó una versión anterior. «Ver y aceptar» abre las
+   condiciones y, al aceptar, llama a aceptar_condiciones_v3(). Sin la RPC
+   (PGRST202) el aviso desaparece: no hay nada que aceptar aún. */
+const CND={falta:false};
+async function cargarCnd(){const A=APIx();if(!A||!A.condicionesAlDia||!conNegocio())return;
+ CND.falta=!(await A.condicionesAlDia());if(CND.falta&&S.stage=='db')renderDash()}
+function cndHTML(){return CND.falta?'<div class="ob-aviso" id="cndAviso" style="margin:0 0 18px;max-width:none"><span><b>Hemos actualizado las condiciones.</b></span><button type="button" class="btn sm" id="cndVer">Ver y aceptar</button></div>':''}
+function bindCnd(){const b=$('#cndVer');if(!b)return;
+ b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026. Sin cuota: solo una comisión por plaza, que calcula NYXA con su registro.</p><p><a href="/empresas/condiciones/" target="_blank" rel="noopener">Leer las condiciones</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto</button></div>');
+  $('#cndOk').onclick=async()=>{const fin=ocupado($('#cndOk'),'Guardando…'),r=await APIx().aceptarCondiciones();fin();
+   if(r.ok){CND.falta=false;closeDrw();renderDash();toast('Condiciones aceptadas');return}
+   if(r.ausente){CND.falta=false;closeDrw();renderDash();return}
+   $('#cndErr').textContent=motivoHumano(r.motivo)}}}
 /* ---------- FACTURACIÓN · cobro de la comisión (1-dic-2026) ----------
    Contrato con el servidor: SPEC-COBRO-COMISION-EMPRESAS.md §3. La lógica
    de red vive en conectar.js (API.facturacion, guardarDatosFiscales,
@@ -1306,7 +1320,7 @@ function afterProgramas(){const c=$('#clubOn');c&&(c.onclick=()=>{S.club.on=!S.c
 const VIEWS={oportunidades:[vOportunidades,afterOportunidades],programas:[vProgramas,afterProgramas],calendario:[vCalendario,afterCalendario],checkin:[vCheckin,afterCheckin],promos:[vPromos,afterPromos],resenas:[vResenas,afterResenas],preguntas:[vPreguntas,afterPreguntas],perfil:[vPerfil,afterPerfil],equipo:[vEquipo,afterEquipo],ayuda:[vAyuda,afterAyuda],resumen:[vResumen,afterResumen],planes:[vPlanes,afterPlanes],reservas:[vReservas,afterReservas],publico:[vPublico,afterPublico],ingresos:[vIngresos,afterIngresos],cuenta:[vCuenta,afterCuenta],facturacion:[vFacturacion,afterFacturacion],ajustes:[vAjustes,afterAjustes]};
 /* Ingresos (comisiones, cuota, liquidaciones de Stripe) y Programas (puntos de comisión) no existen hoy: fuera del menú. */
 const OCULTAS=['ingresos','programas'];
-function renderDash(){if(OCULTAS.includes(S.view))S.view='resumen';renderNav();const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=v[0]();v[1]();bindCommon()}
+function renderDash(){if(OCULTAS.includes(S.view))S.view='resumen';renderNav();const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=cndHTML()+v[0]();bindCnd();v[1]();bindCommon()}
 function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-feat]').forEach(b=>b.onclick=async()=>{const id=b.dataset.feat;if(window.API&&API.conectado&&!S.demo){const r=await API.destacarPlan(id);if(!r.ok){toast(r.motivo||'No se pudo destacar');return}}S.feat[id]=true;save();renderDash();toast('Plan destacado')});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-guia]').forEach(b=>b.onclick=()=>abrirGuia(+b.dataset.guia));$$('[data-como]').forEach(b=>b.onclick=()=>comoFunciona());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
  $$('[data-go]').forEach(b=>b.onclick=()=>{S.view=b.dataset.go;save();renderDash();window.scrollTo(0,0)});
  $$('[data-pause]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.pause);p.status='pausado';save();renderDash();toast('Plan pausado. Ya no aparece en la app.')});
@@ -1365,6 +1379,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
-<script src="/empresas/panel/conectar.js?v=10"></script>
+<script src="/empresas/panel/conectar.js?v=12"></script>
 </body>
 </html>

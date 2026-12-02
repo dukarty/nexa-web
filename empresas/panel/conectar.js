@@ -629,6 +629,25 @@
     try { irFacturacion(); } catch (e) { console.warn('[NYXA] no se pudo abrir Facturación:', e); }
   }
 
+  /* ── Condiciones v3 (2-dic-2026) ───────────────────────────────────────
+     Quien aceptó una versión anterior ve un aviso para ver y aceptar la nueva.
+     La versión aceptada vive en businesses.meta.condiciones (la escribe el
+     alta y la RPC aceptar_condiciones_v3); vale '2026-12-02-v3' o superior. Si la RPC aún no existe (PGRST202),
+     el panel esconde el aviso: no hay nada que aceptar todavía. */
+  API.condicionesAlDia = async function () {
+    if (!API.conectado || !API.negocio || !API.negocio.id) return true;
+    const { data, error } = await sb.from('businesses').select('meta').eq('id', API.negocio.id).maybeSingle();
+    if (error || !data) return true;           // sin dato fiable, no molestamos
+    const c = (data.meta || {}).condiciones || {};
+    return String(c.version || '') >= '2026-12-02-v3';
+  };
+  API.aceptarCondiciones = async function () {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    const { error } = await sb.rpc('aceptar_condiciones_v3');
+    if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
+    return { ok: true };
+  };
+
   /* ── Pagar la cuota ───────────────────────────────────────────────────
      Llama a la Edge Function crear-checkout, que devuelve la URL de Stripe
      Checkout, y lleva allí. La clave secreta de Stripe vive solo en esa
@@ -767,7 +786,7 @@
     }
     await volverDeStripe();
     volverDeCobro();
-    if (API.conectado) { pintar(); try { cargarFac(); } catch (e) {} }
+    if (API.conectado) { pintar(); try { cargarFac(); } catch (e) {} try { cargarCnd(); } catch (e) {} }
   }
 
   if (document.readyState === 'loading')
