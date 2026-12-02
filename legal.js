@@ -6,6 +6,7 @@
     ['/privacidad', 'Política de privacidad'],
     ['/terminos', 'Términos de uso'],
     ['/aviso-legal', 'Aviso legal'],
+    ['/cookies', 'Política de cookies'],
     ['/seguridad/', 'Normas de la comunidad'],
     ['/empresas/condiciones/', 'Condiciones para empresas'],
   ];

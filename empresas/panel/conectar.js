@@ -632,14 +632,14 @@
   /* ── Condiciones v3 (2-dic-2026) ───────────────────────────────────────
      Quien aceptó una versión anterior ve un aviso para ver y aceptar la nueva.
      La versión aceptada vive en businesses.meta.condiciones (la escribe el
-     alta y la RPC aceptar_condiciones_v3). Si la RPC aún no existe (PGRST202),
+     alta y la RPC aceptar_condiciones_v3); vale '2026-12-02-v3' o superior. Si la RPC aún no existe (PGRST202),
      el panel esconde el aviso: no hay nada que aceptar todavía. */
   API.condicionesAlDia = async function () {
     if (!API.conectado || !API.negocio || !API.negocio.id) return true;
     const { data, error } = await sb.from('businesses').select('meta').eq('id', API.negocio.id).maybeSingle();
     if (error || !data) return true;           // sin dato fiable, no molestamos
     const c = (data.meta || {}).condiciones || {};
-    return c.version === '2026-12-01-v3' && String(c.aceptadas_at || '') >= '2026-12-02';
+    return String(c.version || '') >= '2026-12-02-v3';
   };
   API.aceptarCondiciones = async function () {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
