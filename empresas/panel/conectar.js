@@ -349,6 +349,60 @@
   };
 
 
+  /* ── «Perfil en NYXA»: lo que se ve en la página del negocio en la app ───
+     Antes el botón «Guardar perfil» sólo guardaba en este navegador y decía
+     «Perfil guardado»: la página del negocio en la app salía vacía. Ahora se
+     guarda en `businesses` (about, instagram, website + nombre, sector y
+     ciudad). Las reglas son las de la base: «sobre nosotros» hasta 600,
+     Instagram sólo el usuario, web con https://. Aquí se limpian antes para
+     dar un motivo claro en vez del error de la base. */
+  API.limpiarPerfil = function (b) {
+    const about = String(b.d || '').trim();
+    let ig = String(b.ig || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+    let web = String(b.web || '').trim();
+    if (web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
+    web = web.replace(/^http:\/\//i, 'https://');
+    if (about.length > 600) return { ok: false, motivo: '«Sobre vosotros» puede tener como mucho 600 caracteres.' };
+    if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return { ok: false, motivo: 'Revisa el Instagram: sólo el usuario, sin espacios (por ejemplo, tunegocio).' };
+    if (web && !/^https:\/\/[^\s]{3,200}$/i.test(web)) return { ok: false, motivo: 'Revisa la web: por ejemplo, https://tunegocio.com' };
+    return { ok: true, about: about || null, instagram: ig || null, website: web || null };
+  };
+
+  API.guardarPerfil = async function () {
+    const S = elEstado();
+    if (!S || !S.biz) return { ok: false, motivo: 'El panel no está listo.' };
+    if (!API.conectado || !API.negocio || !API.negocio.id) return { ok: false, motivo: 'Entra con tu cuenta de empresa para guardar el perfil.' };
+    const l = API.limpiarPerfil(S.biz);
+    if (!l.ok) return l;
+    const nombre = String(S.biz.n || '').trim();
+    if (!nombre) return { ok: false, motivo: 'Falta el nombre del negocio.' };
+    const cambios = { name: nombre, category: S.biz.s || null, city_id: ciudadId(S.biz.c),
+                      about: l.about, instagram: l.instagram, website: l.website };
+    try {
+      const { data, error } = await sb.from('businesses').update(cambios).eq('id', API.negocio.id).select('id');
+      if (error) return { ok: false, motivo: 'No se ha podido guardar: ' + (error.message || 'inténtalo otra vez.') };
+      if (!data || !data.length) return { ok: false, motivo: 'No se ha podido guardar. Sal del panel, vuelve a entrar y prueba otra vez.' };
+      S.biz.ig = l.instagram || ''; S.biz.web = l.website || ''; S.biz.d = l.about || '';
+      guardar();
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: 'No se ha podido guardar. Revisa tu conexión.' }; }
+  };
+
+  /* Lo que ya hay guardado, para que el formulario no salga vacío. Se lee de la
+     cara pública (businesses_publicos), que es justo lo que ve la gente. */
+  API.cargarPerfil = async function () {
+    const S = elEstado();
+    if (!S || !S.biz || !API.conectado || !API.negocio || !API.negocio.id) return { ok: false };
+    try {
+      const { data, error } = await sb.from('businesses_publicos').select('about, instagram, website').eq('id', API.negocio.id).maybeSingle();
+      if (error || !data) return { ok: false };
+      S.biz.d = data.about || ''; S.biz.ig = data.instagram || ''; S.biz.web = data.website || '';
+      guardar();
+      return { ok: true };
+    } catch (e) { return { ok: false }; }
+  };
+
+
   /* ── La foto de la ficha ────────────────────────────────────────────────
      `businesses.logo_url` existe desde el 23-jul y la política de UPDATE deja
      al dueño tocar su fila (el trigger sólo congela plan/verified/tramo). Si
@@ -415,6 +469,30 @@
      es mejor que hacer fallar la creación entera del plan. */
   API.portadaValida = function (url) {
     return typeof url === 'string' && url.indexOf('/storage/v1/object/public/nexa/') > -1 ? url : null;
+  };
+
+  /* La portada que de verdad llega a la app. Si la empresa eligió una foto de
+     la galería de NYXA (/i/…), antes se mandaba null y el plan salía en la app
+     con OTRA foto (la automática de su categoría) sin que ella lo supiera. Ahora
+     esa foto se sube a nuestro Storage como si la hubiese subido ella, y se
+     apunta en `plan.img` para no volver a subirla en la siguiente edición.
+     Si la subida falla, null: el plan se publica igual con la automática. */
+  API.portadaParaPlan = async function (plan) {
+    const img = plan && plan.img;
+    const ya = API.portadaValida(img);
+    if (ya) return ya;
+    if (typeof img !== 'string' || !/^\/i\/[a-z0-9_-]+\.(webp|jpe?g|png)$/i.test(img)) return null;
+    try {
+      const res = await fetch(img, { cache: 'force-cache' });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      const nombre = img.split('/').pop();
+      const file = new File([blob], nombre, { type: blob.type || 'image/webp' });
+      const r = await API.subirFoto(file);
+      if (!r.ok) return null;
+      plan.img = r.url;
+      return r.url;
+    } catch (e) { return null; }
   };
 
 
@@ -538,7 +616,7 @@
       price_cents: Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null
     };
     if (plan.cat) cambios.category_id = plan.cat;
-    const portada = API.portadaValida(plan.img);
+    const portada = await API.portadaParaPlan(plan);
     if (portada) cambios.cover_url = portada;
     try {
       const { data, error } = await sb.from('plans').update(cambios).eq('id', id).select('id');
@@ -621,7 +699,7 @@
       p_category_id: plan.cat,
       p_place:       plan.l || null,
       p_city:        ciudad || null,
-      p_cover_url:   API.portadaValida(plan.img),
+      p_cover_url:   await API.portadaParaPlan(plan),
       p_description: plan.desc || null,
       p_price_cents: precio,
       p_currency:    'EUR'
