@@ -525,6 +525,20 @@
     return { ok: true, resultado: data };
   };
 
+  /* La razón social y el CIF que la empresa ya dio al pedir la verificación,
+     para no pedírselos otra vez en Facturación (lista de empresas 3-dic).
+     Se lee SU solicitud (la regla de la tabla solo deja ver la propia). Si no
+     hay o no se puede leer, null: Facturación se queda como siempre. */
+  API.datosVerificacion = async function () {
+    if (!API.conectado || !API.negocio || !API.negocio.id) return null;
+    try {
+      const { data, error } = await sb.from('business_verification_requests')
+        .select('nombre_fiscal,cif').eq('business_id', API.negocio.id).limit(1).maybeSingle();
+      if (error || !data) return null;
+      return { nombre_fiscal: data.nombre_fiscal || '', cif: data.cif || '' };
+    } catch (e) { return null; }
+  };
+
   /* ── Traer los planes que de verdad existen ──────────────────────────────
      Hasta ahora la lista de planes del panel vivía sólo en el navegador. Un
      negocio que publicaba desde el portátil y luego entraba desde el móvil no
