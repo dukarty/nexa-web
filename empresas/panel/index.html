@@ -730,12 +730,14 @@ function bindCnd(){const b=$('#cndVer');if(!b)return;
    pagoEmpresa). Si el servidor aún no lo tiene, el
    estado pasa a «ausente» y aquí solo se enseña «Muy pronto»: nada se rompe.
    La comisión que se calcula aquí es solo orientación; la fija el servidor. */
-const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,
+const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,verif:null,
  ver(){return this.estado==='ok'},
  cobroListo(){return !!(this.data&&this.data.cobro_listo)}};
 async function cargarFac(quieto){const A=APIx();if(!A||!A.facturacion||!conNegocio())return;
  if(!quieto)FAC.estado='carga';
  const r=await A.facturacion();
+ /* Sin datos fiscales guardados: se rellenan con la razón social y el CIF de la verificación (no se piden dos veces). */
+ if(r.ok&&!FAC.verif&&A.datosVerificacion){const df=(r.data&&r.data.datos_fiscales)||{};if(!df.razon_social||!df.cif){const v=await A.datosVerificacion();if(v)FAC.verif=v}}
  if(r.ok){FAC.estado='ok';FAC.data=r.data;FAC.t=Date.now()}else if(r.ausente){FAC.estado='ausente'}else{FAC.estado='error';FAC.motivo=r.motivo}
  repintaFac()}
 function repintaFac(){const f=document.activeElement;if(f&&f.closest&&f.closest('#main,#pagoBox')&&/INPUT|SELECT/.test(f.tagName))return;
@@ -751,7 +753,8 @@ const cent=c=>(Number(c)||0)/100;
 const enlaceOk=u=>typeof u=='string'&&/^https:\/\//.test(u);
 const FZK=[['rs','razon_social','Razón social','organization',120,'Viatges Jet Lag S.L.','full'],['cif','cif','CIF o NIF','off',20,'B12345678',''],['dir','direccion','Dirección fiscal','street-address',160,'Calle Colón 1, 3.º',''],['cp','cp','Código postal','postal-code',5,'46004',''],['ci','ciudad','Ciudad','address-level2',60,'Valencia',''],['em','email','Email de facturación','email',120,'facturas@tunegocio.com','full']];
 function fiscalDe(){const d=(FAC.data&&FAC.data.datos_fiscales)||{},v=S.vdraft||{},t=S.fdraft||{};
- const o={razon_social:d.razon_social||v.vnf||'',cif:d.cif||v.vcif||'',direccion:d.direccion||d.direccion_fiscal||'',cp:d.cp||d.cp_fiscal||'',ciudad:d.ciudad||d.ciudad_fiscal||S.biz.c||'',email:d.email||d.email_facturacion||S.biz.e||''};
+ const sv=FAC.verif||{};
+ const o={razon_social:d.razon_social||v.vnf||sv.nombre_fiscal||'',cif:d.cif||v.vcif||sv.cif||'',direccion:d.direccion||d.direccion_fiscal||'',cp:d.cp||d.cp_fiscal||'',ciudad:d.ciudad||d.ciudad_fiscal||S.biz.c||'',email:d.email||d.email_facturacion||S.biz.e||''};
  Object.keys(o).forEach(k=>{if(t[k]!=null&&t[k]!=='')o[k]=t[k]});return o}
 function fiscalHTML(pre){const o=fiscalDe();
  return '<div class="form">'+FZK.map(k=>`<div class="f ${k[6]}"><label for="${pre}${k[0]}">${k[2]}</label><input id="${pre}${k[0]}" data-fk="${k[1]}" autocomplete="${k[3]}" maxlength="${k[4]}" placeholder="${k[5]}" value="${esc(o[k[1]])}"${k[0]=='cp'?' inputmode="numeric"':''}${k[0]=='em'?' type="email"':''}></div>`).join('')+'</div>'}
@@ -1440,6 +1443,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
-<script src="/empresas/panel/conectar.js?v=12"></script>
+<script src="/empresas/panel/conectar.js?v=13"></script>
 </body>
 </html>
