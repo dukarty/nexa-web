@@ -659,7 +659,7 @@ function planFormHTML(pre){return `
  <div class="f"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"><small>Dónde quedáis.</small></div>
  <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><small>Lo que cuesta ir. Pon 0 si es gratis.</small></div>
  <div class="f full"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
- <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="240" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
+ <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
  <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div>`}
 $('#pform').innerHTML=planFormHTML('o');
 /* 'cat' es la categoría del catálogo real de NYXA: el servidor la exige
@@ -1283,7 +1283,14 @@ function afterPerfil(){const up=()=>{const b=S.biz;b.n=$('#pfN').value.trim()||b
  $$('#main .form input,#main .form textarea,#main .form select').forEach(i=>i.addEventListener('input',up));
  $$('#pfHl button').forEach(x=>x.onclick=()=>{const i=+x.dataset.h,h=S.prof.hl;const k=h.indexOf(i);if(k>-1)h.splice(k,1);else{if(h.length>=4)h.shift();h.push(i)}$$('#pfHl button').forEach(y=>y.classList.toggle('on',h.includes(+y.dataset.h)));up()});
  $$('#pfG button').forEach(x=>x.onclick=()=>{const g=S.prof.gal,k=g.indexOf(x.dataset.g);if(k>-1)g.splice(k,1);else g.unshift(x.dataset.g);x.classList.toggle('on');up()});
- $('#pfSave').onclick=()=>{up();save();renderNav();toast('Perfil guardado')}}
+ const A=window.NYXA_API;
+ /* Con sesión de empresa, lo guardado en el servidor manda: se carga una vez al abrir la sección. */
+ if(REAL()&&A&&A.conectado&&A.cargarPerfil&&!S.perfilCargado){S.perfilCargado=true;A.cargarPerfil().then(r=>{if(r&&r.ok&&S.view=='perfil')renderDash()})}
+ $('#pfSave').onclick=async()=>{up();save();renderNav();
+  if(REAL()){if(!A||!A.conectado||!A.guardarPerfil){toast('Entra con tu cuenta de empresa para guardar el perfil.');return}
+   const b=$('#pfSave'),antes=b.textContent;b.disabled=true;b.textContent='Guardando…';const r=await A.guardarPerfil();b.disabled=false;b.textContent=antes;
+   if(!r.ok){toast(r.motivo||'No se ha podido guardar.');return}renderDash();toast('Perfil guardado. Ya se ve en tu página de NYXA.');return}
+  toast('Perfil guardado')}}
 
 function vEquipo(){return `<div class="mh"><div><h1>Equipo</h1><p>Da acceso a tu gente, cada uno con lo que necesita.</p></div></div>
  <div class="grid g21"><div class="box"><div class="bh"><h2>Personas con acceso</h2></div>${S.team.map((m,i)=>`<div class="rowf"><div class="nm"><span class="av">${esc((m.e||'?')[0].toUpperCase())}</span><div><h3>${esc(m.e)}</h3><p>${esc(m.r)}</p></div></div><span class="tag ${m.st=='Activo'?'a':'p'}">${m.st}</span></div>`).join('')}</div>
@@ -1342,7 +1349,13 @@ function renderDash(){if(OCULTAS.includes(S.view)||(REAL()&&SOLO_DEMO.includes(S
 function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-feat]').forEach(b=>b.onclick=async()=>{const id=b.dataset.feat;if(window.API&&API.conectado&&!S.demo){const r=await API.destacarPlan(id);if(!r.ok){toast(r.motivo||'No se pudo destacar');return}}S.feat[id]=true;save();renderDash();toast('Plan destacado')});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-guia]').forEach(b=>b.onclick=()=>abrirGuia(+b.dataset.guia));$$('[data-como]').forEach(b=>b.onclick=()=>comoFunciona());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
  $$('[data-go]').forEach(b=>b.onclick=()=>{S.view=b.dataset.go;save();renderDash();window.scrollTo(0,0)});
  $$('[data-pause]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.pause);p.status='pausado';save();renderDash();toast('Plan pausado. Ya no aparece en la app.')});
- $$('[data-pub]').forEach(b=>b.onclick=()=>{if(activeN()>=L().plans){openUp('plans');return}const p=S.plans.find(x=>x.id==b.dataset.pub);p.status='activo';save();renderDash();toast('Plan publicado')});
+ $$('[data-pub]').forEach(b=>b.onclick=async()=>{if(activeN()>=L().plans){openUp('plans');return}const p=S.plans.find(x=>x.id==b.dataset.pub);if(!p)return;
+  /* Publicar un BORRADOR. Antes sólo cambiaba el estado en este navegador y decía «Plan publicado»: el plan no llegaba a NYXA y al recargar volvía a ser borrador. Con sesión de empresa se publica de verdad en el servidor, y si dice que no, se enseña su motivo. */
+  const A=window.NYXA_API;if(REAL()&&!p.remoto){if(!A||!A.conectado||!A.publicarPlan){toast('Entra con tu cuenta de empresa para publicar.');return}
+   b.disabled=true;const antes=b.textContent;b.textContent='Publicando…';const r=await A.publicarPlan(p,S.biz.c);b.disabled=false;b.textContent=antes;
+   if(!r.ok){if(r.cobro){openEdit(p.id);avisoCobro($('#ee'),r);return}toast(r.motivo||'No se ha podido publicar.');return}
+   p.remoto=r.id||null;p.status='activo';save();renderDash();toast('Plan publicado en NYXA');return}
+  p.status='activo';save();renderDash();toast('Plan publicado')});
  $$('[data-cancel]').forEach(b=>b.onclick=()=>pedirCancelar(b.dataset.cancel));
  $$('[data-dup]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.dup);let d='';try{d=iso(+new Date(p.d+'T12:00')+14*DAY)}catch(e){}if(p.remoto&&REAL()){if(new Date(d+'T23:59')<today)d='';closeDrw();openEdit(null,{t:p.t,d,h:p.h,l:p.l,p:p.p,pr:p.pr,c:p.c,img:p.img,desc:p.desc,cat:p.cat,tc:p.tc});return}const n={...p,id:newId(),d,status:'activo',views:0,created:iso(today)};
   const w=S.book.filter(x=>x.pid==p.id&&x.status=='espera');w.forEach(x=>{x.pid=n.id;x.status='confirmada'});S.plans.push(n);save();closeDrw();renderDash();toast(w.length?'Nueva fecha publicada. La lista de espera ya tiene plaza.':'Plan duplicado con nueva fecha')})}
