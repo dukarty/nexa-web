@@ -241,7 +241,7 @@
       + '<div class="form"><div class="f full">'
       +   '<label for="codEnt">Pega aquí el código</label>'
       +   '<input id="codEnt" inputmode="numeric" autocomplete="one-time-code" maxlength="24" placeholder="12345678">'
-      +   '<small>8 cifras. El asunto llega en inglés: «Your sign-in link». Si no lo ves, mira en spam.</small>'
+      +   '<small>8 cifras. El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small>'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
       + '<div class="act">'
@@ -805,14 +805,18 @@
   /* ── Condiciones v3 (2-dic-2026) ───────────────────────────────────────
      Quien aceptó una versión anterior ve un aviso para ver y aceptar la nueva.
      La versión aceptada vive en businesses.meta.condiciones (la escribe el
-     alta y la RPC aceptar_condiciones_v3); vale '2026-12-02-v3' o superior. Si la RPC aún no existe (PGRST202),
-     el panel esconde el aviso: no hay nada que aceptar todavía. */
+     alta y la RPC aceptar_condiciones_v3); vale '2026-12-02-v3' o superior.
+     meta NO se puede leer por la tabla (permisos por columna): se lee de
+     facturacion_estado().condiciones, la misma RPC de Facturación. Si la RPC
+     falla o no existe, no se molesta con el aviso. */
   API.condicionesAlDia = async function () {
     if (!API.conectado || !API.negocio || !API.negocio.id) return true;
-    const { data, error } = await sb.from('businesses').select('meta').eq('id', API.negocio.id).maybeSingle();
-    if (error || !data) return true;           // sin dato fiable, no molestamos
-    const c = (data.meta || {}).condiciones || {};
-    return String(c.version || '') >= '2026-12-02-v3';
+    try {
+      const { data, error } = await sb.rpc('facturacion_estado');
+      if (error || !data || !data.condiciones) return true;   // sin dato fiable, no molestamos
+      const c = data.condiciones;
+      return c.v3_aceptada === true || String(c.version || '') >= '2026-12-02-v3';
+    } catch (e) { return true; }
   };
   API.aceptarCondiciones = async function () {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
