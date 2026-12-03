@@ -717,9 +717,10 @@ function bindPlans(root,after){root.innerHTML=plansHTML();root.querySelectorAll(
 const CND={falta:false};
 async function cargarCnd(){const A=APIx();if(!A||!A.condicionesAlDia||!conNegocio())return;
  CND.falta=!(await A.condicionesAlDia());if(CND.falta&&S.stage=='db')renderDash()}
-function cndHTML(){return CND.falta?'<div class="ob-aviso" id="cndAviso" style="margin:0 0 18px;max-width:none"><span><b>Hemos actualizado las condiciones.</b></span><button type="button" class="btn sm" id="cndVer">Ver y aceptar</button></div>':''}
+function cndHTML(){return CND.falta?'<div class="ob-aviso" id="cndAviso" style="margin:0 0 18px;max-width:none"><span><b>Hemos actualizado las condiciones para empresas.</b> Revisa qué cambia y acéptalas.</span><button type="button" class="btn sm" id="cndVer">Ver cambios</button></div>':''}
 function bindCnd(){const b=$('#cndVer');if(!b)return;
- b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026. Sin cuota: solo una comisión por plaza, que calcula NYXA con su registro.</p><p><a href="/empresas/condiciones/" target="_blank" rel="noopener">Leer las condiciones</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto</button></div>');
+ b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026.</p><p style="margin-top:12px;color:var(--body)"><b>Qué cambia.</b> La comisión se calcula sobre las personas apuntadas con NYXA a cada plan, menos las que nos digan en la app que no fueron y no entraron con su entrada. Si nadie contesta, la plaza cuenta: por eso conviene validar las entradas en Check-in.</p><p style="margin-top:10px;color:var(--body)"><b>Qué no cambia.</b> Sin cuota y sin permanencia. Nada se aplica hacia atrás.</p><p style="margin-top:10px;color:var(--body)"><b>Desde cuándo.</b> Desde que las aceptes o, como tarde, 30 días después de nuestro aviso por escrito. Hasta entonces solo cuentan quienes entraron con su entrada o nos dijeron que fueron. Si no estás de acuerdo, puedes darte de baja sin coste antes.</p><p style="margin-top:10px"><a href="/empresas/condiciones/" target="_blank" rel="noopener">Leer las condiciones completas</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto las condiciones</button><button class="btn g" id="cndNo">Ahora no</button></div>');
+  $('#cndNo').onclick=()=>closeDrw();
   $('#cndOk').onclick=async()=>{const fin=ocupado($('#cndOk'),'Guardando…'),r=await APIx().aceptarCondiciones();fin();
    if(r.ok){CND.falta=false;closeDrw();renderDash();toast('Condiciones aceptadas');return}
    if(r.ausente){CND.falta=false;closeDrw();renderDash();return}
@@ -814,12 +815,13 @@ function declHTML(dc){
  const tot=dc.total_comision_cents!=null?cent(dc.total_comision_cents):ls.reduce((t,l)=>t+cent(l.comision_cents),0);
  return `<div class="box" style="margin-top:14px"><div class="bh"><div><h2>Cuenta de ${esc(MESL(dc.mes))}</h2><p>Lo calcula NYXA con su registro: quién se apuntó, quién entró con su código y quién dijo en la app que no fue. Se cobra sola el día 10.</p></div>${estTag(dc.estado)}</div>
  <div class="tw" style="margin-top:10px"><table class="fz"><thead><tr><th>Plan</th><th>Precio</th><th>Tipo</th><th>Apuntadas</th><th>Entraron (check-in)</th><th>Dijeron en la app que no fueron</th><th>Se facturan</th><th>Base</th><th class="r">Comisión</th></tr></thead><tbody>${ls.map(fila).join('')}</tbody></table></div>
- <div class="fz-tot"><p class="note" style="margin:0;display:block">Total del mes: <b class="nw">${eur(tot)}</b></p></div>
+ <div class="fz-tot"><p class="note" style="margin:0;display:block">Total del mes: <b class="nw">${eur(tot)} + IVA</b></p></div>
+ <p class="note" style="display:block">Importes sin IVA. La factura añade el IVA (21&nbsp;%).</p>
  <p class="note" style="display:block">¿Algo no cuadra? Escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>${hasta?' hasta el '+esc(hasta)+' incluido':''}.</p></div>`}
 function facturasHTML(fs){
  const cab='<div class="box" style="margin-top:14px"><h2>Facturas</h2>';
  if(!fs||!fs.length)return cab+'<p class="note" style="margin-top:6px">Aún no hay facturas. La primera sale el día 10, por las plazas del mes anterior.</p></div>';
- return cab+`<div class="tw" style="margin-top:10px"><table class="tbl"><tr><th>Mes</th><th class="r">Total</th><th>Estado</th><th></th></tr>${fs.map(f=>`<tr><td>${esc(MESL(f.mes))}</td><td class="r"><b class="nw">${eur(cent(f.total_comision_cents))}</b></td><td>${estTag(f.estado)}</td><td class="r nw">${enlaceOk(f.hosted_invoice_url)?`<a href="${esc(f.hosted_invoice_url)}" target="_blank" rel="noopener noreferrer">Ver factura</a>`:''}${enlaceOk(f.invoice_pdf)?` · <a href="${esc(f.invoice_pdf)}" target="_blank" rel="noopener noreferrer">PDF</a>`:''}</td></tr>`).join('')}</table></div></div>`}
+ return cab+`<div class="tw" style="margin-top:10px"><table class="tbl"><tr><th>Mes</th><th class="r">Comisión</th><th>Estado</th><th></th></tr>${fs.map(f=>`<tr><td>${esc(MESL(f.mes))}</td><td class="r"><b class="nw">${eur(cent(f.total_comision_cents))} + IVA</b></td><td>${estTag(f.estado)}</td><td class="r nw">${enlaceOk(f.hosted_invoice_url)?`<a href="${esc(f.hosted_invoice_url)}" target="_blank" rel="noopener noreferrer">Ver factura</a>`:''}${enlaceOk(f.invoice_pdf)?` · <a href="${esc(f.invoice_pdf)}" target="_blank" rel="noopener noreferrer">PDF</a>`:''}</td></tr>`).join('')}</table></div><p class="note" style="display:block;margin-top:10px">El importe exacto con IVA (21&nbsp;%) está en cada factura.</p></div>`}
 function fiscalBox(listo,blq){
  return `<div class="box" style="margin-top:14px"><h2>${listo?'Datos fiscales':'Datos fiscales y forma de pago'}</h2><p class="note" style="margin-top:6px">${listo?'Los de tus facturas. Puedes corregirlos.':'Los de tus facturas. Después te llevamos a Stripe a añadir la domiciliación.'}</p>${fiscalHTML('zf')}<p class="err" id="facFe" role="alert"></p>
  <div class="act"><button class="btn ${listo?'':'g'}" id="facSave">Guardar datos</button><button class="btn ${listo?'g':''}" id="facPay">${listo?'Cambiar forma de pago':'Añadir domiciliación'}</button></div></div>`}
@@ -1056,8 +1058,8 @@ function renderNav(){const NG=navVisible();$('#nav').innerHTML=NG.map(g=>`<div c
  $('#bell').onclick=()=>{openDrw('<h2>Avisos</h2><div style="margin-top:14px">'+(notifs().map(n=>`<div class="nt"><i>${n.i}</i><div><b>${esc(n.t)}</b><p>${esc(n.d)} · ${new Date(n.at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div></div>`).join('')||'<p class="empty">No tienes avisos.</p>')+'</div>');S.seen=Date.now();save();$('#bellN').hidden=true};
  renderMeter();$('#meA').textContent=(S.biz.n||'N')[0].toUpperCase();$('#meN').textContent=S.biz.n||'Tu negocio';$('#meP').textContent='Comisión por plaza vendida'}
 const demoPill=()=>S.demo?'<span class="pill2" title="Estas cifras son de ejemplo para enseñar el panel">Datos de ejemplo</span>':'';
-const statusTag=s=>({activo:'<span class="tag a">Publicado</span>',pausado:'<span class="tag p">Pausado</span>',borrador:'<span class="tag b">Borrador</span>',pasado:'<span class="tag c">Terminado</span>',lleno:'<span class="tag c">Completo</span>'}[s]||'');
-function pStatus(p){if(p.status=='activo'&&seatsOf(p)>=p.p)return 'lleno';return p.status}
+const statusTag=s=>({activo:'<span class="tag a">Publicado</span>',pausado:'<span class="tag p">Pausado</span>',borrador:'<span class="tag b">Borrador</span>',pasado:'<span class="tag c">Terminado</span>',cancelado:'<span class="tag xx">Cancelado</span>',lleno:'<span class="tag c">Completo</span>'}[s]||'');
+function pStatus(p){if(p.cancelado)return 'cancelado';if(p.status=='activo'&&seatsOf(p)>=p.p)return 'lleno';return p.status}
 // ── Qué se puede hacer cuando una pantalla está vacía ───────────────────────
 // Casi todo el panel cuelga de lo mismo: hasta que no hay un plan publicado no
 // hay reservas, ni asistentes, ni valoraciones, ni dinero. Así que la acción es
@@ -1375,7 +1377,7 @@ function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.oncl
   const w=S.book.filter(x=>x.pid==p.id&&x.status=='espera');w.forEach(x=>{x.pid=n.id;x.status='confirmada'});S.plans.push(n);save();closeDrw();renderDash();toast(w.length?'Nueva fecha publicada. La lista de espera ya tiene plaza.':'Plan duplicado con nueva fecha')})}
 
 function pedirCancelar(id){const p=S.plans.find(x=>x.id==id);if(!p||!p.remoto)return;const s=seatsOf(p);
- openDrw(`<h2>¿Cancelar «${esc(p.t)}»?</h2><p style="margin-top:10px;color:var(--body)">${s?`Avisamos ahora a ${s===1?'la persona apuntada':'las '+num(s)+' personas apuntadas'}. Si ya les habías cobrado, devuélveselo según tu política.`:'Todavía no se ha apuntado nadie. El plan deja de verse en la app.'}</p><p style="margin-top:8px;color:var(--muted);font-size:14px">Cancelar no se puede deshacer. Si solo cambia la fecha o el sitio, mejor edítalo: avisamos igual a quien iba.</p><p class="err" id="ce" role="alert"></p><div class="act"><button class="btn" id="cSi">Sí, cancelar el plan</button><button class="btn g" id="cNo">No, mantenerlo</button></div>`);
+ openDrw(`<h2>¿Cancelar «${esc(p.t)}»?</h2><p style="margin-top:10px;color:var(--body)">${s?`Avisamos ahora a ${s===1?'la persona apuntada':'las '+num(s)+' personas apuntadas'}. Si ya les habías cobrado la plaza, devuélvesela según tu política de cancelación.`:'Todavía no se ha apuntado nadie. El plan deja de verse en la app.'}</p><p style="margin-top:8px;color:var(--muted);font-size:14px">Cancelar no se puede deshacer. Si solo cambia la fecha o el sitio, mejor edítalo: avisamos igual a quien iba.</p><p class="err" id="ce" role="alert"></p><div class="act"><button class="btn" id="cSi">Sí, cancelar el plan</button><button class="btn g" id="cNo">No, mantenerlo</button></div>`);
  $('#cNo').onclick=closeDrw;
  $('#cSi').onclick=async()=>{const A=APIx();if(!A||!A.cancelarPlan)return;const b=$('#cSi');b.disabled=true;b.textContent='Cancelando…';const r=await A.cancelarPlan(p.remoto);b.disabled=false;b.textContent='Sí, cancelar el plan';
   if(!r.ok){$('#ce').textContent=r.motivo;return}p.cancelado=true;p.status='pasado';save();closeDrw();renderDash();toast(s?'Plan cancelado. Ya hemos avisado a quien iba.':'Plan cancelado.')}}
@@ -1443,6 +1445,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
-<script src="/empresas/panel/conectar.js?v=13"></script>
+<script src="/empresas/panel/conectar.js?v=14"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    ENTRAR CON EL CÓDIGO DEL CORREO · lo que comparten el alta y el panel
 
-   El correo de acceso trae un código de 8 cifras (asunto en inglés, «Your
-   sign-in link»). La gente lo copia como puede: con espacios, con guiones, con
+   El correo de acceso trae un código de 8 cifras (asunto «Tu código para
+   entrar en NYXA»). La gente lo copia como puede: con espacios, con guiones, con
    el texto de alrededor. Aquí se limpia, y los errores de Supabase (en inglés y
    técnicos) se traducen a algo que se entienda.
    ═══════════════════════════════════════════════════════════════════════════ */
