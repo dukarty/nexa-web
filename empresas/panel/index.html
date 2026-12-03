@@ -719,7 +719,7 @@ async function cargarCnd(){const A=APIx();if(!A||!A.condicionesAlDia||!conNegoci
  CND.falta=!(await A.condicionesAlDia());if(CND.falta&&S.stage=='db')renderDash()}
 function cndHTML(){return CND.falta?'<div class="ob-aviso" id="cndAviso" style="margin:0 0 18px;max-width:none"><span><b>Hemos actualizado las condiciones para empresas.</b> Revisa qué cambia y acéptalas.</span><button type="button" class="btn sm" id="cndVer">Ver cambios</button></div>':''}
 function bindCnd(){const b=$('#cndVer');if(!b)return;
- b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026.</p><p style="margin-top:12px;color:var(--body)"><b>Qué cambia.</b> La comisión se calcula sobre las personas apuntadas con NYXA a cada plan, menos las que nos digan en la app que no fueron y no entraron con su entrada. Si nadie contesta, la plaza cuenta: por eso conviene validar las entradas en Check-in.</p><p style="margin-top:10px;color:var(--body)"><b>Qué no cambia.</b> Sin cuota y sin permanencia. Nada se aplica hacia atrás.</p><p style="margin-top:10px;color:var(--body)"><b>Desde cuándo.</b> Desde que las aceptes o, como tarde, 30 días después de nuestro aviso por escrito. Hasta entonces solo cuentan quienes entraron con su entrada o nos dijeron que fueron. Si no estás de acuerdo, puedes darte de baja sin coste antes.</p><p style="margin-top:10px"><a href="/empresas/condiciones/" target="_blank" rel="noopener">Leer las condiciones completas</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto las condiciones</button><button class="btn g" id="cndNo">Ahora no</button></div>');
+ b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026.</p><p style="margin-top:12px;color:var(--body)"><b>Qué cambia.</b> La comisión se calcula sobre las personas apuntadas con NYXA a cada plan, menos las que nos digan en la app que no fueron y no entraron con su entrada. Si nadie contesta, la plaza cuenta: por eso conviene validar las entradas en Check-in.</p><p style="margin-top:10px;color:var(--body)"><b>Qué no cambia.</b> Sin cuota y sin permanencia. Nada se aplica hacia atrás.</p><p style="margin-top:10px;color:var(--body)"><b>Desde cuándo.</b> Desde que las aceptes o, como tarde, 30 días después de nuestro aviso por escrito. Hasta entonces solo cuentan quienes entraron con su entrada o nos dijeron que fueron. Si no estás de acuerdo, puedes darte de baja sin coste antes: escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>.</p><p style="margin-top:10px"><a href="/empresas/condiciones/" target="_blank" rel="noopener">Leer las condiciones completas</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto las condiciones</button><button class="btn g" id="cndNo">Ahora no</button></div>');
   $('#cndNo').onclick=()=>closeDrw();
   $('#cndOk').onclick=async()=>{const fin=ocupado($('#cndOk'),'Guardando…'),r=await APIx().aceptarCondiciones();fin();
    if(r.ok){CND.falta=false;closeDrw();renderDash();toast('Condiciones aceptadas');return}
@@ -1156,7 +1156,7 @@ function afterIngresos(){const rb=$('#repBtn');rb&&(rb.onclick=()=>L().rep?toast
 function vCuenta(){const a=activeN();
  return `<div class="mh"><div><h1>Tu plan</h1><p>Lo que tienes hoy en NYXA.</p></div></div>
  <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas por plaza vendida: del 10 al 18&nbsp;% según el plan (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
- <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver quién reserva, siempre en datos agregados</li><li>Sin permanencia</li></ul></div>`}
+ <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver cuánta gente reserva, siempre en cifras y sin nombres</li><li>Sin permanencia</li></ul></div>`}
 function afterCuenta(){}
 
 function vAjustes(){const b=S.biz,n=S.notif;const tg=(k,t,d)=>`<div class="tgl"><div><b>${t}</b><p>${d}</p></div><button class="sw ${n[k]?'on':''}" data-sw="${k}" role="switch" aria-checked="${!!n[k]}" aria-label="${t}"></button></div>`;
@@ -1178,19 +1178,23 @@ const chkHTML=st=>st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]
 function openVerif(){const v=S.verif||'';
  if(v=='verificado'||v=='aprobada'){openDrw('<h2>Negocio verificado</h2><p class="sub">Ya puedes publicar planes en NYXA.</p>');return}
  if(v=='pendiente'){openDrw('<h2>Verificación pedida</h2><p class="sub">La estamos revisando. Te avisamos en cuanto esté: normalmente el mismo día. Mientras tanto puedes dejar tu ficha y tus planes preparados como borrador.</p>');return}
+ /* Si ya dio sus datos fiscales en Facturación, no se los pedimos otra vez. */
+ const dfv=(FAC.data&&FAC.data.datos_fiscales)||{},tdv=S.fdraft||{},vnfV=dfv.razon_social||tdv.razon_social||'',vcifV=dfv.cif||tdv.cif||'';
  openDrw(`<h2>Verifica tu negocio</h2><p class="sub">Es lo que nos deja publicar tus planes ante la gente. Lo revisa una persona, normalmente el mismo día.</p>`
-  +`<div class="form"><div class="f full"><label for="vnf">Razón social</label><input id="vnf" maxlength="120" placeholder="Nombre que aparece en el CIF"></div>`
-  +`<div class="f"><label for="vcif">CIF o NIF</label><input id="vcif" maxlength="20" placeholder="B12345678"></div>`
+  +`<div class="form"><div class="f full"><label for="vnf">Razón social</label><input id="vnf" maxlength="120" placeholder="Nombre que aparece en el CIF" value="${esc(vnfV)}"></div>`
+  +`<div class="f"><label for="vcif">CIF o NIF</label><input id="vcif" maxlength="20" placeholder="B12345678" value="${esc(vcifV)}"></div>`
   +`<div class="f"><label for="vurl">Enlace que os acredite</label><input id="vurl" placeholder="https://instagram.com/tunegocio"></div></div>`
+  +(vnfV||vcifV?`<p class="note">Razón social y CIF vienen de tus datos de facturación. Cámbialos si no son estos.</p>`:'')
   +`<p class="err" id="verr" role="alert"></p><div class="act"><button class="btn" id="vsend">Pedir verificación</button></div>`);
- const b=$('#vsend');
+ /* La guía de alta tiene campos con los mismos id: se leen los de ESTA ventana. */
+ const D=q=>$('#drwB '+q),b=D('#vsend');
  b.onclick=async()=>{const API=window.NYXA_API;
-  if(!API||!API.pedirVerificacion||!API.conectado){$('#verr').textContent='Entra con tu cuenta de empresa.';return}
-  const nf=$('#vnf').value.trim(),cif=$('#vcif').value.trim(),url=$('#vurl').value.trim();
+  if(!API||!API.pedirVerificacion||!API.conectado){D('#verr').textContent='Entra con tu cuenta de empresa.';return}
+  const nf=D('#vnf').value.trim(),cif=D('#vcif').value.trim(),url=D('#vurl').value.trim();
   b.disabled=true;b.textContent='Enviando…';
   const r=await API.pedirVerificacion(nf,cif,url);
   b.disabled=false;b.textContent='Pedir verificación';
-  if(!r.ok){$('#verr').textContent=r.motivo;return}
+  if(!r.ok){D('#verr').textContent=r.motivo;return}
   S.verif='pendiente';save();closeDrw();renderDash();toast('Verificación pedida. Te avisamos en cuanto esté.')}}
 function stepsBox(){if(S.demo)return '';const st=steps(),n=st.filter(s=>s[1]).length;if(n==st.length)return '';return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Pon tu negocio a punto</h2><p>${n} de ${st.length} hechos. ${S.verif=='pendiente'&&!verificado()?'Tu verificación la está revisando una persona.':'Sin verificar no se publica nada.'}</p></div><button class="btn ln" data-como>¿Cómo funciona?</button></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${chkHTML(st)}</div></div>`}
 function tips(){const T=[];const act=S.plans.filter(p=>p.status=='activo');
@@ -1362,7 +1366,7 @@ const VIEWS={oportunidades:[vOportunidades,afterOportunidades],programas:[vProgr
 /* Ingresos (comisiones, cuota, liquidaciones de Stripe) y Programas (puntos de comisión) no existen hoy: fuera del menú. */
 const OCULTAS=['ingresos','programas'];
 function renderDash(){if(OCULTAS.includes(S.view)||(REAL()&&SOLO_DEMO.includes(S.view)))S.view='resumen';renderNav();const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=cndHTML()+v[0]();bindCnd();v[1]();bindCommon()}
-function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-feat]').forEach(b=>b.onclick=async()=>{const id=b.dataset.feat;if(window.API&&API.conectado&&!S.demo){const r=await API.destacarPlan(id);if(!r.ok){toast(r.motivo||'No se pudo destacar');return}}S.feat[id]=true;save();renderDash();toast('Plan destacado')});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-guia]').forEach(b=>b.onclick=()=>abrirGuia(+b.dataset.guia));$$('[data-como]').forEach(b=>b.onclick=()=>comoFunciona());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-guia]').forEach(b=>b.onclick=()=>abrirGuia(+b.dataset.guia));$$('[data-como]').forEach(b=>b.onclick=()=>comoFunciona());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
  $$('[data-go]').forEach(b=>b.onclick=()=>{S.view=b.dataset.go;save();renderDash();window.scrollTo(0,0)});
  $$('[data-pause]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.pause);p.status='pausado';save();renderDash();toast('Plan pausado. Ya no aparece en la app.')});
  $$('[data-pub]').forEach(b=>b.onclick=async()=>{if(activeN()>=L().plans){openUp('plans');return}const p=S.plans.find(x=>x.id==b.dataset.pub);if(!p)return;
@@ -1445,6 +1449,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
-<script src="/empresas/panel/conectar.js?v=14"></script>
+<script src="/empresas/panel/conectar.js?v=15"></script>
 </body>
 </html>
