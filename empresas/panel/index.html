@@ -1218,9 +1218,20 @@ function vCheckinReal(){const cand=ciPlanes(),cab=`<div class="mh"><div><h1>Chec
  const r=CI.res,cls=!r?'':r.mal?'ko':'oky';
  const grande=r?`<div class="ci-res ${r.mal?'mal':''}" role="status" aria-live="polite"><b>${esc(r.t)}</b>${r.s?`<span>${esc(r.s)}</span>`:''}</div>`:'';
  return cab+`<div class="box"><div class="f" style="max-width:420px"><label for="ciSel">Plan</label><select class="srch" id="ciSel">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div>
- <div class="ci" style="margin-top:14px"><input id="ciCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M4PX" aria-label="Código de 6 caracteres" class="ci-in"><button class="btn" id="ciGo">Validar</button>${'BarcodeDetector' in window?'<button class="btn g" id="ciQR">Escanear QR</button>':''}</div>
+ <div class="ci" style="margin-top:14px"><input id="ciCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M4PX" aria-label="Código de 6 caracteres" class="ci-in"><button class="btn" id="ciGo">Validar</button>${(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?'<button class="btn g" id="ciQR">Escanear QR</button>':''}</div>
  <video id="ciVid" class="ci-vid" playsinline muted hidden></video><p class="err" id="ciErr" role="alert"></p>${grande}
  <p class="note">Solo se ve cuánta gente ha entrado, nunca quién. Una entrada no se puede deshacer.</p></div>`}
+/* LECTOR DE QR. Chrome/Android traen BarcodeDetector; el Safari del iPhone no. Ahí se lee con jsQR
+   (empresas/panel/jsQR.min.js, Apache-2.0), que se carga la primera vez que alguien pulsa «Escanear QR». */
+let ciJsQR=null;
+function ciCargarJsQR(){if(window.jsQR)return Promise.resolve(window.jsQR);if(ciJsQR)return ciJsQR;
+ ciJsQR=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/empresas/panel/jsQR.min.js?v=1';s.onload=()=>window.jsQR?ok(window.jsQR):ko(new Error('jsQR'));s.onerror=()=>{ciJsQR=null;ko(new Error('jsQR'))};document.head.appendChild(s)});
+ return ciJsQR}
+async function ciLector(){
+ if('BarcodeDetector' in window){try{const det=new BarcodeDetector({formats:['qr_code']});return async v=>{const f=await det.detect(v);return f.length?f[0].rawValue:null}}catch(x){}}
+ const jsQR=await ciCargarJsQR();const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ return async v=>{const w=v.videoWidth,h=v.videoHeight;if(!w||!h)return null;const k=Math.min(1,640/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+  cx.drawImage(v,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height);const r=jsQR(im.data,cv.width,cv.height,{inversionAttempts:'dontInvert'});return r?r.data:null}}
 function ciParar(){if(CI.cam){CI.cam.getTracks().forEach(t=>t.stop());CI.cam=null}const v=$('#ciVid');if(v){v.hidden=true;v.srcObject=null}}
 async function ciValidar(codigo){const e=$('#ciErr');if(e)e.textContent='';const c=CI_L(codigo),A=APIx(),p=S.plans.find(x=>x.id==ciP);
  if(c.length!=6){CI.res={t:'Código no válido',s:'Son 6 caracteres.',mal:true};renderDash();return}
@@ -1235,8 +1246,8 @@ function afterCheckinReal(){const s=$('#ciSel');if(!s)return;s.onchange=e=>{ciP=
  $('#ciGo').onclick=()=>ciValidar(i.value);
  const q=$('#ciQR');if(q)q.onclick=async()=>{const v=$('#ciVid'),e=$('#ciErr');
   try{CI.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=CI.cam;v.hidden=false;await v.play()}catch(x){ciParar();e.textContent='No he podido abrir la cámara. Escribe el código.';return}
-  const det=new BarcodeDetector({formats:['qr_code']});
-  const vuelta=async()=>{if(!CI.cam)return;try{const f=await det.detect(v);if(f.length){const m=CI_L(f[0].rawValue).match(/[A-Z0-9]{6}$/);ciParar();if(m){ciValidar(m[0]);return}e.textContent='Ese QR no es de NYXA.';return}}catch(x){}setTimeout(vuelta,250)};vuelta()}}
+  let leer;try{leer=await ciLector()}catch(x){ciParar();e.textContent='No he podido abrir el lector de QR. Escribe el código.';return}
+  const vuelta=async()=>{if(!CI.cam)return;try{const txt=await leer(v);if(txt){const m=CI_L(txt).match(/[A-Z0-9]{6}$/);ciParar();if(m){ciValidar(m[0]);return}e.textContent='Ese QR no es de NYXA.';return}}catch(x){}setTimeout(vuelta,250)};vuelta()}}
 function vCheckin(){if(conNegocio())return vCheckinReal();const cand=S.plans.filter(p=>p.status!='borrador').sort((a,b)=>Math.abs(new Date(a.d)-today)-Math.abs(new Date(b.d)-today));if(!cand.length)return `<div class="mh"><div><h1>Check-in</h1></div></div>`+emptyBox('Aquí marcarás quién llega el día del plan, uno a uno o por código.',accPlan());
  if(!ciP||!S.plans.find(p=>p.id==ciP))ciP=cand[0].id;const p=S.plans.find(x=>x.id==ciP);const bl=S.book.filter(b=>b.pid==p.id&&conf(b));const tot=bl.reduce((a,b)=>a+b.seats,0),inn=bl.filter(b=>b.in).reduce((a,b)=>a+b.seats,0);
  return `<div class="mh"><div><h1>Check-in</h1><p>El día del plan, marca quién llega con su código o su QR.</p></div><div class="ctl"><select class="srch" id="ciSel" aria-label="Elegir plan">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div></div>
