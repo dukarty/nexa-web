@@ -149,7 +149,7 @@
         + ' <button id="salirEmp">Salir</button>';
       banda.style.background = '#6E1428';
       const b = document.getElementById('salirEmp');
-      if (b) b.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+      if (b) b.onclick = salirYLimpiar;
       return;
     }
     /* Has entrado, pero esta cuenta todavía no tiene negocio. Antes se
@@ -166,7 +166,7 @@
       const a = document.getElementById('altaEmp');
       if (a) a.onclick = () => { try { abrirGuia(0); } catch (e) {} };
       const s = document.getElementById('salirEmp');
-      if (s) s.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+      if (s) s.onclick = salirYLimpiar;
       return;
     }
 
@@ -305,12 +305,14 @@
 
     const nombre = (S.biz.n || '').trim();
     if (!nombre) return { ok:false, motivo:'Falta el nombre del negocio.' };
+    /* «Qué hacéis» (alta y guía) va a businesses.about, como «Perfil en NYXA». Limpio con limpiarPerfil. */
+    const sobreNosotros = () => { try { const l = API.limpiarPerfil ? API.limpiarPerfil(S.biz) : null; const ab = l && l.ok ? l.about : String(S.biz.d || '').trim().slice(0, 300); return ab ? { about: ab } : {}; } catch (e) { return {}; } };
 
     // Si ya existe, no se duplica: se actualiza la ficha.
     const d = await traer();
     if (d && d.negocio && d.negocio.id) {
       const { error } = await sb.from('businesses')
-        .update({ name: nombre, city_id: ciudadId(S.biz.c), category: S.biz.s || null })
+        .update(Object.assign({ name: nombre, city_id: ciudadId(S.biz.c), category: S.biz.s || null }, sobreNosotros()))
         .eq('id', d.negocio.id);
       if (error) return { ok:false, motivo: error.message };
       volcar(await traer()); avisar();
@@ -326,6 +328,11 @@
       verified: false       // lo exige la política de alta
     });
     if (error) return { ok:false, motivo: error.message };
+    /* «Qué hacéis», aparte: si fallase, la ficha queda creada igual y se completa en «Perfil en NYXA». */
+    const ab = sobreNosotros();
+    if (ab.about) {
+      try { await sb.from('businesses').update(ab).eq('owner_user_id', session.user.id); } catch (e) {}
+    }
 
     /* Las condiciones que aceptó en el alta (versión y fecha), en la ficha. Aparte del alta
        para que, si esto fallase, la ficha quede creada igual: se avisa en consola y ya. */
@@ -335,9 +342,7 @@
         const n0 = await traer();
         const id = n0 && n0.negocio && n0.negocio.id;
         if (id) {
-          const { error: e2 } = await sb.from('businesses')
-            .update({ meta: { condiciones: { version: String(alta.cond.v), aceptadas_at: String(alta.cond.at || new Date().toISOString()) } } })
-            .eq('id', id);
+          const { error: e2 } = await sb.rpc('aceptar_condiciones_v3');
           if (e2) console.warn('[NYXA] no se guardó la aceptación de condiciones:', e2.message);
         }
       } catch (e) { console.warn('[NYXA] no se guardó la aceptación de condiciones'); }
@@ -394,9 +399,12 @@
     const S = elEstado();
     if (!S || !S.biz || !API.conectado || !API.negocio || !API.negocio.id) return { ok: false };
     try {
-      const { data, error } = await sb.from('businesses_publicos').select('about, instagram, website').eq('id', API.negocio.id).maybeSingle();
+      const { data, error } = await sb.from('businesses_publicos').select('about, instagram, website, logo_url').eq('id', API.negocio.id).maybeSingle();
       if (error || !data) return { ok: false };
-      S.biz.d = data.about || ''; S.biz.ig = data.instagram || ''; S.biz.web = data.website || '';
+      if (data.about) S.biz.d = data.about;
+      if (data.instagram) S.biz.ig = data.instagram;
+      if (data.website) S.biz.web = data.website;
+      if (data.logo_url && !S.biz.logo) S.biz.logo = data.logo_url;
       guardar();
       return { ok: true };
     } catch (e) { return { ok: false }; }
@@ -458,7 +466,13 @@
 
     const { error } = await sb.storage.from('nexa')
       .upload(ruta, file, { cacheControl: '3600', upsert: false, contentType: file.type });
-    if (error) return { ok: false, motivo: error.message };
+    if (error) {
+      const m = String(error.message || '');
+      if (/mime|type|format/i.test(m)) return { ok: false, motivo: 'Ese formato de foto no vale. Usa JPG o PNG.' };
+      if (/size|large|exceed/i.test(m)) return { ok: false, motivo: 'La foto pesa demasiado. Haz una más ligera.' };
+      if (/fetch|network/i.test(m)) return { ok: false, motivo: 'No hay conexión. Prueba otra vez en un momento.' };
+      return { ok: false, motivo: 'No se ha podido subir la foto. Prueba con otra o escríbenos a hola@holanyxa.com.' };
+    }
 
     const { data } = sb.storage.from('nexa').getPublicUrl(ruta);
     if (!data || !data.publicUrl) return { ok: false, motivo: 'Se subió, pero no se pudo obtener la dirección.' };
@@ -565,12 +579,12 @@
         id:      r.id,
         remoto:  r.id,
         t:       r.title || '',
-        d:       cuando ? cuando.toISOString().slice(0, 10) : '',
+        d:       cuando ? cuando.getFullYear() + '-' + String(cuando.getMonth() + 1).padStart(2, '0') + '-' + String(cuando.getDate()).padStart(2, '0') : '',
         h:       cuando ? cuando.toTimeString().slice(0, 5) : '10:00',
         l:       r.place || '',
         p:       r.capacity || 1,
         pr:      r.price_cents ? r.price_cents / 100 : 0,
-        img:     r.cover_url || '/i/nat.webp',
+        img:     r.cover_url || '',
         desc:    r.description || '',
         cat:     r.category_id || '',
         tc:      r.tipo_comision || '',
@@ -886,6 +900,14 @@
     return true;
   }
 
+  /* Salir borra del navegador lo de esta cuenta (ficha, borradores, datos fiscales): en un ordenador
+     compartido, la siguiente empresa no puede ver ni guardar nada de la anterior (4-dic). */
+  async function salirYLimpiar() {
+    try { await sb.auth.signOut(); } catch (e) {}
+    try { localStorage.removeItem('nyxa_panel_v2'); localStorage.removeItem('nyxa_alta_v1'); } catch (e) {}
+    location.reload();
+  }
+
   /* ── Arranque ────────────────────────────────────────────────────────── */
   let enMarcha = null, autoIntentado = false;
   function arrancar() {
@@ -895,6 +917,16 @@
   async function arrancarYa() {
     const { data: { session } } = await sb.auth.getSession();
     API.sesion = session;
+    /* El estado del panel es de UNA cuenta. Si lo dejó otra (sin pulsar «Salir»), se empieza de cero. */
+    if (session) {
+      const S0 = elEstado();
+      if (S0 && S0.owner && S0.owner !== session.user.id) {
+        try { localStorage.removeItem('nyxa_panel_v2'); } catch (e) {}
+        location.reload();
+        return;
+      }
+      if (S0 && S0.owner !== session.user.id) { S0.owner = session.user.id; guardar(); }
+    }
     const alta = leerAlta();
     const correo = ((session && session.user && session.user.email) || '').toLowerCase();
     /* El alta sólo vale para ESTA cuenta (mismo correo): en un ordenador
@@ -905,7 +937,11 @@
     if (altaMia) traerDelAlta(alta, false);
     if (session) {
       const d = await traer();
-      if (d) volcar(d);
+      if (d) {
+        volcar(d);
+        /* La bio y la foto viven en la ficha pública: así salen igual en cualquier ordenador. */
+        try { const S1 = elEstado(); if (S1 && !S1.perfilCargado && API.cargarPerfil) { S1.perfilCargado = true; await API.cargarPerfil(); } } catch (e) {}
+      }
       else if (API.error === 'sin-negocio') {
         limpiarDemo(elEstado());
         if (altaMia) traerDelAlta(alta, true);
