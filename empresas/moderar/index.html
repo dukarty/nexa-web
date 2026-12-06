@@ -27,6 +27,7 @@ button,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(18px,4vw,48px);border-bottom:1px solid var(--line)}
 .logo{font:900 22px/1 var(--s);letter-spacing:-.02em;text-decoration:none;color:var(--tinta);white-space:nowrap}.logo i{font-style:normal;color:var(--granate)}
+.logo .lg{display:inline-block;vertical-align:-2px}
 .logo small{font:700 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
 .quien{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 main{max-width:860px;margin:0 auto;padding:36px clamp(18px,4vw,48px) 80px}
@@ -66,7 +67,7 @@ h1{font:900 clamp(30px,5vw,44px)/1 var(--s);text-transform:uppercase;letter-spac
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="/empresas/" aria-label="NYXA Empresas">NY<i>✕</i>A<small>Moderación</small></a>
+  <a class="logo" href="/empresas/" aria-label="NYXA Empresas"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Moderación</small></a>
   <div class="quien" id="quien" hidden></div>
 </header>
 
