@@ -46,3 +46,33 @@ main h1,main h2,.ph h1,.feat h2,.sec2 h2,.bz-hd h2,.bz-cta h2,.faq h2,body.legal
    (móvil apaisado, ventana baja), el último enlace («Acceso empresas») asomaba encima del logo.
    Con scroll propio el contenido se queda dentro de su caja. */
 .mnav{overflow-y:auto;overscroll-behavior:contain}
+
+/* ═══ PANTALLAS GRANDES (7-dic-2026) ═══════════════════════════════════════════════════════════
+   David: «me acabo de meter desde un Mac grande y se ve fatal». La web está diseñada para ~1440 px:
+   a partir de 1600 (MacBook Pro 16", iMac, Studio Display, monitores externos) todo quedaba
+   pequeño y perdido en el centro. Se escala la página ENTERA con `zoom`, como si fuera la misma web
+   a 1450-1780 px pero más grande. Móvil, tablet y portátil (hasta 1599 px) no cambian nada.
+   · Llevan `class="sin-zoom"` y no se escalan aquí: el panel de empresas (coloca la visita guiada
+     por coordenadas con JS; tiene su propio ajuste dentro de su página) y las 12 páginas de
+     ciudades (ciudades.css ya agranda su letra a partir de 1500 y 1720 px).
+   · `zoom` también multiplica las alturas en vh, así que cada regla que usa la altura de la
+     pantalla se divide aquí por el mismo factor (--z): una pantalla sigue siendo una pantalla. */
+:root{--z:1}
+@media (min-width:1600px){html:not(.sin-zoom){--z:1.1;zoom:1.1}}
+@media (min-width:1900px){html:not(.sin-zoom){--z:1.25;zoom:1.25}}
+@media (min-width:2300px){html:not(.sin-zoom){--z:1.5;zoom:1.5}}
+@media (min-width:3000px){html:not(.sin-zoom){--z:1.8;zoom:1.8}}
+@media (min-width:1600px){
+  html:not(.sin-zoom) .hero{min-height:calc(100svh / var(--z))}
+  html:not(.sin-zoom) .vid{height:calc(100svh / var(--z))}
+  html:not(.sin-zoom) .vid h2{bottom:clamp(30px,calc(6vh / var(--z)),70px)}
+  html:not(.sin-zoom) .st-ch{min-height:calc(88vh / var(--z))}
+  html:not(.sin-zoom) .st-ph{height:calc(100vh / var(--z) - 100px)}
+  html:not(.sin-zoom) .st-ph .sp{height:min(600px,calc(100vh / var(--z) - 140px))}
+  html:not(.sin-zoom) .ph.dk{min-height:calc(90svh / var(--z))!important}
+  html:not(.sin-zoom) .legal-indice{max-height:calc(100vh / var(--z) - 120px)}
+  html:not(.sin-zoom) body{min-height:calc(100vh / var(--z))}
+}
+
+/* El texto largo del pie no pasa de una línea cómoda de leer (antes, 1.092 px de ancho). */
+.pie__texto{max-width:78ch}
