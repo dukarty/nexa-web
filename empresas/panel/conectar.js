@@ -116,10 +116,21 @@
           p.dentro    = c ? c.dentro : 0;
           p.dijeronNo = c ? c.dijeron_no : 0;
         });
+        const delServidor = await API.borradores();
         const S2 = elEstado(); if (!S2) return;
-        const borradores = (S2.plans || []).filter(x => x.status === 'borrador' && !x.remoto);
-        S2.plans = reales.concat(borradores);
+        const locales = (S2.plans || []).filter(x => x.status === 'borrador' && !x.remoto);
+        S2.plans = reales.concat(API.juntarBorradores(locales, delServidor));
         guardar(); pintar();
+
+        /* Borradores que solo existen en este navegador (de antes de hoy, o
+           guardados sin conexión): si el negocio aún no está verificado, se
+           suben, para que se publiquen solos al verificarlo. */
+        if (delServidor && !n.verified) {
+          for (const x of S2.plans.filter(p => p.status === 'borrador' && !p.bs && !p.remoto)) {
+            const r = await API.guardarBorrador(x, S2.biz && S2.biz.c);
+            if (r.ok && r.id) { x.bs = r.id; x.bEst = 'pendiente'; x.bMotivo = ''; guardar(); pintar(); }
+          }
+        }
       });
     }
   }
@@ -723,6 +734,99 @@
       return cobro ? { ok: false, motivo: m, cobro } : { ok: false, motivo: m };
     }
     return { ok: true, id: (data && (data.id || data.plan_id)) || null };
+  };
+
+  /* ── Borradores EN NYXA (7-dic-2026) ─────────────────────────────────────
+     Antes de que verifiquemos el negocio, crear_plan_negocio dice que no.
+     Hasta hoy ese primer plan se quedaba en ESTE navegador y al aprobar no
+     pasaba nada. Ahora se guarda en el servidor (guardar_borrador_plan) y,
+     en cuanto se verifica el negocio, el servidor lo publica solo con las
+     mismas reglas que si lo publicara la empresa (migración 20270322100000).
+     Si el servidor aún no lo tiene, {ok:false, ausente:true}: el panel sigue
+     como antes (borrador local). Nunca lanza. */
+  API.guardarBorrador = async function (plan, ciudad, id) {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    if (!plan || !String(plan.t || '').trim()) return { ok: false, motivo: 'Ponle un título a tu plan.' };
+    if (!plan.d) return { ok: false, motivo: 'Elige una fecha.' };
+    const cuando = new Date(plan.d + 'T' + (plan.h || '10:00'));
+    if (isNaN(cuando) || cuando <= new Date())
+      return { ok: false, motivo: 'La fecha y la hora tienen que estar en el futuro.' };
+    const TIPOS_OK = ['clubs', 'experiencias', 'viajes', 'premium'];
+    try {
+      const { data, error } = await sb.rpc('guardar_borrador_plan', {
+        p_title:         String(plan.t).trim().slice(0, 80),
+        p_starts_at:     cuando.toISOString(),
+        p_capacity:      Math.max(1, Math.min(200, parseInt(plan.p) || 1)),
+        p_category_id:   plan.cat || null,
+        p_place:         plan.l || null,
+        p_city:          ciudad || null,
+        p_cover_url:     await API.portadaParaPlan(plan),
+        p_description:   plan.desc || null,
+        p_price_cents:   Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null,
+        p_tipo_comision: TIPOS_OK.includes(plan.tc) ? plan.tc : null,
+        p_id:            id || null
+      });
+      if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
+      return { ok: true, id: (data && data.id) || null };
+    } catch (e) { return { ok: false, motivo: 'No hay conexión.' }; }
+  };
+
+  /* Los borradores que siguen esperando (pendiente) o que no se pudieron
+     publicar al verificar (fallido, con su motivo). null = el servidor aún no
+     los tiene. Los publicados ya vienen como planes normales (misPlanes). */
+  API.borradores = async function () {
+    if (!API.conectado) return null;
+    try {
+      const { data, error } = await sb.from('business_plan_drafts')
+        .select('id,title,starts_at,capacity,category_id,place,cover_url,description,price_cents,tipo_comision,estado,motivo')
+        .in('estado', ['pendiente', 'fallido'])
+        .order('created_at', { ascending: true });
+      if (error) return null;
+      return data || [];
+    } catch (e) { return null; }
+  };
+
+  API.descartarBorrador = async function (id) {
+    if (!API.conectado || !id) return { ok: false };
+    try {
+      const { data, error } = await sb.rpc('descartar_borrador_plan', { p_id: id });
+      if (error) return { ok: false, motivo: error.message };
+      return { ok: !!(data && data.ok) };
+    } catch (e) { return { ok: false }; }
+  };
+
+  function borradorDelServidor(b) {
+    const cuando = b.starts_at ? new Date(b.starts_at) : null;
+    return {
+      id: 'bs-' + b.id, bs: b.id, bEst: b.estado, bMotivo: b.motivo || '',
+      t: b.title || '',
+      d: cuando ? cuando.getFullYear() + '-' + String(cuando.getMonth() + 1).padStart(2, '0') + '-' + String(cuando.getDate()).padStart(2, '0') : '',
+      h: cuando ? cuando.toTimeString().slice(0, 5) : '10:00',
+      l: b.place || '', p: b.capacity || 1, pr: b.price_cents ? b.price_cents / 100 : 0,
+      img: b.cover_url || '', desc: b.description || '', cat: b.category_id || '', tc: b.tipo_comision || '',
+      c: 'f', status: 'borrador', views: 0, created: (b.starts_at || '').slice(0, 10)
+    };
+  }
+
+  /* Junta los borradores de este navegador con los del servidor:
+     · el del servidor manda (estado y motivo);
+     · uno local que apuntaba a un borrador que ya no está esperando se ha
+       PUBLICADO (o descartado): ya llega como plan normal, aquí sobra;
+     · uno local sin pareja en el servidor se queda (y se sube si toca). */
+  API.juntarBorradores = function (locales, delServidor) {
+    if (!delServidor) return locales;
+    const porId = new Map(delServidor.map(b => [b.id, b]));
+    const vistos = new Set(), salida = [];
+    locales.forEach(x => {
+      if (!x.bs) { salida.push(x); return; }
+      const b = porId.get(x.bs);
+      if (!b) return;
+      vistos.add(b.id);
+      x.bEst = b.estado; x.bMotivo = b.motivo || '';
+      salida.push(x);
+    });
+    delServidor.forEach(b => { if (!vistos.has(b.id)) salida.push(borradorDelServidor(b)); });
+    return salida;
   };
 
   /* ── Facturación: cobro de la comisión (1-dic-2026) ──────────────────────

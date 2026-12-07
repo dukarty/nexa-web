@@ -489,6 +489,7 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 .fz td:before{content:attr(data-l);font:700 11px var(--t);color:var(--muted);text-align:left;flex:none}
 .fz td.t{display:block;text-align:left}.fz td.t:before{content:none}
 .fz input{width:120px}}
+.bsi{color:var(--ok-txt,#12805C);font-weight:600}.bno{color:var(--bad,#B4232C);font-weight:600}
 /* ---------- VISITA GUIADA (1-dic) · ver visita.js ---------- */
 .tour{position:fixed;inset:0;z-index:9000}
 /* Mientras dura la visita, sitio de sobra abajo: así cualquier elemento puede subir por encima de la tarjeta. */
@@ -904,6 +905,12 @@ const SOLO_DEMO=['oportunidades','promos','publico','resenas','preguntas','equip
 const navVisible=()=>COMO_REAL()?NAVG.map(g=>[g[0],g[1].filter(n=>!SOLO_DEMO.includes(n[0]))]).filter(g=>g[1].length):NAVG;
 const verificado=()=>['verificado','aprobada'].includes(S.verif||'');
 const planGuia=()=>S.plans.find(x=>x.id===S.guiaPlan)||(!S.demo&&S.plans.find(x=>x.status!='pasado'))||null;
+/* Borrador EN NYXA (7-dic-2026): sin verificar, el plan se guarda en el servidor y se publica solo al verificar el
+   negocio. {ok:true} si quedó en el servidor (pl.bs) o si el servidor aún no lo tiene (se queda aquí, como antes). */
+const enServidor=()=>!!(window.NYXA_API&&window.NYXA_API.conectado&&window.NYXA_API.guardarBorrador&&conNegocio()&&!S.demo&&!verificado());
+async function subirBorrador(pl){if(!enServidor())return {ok:true,local:true};const r=await window.NYXA_API.guardarBorrador(pl,S.biz.c,pl.bs);
+ if(r.ok&&r.id){pl.bs=r.id;pl.bEst='pendiente';pl.bMotivo='';save();return {ok:true}}if(r.ausente)return {ok:true,local:true};return {ok:false,motivo:r.motivo}}
+const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bno">No se pudo publicar: ${esc(p.bMotivo||'revísalo')}</p>`:'<p class="mt bsi">Se publica solo en cuanto te verifiquemos.</p>';
 function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
 function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
 function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
@@ -926,16 +933,16 @@ function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesio
  $('#obEntrar').onclick=()=>{readOB();A.entrar(S.biz.e||'')}}
 function pintaVerif(){const v=S.verif||'',form=$('#vForm');let h='';
  if(verificado()){h='<div class="estado oky"><b>✓ Tu negocio está verificado.</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
- else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan.</p></div>';form.hidden=true}
+ else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan: se publica solo en cuanto te verifiquemos.</p></div>';form.hidden=true}
  else{if(v=='rechazada')h='<div class="estado ko"><b>La última solicitud no pasó.</b><p>Revisa los datos y vuelve a pedirla. Si tienes dudas, escríbenos a hola@holanyxa.com.</p></div>';form.hidden=false}
  $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación';$('[data-s="2"] [data-skip]').hidden=form.hidden}
 function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();
- $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':'Hasta que te verifiquemos lo guardamos como borrador en este navegador. Cuando estés verificado, publícalo desde Planes con un toque.';
+ $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':(enServidor()?'Lo guardamos en NYXA y se publica solo en cuanto te verifiquemos: no tienes que volver a hacer nada. A la derecha ves cómo lo verá la gente.':'Hasta que te verifiquemos lo guardamos como borrador. Cuando estés verificado, publícalo desde Planes con un toque.');
  $('#ob2').textContent=ya&&ya.status=='activo'?'Seguir':(ver?'Publicar mi plan':'Guardar mi plan')}
 function pintaResumen(){const pl=planGuia(),b=S.biz;
  const ficha=conNegocio()?(b.d&&b.logo?'Creada y completa.':'Creada. '+(!b.logo?'Falta la foto.':'Falta contar qué hacéis.')):(conSesion()?'Sin guardar todavía.':'Sin guardar: entra con tu correo para guardarla.');
  const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
- const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.'):'Sin preparar.';
+ const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Se publica solo en cuanto te verifiquemos.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
  const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?'En enero. Hasta entonces no se cobra nada.':'Sin añadir. Sin ella no se publica.';
  const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2],['Tu primer plan',plan,pasoHecho(3),3]]);
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
@@ -1018,13 +1025,16 @@ $('#ob1').onclick=async()=>{readOB();if($('#vForm').hidden){go(3);return}
 /* 3 · El primer plan. Verificado → se publica (crear_plan_negocio). Si no, borrador. */
 $('#ob2').onclick=async()=>{readOB();const p=S.draft,ya=planGuia(),e=$('#e2');if(ya&&ya.status=='activo'){go(4);return}
  let m='';if(!p.t)m='Ponle un título a tu plan.';else if(!p.d)m='Elige la fecha.';else if(new Date(p.d+'T23:59')<today)m='Esa fecha ya ha pasado. Elige una a partir de hoy.';else if(!(p.p>0))m='Pon cuántas personas caben.';
- const cat=$('#ocat');if(!m&&cat&&!cat.disabled&&!p.cat&&verificado())m='Elige la actividad.';
+ const cat=$('#ocat');if(!m&&cat&&!cat.disabled&&!p.cat&&(verificado()||enServidor()))m='Elige la actividad.';
  if(m){e.textContent=m;marcaFaltas();return}
  const A=APIx();let remoto=null;
  if(verificado()&&conNegocio()&&A.publicarPlan){if(activeN()>=L().plans){openUp('plans');return}const fin=ocupado($('#ob2'),'Publicando…');const r=await A.publicarPlan(p,S.biz.c);fin();if(!r.ok){if(r.cobro){avisoCobro(e,r);return}e.textContent=motivoHumano(r.motivo);return}remoto=r.id||'si'}
  const datos={...p,status:remoto?'activo':'borrador',remoto:remoto||undefined,views:0,created:iso(today)};
  if(ya&&ya.status=='borrador')Object.assign(ya,datos);else{const id=newId();S.plans.push({...datos,id});S.guiaPlan=id}
- save();toast(remoto?'Plan publicado en NYXA':'Plan guardado como borrador');go(4)};
+ save();let enNyxa=false;
+ if(!remoto){const pl=planGuia();if(pl){const fin=ocupado($('#ob2'),'Guardando…');const r=await subirBorrador(pl);fin();
+  if(!r.ok){e.textContent=motivoHumano(r.motivo);return}enNyxa=!!pl.bs}}
+ toast(remoto?'Plan publicado en NYXA':enNyxa?'Guardado. Se publica solo en cuanto te verifiquemos.':'Plan guardado como borrador');go(4)};
 $('#obFin').onclick=()=>salirGuia();
 $('#obLuego').onclick=()=>salirGuia('La guía está en «¿Cómo funciona?» cuando quieras.');
 function newId(){return 'p'+Math.random().toString(36).slice(2,8)}
@@ -1140,7 +1150,7 @@ let pTab='todos';
 function vPlanes(){const tabs=[['todos','Todos'],['activo','Publicados'],['borrador','Borradores'],['pausado','Pausados'],['pasado','Terminados']].filter(t=>!(COMO_REAL()&&t[0]=='pausado'));const list=S.plans.filter(p=>pTab=='todos'||p.status==pTab);
  return `<div class="mh"><div><h1>Planes</h1><p>Todo lo que tienes en NYXA. ${demoPill()}</p></div><button class="btn sm" data-new>Nuevo plan</button></div>
  <div class="tabs seg" id="ptabs" style="display:inline-flex">${tabs.map(t=>`<button data-t="${t[0]}" class="${pTab==t[0]?'on':''}">${t[1]} · ${t[0]=='todos'?S.plans.length:S.plans.filter(p=>p.status==t[0]).length}</button>`).join('')}</div>
- ${list.length?`<div class="pcards">${list.map(p=>{const s=seatsOf(p),g=grossOf(S.book.filter(b=>b.pid==p.id));return `<div class="pc"><div class="im" style="background-image:url(${p.img})">${statusTag(pStatus(p))}</div><div class="bd"><h3>${esc(p.t)}</h3><p class="mt">${fmtD(p.d)} · ${esc(p.h)} · ${esc(p.l||'')}</p><div class="bar" style="max-width:none"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p class="mt">${s} de ${p.p} plazas</p>${comoRemoto(p)?`<div class="nums"><div><small>Apuntadas</small><b>${num(s)}</b></div><div><small>Entraron</small><b>${num(p.dentro||0)}</b></div><div><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div></div>`:`<div class="nums"><div><small>Visitas</small><b>${num(p.views)}</b></div><div><small>Precio</small><b>${eur(p.pr)}</b></div><div><small>Vendido</small><b>${eur(g)}</b></div></div>`}<div class="ac"><button class="btn sm g" data-open="${p.id}">Ver detalle</button>${comoRemoto(p)&&p.status=='pasado'?'':`<button class="btn sm g" data-edit="${p.id}">Editar</button>`}${comoRemoto(p)&&p.status!='borrador'?(p.status=='activo'?`<button class="btn sm g" data-cancel="${p.id}">Cancelar</button>`:''):p.status=='activo'?`<button class="btn sm g" data-pause="${p.id}">Pausar</button>`:p.status=='pausado'||p.status=='borrador'?`<button class="btn sm" data-pub="${p.id}">Publicar</button>`:''}<button class="btn sm g" data-dup="${p.id}">${comoRemoto(p)?'Otra fecha':'Duplicar'}</button></div></div></div>`}).join('')}</div>`:emptyBox(pTab=='todos'?'Todavía no has creado ningún plan.':'No tienes planes en esta pestaña.','<button class="btn sm" data-new>Publicar un plan</button>')}`}
+ ${list.length?`<div class="pcards">${list.map(p=>{const s=seatsOf(p),g=grossOf(S.book.filter(b=>b.pid==p.id));return `<div class="pc"><div class="im" style="background-image:url(${p.img})">${statusTag(pStatus(p))}</div><div class="bd"><h3>${esc(p.t)}</h3><p class="mt">${fmtD(p.d)} · ${esc(p.h)} · ${esc(p.l||'')}</p>${bNota(p)}<div class="bar" style="max-width:none"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p class="mt">${s} de ${p.p} plazas</p>${comoRemoto(p)?`<div class="nums"><div><small>Apuntadas</small><b>${num(s)}</b></div><div><small>Entraron</small><b>${num(p.dentro||0)}</b></div><div><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div></div>`:`<div class="nums"><div><small>Visitas</small><b>${num(p.views)}</b></div><div><small>Precio</small><b>${eur(p.pr)}</b></div><div><small>Vendido</small><b>${eur(g)}</b></div></div>`}<div class="ac"><button class="btn sm g" data-open="${p.id}">Ver detalle</button>${comoRemoto(p)&&p.status=='pasado'?'':`<button class="btn sm g" data-edit="${p.id}">Editar</button>`}${comoRemoto(p)&&p.status!='borrador'?(p.status=='activo'?`<button class="btn sm g" data-cancel="${p.id}">Cancelar</button>`:''):p.status=='activo'?`<button class="btn sm g" data-pause="${p.id}">Pausar</button>`:p.status=='pausado'||p.status=='borrador'?`<button class="btn sm" data-pub="${p.id}">Publicar</button>`:''}<button class="btn sm g" data-dup="${p.id}">${comoRemoto(p)?'Otra fecha':'Duplicar'}</button></div></div></div>`}).join('')}</div>`:emptyBox(pTab=='todos'?'Todavía no has creado ningún plan.':'No tienes planes en esta pestaña.','<button class="btn sm" data-new>Publicar un plan</button>')}`}
 function afterPlanes(){$$('#ptabs button').forEach(b=>b.onclick=()=>{pTab=b.dataset.t;renderDash()})}
 
 let rQ='',rSt='todas';
@@ -1213,7 +1223,7 @@ const chkHTML=st=>st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]
    permita comprobar que el negocio existe de verdad. */
 function openVerif(){const v=S.verif||'';
  if(v=='verificado'||v=='aprobada'){openDrw('<h2>Negocio verificado</h2><p class="sub">Ya puedes publicar planes en NYXA.</p>');return}
- if(v=='pendiente'){openDrw('<h2>Verificación pedida</h2><p class="sub">La estamos revisando. Te avisamos en cuanto esté: normalmente el mismo día. Mientras tanto puedes dejar tu ficha y tus planes preparados como borrador.</p>');return}
+ if(v=='pendiente'){openDrw('<h2>Verificación pedida</h2><p class="sub">La estamos revisando. Te avisamos en cuanto esté: normalmente el mismo día. Mientras, prepara tus planes: se publican solos en cuanto te verifiquemos.</p>');return}
  /* Si ya dio sus datos fiscales en Facturación, no se los pedimos otra vez. */
  const dfv=(FAC.data&&FAC.data.datos_fiscales)||{},tdv=S.fdraft||{},vnfV=dfv.razon_social||tdv.razon_social||'',vcifV=dfv.cif||tdv.cif||'';
  openDrw(`<h2>Verifica tu negocio</h2><p class="sub">Es lo que nos deja publicar tus planes ante la gente. Lo revisa una persona, normalmente el mismo día.</p>`
@@ -1406,9 +1416,13 @@ function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.oncl
  $$('[data-pause]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.pause);p.status='pausado';save();renderDash();toast('Plan pausado. Ya no aparece en la app.')});
  $$('[data-pub]').forEach(b=>b.onclick=async()=>{if(activeN()>=L().plans){openUp('plans');return}const p=S.plans.find(x=>x.id==b.dataset.pub);if(!p)return;
   /* Publicar un BORRADOR. Antes sólo cambiaba el estado en este navegador y decía «Plan publicado»: el plan no llegaba a NYXA y al recargar volvía a ser borrador. Con sesión de empresa se publica de verdad en el servidor, y si dice que no, se enseña su motivo. */
-  const A=window.NYXA_API;if(REAL()&&!p.remoto){if(!A||!A.conectado||!A.publicarPlan){toast('Entra con tu cuenta de empresa para publicar.');return}
+  const A=window.NYXA_API;
+  /* Sin verificar todavía: no se puede publicar, pero queda en NYXA y se publica solo al verificar. */
+  if(enServidor()&&!p.remoto){b.disabled=true;const r=await subirBorrador(p);b.disabled=false;renderDash();toast(r.ok?(p.bs?'Se publica solo en cuanto te verifiquemos.':'Te avisamos en cuanto te verifiquemos; entonces podrás publicarlo.'):(r.motivo||'No se ha podido guardar.'));return}
+  if(REAL()&&!p.remoto){if(!A||!A.conectado||!A.publicarPlan){toast('Entra con tu cuenta de empresa para publicar.');return}
    b.disabled=true;const antes=b.textContent;b.textContent='Publicando…';const r=await A.publicarPlan(p,S.biz.c);b.disabled=false;b.textContent=antes;
    if(!r.ok){if(r.cobro){openEdit(p.id);avisoCobro($('#ee'),r);return}toast(r.motivo||'No se ha podido publicar.');return}
+   if(p.bs){A.descartarBorrador&&A.descartarBorrador(p.bs);delete p.bs;delete p.bEst;delete p.bMotivo}
    p.remoto=r.id||null;p.status='activo';save();renderDash();toast('Plan publicado en NYXA');return}
   p.status='activo';save();renderDash();toast('Plan publicado')});
  $$('[data-cancel]').forEach(b=>b.onclick=()=>pedirCancelar(b.dataset.cancel));
@@ -1437,6 +1451,15 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
     pasada) NO se finge que se publicó: se enseña su motivo y no se guarda
     como publicado. Sin sesión, el panel sigue siendo la maqueta de antes. */
  const API=window.NYXA_API;
+ /* Sin verificar: lo que se publicaría se guarda en NYXA y se publica solo al verificar el negocio. */
+ if(enServidor()&&!(id&&p.remoto)&&(st=='activo'||st=='borrador')){
+   if(!tmp.d){$('#ee').textContent='Elige una fecha.';return}
+   const b=$('#esv');const antes=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Guardando…'}
+   let pl;if(id){Object.assign(p,tmp);p.status='borrador';pl=p}else{pl={...tmp,id:newId(),status:'borrador',views:0,created:iso(today)};S.plans.push(pl)}
+   const r=await subirBorrador(pl);if(b){b.disabled=false;b.textContent=antes}
+   if(!r.ok){if(!id)S.plans.splice(S.plans.indexOf(pl),1);$('#ee').textContent=motivoHumano(r.motivo);save();return}
+   save();closeDrw();renderDash();toast(pl.bs?'Guardado. Se publica solo en cuanto te verifiquemos.':'Borrador guardado');return
+ }
  if(id&&p.remoto&&API&&API.conectado&&API.editarPlan){
    const b=$('#esv');const antes=b?b.textContent:'';
    if(b){b.disabled=true;b.textContent='Guardando…'}
@@ -1452,6 +1475,7 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
    if(b){b.disabled=false;b.textContent=antes}
    if(!r.ok){if(r.cobro){avisoCobro($('#ee'),r);return}$('#ee').textContent=r.motivo;return}
    tmp.remoto=r.id||null;
+   if(id&&p.bs){API.descartarBorrador&&API.descartarBorrador(p.bs);delete p.bs;delete p.bEst;delete p.bMotivo}
  }
  if(id){Object.assign(p,tmp);toast('Cambios guardados')}else{S.plans.push({...tmp,id:newId(),status:st,views:0,created:iso(today)});toast(st=='borrador'?'Borrador guardado':(tmp.remoto?'Plan publicado en NYXA':'Plan publicado'))}save();closeDrw();renderDash()};
  $('#esv').onclick=()=>sv(id?p.status:'activo');const d=$('#edr');if(d)d.onclick=()=>sv('borrador')}
