@@ -3,6 +3,28 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/empresas",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexavalencia.vercel.app"
+        }
+      ],
+      "destination": "https://holanyxa.com/empresas",
+      "permanent": false
+    },
+    {
+      "source": "/empresas/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexavalencia.vercel.app"
+        }
+      ],
+      "destination": "https://holanyxa.com/empresas/:path*",
+      "permanent": false
+    },
+    {
       "source": "/descargar",
       "destination": "/descarga",
       "permanent": true
