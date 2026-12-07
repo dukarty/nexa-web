@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="sin-zoom">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -38,7 +38,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ob-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .ob-top p{font-size:14px;color:var(--muted)}
 .ob-r{background:var(--soft);display:grid;place-items:center;padding:40px;position:relative;overflow:hidden}
-.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:42px 0 34px;max-width:720px}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:42px 0 34px;max-width:720px}
 .stepper div{font:600 12.5px var(--t);color:var(--muted)}
 .stepper div:before{content:"";display:block;height:4px;border-radius:9px;background:var(--line);margin-bottom:10px;transition:background .3s}
 .stepper div.on{color:var(--ink)}.stepper div.on:before{background:var(--blue)}
@@ -512,6 +512,26 @@ body.en-visita{padding-bottom:70vh}
 .como-op button{all:unset;cursor:pointer;display:block;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
 .como-op button:hover,.como-op button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--blue)}
 .como-op b{display:block;font:800 15px var(--t);color:var(--ink)}.como-op span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
+
+/* ═══ PANTALLAS GRANDES (7-dic-2026) ═══ David lo abrió en un Mac grande y «se ve fatal»: estirado y
+   pequeño. El panel no usa el zoom de toda la página de marca.css (html.sin-zoom): se escalan sus tres
+   pantallas (.ob guía, .db panel, .ok listo) y NO la capa de la visita guiada, que va fuera y se
+   coloca con getBoundingClientRect (coordenadas reales de la pantalla). Las alturas en vh se dividen
+   por el mismo factor. Hasta 1439 px no cambia nada; hasta 1699 solo se centra. */
+:root{--pz:1}
+@media(min-width:1440px){
+  .mn>*{max-width:1320px;margin-left:auto;margin-right:auto}
+  .ob-l>*{max-width:780px;width:100%;margin-left:auto;margin-right:auto}
+}
+@media(min-width:1700px){:root{--pz:1.12}}
+@media(min-width:1900px){:root{--pz:1.22}}
+@media(min-width:2300px){:root{--pz:1.45}}
+@media(min-width:3000px){:root{--pz:1.75}}
+@media(min-width:1700px){
+  .ob,.db,.ok{zoom:var(--pz)}
+  .ob,.db,.ok{min-height:calc((100vh - 38px) / var(--pz))}
+  .sb{height:calc((100vh - 38px) / var(--pz))}
+}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
