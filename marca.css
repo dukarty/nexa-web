@@ -25,7 +25,7 @@ main h1,main h2,.ph h1,.feat h2,.sec2 h2,.bz-hd h2,.bz-cta h2,.faq h2,body.legal
 .pie__negocio{background:var(--granate-soft);color:var(--granate-press)}
 .pie__negocio:hover{background:#F3DCE2}
 .pie__gigante{color:#F6EBEE}
-.pie__gigante span{color:#EDCFD6}
+.pie__gigante{--logo-x:#EDCFD6}
 .pie a:focus-visible,.legal-indice a:focus-visible{outline-color:var(--granate)}
 .legal-indice__lista a[aria-current]{border-left-color:var(--granate)}
 ::selection{background:var(--granate);color:#fff}

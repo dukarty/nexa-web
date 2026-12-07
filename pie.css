@@ -44,6 +44,9 @@
 .pie__qr{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.3;color:var(--pie-gris)}
 .pie__qr-img{width:76px;height:76px;padding:6px;border-radius:10px;border:1px solid var(--pie-linea);background:#fff;color:#1A1216;flex:none}
 .pie__gigante{overflow:hidden;text-align:center;font:900 clamp(90px,21vw,300px)/.8 "Archivo","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.06em;color:#F1F2F4;user-select:none;padding-top:8px;margin-bottom:-.06em;white-space:nowrap}
-.pie__gigante span{color:#E7E8EB}
+.pie__gigante{--logo-x:#E7E8EB}
+/* Logo definitivo (6-dic-2026): letras = color del texto, ✕ = --logo-x (granate por defecto). Misma anchura visual que la marca en texto. */
+.lg{display:block}
+.pie__gigante .lg{margin:0 auto;width:clamp(260px,60.7vw,867px);height:auto}
 @media (max-width:1000px){.pie__qr{display:none}}
 @media (max-width:600px){.pie__negocio{font-size:14px;padding:16px 18px;margin-bottom:32px}}

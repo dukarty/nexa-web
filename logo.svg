@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="158 268 1118 291">
+  <!-- Logo definitivo de NYXA (6-dic-2026). Maestro: NYXA-HQ/1-MARCA/logo/DEFINITIVO-6dic/nyxa-logo.svg
+       Letras = currentColor (cada sitio pone su color). La X = variable CSS logo-x, granate por defecto. -->
+  <symbol id="nyxa" viewBox="158 268 1118 291">
+    <path d="M 178.0 288.0 L 178.0 539.0 L 230.0 539.0 L 230.0 389.0 L 344.0 539.0 L 384.0 539.0 L 384.0 288.0 L 331.0 288.0 L 331.0 434.0 L 219.0 288.0 Z M 434.0 288.0 L 516.0 429.0 L 516.0 539.0 L 569.0 539.0 L 569.0 429.0 L 652.0 288.0 L 593.0 288.0 L 542.5 375.0 L 493.0 288.0 Z M 1101.0 288.0 L 1015.0 539.0 L 1072.0 539.0 L 1089.0 488.0 L 1181.0 488.0 L 1198.0 539.0 L 1256.0 539.0 L 1171.0 288.0 Z M 1135.5 346.0 L 1166.0 441.5 L 1104.0 441.5 Z" fill="currentColor" fill-rule="evenodd"/>
+    <g stroke="var(--logo-x, #A61E3C)" stroke-width="63.2" stroke-linecap="round">
+      <line x1="734.6" y1="311.6" x2="934.4" y2="511.4"/>
+      <line x1="934.4" y1="311.6" x2="734.6" y2="511.4"/>
+    </g>
+  </symbol>
+</svg>
