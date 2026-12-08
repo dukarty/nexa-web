@@ -448,6 +448,9 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 .f.falta label:after{content:"Falta";margin-left:8px;font:700 10.5px var(--t);color:var(--blue);background:var(--soft);padding:2px 8px;border-radius:99px;vertical-align:1px}
 .f.falta input:not([type=file]),.f.falta select,.f.falta textarea{border-color:#E6B3BF}
 .fot{display:flex;align-items:center;gap:14px;min-width:0}.fot input{min-width:0}
+.fot-v.port{width:112px;border-radius:12px;font:600 12px var(--t);color:var(--muted)}
+.opc{font-weight:500;color:var(--muted)}
+.ya{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px;border:1px solid var(--line,rgba(18,21,28,.13));border-radius:12px;font-size:14px}.ya b{font-weight:700}.ya .btn.ln{margin-left:auto}
 .fot-v{width:64px;height:64px;border-radius:50%;flex:none;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font:900 24px var(--s);color:var(--blue)}
 .estado{max-width:640px;margin-top:22px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .estado b{font:800 15.5px var(--t);color:var(--ink)}.estado.ok b{color:var(--blue)}
@@ -553,10 +556,13 @@ body.en-visita{padding-bottom:70vh}
    <p class="sub" id="sub0">Es lo que ve la gente en NYXA antes de apuntarse a tus planes.</p>
    <div class="form">
     <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"><small>Tal y como lo conoce tu gente.</small></div>
-    <div class="f" data-req><label for="fs">Sector</label><select id="fs"></select><small>Para enseñarte a quien le encaja.</small></div>
-    <div class="f" data-req><label for="fc">Ciudad</label><input id="fc" value="Valencia" maxlength="60"><small>Donde organizas tus planes.</small></div>
+    <div class="f full" data-req><label for="fs">Sector</label><select id="fs"></select><small>Para enseñarte a quien le encaja.</small></div>
     <div class="f full" data-req><label for="fd">Qué hacéis</label><textarea id="fd" maxlength="200" placeholder="Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas."></textarea><small>Una frase: qué vive la gente contigo.</small></div>
     <div class="f full" data-req="foto"><label for="ffile">Foto</label><div class="fot"><span class="fot-v" id="fotV" aria-hidden="true"></span><input type="file" id="ffile" accept="image/*"></div><small id="ffmsg">Tu logo o una foto de lo que hacéis. Hasta 8 MB.</small></div>
+    <div class="f full"><label for="fcov">Portada <span class="opc">(opcional)</span></label><div class="fot"><span class="fot-v port" id="covV" aria-hidden="true">Sin portada</span><input type="file" id="fcov" accept="image/*"></div><small id="fcmsg">La foto grande de arriba en tu página de NYXA. Mejor apaisada.</small></div>
+    <div class="f full"><label for="fdir">Dirección del local <span class="opc">(opcional)</span></label><input id="fdir" autocomplete="street-address" maxlength="200" placeholder="Carrer de Colón 1, Valencia"><small>Si tenéis un sitio donde se hace la actividad. Si no tenéis local, déjalo vacío.</small></div>
+    <div class="f full" data-req><label for="fr">Persona responsable</label><input id="fr" autocomplete="name" maxlength="80" placeholder="Marta Ruiz"><small>Nombre y apellidos de quien da la cara. Solo lo ve NYXA.</small></div>
+    <div class="f full" data-req id="ftW"><label for="ft">Teléfono</label><input id="ft" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="600 11 22 33"><small>Para avisos urgentes. Solo lo ve NYXA.</small></div>
    </div>
    <p class="err" id="e0" role="alert"></p>
    <div class="act"><button class="btn" id="ob0">Guardar y seguir</button></div>
@@ -784,8 +790,13 @@ function fiscalDe(){const d=(FAC.data&&FAC.data.datos_fiscales)||{},v=S.vdraft||
  const sv=FAC.verif||{};
  const o={razon_social:d.razon_social||v.vnf||sv.nombre_fiscal||'',cif:d.cif||v.vcif||sv.cif||'',direccion:d.direccion||d.direccion_fiscal||'',cp:d.cp||d.cp_fiscal||'',ciudad:d.ciudad||d.ciudad_fiscal||S.biz.c||'',email:d.email||d.email_facturacion||S.biz.e||''};
  Object.keys(o).forEach(k=>{if(t[k]!=null&&t[k]!=='')o[k]=t[k]});return o}
-function fiscalHTML(pre){const o=fiscalDe();
- return '<div class="form">'+FZK.map(k=>`<div class="f ${k[6]}"><label for="${pre}${k[0]}">${k[2]}</label><input id="${pre}${k[0]}" data-fk="${k[1]}" autocomplete="${k[3]}" maxlength="${k[4]}" placeholder="${k[5]}" value="${esc(o[k[1]])}"${k[0]=='cp'?' inputmode="numeric"':''}${k[0]=='em'?' type="email"':''}></div>`).join('')+'</div>'}
+/* Razón social y CIF (si ya los dio al verificar) y la ciudad (la del alta) salen puestos y recogidos: no se piden dos veces. */
+function fiscalHTML(pre){const o=fiscalDe();const rec=[];
+ if(o.razon_social&&o.cif)rec.push([['rs','cif'],`Razón social y CIF: <b>${esc(o.razon_social)}</b> · <b>${esc(o.cif)}</b>`]);
+ if(o.ciudad)rec.push([['ci'],`Ciudad: <b>${esc(o.ciudad)}</b>`]);
+ const oc=k=>rec.some(r=>r[0].includes(k[0]));
+ const fila=k=>{const r=rec.find(x=>x[0][0]==k[0]);return r?`<div class="f full ya-w" data-ids="${r[0].map(i=>pre+i).join(',')}"><div class="ya"><span>${r[1]}</span><button type="button" class="btn ln" data-cambiar="${r[0].map(i=>pre+i).join(',')}">Cambiar</button></div></div>`:''};
+ return '<div class="form">'+FZK.map(k=>fila(k)+`<div class="f ${k[6]}"${oc(k)?' hidden':''}><label for="${pre}${k[0]}">${k[2]}</label><input id="${pre}${k[0]}" data-fk="${k[1]}" autocomplete="${k[3]}" maxlength="${k[4]}" placeholder="${k[5]}" value="${esc(o[k[1]])}"${k[0]=='cp'?' inputmode="numeric"':''}${k[0]=='em'?' type="email"':''}></div>`).join('')+'</div>'}
 function leerFiscal(pre){const Vd=VAL(),d={};let m;
  FZK.forEach(k=>{d[k[1]]=Vd.limpio(($('#'+pre+k[0])||{}).value||'')});
  const f=(msg,id)=>({error:msg,foco:id});
@@ -799,7 +810,7 @@ function leerFiscal(pre){const Vd=VAL(),d={};let m;
  return {d}}
 function guardaBorrador(pre){S.fdraft=S.fdraft||{};FZK.forEach(k=>{const el=$('#'+pre+k[0]);if(el)S.fdraft[k[1]]=el.value});save()}
 async function guardarFiscal(pre,err){const r=leerFiscal(pre);
- if(r.error){err.textContent=r.error;const el=$('#'+pre+r.foco);el&&el.focus();return false}
+ if(r.error){err.textContent=r.error;const el=muestra(pre+r.foco);if(el)el.focus();return false}
  if(!conNegocio()){err.textContent='Primero guarda tu ficha.';return false}
  const x=await APIx().guardarDatosFiscales(r.d);
  if(x.ok){FAC.data=Object.assign({},FAC.data,{datos_fiscales:r.d});S.fdraft=null;save();return true}
@@ -901,7 +912,7 @@ const REAL=()=>conNegocio()&&!S.demo;
    pinta las mismas pantallas que el panel real, con datos de ejemplo. COMO_REAL = real o ejemplo. */
 const COMO_REAL=()=>REAL()||!!S.demo;
 const comoRemoto=p=>!!(p&&(p.remoto||S.demo));
-const SOLO_DEMO=['oportunidades','promos','publico','resenas','preguntas','equipo','ajustes'];
+const SOLO_DEMO=['oportunidades','promos','publico','resenas','preguntas','equipo'];
 const navVisible=()=>COMO_REAL()?NAVG.map(g=>[g[0],g[1].filter(n=>!SOLO_DEMO.includes(n[0]))]).filter(g=>g[1].length):NAVG;
 const verificado=()=>['verificado','aprobada'].includes(S.verif||'');
 const planGuia=()=>S.plans.find(x=>x.id===S.guiaPlan)||(!S.demo&&S.plans.find(x=>x.status!='pasado'))||null;
@@ -912,20 +923,45 @@ async function subirBorrador(pl){if(!enServidor())return {ok:true,local:true};co
  if(r.ok&&r.id){pl.bs=r.id;pl.bEst='pendiente';pl.bMotivo='';save();return {ok:true}}if(r.ausente)return {ok:true,local:true};return {ok:false,motivo:r.motivo}}
 const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bno">No se pudo publicar: ${esc(p.bMotivo||'revísalo')}</p>`:'<p class="mt bsi">Se publica solo en cuanto te verifiquemos.</p>';
 function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
-function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
-function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
-function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fs').value=b.s||'viajes';$('#fc').value=b.c||'';$('#fd').value=b.d||'';setPF('o',S.draft);fillVerif();pintaFoto()}
+/* Razón social y CIF se piden UNA vez (8-dic): si ya los dio en «Forma de pago», aquí salen puestos y recogidos. */
+function fillVerif(){const v=S.vdraft||{},f=fiscalDe();if(!v.vnf&&f.razon_social)v.vnf=f.razon_social;if(!v.vcif&&f.cif)v.vcif=f.cif;
+ ['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''});
+ recoger('#vForm',['vnf','vcif'],v.vnf&&v.vcif?`Razón social y CIF: <b>${esc(v.vnf)}</b> · <b>${esc(v.vcif)}</b>`:'')}
+/* «Ya lo tenemos»: esconde esos campos (siguen ahí, con su valor) y deja una fila con «Cambiar». Sin texto, los enseña. */
+function recoger(caja,ids,txt){const c=$(caja);if(!c)return;c.querySelectorAll('.ya-w[data-ids="'+ids.join(',')+'"]').forEach(x=>x.remove());
+ const fs=ids.map(id=>{const el=c.querySelector('#'+id);return el&&el.closest('.f')}).filter(Boolean);
+ fs.forEach(f=>f.hidden=!!txt);if(!txt||!fs.length)return;
+ fs[0].insertAdjacentHTML('beforebegin',`<div class="f full ya-w" data-ids="${ids.join(',')}"><div class="ya"><span>${txt}</span><button type="button" class="btn ln" data-cambiar="${ids.join(',')}">Cambiar</button></div></div>`)}
+/* Si un dato recogido está mal, se despliega para que se vea dónde. */
+function muestra(id){const el=$('#'+id),w=el&&el.closest('.f');if(w&&w.hidden){const y=document.querySelector('.ya-w [data-cambiar*="'+id+'"]');if(y)y.click();else w.hidden=false}return el}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cambiar]');if(!b)return;const w=b.closest('.ya-w'),ids=b.dataset.cambiar.split(','),c=w.parentNode;
+ w.remove();ids.forEach(id=>{const el=c.querySelector('#'+id);if(el)el.closest('.f').hidden=false});const p=c.querySelector('#'+ids[0]);if(p)p.focus();if(typeof marcaFaltas=='function')marcaFaltas()});
+/* La ciudad ya no se pide aquí: viene del alta (y se cambia en «Perfil en NYXA»). El teléfono, igual: si llegó del
+   alta no se vuelve a pedir; solo sale si falta. */
+function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value||b.s;b.c=b.c||'Valencia';b.d=$('#fd').value.trim();b.r=$('#fr').value.trim();b.dir=$('#fdir').value.trim();if(!$('#ftW').hidden)b.t=$('#ft').value.trim();getPF('o',S.draft);readVerif();save()}
+function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fs').value=b.s||'viajes';$('#fd').value=b.d||'';$('#fr').value=b.r||'';$('#fdir').value=b.dir||'';$('#ft').value=b.t||'';$('#ftW').hidden=telValido(b.t);setPF('o',S.draft);fillVerif();pintaFoto()}
+const telValido=t=>{const c=String(t||'').replace(/\D/g,'').length;return /^\+?[0-9 .-]{9,24}$/.test(String(t||'').trim())&&c>=9&&c<=15};
 /* Lo que falta se marca en la etiqueta («Falta»), campo a campo. */
-function marcaFaltas(){$$('#ob .f[data-req]').forEach(f=>{let vac;if(f.dataset.req==='foto')vac=!S.biz.logo;else{const el=f.querySelector('input:not([type=file]),select,textarea');vac=!el||!String(el.value||'').trim()}f.classList.toggle('falta',vac)})}
-function pintaFoto(){const v=$('#fotV');if(!v)return;v.style.backgroundImage=S.biz.logo?'url("'+S.biz.logo+'")':'';v.textContent=S.biz.logo?'':(S.biz.n||'N')[0].toUpperCase()}
+function marcaFaltas(){$$('#ob .f[data-req]').forEach(f=>{if(f.hidden||f.closest('[hidden]')){f.classList.remove('falta');return}let vac;if(f.dataset.req==='foto')vac=!S.biz.logo;else{const el=f.querySelector('input:not([type=file]),select,textarea');vac=!el||!String(el.value||'').trim()}f.classList.toggle('falta',vac)})}
+function pintaPortada(){const v=$('#covV');if(!v)return;v.style.backgroundImage=S.biz.cover?'url("'+S.biz.cover+'")':'';v.textContent=S.biz.cover?'':'Sin portada'}
+function pintaFoto(){pintaPortada();const v=$('#fotV');if(!v)return;v.style.backgroundImage=S.biz.logo?'url("'+S.biz.logo+'")':'';v.textContent=S.biz.logo?'':(S.biz.n||'N')[0].toUpperCase()}
 function cableaFotoFicha(){const inp=$('#ffile'),msg=$('#ffmsg'),A=APIx();if(!inp)return;
  if(!A||!A.subirFoto||!conSesion()){inp.disabled=true;msg.textContent='Cuando entres con tu correo, sube aquí tu logo o una foto.';return}
  inp.disabled=false;if(!S.biz.logo)msg.textContent='Tu logo o una foto de lo que hacéis. Hasta 8 MB.';
  inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;msg.textContent='Subiendo…';inp.disabled=true;
   const r=await A.subirFoto(f);inp.disabled=false;if(!r.ok){msg.textContent=r.motivo;return}
   S.biz.logo=r.url;save();msg.textContent='Lista. Es la que verá la gente.';pintaFoto();marcaFaltas();preview();
-  if(A.guardarLogo&&conNegocio())A.guardarLogo(r.url)}}
-function pasoHecho(i){if(i==0)return (conNegocio()||S.demo)&&!!S.biz.d&&!!S.biz.logo;if(i==1)return !FAC.ver()||!COBRO_REAL||!!FAC.cobroListo();if(i==2)return verificado()||S.verif=='pendiente';if(i==3)return !!planGuia();return false}
+  if(A.guardarLogo&&conNegocio())A.guardarLogo(r.url)};
+ cableaPortada('#fcov','#fcmsg')}
+/* La portada (businesses.cover_url): mismo molde que la foto. Se usa en «Tu ficha» y en «Perfil en NYXA». */
+function cableaPortada(sel,msgSel){const inp=$(sel),msg=$(msgSel),A=APIx();if(!inp)return;
+ if(!A||!A.subirFoto||!conSesion()){inp.disabled=true;msg.textContent='Cuando entres con tu correo, sube aquí tu portada.';return}
+ inp.disabled=false;
+ inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;msg.textContent='Subiendo…';inp.disabled=true;
+  const r=await A.subirFoto(f);inp.disabled=false;if(!r.ok){msg.textContent=r.motivo;return}
+  S.biz.cover=r.url;save();pintaPortada();$$('.covV2').forEach(x=>{x.style.backgroundImage='url("'+r.url+'")';x.textContent=''});
+  if(A.guardarPortada&&conNegocio()){const g=await A.guardarPortada(r.url);msg.textContent=g.ok?'Lista. Ya sale en tu página de NYXA.':(g.motivo||'No se ha podido guardar.')}else msg.textContent='Lista. Se guarda con tu ficha.'}}
+function pasoHecho(i){if(i==0)return (conNegocio()||S.demo)&&!!S.biz.d&&!!S.biz.logo&&!!S.biz.r;if(i==1)return !FAC.ver()||!COBRO_REAL||!!FAC.cobroListo();if(i==2)return verificado()||S.verif=='pendiente';if(i==3)return !!planGuia();return false}
 function pasoPendiente(){for(let i=0;i<4;i++)if(!pasoHecho(i))return i;return 4}
 function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesion();
  if(conSesion()||!A||!A.entrar){a.hidden=true;return}
@@ -940,7 +976,7 @@ function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();
  $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':(enServidor()?'Lo guardamos en NYXA y se publica solo en cuanto te verifiquemos: no tienes que volver a hacer nada. A la derecha ves cómo lo verá la gente.':'Hasta que te verifiquemos lo guardamos como borrador. Cuando estés verificado, publícalo desde Planes con un toque.');
  $('#ob2').textContent=ya&&ya.status=='activo'?'Seguir':(ver?'Publicar mi plan':'Guardar mi plan')}
 function pintaResumen(){const pl=planGuia(),b=S.biz;
- const ficha=conNegocio()?(b.d&&b.logo?'Creada y completa.':'Creada. '+(!b.logo?'Falta la foto.':'Falta contar qué hacéis.')):(conSesion()?'Sin guardar todavía.':'Sin guardar: entra con tu correo para guardarla.');
+ const ficha=conNegocio()?(b.d&&b.logo&&b.r?'Creada y completa.':'Creada. '+(!b.logo?'Falta la foto.':!b.r?'Falta la persona responsable.':'Falta contar qué hacéis.')):(conSesion()?'Sin guardar todavía.':'Sin guardar: entra con tu correo para guardarla.');
  const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
  const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Se publica solo en cuanto te verifiquemos.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
  const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?'En enero. Hasta entonces no se cobra nada.':'Sin añadir. Sin ella no se publica.';
@@ -978,7 +1014,7 @@ function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();$$('.stp').fo
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
   $('#ob0').textContent=!conSesion()&&A&&A.entrar?'Entrar para guardarla':(conNegocio()?'Guardar y seguir':'Crear mi ficha');cableaFotoFicha();pintaFoto()}
- if(n==1)pintaPago();if(n==2)pintaVerif();if(n==3)pintaPlanPaso();if(n==4)pintaResumen();
+ if(n==1)pintaPago();if(n==2){fillVerif();pintaVerif()}if(n==3)pintaPlanPaso();if(n==4)pintaResumen();
  marcaFaltas();preview();window.scrollTo(0,0)}
 /* «¿Cómo funciona?»: la visita por el panel o la guía de 4 pasos. */
 function comoFunciona(){openDrw(`<h2>¿Cómo funciona?</h2><p class="sub">Elige cómo quieres verlo.</p><div class="como-op"><button type="button" id="comoVis"><b>Visita guiada del panel</b><span>Te enseñamos cada cosa importante y cómo rellenarla. Dos minutos.</span></button><button type="button" id="comoGuia"><b>Guía de 4 pasos</b><span>Tu ficha, la verificación y tu primer plan, uno detrás de otro.</span></button></div>`);
@@ -1006,15 +1042,17 @@ const VAL=()=>window.NYXA_VALIDAR||{limpio:x=>String(x||'').trim(),nombre:x=>Str
 const ocupado=(b,t)=>{const a=b.textContent;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.textContent=a}};
 /* 1 · La ficha. Con sesión se crea (o se actualiza) de verdad en NYXA. */
 $('#ob0').onclick=async()=>{readOB();const A=APIx();const mn=VAL().nombre(S.biz.n);if(mn){$('#e0').textContent=mn;$('#fn').focus();return}S.biz.n=VAL().limpio(S.biz.n);S.biz.d=VAL().limpio(S.biz.d).slice(0,200);
+ if(String(S.biz.r||'').trim().length<2){$('#e0').textContent='Pon el nombre y apellidos de la persona responsable.';$('#fr').focus();return}
+ if(!telValido(S.biz.t)){$('#ftW').hidden=false;$('#e0').textContent='Revisa el teléfono: de 9 a 15 cifras (puede empezar por +).';$('#ft').focus();return}
  if(!conSesion()){if(A&&A.entrar)A.entrar(S.biz.e||'');else go(1);return}
- const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio();fin();
+ const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio();if(r&&r.ok&&S.biz.cover&&A.guardarPortada)await A.guardarPortada(S.biz.cover);fin();
  if(!r||!r.ok){$('#e0').textContent='No hemos podido guardar tu ficha. '+motivoHumano(r&&r.motivo);return}
  if(S.biz.logo&&A.guardarLogo)A.guardarLogo(S.biz.logo);toast(r.creado?'Ficha creada':'Ficha guardada');go(1)};
 /* 2 · La verificación. Los tres datos son los que exige solicitar_verificacion_negocio. */
 $('#ob1').onclick=async()=>{readOB();if($('#vForm').hidden){go(3);return}
  const A=APIx(),v=S.vdraft||{},e=$('#e1'),Vd=VAL();let m;
- if((m=Vd.nombre(v.vnf,'tu negocio en el CIF'))){e.textContent=m.replace('Dinos cómo se llama tu negocio en el CIF.','Pon la razón social: el nombre que sale en tu CIF o NIF.');$('#vnf').focus();return}
- if((m=Vd.cif(v.vcif))){e.textContent=m;$('#vcif').focus();return}
+ if((m=Vd.nombre(v.vnf,'tu negocio en el CIF'))){e.textContent=m.replace('Dinos cómo se llama tu negocio en el CIF.','Pon la razón social: el nombre que sale en tu CIF o NIF.');muestra('vnf').focus();return}
+ if((m=Vd.cif(v.vcif))){e.textContent=m;muestra('vcif').focus();return}
  if((m=Vd.enlace(v.vurl))){e.textContent=m;$('#vurl').focus();return}
  const cif=Vd.documento(v.vcif).valor,url=Vd.enlaceNormal(v.vurl);$('#vcif').value=cif;$('#vurl').value=url;v.vcif=cif;v.vurl=url;save();
  if(!conSesion()){e.textContent='Para pedir la verificación, entra con tu correo.';if(A&&A.entrar)A.entrar(S.biz.e||'');return}
@@ -1039,7 +1077,7 @@ $('#obFin').onclick=()=>salirGuia();
 $('#obLuego').onclick=()=>salirGuia('La guía está en «¿Cómo funciona?» cuando quieras.');
 function newId(){return 'p'+Math.random().toString(36).slice(2,8)}
 $('#toDash').onclick=()=>{S.stage='db';save();show()};
-$('#seeDemo').onclick=()=>{readOB();if(!S.biz.n){S.biz.n='Viatges Jet Lag';S.biz.s='viajes';S.biz.d='Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas.';S.biz.e='hola@ejemplo.es';S.biz.t='600000000'}if(!S.draft.t){S.draft={t:'Pirineos de aventura · 3 días',d:iso(+today+18*DAY),h:'08:00',l:'Salida desde Valencia',p:15,pr:290,c:'f',img:'/i/tra.webp',desc:'Transporte, alojamiento y actividades. Grupo reducido.'}}S.stripe=true;S.plans=[{...S.draft,id:newId(),status:'activo',views:0,created:iso(today)}];seedDemo();S.stage='db';save();show()};
+$('#seeDemo').onclick=()=>{readOB();if(!S.biz.n){S.biz.n='Viatges Jet Lag';S.biz.s='viajes';S.biz.d='Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas.';S.biz.e='hola@ejemplo.es';S.biz.t='600000000'}if(!S.biz.r)S.biz.r='Marta Ruiz';if(!S.draft.t){S.draft={t:'Pirineos de aventura · 3 días',d:iso(+today+18*DAY),h:'08:00',l:'Salida desde Valencia',p:15,pr:290,c:'f',img:'/i/tra.webp',desc:'Transporte, alojamiento y actividades. Grupo reducido.'}}S.stripe=true;S.plans=[{...S.draft,id:newId(),status:'activo',views:0,created:iso(today)}];seedDemo();S.stage='db';save();show()};
 
 /* ---------- DEMO DATA ---------- */
 function seedDemo(){const r=rng(7+S.biz.n.length*13);const ex=EX[S.biz.s];const main=S.plans[0];
@@ -1205,12 +1243,20 @@ function vCuenta(){const a=activeN();
  <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver cuánta gente reserva, siempre en cifras y sin nombres</li><li>Sin permanencia</li></ul></div>`}
 function afterCuenta(){}
 
-function vAjustes(){const b=S.biz,n=S.notif;const tg=(k,t,d)=>`<div class="tgl"><div><b>${t}</b><p>${d}</p></div><button class="sw ${n[k]?'on':''}" data-sw="${k}" role="switch" aria-checked="${!!n[k]}" aria-label="${t}"></button></div>`;
- return `<div class="mh"><div><h1>Ajustes</h1><p>Tu perfil de empresa y tus avisos.</p></div></div>
- <div class="grid g21"><div class="box"><h2>Datos de la cuenta</h2><p class="note" style="margin-top:6px">Lo que ve la gente (bio, fotos, redes) se edita en <button class="btn ln" data-go="perfil">Perfil en NYXA</button>.</p><div class="form" style="max-width:none;margin-top:18px"><div class="f full"><label for="an">Nombre del negocio</label><input id="an" value="${esc(b.n)}"></div><div class="f"><label for="ae">Email de la cuenta</label><input id="ae" type="email" value="${esc(b.e)}"></div><div class="f"><label for="at">Teléfono</label><input id="at" value="${esc(b.t)}"></div></div><p class="err" id="aerr" role="alert"></p><div class="act"><button class="btn" id="asv">Guardar cambios</button></div></div>
- <div class="box"><h2>Avisos</h2><div style="margin-top:8px">${tg('res','Nueva reserva','Te avisamos cada vez que alguien reserva.')}${tg('wait','Lista de espera','Cuando un plan se llena y hay gente esperando.')}${tg('can','Cancelaciones','Cuando alguien cancela su plaza.')}${tg('week','Resumen semanal','Los lunes, cómo fue tu semana.')}</div></div></div>`}
-function afterAjustes(){$$('[data-sw]').forEach(s=>s.onclick=()=>{const k=s.dataset.sw;S.notif[k]=!S.notif[k];save();s.classList.toggle('on',S.notif[k]);s.setAttribute('aria-checked',S.notif[k])});
- $('#asv').onclick=()=>{const b=S.biz,e=$('#ae').value.trim(),ph=$('#at').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){$('#aerr').textContent='Revisa el email.';return}if(ph.replace(/\D/g,'').length<9){$('#aerr').textContent='Revisa el teléfono: faltan números.';return}b.n=$('#an').value.trim()||b.n;b.e=e;b.t=ph;save();renderNav();toast('Cambios guardados')}}
+/* Ajustes (8-dic): antes pedía nombre, email y teléfono y los guardaba SOLO en este navegador (y estaba escondido).
+   Ahora: el email de la cuenta se ve (cambiarlo es cambiar de cuenta: por correo), y el teléfono y la persona
+   responsable se guardan en NYXA (privados). El nombre del negocio se cambia en «Perfil en NYXA». */
+function vAjustes(){const b=S.biz;
+ return `<div class="mh"><div><h1>Ajustes</h1><p>Los datos de tu cuenta. Solo los ve NYXA.</p></div></div>
+ <div class="grid g21"><div class="box"><h2>Datos de la cuenta</h2><p class="note" style="margin-top:6px">Lo que ve la gente (nombre, bio, fotos, redes) se edita en <button class="btn ln" data-go="perfil">Perfil en NYXA</button>.</p><div class="form" style="max-width:none;margin-top:18px"><div class="f full"><label for="ae">Email de la cuenta</label><input id="ae" type="email" value="${esc(b.e)}" readonly aria-readonly="true"><small>Es con el que entras. Para cambiarlo, escríbenos a hola@holanyxa.com.</small></div><div class="f"><label for="ar">Persona responsable</label><input id="ar" autocomplete="name" maxlength="80" value="${esc(b.r)}" placeholder="Marta Ruiz"><small>Nombre y apellidos de quien da la cara.</small></div><div class="f"><label for="at">Teléfono</label><input id="at" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" value="${esc(b.t)}" placeholder="600 11 22 33"><small>Para avisos urgentes.</small></div></div><p class="err" id="aerr" role="alert"></p><div class="act"><button class="btn" id="asv">Guardar cambios</button></div></div></div>`}
+function afterAjustes(){
+ $('#asv').onclick=async()=>{const b=S.biz,r=$('#ar').value.trim(),ph=$('#at').value.trim();$('#aerr').textContent='';
+  if(r.length<2){$('#aerr').textContent='Pon el nombre y apellidos de la persona responsable.';$('#ar').focus();return}
+  if(!telValido(ph)){$('#aerr').textContent='Revisa el teléfono: de 9 a 15 cifras (puede empezar por +).';$('#at').focus();return}
+  b.r=r;b.t=ph;save();
+  if(REAL()){const A=window.NYXA_API;if(!A||!A.guardarContacto){$('#aerr').textContent='Entra con tu cuenta de empresa para guardarlo.';return}
+   const fin=ocupado($('#asv'),'Guardando…');const g=await A.guardarContacto();fin();if(!g.ok){$('#aerr').textContent=g.motivo||'No se ha podido guardar.';return}}
+  toast('Cambios guardados')}}
 
 
 /* El primer paso es verificarse, porque sin eso NO se puede publicar nada:
@@ -1342,9 +1388,10 @@ function afterPreguntas(){$$('[data-qrt]').forEach(b=>b.onclick=()=>{$(`[data-qt
 
 function vPerfil(){const b=S.biz,des=DESEOS[b.s],hl=S.prof.hl||[];const gal=S.prof.gal||[];
  return `<div class="mh"><div><h1>Perfil en NYXA</h1><p>Tu escaparate dentro de la app. A la derecha lo ves como lo verá la gente.</p></div><button class="btn sm" id="pfSave">Guardar perfil</button></div>
- <div class="grid g21"><div class="box"><div class="form" style="max-width:none;margin-top:0"><div class="f full"><label for="pfN">Nombre del negocio</label><input id="pfN" value="${esc(b.n)}"></div><div class="f"><label for="pfS">Sector</label><select id="pfS">${SECT.map(s=>`<option value="${s[0]}" ${s[0]==b.s?'selected':''}>${s[1]}</option>`).join('')}</select></div><div class="f"><label for="pfC">Ciudad</label><input id="pfC" value="${esc(b.c)}"></div><div class="f full"><label for="pfD">Bio</label><textarea id="pfD" maxlength="160">${esc(b.d)}</textarea><small>Una frase que diga qué vive la gente contigo.</small></div><div class="f"><label for="pfW">Web</label><input id="pfW" value="${esc(b.web)}" placeholder="tunegocio.com"></div><div class="f"><label for="pfI">Instagram</label><input id="pfI" value="${esc(b.ig)}" placeholder="@tunegocio"></div></div></div>
+ <div class="grid g21"><div class="box"><div class="form" style="max-width:none;margin-top:0"><div class="f full"><label for="pfN">Nombre del negocio</label><input id="pfN" value="${esc(b.n)}"></div><div class="f"><label for="pfS">Sector</label><select id="pfS">${SECT.map(s=>`<option value="${s[0]}" ${s[0]==b.s?'selected':''}>${s[1]}</option>`).join('')}</select></div><div class="f"><label for="pfC">Ciudad</label><input id="pfC" value="${esc(b.c)}"></div><div class="f full"><label for="pfD">Bio</label><textarea id="pfD" maxlength="160">${esc(b.d)}</textarea><small>Una frase que diga qué vive la gente contigo.</small></div><div class="f"><label for="pfW">Web</label><input id="pfW" value="${esc(b.web)}" placeholder="tunegocio.com"></div><div class="f"><label for="pfI">Instagram</label><input id="pfI" value="${esc(b.ig)}" placeholder="@tunegocio"></div><div class="f full"><label for="pfDir">Dirección del local <span class="opc">(opcional)</span></label><input id="pfDir" autocomplete="street-address" maxlength="200" value="${esc(b.dir)}" placeholder="Carrer de Colón 1, Valencia"><small>Si no tenéis local, déjalo vacío.</small></div><div class="f full"><label for="pfCov">Portada <span class="opc">(opcional)</span></label><div class="fot"><span class="fot-v port covV2" aria-hidden="true"${b.cover?` style="background-image:url('${esc(b.cover)}')"`:''}>${b.cover?'':'Sin portada'}</span><input type="file" id="pfCov" accept="image/*"></div><small id="pfCovMsg">La foto grande de arriba en tu página de NYXA.</small></div></div></div>
  <div><div class="pv" id="pfPv">${igProfile()}</div></div></div>`}
-function afterPerfil(){const up=()=>{const b=S.biz;b.n=$('#pfN').value.trim()||b.n;b.s=$('#pfS').value;b.c=$('#pfC').value.trim();b.d=$('#pfD').value.trim();b.web=$('#pfW').value.trim();b.ig=$('#pfI').value.trim();$('#pfPv').innerHTML=igProfile()};
+function afterPerfil(){const up=()=>{const b=S.biz;b.n=$('#pfN').value.trim()||b.n;b.s=$('#pfS').value;b.c=$('#pfC').value.trim();b.d=$('#pfD').value.trim();b.web=$('#pfW').value.trim();b.ig=$('#pfI').value.trim();b.dir=$('#pfDir').value.trim();$('#pfPv').innerHTML=igProfile()};
+ cableaPortada('#pfCov','#pfCovMsg');
  $$('#main .form input,#main .form textarea,#main .form select').forEach(i=>i.addEventListener('input',up));
  $$('#pfHl button').forEach(x=>x.onclick=()=>{const i=+x.dataset.h,h=S.prof.hl;const k=h.indexOf(i);if(k>-1)h.splice(k,1);else{if(h.length>=4)h.shift();h.push(i)}$$('#pfHl button').forEach(y=>y.classList.toggle('on',h.includes(+y.dataset.h)));up()});
  $$('#pfG button').forEach(x=>x.onclick=()=>{const g=S.prof.gal,k=g.indexOf(x.dataset.g);if(k>-1)g.splice(k,1);else g.unshift(x.dataset.g);x.classList.toggle('on');up()});
@@ -1353,7 +1400,7 @@ function afterPerfil(){const up=()=>{const b=S.biz;b.n=$('#pfN').value.trim()||b
  if(REAL()&&A&&A.conectado&&A.cargarPerfil&&!S.perfilCargado){S.perfilCargado=true;A.cargarPerfil().then(r=>{if(r&&r.ok&&S.view=='perfil')renderDash()})}
  $('#pfSave').onclick=async()=>{up();save();renderNav();
   if(REAL()){if(!A||!A.conectado||!A.guardarPerfil){toast('Entra con tu cuenta de empresa para guardar el perfil.');return}
-   const b=$('#pfSave'),antes=b.textContent;b.disabled=true;b.textContent='Guardando…';const r=await A.guardarPerfil();b.disabled=false;b.textContent=antes;
+   const b=$('#pfSave'),antes=b.textContent;b.disabled=true;b.textContent='Guardando…';const r=await A.guardarPerfil();const rc=r.ok&&A.guardarContacto?await A.guardarContacto():{ok:true};b.disabled=false;b.textContent=antes;if(r.ok&&!rc.ok){toast(rc.motivo||'No se ha podido guardar la dirección.');return}
    if(!r.ok){toast(r.motivo||'No se ha podido guardar.');return}renderDash();toast('Perfil guardado. Ya se ve en tu página de NYXA.');return}
   toast('Perfil guardado')}}
 
