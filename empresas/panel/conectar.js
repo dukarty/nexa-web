@@ -121,6 +121,7 @@
         const locales = (S2.plans || []).filter(x => x.status === 'borrador' && !x.remoto);
         S2.plans = reales.concat(API.juntarBorradores(locales, delServidor));
         guardar(); pintar();
+        if (await API.puedeElegir()) { await API.solicitudes(); pintar(); }
 
         /* Borradores que solo existen en este navegador (de antes de hoy, o
            guardados sin conexión): si el negocio aún no está verificado, se
@@ -577,7 +578,7 @@
   API.misPlanes = async function (businessId) {
     if (!businessId) return [];
     const { data, error } = await sb.from('plans')
-      .select('id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at,tipo_comision')
+      .select('id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at,tipo_comision,access')
       .eq('business_id', businessId)
       .order('starts_at', { ascending: false });
     if (error || !data) return [];
@@ -599,6 +600,7 @@
         desc:    r.description || '',
         cat:     r.category_id || '',
         tc:      r.tipo_comision || '',
+        ac:      r.access || 'Abierto a todos',
         c:       'f',
         status:  pasado ? 'pasado' : 'activo',
         cancelado: !!r.cancelled_at,
@@ -655,6 +657,8 @@
       price_cents: Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null
     };
     if (plan.cat) cambios.category_id = plan.cat;
+    /* Quién puede unirse: solo un negocio autorizado (el servidor lo vuelve a mirar). */
+    if (API.elige && ACCESOS.includes(plan.ac)) cambios.access = plan.ac;
     const portada = await API.portadaParaPlan(plan);
     if (portada) cambios.cover_url = portada;
     try {
@@ -721,6 +725,7 @@
       p_price_cents: precio,
       p_currency:    'EUR'
     };
+    if (API.elige && plan.ac === 'Con aprobación') args.p_access = 'Con aprobación';
     /* Tipo de plan = comisión (cobro 1-dic-2026). Si el servidor aún no
        conoce el parámetro (PGRST202), se reintenta sin él: publicar sigue
        funcionando como hasta ahora. */
@@ -735,6 +740,50 @@
     }
     return { ok: true, id: (data && (data.id || data.plan_id)) || null };
   };
+
+  /* ── Elegir a quién entra (migración 20270323100000, 8-dic-2026) ─────────
+     Solo para un negocio que NYXA autoriza a mano (hoy, solo NYXA para su plan
+     semanal). Para el resto sigue la promesa: «ves cuántos vienen, nunca quién».
+     El servidor lo decide todo: mi_negocio_puede_elegir() dice si se enseña el
+     selector, y solicitudes_de_mi_negocio() trae el perfil PÚBLICO de quien pide
+     entrar (nombre, @usuario, foto, ciudad, bio). Nunca el correo ni la edad.
+     Las solicitudes viven solo en memoria (API.sol): no se guardan en el
+     navegador. Si el servidor aún no lo tiene, todo se queda como estaba. */
+  const ACCESOS = ['Abierto a todos', 'Con aprobación'];
+  API.elige = false;
+  API.sol = [];
+  API.solAt = 0;
+  API.puedeElegir = async function () {
+    if (!API.conectado) { API.elige = false; return false; }
+    try {
+      const { data, error } = await sb.rpc('mi_negocio_puede_elegir');
+      API.elige = !error && data === true;
+    } catch (e) { API.elige = false; }
+    return API.elige;
+  };
+  API.solicitudes = async function () {
+    API.solAt = Date.now();
+    if (!API.conectado || !API.elige) { API.sol = []; return API.sol; }
+    try {
+      const { data, error } = await sb.rpc('solicitudes_de_mi_negocio');
+      API.sol = !error && Array.isArray(data) ? data : [];
+    } catch (e) { API.sol = []; }
+    return API.sol;
+  };
+  async function resolverSolicitud(fn, plan, user) {
+    if (!API.conectado || !API.elige) return { ok: false, motivo: 'Este negocio no elige a quién entra.' };
+    if (!plan || !user) return { ok: false, motivo: 'Falta la solicitud.' };
+    try {
+      const { error } = await sb.rpc(fn, { p_plan: plan, p_user: user });
+      if (error) return { ok: false, motivo: /failed to fetch|network/i.test(error.message || '') ? 'No hay conexión. Prueba otra vez.' : (error.message || 'No se ha podido.') };
+      API.sol = API.sol.filter(x => !(x.plan_id === plan && x.user_id === user));
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: 'No hay conexión. Prueba otra vez.' }; }
+  }
+  /* Aceptar: entra y le avisamos en la app. Si el plan se llenó o hay un
+     bloqueo, el servidor la cierra sin meterla (por eso luego se recuentan las plazas). */
+  API.aprobarSolicitud  = (plan, user) => resolverSolicitud('aprobar_solicitud_plan_uid', plan, user);
+  API.rechazarSolicitud = (plan, user) => resolverSolicitud('rechazar_solicitud_plan_uid', plan, user);
 
   /* ── Borradores EN NYXA (7-dic-2026) ─────────────────────────────────────
      Antes de que verifiquemos el negocio, crear_plan_negocio dice que no.
