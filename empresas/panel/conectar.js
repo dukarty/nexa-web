@@ -657,8 +657,8 @@
       price_cents: Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null
     };
     if (plan.cat) cambios.category_id = plan.cat;
-    /* Quién puede unirse: solo un negocio autorizado (el servidor lo vuelve a mirar). */
-    if (API.elige && ACCESOS.includes(plan.ac)) cambios.access = plan.ac;
+    /* Visibilidad (ADRIAN 9-dic): Público u Oculto, cualquiera; «Con aprobación», solo un negocio autorizado (el servidor lo vuelve a mirar). */
+    if (ACCESOS.includes(plan.ac) && (plan.ac !== 'Con aprobación' || API.elige)) cambios.access = plan.ac;
     const portada = await API.portadaParaPlan(plan);
     if (portada) cambios.cover_url = portada;
     try {
@@ -725,7 +725,8 @@
       p_price_cents: precio,
       p_currency:    'EUR'
     };
-    if (API.elige && plan.ac === 'Con aprobación') args.p_access = 'Con aprobación';
+    /* Oculto: no sale en la app ni avisa a nadie; se entra con el enlace (NEXA-APP 20270328100000). */
+    if (plan.ac === 'Oculto' || (API.elige && plan.ac === 'Con aprobación')) args.p_access = plan.ac;
     /* Tipo de plan = comisión (cobro 1-dic-2026). Si el servidor aún no
        conoce el parámetro (PGRST202), se reintenta sin él: publicar sigue
        funcionando como hasta ahora. */
@@ -749,7 +750,7 @@
      entrar (nombre, @usuario, foto, ciudad, bio). Nunca el correo ni la edad.
      Las solicitudes viven solo en memoria (API.sol): no se guardan en el
      navegador. Si el servidor aún no lo tiene, todo se queda como estaba. */
-  const ACCESOS = ['Abierto a todos', 'Con aprobación'];
+  const ACCESOS = ['Abierto a todos', 'Con aprobación', 'Oculto'];
   API.elige = false;
   API.sol = [];
   API.solAt = 0;

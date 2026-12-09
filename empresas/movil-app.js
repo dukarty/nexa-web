@@ -4,7 +4,7 @@
      NYXA_MOVIL.pagina({ nombre, ciudad, sobre, logo, verificado, planes:[{ t, d, h, l, img }] })
        → la página del negocio: portada con botones de cristal, logo, nombre, ciudad, cuántas experiencias,
          «Sobre nosotros», sus experiencias y «Seguir».
-     NYXA_MOVIL.ficha({ t, d, h, l, img, pr, p, negocio, ciudad, otros:[{ t, d, h, img }] })
+     NYXA_MOVIL.ficha({ t, d, h, l, img, pr, p, ac, negocio, ciudad, otros:[{ t, d, h, img }] })
        → la ficha de un plan: foto con ✕, compartir y guardar; cuándo («Empieza en N días»), dónde, precio y plazas
          en una caja; «Más de [negocio]»; abajo el precio con «Se paga allí» junto a «Apuntarme».
    Estilos: /empresas/movil-app.css. Fechas «AAAA-MM-DD», horas «HH:MM», precio en euros (número). */
@@ -19,6 +19,8 @@
     cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>',
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     tk: '<path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    eyeoff: '<path d="M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.4A9 9 0 0 1 12 5c4 0 7.3 2.3 9 7a12 12 0 0 1-2.2 3.4M6.6 6.6C4.7 7.8 3.2 9.6 3 12c1.7 4.7 5 7 9 7 1.6 0 3.1-.4 4.4-1.1M3 3l18 18"/>',
     us: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>'
   };
   var ic = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; };
@@ -62,17 +64,21 @@
   function ficha(p) {
     p = p || {};
     var otros = p.otros || [], precio = p.pr ? eur(p.pr) : '', nm = esc(p.negocio || 'tu negocio'), f = falta(p.d, p.h);
+    var apr = p.ac === 'Con aprobación', ocu = p.ac === 'Oculto', bt = apr ? 'Pedir entrar' : 'Apuntarme';
     return '<div class="mvl"><div class="sc ap">' + BAR +
       '<div class="ap-cov"' + fondo(p.img) + '>' + glass('x', ['share', 'heart']) + '</div>' +
       '<div class="ap-bd"><p class="ap-ttl">' + esc(p.t || 'Tu plan aquí') + '</p><div class="ap-box">' +
       '<div class="ap-row">' + ic('cal') + '<div>' + esc(fecha(p.d, p.h)) + (f ? '<small>' + f + '</small>' : '') + '</div></div>' +
       '<div class="ap-row">' + ic('pin') + '<div>' + esc(p.l || p.ciudad || 'Valencia') + '</div></div>' +
       (precio ? '<div class="ap-row">' + ic('tk') + '<div>' + precio + ' por persona</div></div>' : '') +
-      '<div class="ap-row">' + ic('us') + '<div>' + (p.p ? p.p + ' plazas' : 'Sé de los primeros') + '</div></div></div>' +
+      '<div class="ap-row">' + ic('us') + '<div>' + (p.p ? p.p + ' plazas' : 'Sé de los primeros') + '</div></div>' +
+      /* Visibilidad (ADRIAN 9-dic): como en la app, solo se dice si no es pública. */
+      (apr ? '<div class="ap-row">' + ic('lock') + '<div>Con aprobación<small>Piden entrar y tú decides.</small></div></div>' : '') +
+      (ocu ? '<div class="ap-row">' + ic('eyeoff') + '<div>Oculto<small>No sale en la app. Solo con el enlace.</small></div></div>' : '') + '</div>' +
       (otros.length ? '<p class="ap-h">Más de ' + nm + ' <a>Ver todo</a></p><div class="ap-cards">' + otros.map(function (x) {
         return '<div class="ap-card"><i' + fondo(x.img) + '></i><b>' + esc(x.t) + '</b><small>' + esc(fecha(x.d, x.h)) + '</small></div>';
       }).join('') + '</div>' : '') +
-      '</div><div class="ap-ft">' + (precio ? '<div><b>' + precio + '</b><small>Se paga allí</small></div><span class="ap-bt">Apuntarme</span>' : '<span class="ap-bt w">Apuntarme</span>') +
+      '</div><div class="ap-ft">' + (precio ? '<div><b>' + precio + '</b><small>Se paga allí</small></div><span class="ap-bt">' + bt + '</span>' : '<span class="ap-bt w">' + bt + '</span>') +
       '</div></div></div>';
   }
 
