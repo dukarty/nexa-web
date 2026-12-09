@@ -782,6 +782,19 @@
   }
   /* Aceptar: entra y le avisamos en la app. Si el plan se llenó o hay un
      bloqueo, el servidor la cierra sin meterla (por eso luego se recuentan las plazas). */
+  /* Abrir el perfil de quien pide (migración 20270401100000, 9-dic-2026): lo que
+     la app enseña a cualquiera (intereses, deseos, hasta 12 fotos). Nunca correo ni
+     edad. Solo con solicitud pendiente en un plan de este negocio; si no, null.
+     Si el servidor aún no tiene la función: {ok:false, ausente:true} y el panel
+     enseña lo que ya trae la lista. Nunca lanza. No se guarda en el navegador. */
+  API.perfilSolicitante = async function (plan, user) {
+    if (!API.conectado || !API.elige || !plan || !user) return { ok: false };
+    try {
+      const { data, error } = await sb.rpc('perfil_de_solicitante', { p_plan: plan, p_user: user });
+      if (error) return { ok: false, ausente: /perfil_de_solicitante|PGRST202|42883/i.test((error.code || '') + ' ' + (error.message || '')) };
+      return { ok: true, perfil: data && typeof data === 'object' ? data : null };
+    } catch (e) { return { ok: false }; }
+  };
   API.aprobarSolicitud  = (plan, user) => resolverSolicitud('aprobar_solicitud_plan_uid', plan, user);
   API.rechazarSolicitud = (plan, user) => resolverSolicitud('rechazar_solicitud_plan_uid', plan, user);
 
