@@ -60,6 +60,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pfh{display:flex;gap:18px;align-items:center;margin:8px 0 18px}.pfa{width:104px;height:104px;border-radius:50%;flex:none;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font:900 40px var(--s);color:var(--blue)}.pfh h2{margin:0}.pfh span{color:var(--muted);font-size:14px}.pfh .pfok{display:inline-block;margin-left:6px;font:700 11px var(--t);color:#fff;background:var(--blue);border-radius:99px;padding:3px 8px;vertical-align:middle}
 .pfbio{font-size:15px;line-height:1.5;color:var(--body);margin-bottom:18px;white-space:pre-line}.pfs{margin:0 0 18px}.pfs h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.pfc{display:flex;flex-wrap:wrap;gap:6px}.pfc span{font:600 13px var(--t);padding:7px 11px;border-radius:99px;background:var(--soft);color:var(--ink)}
 .pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pfg a{aspect-ratio:1;background:var(--soft) center/cover;border-radius:6px;display:block}.pfn{font-size:13px;color:var(--muted)}.pfbt{position:sticky;bottom:-28px;background:var(--paper);padding:14px 0 4px;display:flex;gap:8px;border-top:1px solid var(--line)}.pfbt .btn{flex:1}@media(max-width:620px){.solr{grid-template-columns:44px minmax(0,1fr)}.solb{grid-column:2}}
+.grt{display:flex!important;align-items:center;gap:8px;margin-top:8px;font:600 14px var(--t)!important;color:var(--ink);cursor:pointer;text-transform:none!important;letter-spacing:0!important}.grt input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}input:disabled{opacity:.55}@media(max-width:620px){.solr{grid-template-columns:44px minmax(0,1fr)}.solb{grid-column:2}}
 .pics{display:flex;gap:8px;flex-wrap:wrap}.avisoR{margin:0 0 18px;padding:13px 15px;border-radius:12px;background:var(--soft);color:var(--body);font-size:13.5px;line-height:1.5;box-shadow:inset 0 0 0 1px var(--line)}.f .sub2{margin:14px 0 8px;color:var(--muted);font-size:13px}.f input[type=file]{font:inherit;font-size:13.5px;color:var(--body)}.pics button.subida{box-shadow:0 0 0 3px var(--blue)}
 .pics button{all:unset;cursor:pointer;width:62px;height:62px;border-radius:12px;background:#ccc center/cover}
 .pics button.on{box-shadow:0 0 0 3px var(--blue)}
@@ -668,6 +669,14 @@ $('#fs').innerHTML=SECT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join(
    puede bajar a un % menor del que corresponde al precio. */
 const TIPOS=[['clubs','Clubs y bajo coste',10],['experiencias','Experiencias',15],['viajes','Viajes y escapadas',15],['premium','Ocio premium',18]];
 const tipoDe=pr=>pr<=15?'clubs':pr>=60?'premium':'experiencias';
+/* «Es gratis» (9-dic): un plan gratis no pide precio ni enseña comisión (no hay
+   plaza vendida). Se marca solo si el plan ya guardado vale 0 €, o si escriben 0. */
+function cableaGratis(pre,o,aplica){const g=$('#'+pre+'gr'),p=$('#'+pre+'pr'),w=$('#'+pre+'tcw'),n=$('#'+pre+'prn');if(!g||!p)return;
+ const pinta=()=>{const si=g.checked;p.disabled=si;if(si)p.value='0';if(w)w.hidden=si;if(n)n.textContent=si?'Gratis: la gente verá «Gratis» y no hay comisión.':'Lo que cuesta ir.';aplica&&aplica()};
+ g.checked=!!(o&&o.t&&String(o.pr)!==''&&Number(o.pr)===0);
+ g.onchange=()=>{if(!g.checked){p.value='';setTimeout(()=>p.focus(),0)}pinta()};
+ p.addEventListener('change',()=>{if(p.value!==''&&Number(p.value)===0&&!g.checked){g.checked=true;pinta()}});
+ pinta()}
 function cableaTipo(pre,o){const s=$('#'+pre+'tc'),p=$('#'+pre+'pr'),n=$('#'+pre+'tcn');if(!s||!p)return;
  s.dataset.m=o&&o.tc?'1':'';
  const aplica=()=>{const sug=tipoDe(parseFloat(p.value)||0),min=TIPOS.find(t=>t[0]==sug)[2];
@@ -683,8 +692,8 @@ function planFormHTML(pre){return `
  <div class="f" data-req><label for="${pre}p">Aforo</label><input id="${pre}p" type="number" min="1" max="200" inputmode="numeric"><small>Cuántas personas caben.</small></div>
  <div class="f" data-req><label for="${pre}cat">Actividad</label><select id="${pre}cat"><option value="">Elige…</option></select><small>Con ella NYXA se lo enseña a quien le encaja.</small></div>
  <div class="f"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"><small>Dónde quedáis.</small></div>
- <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><small>Lo que cuesta ir. Pon 0 si es gratis.</small></div>
- <div class="f full"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
+ <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><label class="grt"><input type="checkbox" id="${pre}gr"> Es gratis</label><small id="${pre}prn">Lo que cuesta ir.</small></div>
+ <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
  <div class="f full" id="${pre}acw" hidden><label for="${pre}ac">Quién puede unirse</label><select id="${pre}ac"><option value="Abierto a todos">Cualquiera: se apunta y entra</option><option value="Con aprobación">Lo elijo yo: piden entrar y decido</option></select><small>Con «Lo elijo yo», la gente pide entrar desde la app y en Planes ves su perfil para aceptar o no.</small></div>
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
  <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div>`}
@@ -732,7 +741,7 @@ function cableaFoto(pre,obj){fotoObj[pre]=obj;const inp=$('#'+pre+'file');if(!in
   $('#'+pre+'pics').prepend(b);
   ponerFoto(pre,r.url)};
 }
-function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o);cableaTipo(pre,o);cableaAcceso(pre,o)}
+function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o);cableaTipo(pre,o);cableaGratis(pre,o,()=>{const e=$('#'+pre+'pr');e&&e.dispatchEvent(new Event('input'))});cableaAcceso(pre,o)}
 /* «Quién puede unirse»: solo lo ve un negocio que NYXA autoriza (20270323100000). El resto: abierto, como siempre. */
 function cableaAcceso(pre,o){const w=$('#'+pre+'acw'),el=$('#'+pre+'ac');if(!w||!el)return;const si=pre=='e'&&!!(window.NYXA_API&&NYXA_API.elige);w.hidden=!si;if(!o.ac||!si)el.value='Abierto a todos'}
 function getPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let v=el.value;if(k=='p')v=Math.max(1,parseInt(v)||1);if(k=='pr')v=Math.max(0,parseFloat(v)||0);if(typeof v=='string')v=v.trim();o[k]=v})}
