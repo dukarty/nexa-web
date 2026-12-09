@@ -677,6 +677,16 @@ function cableaGratis(pre,o,aplica){const g=$('#'+pre+'gr'),p=$('#'+pre+'pr'),w=
  g.onchange=()=>{if(!g.checked){p.value='';setTimeout(()=>p.focus(),0)}pinta()};
  p.addEventListener('change',()=>{if(p.value!==''&&Number(p.value)===0&&!g.checked){g.checked=true;pinta()}});
  pinta()}
+/* «Cómo se juntan» (grupos de N, 9-dic): cuenta los grupos con el aforo. */
+function cableaGrupos(pre,o){const g=$('#'+pre+'tg'),a=$('#'+pre+'p'),n=$('#'+pre+'tgn');if(!g||!n)return;
+ const base=n.dataset.base||(n.dataset.base=n.textContent);
+ const pinta=()=>{const t=parseInt(g.value)||0,cap=parseInt(a&&a.value)||0;
+  if(!t){n.textContent=base;return}
+  if(!cap){n.textContent='NYXA junta a quien se apunta de '+t+' en '+t+'.';return}
+  const llenos=Math.floor(cap/t),resto=cap%t;
+  if(!llenos){n.textContent='Con '+cap+(cap==1?' plaza':' plazas')+' no llega para un grupo de '+t+'. Sube el aforo o elige grupos más pequeños.';return}
+  n.textContent='Con '+cap+' plazas: '+(llenos?llenos+(llenos==1?' grupo':' grupos')+' de '+t:'')+(resto?(llenos?' y ':'')+'1 de '+resto:'')+'. NYXA junta a desconocidos de '+t+' en '+t+'.'};
+ g.onchange=pinta;if(a)a.addEventListener('input',pinta);pinta()}
 function cableaTipo(pre,o){const s=$('#'+pre+'tc'),p=$('#'+pre+'pr'),n=$('#'+pre+'tcn');if(!s||!p)return;
  s.dataset.m=o&&o.tc?'1':'';
  const aplica=()=>{const sug=tipoDe(parseFloat(p.value)||0),min=TIPOS.find(t=>t[0]==sug)[2];
@@ -695,12 +705,13 @@ function planFormHTML(pre){return `
  <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><label class="grt"><input type="checkbox" id="${pre}gr"> Es gratis</label><small id="${pre}prn">Lo que cuesta ir.</small></div>
  <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
  <div class="f full" id="${pre}acw" hidden><label for="${pre}ac">Quién puede unirse</label><select id="${pre}ac"><option value="Abierto a todos">Cualquiera: se apunta y entra</option><option value="Con aprobación">Lo elijo yo: piden entrar y decido</option></select><small>Con «Lo elijo yo», la gente pide entrar desde la app y en Planes ves su perfil para aceptar o no.</small></div>
+ <div class="f full"><label for="${pre}tg">Cómo se juntan</label><select id="${pre}tg"><option value="">Todos juntos, sin grupos</option>${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">En grupos de ${n}</option>`).join('')}</select><small id="${pre}tgn">Con grupos, NYXA reparte a quien se apunta en grupos de desconocidos: mesas, equipos, parejas…</small></div>
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
  <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div>`}
 $('#pform').innerHTML=planFormHTML('o');
 /* 'cat' es la categoría del catálogo real de NYXA: el servidor la exige
    para publicar (crear_plan_negocio → public.categories). */
-const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac'];
+const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac','tg'];
 /* El selector de actividad se rellena con el catálogo REAL de NYXA. Sin
    sesión no hay catálogo: se deja deshabilitado y se dice por qué, en vez
    de ofrecer una lista inventada que luego el servidor rechazaría. */
@@ -741,7 +752,7 @@ function cableaFoto(pre,obj){fotoObj[pre]=obj;const inp=$('#'+pre+'file');if(!in
   $('#'+pre+'pics').prepend(b);
   ponerFoto(pre,r.url)};
 }
-function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o);cableaTipo(pre,o);cableaGratis(pre,o,()=>{const e=$('#'+pre+'pr');e&&e.dispatchEvent(new Event('input'))});cableaAcceso(pre,o)}
+function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o);cableaTipo(pre,o);cableaGratis(pre,o,()=>{const e=$('#'+pre+'pr');e&&e.dispatchEvent(new Event('input'))});cableaAcceso(pre,o);cableaGrupos(pre,o)}
 /* «Quién puede unirse»: solo lo ve un negocio que NYXA autoriza (20270323100000). El resto: abierto, como siempre. */
 function cableaAcceso(pre,o){const w=$('#'+pre+'acw'),el=$('#'+pre+'ac');if(!w||!el)return;const si=pre=='e'&&!!(window.NYXA_API&&NYXA_API.elige);w.hidden=!si;if(!o.ac||!si)el.value='Abierto a todos'}
 function getPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let v=el.value;if(k=='p')v=Math.max(1,parseInt(v)||1);if(k=='pr')v=Math.max(0,parseFloat(v)||0);if(typeof v=='string')v=v.trim();o[k]=v})}
@@ -1502,7 +1513,8 @@ function closeDrw(){$('#drw').classList.remove('on');$('#drw').setAttribute('ari
 $('#drwX').onclick=closeDrw;$('#drw').onclick=e=>{if(e.target.id=='drw')closeDrw()};addEventListener('keydown',e=>{if(e.key=='Escape')closeDrw()});
 function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'',h:'10:00',l:S.biz.c,p:15,pr:30,c:'f',img:PICS[0],desc:''});
  openDrw(`<h2>${id?'Editar plan':'Nuevo plan'}</h2>${id&&p.remoto?`<p class="avisoR">Este plan ya está en NYXA. Lo que cambies se ve en la app al momento. Si cambias la fecha, el sitio o el precio, avisamos a quien se ha apuntado. El tipo de plan no se cambia, y el precio no se puede bajar con gente apuntada.</p>`:''}<div class="form">${planFormHTML('e')}</div><p class="err" id="ee" role="alert"></p><div class="act"><button class="btn" id="esv">${id?'Guardar cambios':'Publicar plan'}</button>${id?'':'<button class="btn g" id="edr">Guardar borrador</button>'}</div>`);
- const tmp={...p};setPF('e',tmp);if(id&&p.remoto){const s=$('#etc');if(s){s.disabled=true;s.title='El tipo de plan no se cambia una vez publicado'}}
+ const tmp={...p,tg0:p.tg||''};setPF('e',tmp);if(id&&p.remoto){const s=$('#etc');if(s){s.disabled=true;s.title='El tipo de plan no se cambia una vez publicado'}
+  const g=$('#etg');if(g&&seatsOf(p)>0){g.disabled=true;$('#etgn').textContent=(p.tg?'En grupos de '+p.tg+'. ':'')+'Ya hay gente apuntada: cómo se juntan ya no se cambia.'}}
  const sv=async st=>{getPF('e',tmp);if(st=='activo'&&(!id||p.status!='activo')&&activeN()>=L().plans){closeDrw();openUp('plans');return}if(!tmp.t){$('#ee').textContent='Escribe qué organizas.';return}if(st!='borrador'&&!tmp.d){$('#ee').textContent='Elige una fecha.';return}if(st=='activo'&&new Date(tmp.d+'T23:59')<today){$('#ee').textContent='La fecha ya ha pasado. Elige una a partir de hoy.';return}if(id&&tmp.p<seatsOf(p)){$('#ee').textContent='Ya tienes '+seatsOf(p)+' plazas reservadas. No puedes poner menos plazas.';return}
   
  /* PUBLICAR DE VERDAD. Hasta ahora esto guardaba el plan en el navegador y
@@ -1527,7 +1539,8 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
    const r=await API.editarPlan(p.remoto,tmp);
    if(b){b.disabled=false;b.textContent=antes}
    if(!r.ok){$('#ee').textContent=r.motivo;return}
-   Object.assign(p,tmp);save();closeDrw();renderDash();toast('Cambios guardados. Ya se ven en la app.');return
+   if(r.aviso)tmp.tg=tmp.tg0;
+   Object.assign(p,tmp);save();closeDrw();renderDash();toast(r.aviso||'Cambios guardados. Ya se ven en la app.');return
  }
  if(st=='activo'&&API&&API.conectado&&API.publicarPlan){
    const b=$('#esv');const antes=b?b.textContent:'';
@@ -1535,16 +1548,24 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
    const r=await API.publicarPlan(tmp,S.biz.c);
    if(b){b.disabled=false;b.textContent=antes}
    if(!r.ok){if(r.cobro){avisoCobro($('#ee'),r);return}$('#ee').textContent=r.motivo;return}
-   tmp.remoto=r.id||null;
+   tmp.remoto=r.id||null;if(r.aviso){tmp.tg='';setTimeout(()=>toast(r.aviso),2600)}
    if(id&&p.bs){API.descartarBorrador&&API.descartarBorrador(p.bs);delete p.bs;delete p.bEst;delete p.bMotivo}
  }
  if(id){Object.assign(p,tmp);toast('Cambios guardados')}else{S.plans.push({...tmp,id:newId(),status:st,views:0,created:iso(today)});toast(st=='borrador'?'Borrador guardado':(tmp.remoto?'Plan publicado en NYXA':'Plan publicado'))}save();closeDrw();renderDash()};
  $('#esv').onclick=()=>sv(id?p.status:'activo');const d=$('#edr');if(d)d.onclick=()=>sv('borrador')}
+/* Los grupos de un plan (grupos de N). Nombres, solo si el servidor los manda (negocio autorizado). */
+async function pintaGrupos(p){const A=window.NYXA_API;const el=()=>$('#grp');if(!A||!A.gruposDePlan||!el())return;
+ const d=await A.gruposDePlan(p.remoto);const box=el();if(!box)return;
+ const G=d&&Array.isArray(d.grupos)?d.grupos:null,t=(d&&d.tamano)||p.tg;
+ if(!G){box.innerHTML=`<h3>En grupos de ${esc(t)}</h3><p class="note" style="margin-top:6px">Los grupos salen aquí en cuanto se apunte alguien.</p>`;return}
+ if(!G.length){box.innerHTML=`<h3>En grupos de ${esc(t)}</h3><p class="note" style="margin-top:6px">Aún no se ha apuntado nadie. NYXA reparte a cada persona en un grupo al apuntarse.</p>`;return}
+ box.innerHTML=`<h3>En grupos de ${esc(t)} · ${G.length} ${G.length==1?'grupo':'grupos'}</h3>`+G.map(g=>`<div class="rowf" style="padding:10px 0"><div><b>Grupo ${esc(g.n)}</b>${Array.isArray(g.gente)&&g.gente.length?`<p class="mt">${g.gente.map(x=>esc(x.nombre||(x.usuario?'@'+x.usuario:'Sin nombre'))).join(', ')}</p>`:''}</div><span class="tag" style="background:var(--soft)">${esc(g.personas)} de ${esc(t)}</span></div>`).join('')+(G.some(g=>Array.isArray(g.gente))?'':'<p class="note" style="margin-top:8px">Ves cuántas personas hay en cada grupo, nunca quiénes.</p>')}
 function openDetail(id){const p=S.plans.find(x=>x.id==id);if(!p)return;if((p.remoto&&REAL())||(S.demo&&!p.remoto)){const s=seatsOf(p),no=p.dijeronNo||0;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
  <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Apuntadas</small><b>${s} / ${p.p}</b><p class="dl">ocupación ${pct(s/p.p)}</p></div><div class="box kpi"><small>Entraron</small><b>${num(p.dentro||0)}</b><p class="dl">con check-in en la puerta</p></div><div class="box kpi"><small>Dijeron que no fueron</small><b>${num(no)}</b><p class="dl">y no hicieron check-in</p></div><div class="box kpi"><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b><p class="dl">por persona</p></div></div>
+ ${p.tg?`<div class="box" id="grp" style="margin-top:14px"><h3>En grupos de ${esc(p.tg)}</h3><p class="note" style="margin-top:6px">Cargando los grupos…</p></div>`:''}
  <p class="note" style="margin-top:14px">${p.ac=='Con aprobación'&&SOL_API()?'De quien pide entrar ves su perfil público para decidir (en Planes). De quien va, solo cuántas personas.':'Nunca verás nombres ni contactos: solo cuántas personas.'} El día del plan, valida sus entradas en Check-in.</p>
- <div class="act">${p.status=='pasado'?'':`<button class="btn" data-edit="${p.id}">Editar</button>`}<button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-cancel="${p.id}">Cancelar el plan</button>`:''}</div>`);bindCommon();return}const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
+ <div class="act">${p.status=='pasado'?'':`<button class="btn" data-edit="${p.id}">Editar</button>`}<button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-cancel="${p.id}">Cancelar el plan</button>`:''}</div>`);bindCommon();if(p.tg&&p.remoto)pintaGrupos(p);return}const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
  <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Plazas</small><b>${s} / ${p.p}</b><p class="dl">${waitOf(p)?waitOf(p)+' en lista de espera':'ocupación '+pct(s/p.p)}</p></div><div class="box kpi"><small>Reservado</small><b>${eur(g)}</b><p class="dl">en plazas confirmadas</p></div><div class="box kpi"><small>Visitas</small><b>${num(p.views)}</b><p class="dl">personas lo vieron</p></div><div class="box kpi"><small>Conversión</small><b>${p.views?(Math.round(res/p.views*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visita a reserva</p></div></div>
  <div class="box" style="margin-top:14px"><h2>Reservas de este plan</h2><div style="margin-top:10px">${bookTable(bl.slice().sort((a,b)=>b.at-a.at),true)}</div></div>
