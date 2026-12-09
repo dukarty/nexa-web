@@ -182,38 +182,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tt.on{opacity:1}.tt b{display:block;font:800 14px var(--s)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:13px 20px;border-radius:18px;font-weight:600;font-size:14px;transition:all .35s var(--e);z-index:40;max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* ---- El móvil de vista previa = la app de verdad (9-dic): la página de la empresa y la ficha de un plan, como en NYXA ---- */
-.sc.ap{padding:0;background:#F7F7F7;gap:0;position:relative;color:#0A0C11;font-family:var(--t)}
-.ap-sb{position:absolute;top:0;left:0;right:0;z-index:3;height:34px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 22px 4px;font:700 11px var(--t);color:#fff}
-.ap-cov{position:relative;height:200px;flex:none;background:linear-gradient(160deg,#C9475F,#6E1328) center/cover}
-.ap-cov.sm{height:150px}
-.ap-gl{position:absolute;top:40px;left:10px;right:10px;display:flex;justify-content:space-between}.ap-gl span{display:flex;gap:6px}
-.ap-g{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
-.ap svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.ap-bd{position:relative;flex:1;min-height:0;overflow:hidden;margin-top:-16px;border-radius:18px 18px 0 0;background:#F7F7F7;padding:14px 12px 70px}
-.ap-ttl{font:800 19px/1.12 var(--t);letter-spacing:-.025em;word-break:break-word}
-.ap-box{margin-top:10px;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(18,21,28,.13);padding:0 10px}
-.ap-row{display:flex;align-items:center;gap:10px;padding:9px 0;font:700 11.5px/1.25 var(--t)}.ap-row+.ap-row{border-top:1px solid rgba(18,21,28,.1)}
-.ap-row svg{color:var(--blue);width:16px;height:16px}.ap-row small{display:block;font:500 10px var(--t);color:#5D6573;margin-top:1px}
-.ap-h{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 7px;font:800 13.5px var(--t);letter-spacing:-.01em}.ap-h a{font:700 11px var(--t);color:var(--blue)}
-.ap-lb{font:700 10.5px var(--t);margin:0 0 6px}
-.ap-cards{display:flex;gap:7px;overflow:hidden}
-.ap-card{flex:none;width:112px;background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(18,21,28,.13);overflow:hidden}.ap-card i{display:block;height:62px;background:#ccc center/cover}
-.ap-card b{display:block;font:800 10.5px/1.2 var(--t);padding:6px 7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ap-card small{display:block;font:500 9px var(--t);color:#5D6573;padding:1px 7px 7px}
-.ap-ft{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px 16px;background:#F7F7F7;border-top:1px solid rgba(18,21,28,.1)}
-.ap-ft div{flex:1;min-width:0}.ap-ft b{display:block;font:800 15px var(--t)}.ap-ft small{display:block;font:500 9.5px var(--t);color:#5D6573}
-.ap-bt{background:#0A0C11;color:#fff;font:700 12px var(--t);padding:10px 20px;border-radius:99px;text-align:center}.ap-bt.w{flex:1}.ap-bt.m{background:var(--blue)}
-.ap-logo{position:absolute;left:12px;top:-30px;width:52px;height:52px;border-radius:13px;background:#fff;display:grid;place-items:center;font:800 17px var(--t);color:#0A0C11;box-shadow:inset 0 0 0 1px rgba(18,21,28,.13);background-size:cover;background-position:center}
-.ap-bd.ap-org{background:#fff;padding-top:30px;overflow:visible}
-.ap-nm{display:flex;align-items:center;gap:5px;font:800 17px var(--t);letter-spacing:-.02em}.ap-nm svg{width:13px;height:13px}
-.ap-pl{display:flex;align-items:center;gap:4px;font:500 10.5px var(--t);color:#5D6573;margin-top:3px}.ap-pl svg{width:12px;height:12px}
-.ap-st{margin-top:10px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(18,21,28,.13);padding:8px;display:flex;justify-content:center;align-items:center;gap:7px}.ap-st b{display:block;font:800 13px var(--t)}.ap-st small{display:block;font:500 9px var(--t);color:#5D6573}.ap-st svg{width:17px;height:17px}
-.ap-ab{font:500 11px/1.4 var(--t);color:#5D6573;word-break:break-word}
-.ap-li{display:flex;gap:9px;align-items:center;padding:7px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(18,21,28,.13);margin-bottom:6px}
-.ap-li i{width:46px;height:46px;border-radius:9px;flex:none;background:#ccc center/cover}.ap-li div{flex:1;min-width:0}
-.ap-li b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 10.5px/1.2 var(--t)}.ap-li small{display:block;font:500 9.5px var(--t);color:#5D6573;margin-top:2px}
-.ap-vac{padding:18px 6px;text-align:center;color:#5D6573;font:500 10.5px var(--t)}
-
+/* El móvil de vista previa (la página del negocio y la ficha de un plan, como en la app) vive en /empresas/movil-app.css y .js: lo usan el panel y el alta. */
 .sb .grp{font:700 10px var(--h);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:14px 12px 6px}
 .sb nav .bd{margin-left:auto;font:800 11px var(--t);background:#fff;color:var(--ink);border-radius:99px;padding:2px 7px}
 .sb nav button.on .bd{background:#fff;color:var(--blue)}
@@ -530,6 +499,8 @@ body.en-visita{padding-bottom:70vh}
 }
 </style>
 <link rel="stylesheet" href="/marca.css">
+<link rel="stylesheet" href="/empresas/movil-app.css?v=1">
+<script src="/empresas/movil-app.js?v=1"></script>
 </head>
 <body>
 <div class="demo"><b>Vista previa</b> · datos de ejemplo<a class="cta" href="/empresas/alta/">Quiero mi panel</a><button id="reset">Reiniciar</button></div>
@@ -946,27 +917,14 @@ function pintaResumen(){const pl=planGuia(),b=S.biz;
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
  $$('#obRes [data-ir]').forEach(x=>x.onclick=()=>go(+x.dataset.ir))}
 const avSt=()=>S.biz.logo?` style="background:center/cover url('${esc(S.biz.logo)}');color:transparent"`:'';
-const ICO={heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',save:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',msg:'<path d="M4 4h16v12H7l-3 3z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',share:'<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',tk:'<path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"/>',us:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>'};
+const ICO={heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',save:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',msg:'<path d="M4 4h16v12H7l-3 3z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 const vf='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#A61E3C"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const apBar='<div class="ap-sb"><span>9:41</span><span>●●● 100%</span></div>';
-const apGlass=(l,r)=>`<div class="ap-gl"><b class="ap-g">${ic(l)}</b><span>${r.map(k=>`<b class="ap-g">${ic(k)}</b>`).join('')}</span></div>`;
-const bgUrl=u=>u?` style="background-image:url('${esc(u)}')"`:'';
-/* «Empieza en 4 días», como en la app. */
-const faltaPara=(d,h)=>{if(!d)return '';const t=new Date(d+'T'+(h||'12:00')),ms=t-Date.now();if(ms<0)return '';const hh=Math.round(ms/36e5);return hh<24?'Empieza en '+Math.max(1,hh)+' h':'Empieza en '+Math.round(ms/864e5)+' días'};
-const fechaLarga=(d,h)=>{const f=fmtD(d,{weekday:'short',day:'numeric',month:'short'}).replace(/\.$/,'').replace(/,/,'');return d?f.charAt(0).toUpperCase()+f.slice(1)+(h?' · '+h:''):'Fecha por definir'};
-/* Lo que sale en la página de un negocio son SUS PLANES (publicados y el que está creando), nunca fotos de archivo. */
+/* El móvil de vista previa: /empresas/movil-app.js (el mismo en el alta). Aquí solo se le pasan los datos del panel. */
+const datosMovil=()=>{const b=S.biz;return {nombre:b.n,ciudad:b.c,sobre:b.d,logo:b.logo,verificado:verificado(),planes:planesVisibles()}};
 function planesVisibles(){return S.plans.filter(p=>p.status!='borrador'&&p.status!='pasado').concat(S.draft&&S.draft.t?[Object.assign({id:'draft'},S.draft)]:[])}
-/* La página del negocio en NYXA: portada, logo, nombre, dónde, cuántas experiencias, «Sobre nosotros», sus experiencias y «Seguir». */
-function appProfile(){const b=S.biz,ini=esc((b.n||'N').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()),nm=esc(b.n||'Tu negocio');
- const pl=planesVisibles(),cov=(pl[0]||{}).img||'';
- const logo=b.logo?` style="background-image:url('${esc(b.logo)}');color:transparent"`:'';
- const lista=pl.slice(0,3).map(p=>`<div class="ap-li"><i${bgUrl(p.img)}></i><div><b>${esc(p.t)}</b><small>${esc(fechaLarga(p.d,p.h))}</small><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('heart')}</div>`).join('');
- return `<div class="ph"><div class="sc ap">${apBar}<div class="ap-cov sm"${bgUrl(cov)}>${apGlass('x',['share','more'])}</div><div class="ap-bd ap-org"><span class="ap-logo"${logo}>${ini}</span><p class="ap-nm">${nm} ${verificado()?vf:''}</p><p class="ap-pl">${ic('pin')}${esc(b.c||'Valencia')}</p><div class="ap-st">${ic('cal')}<div><b>${pl.length}</b><small>${pl.length==1?"experiencia":"experiencias"}</small></div></div><p class="ap-h">Sobre nosotros</p><p class="ap-ab">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><p class="ap-h">Experiencias ${pl.length?'<a>Ver todo</a>':''}</p>${pl.length?lista:'<p class="ap-vac">Aquí saldrán tus planes.</p>'}</div><div class="ap-ft"><span class="ap-bt m w">Seguir</span></div></div></div>`}
-/* La ficha de un plan en NYXA: foto con los botones de cristal, la caja de cuándo/dónde/precio/quién, «Más de…» y, abajo, el precio junto a «Apuntarme». */
-function appPlan(p){const b=S.biz,nm=esc(b.n||'tu negocio'),otros=S.plans.filter(x=>x.status=='activo'&&x.t!=p.t).slice(0,3);
- const precio=p.pr?eur(p.pr):'';
- return `<div class="ph"><div class="sc ap">${apBar}<div class="ap-cov"${bgUrl(p.img)}>${apGlass('x',['share','heart'])}</div><div class="ap-bd"><p class="ap-ttl">${esc(p.t||'Tu plan aquí')}</p><div class="ap-box"><div class="ap-row">${ic('cal')}<div>${esc(fechaLarga(p.d,p.h))}${faltaPara(p.d,p.h)?`<small>${faltaPara(p.d,p.h)}</small>`:''}</div></div><div class="ap-row">${ic('pin')}<div>${esc(p.l||b.c||'Valencia')}</div></div>${precio?`<div class="ap-row">${ic('tk')}<div>${precio} por persona</div></div>`:''}<div class="ap-row">${ic('us')}<div>${p.p?p.p+' plazas':'Sé de los primeros'}</div></div></div>${otros.length?`<p class="ap-h">Más de ${nm} <a>Ver todo</a></p><div class="ap-cards">${otros.map(x=>`<div class="ap-card"><i${bgUrl(x.img)}></i><b>${esc(x.t)}</b><small>${esc(fechaLarga(x.d,x.h))}</small></div>`).join('')}</div>`:''}</div><div class="ap-ft">${precio?`<div><b>${precio}</b><small>Se paga allí</small></div><span class="ap-bt">Apuntarme</span>`:'<span class="ap-bt w">Apuntarme</span>'}</div></div></div>`}
+const appProfile=()=>NYXA_MOVIL.pagina(datosMovil());
+const appPlan=p=>NYXA_MOVIL.ficha(Object.assign({},p,{negocio:S.biz.n,ciudad:S.biz.c,otros:S.plans.filter(x=>x.status=='activo'&&x.t!=p.t).slice(0,3)}));
 function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
  if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>La gente se apunta en NYXA y te paga a ti</span></div><div class="ln2 pasos"><span>2</span><span>El día 10 te facturamos la comisión del mes anterior</span></div><div class="ln2 pasos"><span>3</span><span>Se cobra sola, por domiciliación o tarjeta</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
  else if(S.step==2){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
