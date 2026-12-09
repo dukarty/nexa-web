@@ -30,6 +30,14 @@
    para los titulares y las entradas .rv. Solo lo propio del formulario. */
 .alta{padding:clamp(120px,13vw,180px) 20px clamp(70px,8vw,110px);background:var(--grey)}
 .alta .wrap{max-width:620px;margin:0 auto}
+/* Dos columnas: el formulario y, al lado, el móvil con tu página en NYXA (9-dic). En móvil, el móvil va debajo. */
+.alta .wrap{max-width:1040px}
+.alta .intro{max-width:620px;margin-inline:auto}
+.alta-dos{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,620px);justify-content:center}
+@media(min-width:980px){.alta-dos{grid-template-columns:minmax(0,620px) 300px;align-items:start}.alta-movil{position:sticky;top:110px}}
+.alta-movil{display:flex;flex-direction:column;align-items:center}
+.alta-movil .cap{font:700 10px var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:16px}
+
 .alta .intro{text-align:center;margin-bottom:clamp(26px,3.4vw,40px)}
 .alta .intro h1,.alta .intro .lead{margin-inline:auto}
 
@@ -98,6 +106,7 @@
 </style>
 <link rel="stylesheet" href="/pie.css">
 <link rel="stylesheet" href="/marca.css">
+<link rel="stylesheet" href="/empresas/movil-app.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -120,7 +129,8 @@
    <p class="lead">Rellena esto y entras ya en tu panel. Sin cuota ni permanencia: solo pagas por plaza vendida.</p>
   </div>
 
-  <div class="rv">
+  <div class="rv alta-dos">
+   <div class="alta-form">
    <div class="card" id="form-lado">
     <h2>Tus datos</h2>
     <p class="sb">Un minuto. Con esto montamos tu ficha.</p>
@@ -213,6 +223,12 @@
     <p class="cod-ok" id="cod-ok" role="status" hidden></p>
     <p class="nota">Entras con lo que acabas de escribir. Dentro te guiamos paso a paso.</p>
    </div>
+   </div>
+   <!-- Cómo te verá la gente en NYXA, mientras escribes (el mismo móvil que el panel: /empresas/movil-app.js). -->
+   <aside class="alta-movil" aria-label="Así te verá la gente en NYXA">
+    <div id="movil" aria-hidden="true"></div>
+    <p class="cap">Así te verá la gente en NYXA</p>
+   </aside>
   </div>
 
  </div>
@@ -260,6 +276,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
+<script src="/empresas/movil-app.js?v=1"></script>
+<script>
+/* El móvil de al lado: tu página en NYXA con lo que vas escribiendo (nombre, ciudad y qué hacéis). */
+(function(){var f=document.getElementById('f'),m=document.getElementById('movil');if(!f||!m||!window.NYXA_MOVIL)return;
+ var v=function(id){var e=document.getElementById(id);return e?e.value.trim():''};
+ var pinta=function(){m.innerHTML=NYXA_MOVIL.pagina({nombre:v('negocio'),ciudad:v('ciudad'),sobre:v('que'),planes:[]})};
+ f.addEventListener('input',pinta);pinta()})();
+</script>
 <script>
 /* Alta de empresa, sin esperas (1-dic).
 
