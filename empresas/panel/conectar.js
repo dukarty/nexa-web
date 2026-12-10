@@ -661,8 +661,8 @@
       price_cents: Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null
     };
     if (plan.cat) cambios.category_id = plan.cat;
-    /* Quién puede unirse: solo un negocio autorizado (el servidor lo vuelve a mirar). */
-    if (API.elige && ACCESOS.includes(plan.ac)) cambios.access = plan.ac;
+    /* Visibilidad (ADRIAN 10-dic): Público, Con aprobación u Oculto. «Con aprobación» si el servidor dice que este negocio puede aceptar a quien pide entrar (API.elige: toda empresa verificada, NEXA-APP#1290); el servidor lo vuelve a mirar. */
+    if (ACCESOS.includes(plan.ac) && (plan.ac !== 'Con aprobación' || API.elige)) cambios.access = plan.ac;
     const portada = await API.portadaParaPlan(plan);
     if (portada) cambios.cover_url = portada;
     try {
@@ -733,7 +733,8 @@
       p_price_cents: precio,
       p_currency:    'EUR'
     };
-    if (API.elige && plan.ac === 'Con aprobación') args.p_access = 'Con aprobación';
+    /* Oculto: no sale en la app ni avisa a nadie; se entra con el enlace (NEXA-APP 20270328100000). */
+    if (plan.ac === 'Oculto' || (API.elige && plan.ac === 'Con aprobación')) args.p_access = plan.ac;
     /* Tipo de plan = comisión (cobro 1-dic-2026). Si el servidor aún no
        conoce el parámetro (PGRST202), se reintenta sin él: publicar sigue
        funcionando como hasta ahora. */
@@ -760,11 +761,11 @@
      Solo para un negocio que NYXA autoriza a mano (hoy, solo NYXA para su plan
      semanal). Para el resto sigue la promesa: «ves cuántos vienen, nunca quién».
      El servidor lo decide todo: mi_negocio_puede_elegir() dice si se enseña el
-     selector, y solicitudes_de_mi_negocio() trae el perfil PÚBLICO de quien pide
-     entrar (nombre, @usuario, foto, ciudad, bio). Nunca el correo ni la edad.
+     selector, y solicitudes_de_mi_negocio() trae de quien pide entrar SOLO su
+     nombre y su 1.ª foto (ADRIAN 10-dic, NEXA-APP 20270412110000). Nunca el correo ni la edad.
      Las solicitudes viven solo en memoria (API.sol): no se guardan en el
      navegador. Si el servidor aún no lo tiene, todo se queda como estaba. */
-  const ACCESOS = ['Abierto a todos', 'Con aprobación'];
+  const ACCESOS = ['Abierto a todos', 'Con aprobación', 'Oculto'];
   API.elige = false;
   API.sol = [];
   API.solAt = 0;
@@ -797,19 +798,6 @@
   }
   /* Aceptar: entra y le avisamos en la app. Si el plan se llenó o hay un
      bloqueo, el servidor la cierra sin meterla (por eso luego se recuentan las plazas). */
-  /* Abrir el perfil de quien pide (migración 20270401100000, 9-dic-2026): lo que
-     la app enseña a cualquiera (intereses, deseos, hasta 12 fotos). Nunca correo ni
-     edad. Solo con solicitud pendiente en un plan de este negocio; si no, null.
-     Si el servidor aún no tiene la función: {ok:false, ausente:true} y el panel
-     enseña lo que ya trae la lista. Nunca lanza. No se guarda en el navegador. */
-  API.perfilSolicitante = async function (plan, user) {
-    if (!API.conectado || !API.elige || !plan || !user) return { ok: false };
-    try {
-      const { data, error } = await sb.rpc('perfil_de_solicitante', { p_plan: plan, p_user: user });
-      if (error) return { ok: false, ausente: /perfil_de_solicitante|PGRST202|42883/i.test((error.code || '') + ' ' + (error.message || '')) };
-      return { ok: true, perfil: data && typeof data === 'object' ? data : null };
-    } catch (e) { return { ok: false }; }
-  };
   /* ── Grupos de N (migración 20270402100000, 9-dic-2026) ──────────────────
      La empresa dice «en grupos de 4» y NYXA reparte a quien se apunta en grupos
      de desconocidos. El tamaño solo se cambia mientras no hay nadie apuntado
