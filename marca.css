@@ -93,3 +93,12 @@ html body .dlbar a:hover{background:var(--granate-press)}
 @media (max-width:560px){html body .dlbar b{font-size:13px;line-height:1.3}}
 /* Páginas de ciudad: el fondo «suave» era un azul muy claro (#F2F6FF). Pasa al granate muy claro de la marca. */
 html:root{--soft2:var(--granate-mist)}
+
+/* ═══ PROPUESTA 10-dic · portada según PIE-03: lema arriba, apellido debajo y tres pasos ═══ */
+.hero h1{max-width:13ch;font-size:clamp(48px,6.4vw,96px)}
+.hero .apell{margin:18px 0 0;font:600 clamp(18px,1.6vw,24px)/1.3 var(--t);color:var(--granate)}
+.hero .pasos3{list-style:none;margin:26px 0 0;padding:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.hero .pasos3 li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:10px 18px 10px 10px;font:600 15px/1.2 var(--t);color:var(--tinta);box-shadow:inset 0 0 0 1.5px #EFE3E6}
+.hero .pasos3 b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--granate-soft);color:var(--granate);font:700 13px var(--h)}
+.hero .pasos3+.bt{margin-top:26px}
+@media (max-width:560px){.hero h1{font-size:clamp(40px,12vw,54px)}.hero .pasos3{flex-direction:column;align-items:stretch;max-width:300px}}
