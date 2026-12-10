@@ -657,7 +657,7 @@
       price_cents: Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null
     };
     if (plan.cat) cambios.category_id = plan.cat;
-    /* Visibilidad (ADRIAN 9-dic): Público u Oculto, cualquiera; «Con aprobación», solo un negocio autorizado (el servidor lo vuelve a mirar). */
+    /* Visibilidad (ADRIAN 10-dic): Público, Con aprobación u Oculto. «Con aprobación» si el servidor dice que este negocio puede aceptar a quien pide entrar (API.elige: toda empresa verificada, NEXA-APP#1290); el servidor lo vuelve a mirar. */
     if (ACCESOS.includes(plan.ac) && (plan.ac !== 'Con aprobación' || API.elige)) cambios.access = plan.ac;
     const portada = await API.portadaParaPlan(plan);
     if (portada) cambios.cover_url = portada;
