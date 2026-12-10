@@ -10,7 +10,7 @@ window.NYXA_CONFIG={
   privacidad:'/privacidad',
   terminos:'/terminos',
   cookies:'',                               // esa pagina no existe todavia
-  panel:'/empresas/panel/'
+  panel:'/empresas/panel'
 };
 (()=>{const C=window.NYXA_CONFIG;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
