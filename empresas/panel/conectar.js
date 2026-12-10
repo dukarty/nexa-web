@@ -101,6 +101,7 @@
     /* El estado de la verificación lo sabe el servidor, no el navegador:
        `verified` en el propio negocio, y si no, el estado de su solicitud. */
     S.verif = n.verified ? 'verificado' : '';
+    API.cargarContacto();
     API.estadoVerificacion().then(e => {
       const S3 = elEstado(); if (!S3) return;
       if (!n.verified && e) S3.verif = e;
@@ -327,6 +328,7 @@
         .update(Object.assign({ name: nombre, city_id: ciudadId(S.biz.c), category: S.biz.s || null }, sobreNosotros()))
         .eq('id', d.negocio.id);
       if (error) return { ok:false, motivo: error.message };
+      await API.guardarContacto();
       volcar(await traer()); avisar();
       return { ok:true, actualizado:true };
     }
@@ -361,7 +363,7 @@
     }
 
     const nuevo = await traer();
-    if (nuevo) { volcar(nuevo); avisar(); }
+    if (nuevo) { API.negocio = nuevo.negocio || API.negocio; await API.guardarContacto(); volcar(nuevo); avisar(); }
     return { ok:true, creado:true };
   };
 
@@ -437,6 +439,73 @@
       return { ok: true };
     } catch (e) { return { ok: false }; }
   };
+
+  /* ── Contacto del negocio: teléfono, persona responsable, local y portada (8-dic) ──
+     Teléfono y responsable son PRIVADOS (businesses.contact_phone / responsible_name, migración 20270323100000 de
+     NEXA-APP): no salen en la app y solo el dueño los lee, con contacto_negocio(). La dirección del local y la
+     portada sí son públicas (businesses.address / cover_url, página del negocio).
+     Va aparte del alta y del perfil: si el servidor todavía no tiene alguna columna, se guarda lo demás y el
+     panel sigue funcionando (lo que falte se queda en este navegador). */
+  const sinColumna = (e) => !!e && (e.code === '42703' || e.code === 'PGRST204' || /column|columna/i.test(e.message || ''));
+  API.limpiarContacto = function (b) {
+    const tel = String(b.t || '').trim().replace(/\s+/g, ' ');
+    const resp = String(b.r || '').trim().replace(/\s+/g, ' ');
+    const dir = String(b.dir || '').trim().replace(/\s+/g, ' ');
+    const cifras = tel.replace(/\D/g, '').length;
+    if (tel && (!/^\+?[0-9 .-]{9,24}$/.test(tel) || cifras < 9 || cifras > 15)) return { ok: false, campo: 't', motivo: 'Revisa el teléfono: de 9 a 15 cifras (puede empezar por +).' };
+    if (resp && (resp.length < 2 || resp.length > 80)) return { ok: false, campo: 'r', motivo: 'Pon el nombre y apellidos de la persona responsable.' };
+    if (dir.length > 200) return { ok: false, campo: 'dir', motivo: 'La dirección del local puede tener como mucho 200 caracteres.' };
+    return { ok: true, contact_phone: tel || null, responsible_name: resp || null, address: dir || null };
+  };
+  API.guardarContacto = async function () {
+    const S = elEstado();
+    if (!S || !S.biz || !API.conectado || !API.negocio || !API.negocio.id) return { ok: false, motivo: 'Entra con tu cuenta de empresa para guardarlo.' };
+    const l = API.limpiarContacto(S.biz);
+    if (!l.ok) return l;
+    const todo = { contact_phone: l.contact_phone, responsible_name: l.responsible_name, address: l.address };
+    try {
+      let { data, error } = await sb.from('businesses').update(todo).eq('id', API.negocio.id).select('id');
+      if (error && sinColumna(error)) {
+        /* Uno a uno: lo que el servidor ya tiene se guarda; lo que no, se queda aquí. */
+        const faltan = [];
+        for (const k of Object.keys(todo)) {
+          const r = await sb.from('businesses').update({ [k]: todo[k] }).eq('id', API.negocio.id).select('id');
+          if (r.error) { if (sinColumna(r.error)) faltan.push(k); else return { ok: false, motivo: 'No se ha podido guardar: ' + r.error.message }; }
+          else data = r.data;
+        }
+        error = null;
+        if (faltan.length) console.warn('[NYXA] el servidor aún no tiene:', faltan.join(', '));
+      }
+      if (error) return { ok: false, motivo: 'No se ha podido guardar: ' + (error.message || 'inténtalo otra vez.') };
+      if (!data || !data.length) return { ok: false, motivo: 'No se ha podido guardar. Sal del panel, vuelve a entrar y prueba otra vez.' };
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: 'No se ha podido guardar. Revisa tu conexión.' }; }
+  };
+  API.cargarContacto = async function () {
+    const S = elEstado();
+    if (!S || !S.biz || !API.conectado) return { ok: false };
+    try {
+      const { data, error } = await sb.rpc('contacto_negocio');
+      if (error || !data) return { ok: false };
+      if (data.telefono) S.biz.t = data.telefono;
+      if (data.responsable) S.biz.r = data.responsable;
+      if (data.direccion) S.biz.dir = data.direccion;
+      if (data.portada) S.biz.cover = data.portada;
+      guardar(); pintar();
+      return { ok: true };
+    } catch (e) { return { ok: false }; }
+  };
+  API.guardarPortada = async function (url) {
+    if (!API.conectado || !API.negocio || !API.negocio.id) return { ok: false };
+    const limpia = url ? API.portadaValida(url) : null;
+    if (url && !limpia) return { ok: false, motivo: 'Esa foto no está subida a NYXA.' };
+    try {
+      const { error } = await sb.from('businesses').update({ cover_url: limpia }).eq('id', API.negocio.id);
+      if (error) { console.warn('[NYXA] no se pudo guardar la portada:', error.message); return { ok: false, motivo: motivoCorto(error) }; }
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: 'Revisa tu conexión.' }; }
+  };
+  const motivoCorto = (e) => sinColumna(e) ? 'El servidor todavía no guarda portadas. Se queda en este navegador.' : (e.message || 'Inténtalo otra vez.');
 
   /* ── Las categorías de verdad ────────────────────────────────────────────
      El servidor exige que el plan traiga una categoría que exista en
