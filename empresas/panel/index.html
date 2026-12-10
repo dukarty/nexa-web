@@ -78,7 +78,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pl li{padding-left:20px;position:relative}.pl li:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
 .com{margin-top:16px;max-width:880px;background:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center;box-shadow:inset 0 0 0 1px var(--line)}
 .com b{font:900 26px/1 var(--s);color:var(--blue);white-space:nowrap}.com p{color:var(--body);font-size:14px}
-.sol{margin:0 0 18px}.solp{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.solp h3{font-size:16px}.solr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px}.sola{width:44px;height:44px;border-radius:50%;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue)}.solt span{color:var(--muted);font-size:13.5px}.solt p{margin-top:3px;color:var(--body);font-size:13.5px;line-height:1.45}.solb{display:flex;gap:6px}@media(max-width:620px){.solr{grid-template-columns:44px minmax(0,1fr)}.solb{grid-column:2}}
+.sol{margin:0 0 18px}.solp{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.solp h3{font-size:16px}.solr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px}.sola{width:44px;height:44px;border-radius:50%;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue)}.solt span{color:var(--muted);font-size:13.5px}.solt p{margin-top:3px;color:var(--body);font-size:13.5px;line-height:1.45}.solb{display:flex;gap:6px}.solv{all:unset;cursor:pointer;display:contents}.solv:hover b{text-decoration:underline}.solv:focus-visible .sola{outline:2px solid var(--blue);outline-offset:2px}
+.pfh{display:flex;gap:18px;align-items:center;margin:8px 0 18px}.pfa{width:104px;height:104px;border-radius:50%;flex:none;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font:900 40px var(--s);color:var(--blue)}.pfh h2{margin:0}.pfh span{color:var(--muted);font-size:14px}.pfh .pfok{display:inline-block;margin-left:6px;font:700 11px var(--t);color:#fff;background:var(--blue);border-radius:99px;padding:3px 8px;vertical-align:middle}
+.pfbio{font-size:15px;line-height:1.5;color:var(--body);margin-bottom:18px;white-space:pre-line}.pfs{margin:0 0 18px}.pfs h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.pfc{display:flex;flex-wrap:wrap;gap:6px}.pfc span{font:600 13px var(--t);padding:7px 11px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pfg a{aspect-ratio:1;background:var(--soft) center/cover;border-radius:6px;display:block}.pfn{font-size:13px;color:var(--muted)}.pfbt{position:sticky;bottom:-28px;background:var(--paper);padding:14px 0 4px;display:flex;gap:8px;border-top:1px solid var(--line)}.pfbt .btn{flex:1}@media(max-width:620px){.solr{grid-template-columns:44px minmax(0,1fr)}.solb{grid-column:2}}
+.grt{display:flex!important;align-items:center;gap:8px;margin-top:8px;font:600 14px var(--t)!important;color:var(--ink);cursor:pointer;text-transform:none!important;letter-spacing:0!important}.grt input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}input:disabled{opacity:.55}@media(max-width:620px){.solr{grid-template-columns:44px minmax(0,1fr)}.solb{grid-column:2}}
 .pics{display:flex;gap:8px;flex-wrap:wrap}.avisoR{margin:0 0 18px;padding:13px 15px;border-radius:12px;background:var(--soft);color:var(--body);font-size:13.5px;line-height:1.5;box-shadow:inset 0 0 0 1px var(--line)}.f .sub2{margin:14px 0 8px;color:var(--muted);font-size:13px}.f input[type=file]{font:inherit;font-size:13.5px;color:var(--body)}.pics button.subida{box-shadow:0 0 0 3px var(--blue)}
 .pics button{all:unset;cursor:pointer;width:62px;height:62px;border-radius:12px;background:#ccc center/cover}
 .pics button.on{box-shadow:0 0 0 3px var(--blue)}
@@ -687,6 +691,24 @@ $('#fs').innerHTML=SECT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join(
    puede bajar a un % menor del que corresponde al precio. */
 const TIPOS=[['clubs','Clubs y bajo coste',10],['experiencias','Experiencias',15],['viajes','Viajes y escapadas',15],['premium','Ocio premium',18]];
 const tipoDe=pr=>pr<=15?'clubs':pr>=60?'premium':'experiencias';
+/* «Es gratis» (9-dic): un plan gratis no pide precio ni enseña comisión (no hay
+   plaza vendida). Se marca solo si el plan ya guardado vale 0 €, o si escriben 0. */
+function cableaGratis(pre,o,aplica){const g=$('#'+pre+'gr'),p=$('#'+pre+'pr'),w=$('#'+pre+'tcw'),n=$('#'+pre+'prn');if(!g||!p)return;
+ const pinta=()=>{const si=g.checked;p.disabled=si;if(si)p.value='0';if(w)w.hidden=si;if(n)n.textContent=si?'Gratis: la gente verá «Gratis» y no hay comisión.':'Lo que cuesta ir.';aplica&&aplica()};
+ g.checked=!!(o&&o.t&&String(o.pr)!==''&&Number(o.pr)===0);
+ g.onchange=()=>{if(!g.checked){p.value='';setTimeout(()=>p.focus(),0)}pinta()};
+ p.addEventListener('change',()=>{if(p.value!==''&&Number(p.value)===0&&!g.checked){g.checked=true;pinta()}});
+ pinta()}
+/* «Cómo se juntan» (grupos de N, 9-dic): cuenta los grupos con el aforo. */
+function cableaGrupos(pre,o){const g=$('#'+pre+'tg'),a=$('#'+pre+'p'),n=$('#'+pre+'tgn');if(!g||!n)return;
+ const base=n.dataset.base||(n.dataset.base=n.textContent);
+ const pinta=()=>{const t=parseInt(g.value)||0,cap=parseInt(a&&a.value)||0;
+  if(!t){n.textContent=base;return}
+  if(!cap){n.textContent='NYXA junta a quien se apunta de '+t+' en '+t+'.';return}
+  const llenos=Math.floor(cap/t),resto=cap%t;
+  if(!llenos){n.textContent='Con '+cap+(cap==1?' plaza':' plazas')+' no llega para un grupo de '+t+'. Sube el aforo o elige grupos más pequeños.';return}
+  n.textContent='Con '+cap+' plazas: '+(llenos?llenos+(llenos==1?' grupo':' grupos')+' de '+t:'')+(resto?(llenos?' y ':'')+'1 de '+resto:'')+'. NYXA junta a desconocidos de '+t+' en '+t+'.'};
+ g.onchange=pinta;if(a)a.addEventListener('input',pinta);pinta()}
 function cableaTipo(pre,o){const s=$('#'+pre+'tc'),p=$('#'+pre+'pr'),n=$('#'+pre+'tcn');if(!s||!p)return;
  s.dataset.m=o&&o.tc?'1':'';
  const aplica=()=>{const sug=tipoDe(parseFloat(p.value)||0),min=TIPOS.find(t=>t[0]==sug)[2];
@@ -708,15 +730,16 @@ function planFormHTML(pre){return `
  <div class="f" data-req><label for="${pre}p">Aforo</label><input id="${pre}p" type="number" min="1" max="200" inputmode="numeric"><small>Cuántas personas caben.</small></div>
  <div class="f" data-req><label for="${pre}cat">Actividad</label><select id="${pre}cat"><option value="">Elige…</option></select><small>Con ella NYXA se lo enseña a quien le encaja.</small></div>
  <div class="f"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"><small>Dónde quedáis.</small></div>
- <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><small>Lo que cuesta ir. Pon 0 si es gratis.</small></div>
- <div class="f full"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
+ <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><label class="grt"><input type="checkbox" id="${pre}gr"> Es gratis</label><small id="${pre}prn">Lo que cuesta ir.</small></div>
+ <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
  <div class="f full" id="${pre}acw" hidden><span class="lb" id="${pre}acl">Visibilidad</span><div class="vis"><div class="vis-op" role="radiogroup" aria-labelledby="${pre}acl">${VISIB.map(v=>`<button type="button" role="radio" aria-checked="false" data-ac="${v[0]}">${icV(v[1])}<span><b>${v[2]}</b><small>${v[3]}</small></span></button>`).join('')}</div><div class="vis-pv" id="${pre}acpv" aria-hidden="true"></div></div><select id="${pre}ac" hidden>${VISIB.map(v=>`<option value="${v[0]}">${v[2]}</option>`).join('')}</select><small id="${pre}acn"></small></div>
+ <div class="f full"><label for="${pre}tg">Cómo se juntan</label><select id="${pre}tg"><option value="">Todos juntos, sin grupos</option>${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">En grupos de ${n}</option>`).join('')}</select><small id="${pre}tgn">Con grupos, NYXA reparte a quien se apunta en grupos de desconocidos: mesas, equipos, parejas…</small></div>
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
  <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div>`}
 $('#pform').innerHTML=planFormHTML('o');
 /* 'cat' es la categoría del catálogo real de NYXA: el servidor la exige
    para publicar (crear_plan_negocio → public.categories). */
-const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac'];
+const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac','tg'];
 /* El selector de actividad se rellena con el catálogo REAL de NYXA. Sin
    sesión no hay catálogo: se deja deshabilitado y se dice por qué, en vez
    de ofrecer una lista inventada que luego el servidor rechazaría. */
@@ -757,7 +780,7 @@ function cableaFoto(pre,obj){fotoObj[pre]=obj;const inp=$('#'+pre+'file');if(!in
   $('#'+pre+'pics').prepend(b);
   ponerFoto(pre,r.url)};
 }
-function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o);cableaTipo(pre,o);cableaAcceso(pre,o)}
+function setPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(el)el.value=o[k]??''});$$('#'+pre+'pics button').forEach(b=>b.classList.toggle('on',b.dataset.p==o.img));llenarCats(pre,o.cat);cableaFoto(pre,o);cableaTipo(pre,o);cableaGratis(pre,o,()=>{const e=$('#'+pre+'pr');e&&e.dispatchEvent(new Event('input'))});cableaAcceso(pre,o);cableaGrupos(pre,o)}
 /* «Visibilidad» (ADRIAN 10-dic): Público · Con aprobación · Oculto, para toda empresa verificada. «Con aprobación» necesita
    poder aceptar a quien pide entrar: lo dice el servidor (NYXA_API.elige = mi_negocio_puede_elegir, NEXA-APP#1290). Un plan
    que ya la tiene la conserva. El borrador del primer plan ('o') no la lleva: sale público. */
@@ -1217,9 +1240,9 @@ const fotoOk=u=>/^https:\/\/[^\s"'<>()]+$/.test(String(u||''));
 function solHTML(){const A=SOL_API();if(!A)return '';const L=A.sol||[];
  if(!L.length)return `<div class="box sol"><h2>Solicitudes para entrar</h2><p class="note" style="margin-top:6px">Nadie está esperando. En los planes «Lo elijo yo», la gente pide entrar desde la app y aquí decides tú.</p></div>`;
  const porPlan={};L.forEach(x=>(porPlan[x.plan_id]=porPlan[x.plan_id]||[]).push(x));
- return `<div class="box sol"><h2>Solicitudes para entrar · ${L.length}</h2><p class="note" style="margin-top:6px">Ves lo que enseña su perfil en la app. Al aceptar, entra y le avisamos. Al rechazar, no se le dice nada más.</p>${Object.keys(porPlan).map(pid=>{const p=S.plans.find(x=>x.remoto==pid)||{t:'Plan',p:0,d:'',h:''};const s=seatsOf(p);
+ return `<div class="box sol"><h2>Solicitudes para entrar · ${L.length}</h2><p class="note" style="margin-top:6px">Pulsa en una persona para ver su perfil entero: fotos, intereses y deseos, lo mismo que enseña en la app. Al aceptar, entra y le avisamos. Al rechazar, no se le dice nada más.</p>${Object.keys(porPlan).map(pid=>{const p=S.plans.find(x=>x.remoto==pid)||{t:'Plan',p:0,d:'',h:''};const s=seatsOf(p);
   return `<div class="solp"><h3>${esc(p.t)}</h3><p class="mt">${p.d?fmtD(p.d)+' · '+esc(p.h)+' · ':''}${num(s)} de ${num(p.p)} plazas ocupadas</p>${porPlan[pid].map(x=>{const nom=x.nombre||(x.usuario?'@'+x.usuario:'Sin nombre');
-   return `<div class="solr"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} aria-hidden="true">${fotoOk(x.foto)?'':esc(nom.replace('@','').slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(nom)}</b>${x.usuario&&x.nombre?` <span>@${esc(x.usuario)}</span>`:''}${x.ciudad?` <span>· ${esc(x.ciudad)}</span>`:''}${x.bio?`<p>${esc(x.bio)}</p>`:''}</div><div class="solb"><button class="btn sm" data-sol-ok="${esc(pid)}|${esc(x.user_id)}">Aceptar</button><button class="btn sm g" data-sol-no="${esc(pid)}|${esc(x.user_id)}">Rechazar</button></div></div>`}).join('')}</div>`}).join('')}</div>`}
+   return `<div class="solr"><button class="solv" data-sol-ver="${esc(pid)}|${esc(x.user_id)}" aria-label="Ver el perfil de ${esc(nom)}"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} aria-hidden="true">${fotoOk(x.foto)?'':esc(nom.replace('@','').slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(nom)}</b>${x.usuario&&x.nombre?` <span>@${esc(x.usuario)}</span>`:''}${x.ciudad?` <span>· ${esc(x.ciudad)}</span>`:''}${x.bio?`<p>${esc(x.bio)}</p>`:''}</div></button><div class="solb"><button class="btn sm g" data-sol-ver="${esc(pid)}|${esc(x.user_id)}">Ver perfil</button><button class="btn sm" data-sol-ok="${esc(pid)}|${esc(x.user_id)}">Aceptar</button><button class="btn sm g" data-sol-no="${esc(pid)}|${esc(x.user_id)}">Rechazar</button></div></div>`}).join('')}</div>`}).join('')}</div>`}
 function afterSol(){const A=SOL_API();if(!A)return;
  /* Al entrar en Planes, si hace más de medio minuto que no se miraba, se vuelve a mirar. */
  if(Date.now()-(A.solAt||0)>30000){A.solicitudes().then(()=>{if(S.view=='planes')renderDash()});return}
@@ -1227,8 +1250,29 @@ function afterSol(){const A=SOL_API();if(!A)return;
   const r=ok?await A.aprobarSolicitud(pid,uid):await A.rechazarSolicitud(pid,uid);
   if(!r.ok){toast(r.motivo||'No se ha podido.');renderDash();return}
   if(ok&&A.plazas){const c=await A.plazas();if(c)S.plans.forEach(p=>{const k=c[p.remoto];if(k){p.apuntadas=k.apuntadas;p.dentro=k.dentro;p.dijeronNo=k.dijeron_no}});save()}
-  toast(ok?'Aceptada. Le avisamos en la app.':'Solicitud rechazada.');renderDash()};
- $$('[data-sol-ok]').forEach(b=>b.onclick=()=>act(b,true));$$('[data-sol-no]').forEach(b=>b.onclick=()=>act(b,false))}
+  toast(ok?'Aceptada. Le avisamos en la app.':'Solicitud rechazada.');closeDrw();renderDash()};
+ $$('[data-sol-ok]').forEach(b=>b.onclick=()=>act(b,true));$$('[data-sol-no]').forEach(b=>b.onclick=()=>act(b,false));
+ $$('[data-sol-ver]').forEach(b=>b.onclick=()=>verPerfilSol(b.dataset.solVer,act))}
+/* El perfil de quien pide, en el panel lateral. Primero lo que ya trae la lista
+   (sale al instante); luego, del servidor, intereses, deseos y fotos. */
+function pfHTML(x,pid,extra,cargando){const nom=x.nombre||(x.usuario?'@'+x.usuario:'Sin nombre');const p=S.plans.find(y=>y.remoto==pid);const k=esc(pid)+'|'+esc(x.user_id);
+ const chips=(L,f)=>L&&L.length?`<div class="pfc">${L.map(f).join('')}</div>`:'';
+ const fotos=(extra&&extra.fotos||[]).filter(f=>fotoOk(f.url));
+ const sec=(t,h,vacio)=>`<div class="pfs"><h3>${t}</h3>${h||`<p class="pfn">${cargando?'Cargando…':vacio}</p>`}</div>`;
+ return `<div class="pfh"><div class="pfa"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} aria-hidden="true">${fotoOk(x.foto)?'':esc(nom.replace('@','').slice(0,1).toUpperCase())}</div><div><h2>${esc(nom)}${extra&&extra.verificado?'<span class="pfok">Verificada</span>':''}</h2><span>${[x.usuario&&x.nombre?'@'+esc(x.usuario):'',x.ciudad?esc(x.ciudad):''].filter(Boolean).join(' · ')}</span>${p?`<p class="pfn" style="margin-top:4px">Pide entrar en «${esc(p.t)}»</p>`:''}</div></div>
+ ${x.bio?`<p class="pfbio">${esc(x.bio)}</p>`:''}
+ ${extra===false?'<p class="pfn" style="margin-bottom:18px">Sus fotos, intereses y deseos saldrán aquí muy pronto.</p>':
+  sec('Intereses',chips(extra&&extra.intereses,i=>`<span>${esc(i)}</span>`),'No ha elegido intereses.')+
+  sec('Quiere vivir',chips(extra&&extra.deseos,d=>`<span>${d.emoji?esc(d.emoji)+' ':''}${esc(d.label)}</span>`),'No enseña deseos.')+
+  sec('Fotos'+(fotos.length?' · '+fotos.length:''),fotos.length?`<div class="pfg">${fotos.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" title="${esc(f.titulo||'')}" style="background-image:url('${esc(f.url)}')"></a>`).join('')}</div>`:'','Aún no tiene fotos.')}
+ <div class="pfbt"><button class="btn" data-sol-ok="${k}">Aceptar</button><button class="btn g" data-sol-no="${k}">Rechazar</button></div>`}
+async function verPerfilSol(clave,act){const A=SOL_API();if(!A)return;const [pid,uid]=clave.split('|');const x=(A.sol||[]).find(y=>y.plan_id==pid&&y.user_id==uid);if(!x)return;
+ const pinta=(extra,cargando)=>{$('#drwB').innerHTML=pfHTML(x,pid,extra,cargando);$$('#drwB [data-sol-ok]').forEach(b=>b.onclick=()=>act(b,true));$$('#drwB [data-sol-no]').forEach(b=>b.onclick=()=>act(b,false))};
+ openDrw('');pinta(null,true);
+ const r=await A.perfilSolicitante(pid,uid);
+ if(!$('#drw').classList.contains('on'))return;
+ if(r.ok&&!r.perfil){closeDrw();toast('Esta solicitud ya no está pendiente.');A.solicitudes().then(()=>{if(S.view=='planes')renderDash()});return}
+ pinta(r.ok?r.perfil:(r.ausente?false:{}),false);if(!r.ok&&!r.ausente)toast('No se ha podido cargar todo su perfil. Prueba otra vez.')}
 
 let rQ='',rSt='todas';
 function vReservas(){if(COMO_REAL())return vReservasReal();return `<div class="mh"><div><h1>Reservas</h1><p>Cuánta gente viene y cuándo. Nunca nombres ni contactos. ${demoPill()}</p></div><div class="ctl"><input class="srch" id="rq" placeholder="Buscar por código o plan" value="${esc(rQ)}" aria-label="Buscar reservas"><button class="btn sm g" id="csv">Descargar CSV</button></div></div>
@@ -1518,7 +1562,8 @@ function closeDrw(){$('#drw').classList.remove('on');$('#drw').setAttribute('ari
 $('#drwX').onclick=closeDrw;$('#drw').onclick=e=>{if(e.target.id=='drw')closeDrw()};addEventListener('keydown',e=>{if(e.key=='Escape')closeDrw()});
 function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'',h:'10:00',l:S.biz.c,p:15,pr:30,c:'f',img:PICS[0],desc:''});
  openDrw(`<h2>${id?'Editar plan':'Nuevo plan'}</h2>${id&&p.remoto?`<p class="avisoR">Este plan ya está en NYXA. Lo que cambies se ve en la app al momento. Si cambias la fecha, el sitio o el precio, avisamos a quien se ha apuntado. El tipo de plan no se cambia, y el precio no se puede bajar con gente apuntada.</p>`:''}<div class="form">${planFormHTML('e')}</div><p class="err" id="ee" role="alert"></p><div class="act"><button class="btn" id="esv">${id?'Guardar cambios':'Publicar plan'}</button>${id?'':'<button class="btn g" id="edr">Guardar borrador</button>'}</div>`);
- const tmp={...p};setPF('e',tmp);if(id&&p.remoto){const s=$('#etc');if(s){s.disabled=true;s.title='El tipo de plan no se cambia una vez publicado'}}
+ const tmp={...p,tg0:p.tg||''};setPF('e',tmp);if(id&&p.remoto){const s=$('#etc');if(s){s.disabled=true;s.title='El tipo de plan no se cambia una vez publicado'}
+  const g=$('#etg');if(g&&seatsOf(p)>0){g.disabled=true;$('#etgn').textContent=(p.tg?'En grupos de '+p.tg+'. ':'')+'Ya hay gente apuntada: cómo se juntan ya no se cambia.'}}
  const sv=async st=>{getPF('e',tmp);if(st=='activo'&&(!id||p.status!='activo')&&activeN()>=L().plans){closeDrw();openUp('plans');return}if(!tmp.t){$('#ee').textContent='Escribe qué organizas.';return}if(st!='borrador'&&!tmp.d){$('#ee').textContent='Elige una fecha.';return}if(st=='activo'&&new Date(tmp.d+'T23:59')<today){$('#ee').textContent='La fecha ya ha pasado. Elige una a partir de hoy.';return}if(id&&tmp.p<seatsOf(p)){$('#ee').textContent='Ya tienes '+seatsOf(p)+' plazas reservadas. No puedes poner menos plazas.';return}
   
  /* PUBLICAR DE VERDAD. Hasta ahora esto guardaba el plan en el navegador y
@@ -1543,7 +1588,8 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
    const r=await API.editarPlan(p.remoto,tmp);
    if(b){b.disabled=false;b.textContent=antes}
    if(!r.ok){$('#ee').textContent=r.motivo;return}
-   Object.assign(p,tmp);save();closeDrw();renderDash();toast('Cambios guardados. Ya se ven en la app.');return
+   if(r.aviso)tmp.tg=tmp.tg0;
+   Object.assign(p,tmp);save();closeDrw();renderDash();toast(r.aviso||'Cambios guardados. Ya se ven en la app.');return
  }
  if(st=='activo'&&API&&API.conectado&&API.publicarPlan){
    const b=$('#esv');const antes=b?b.textContent:'';
@@ -1551,16 +1597,24 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
    const r=await API.publicarPlan(tmp,S.biz.c);
    if(b){b.disabled=false;b.textContent=antes}
    if(!r.ok){if(r.cobro){avisoCobro($('#ee'),r);return}$('#ee').textContent=r.motivo;return}
-   tmp.remoto=r.id||null;
+   tmp.remoto=r.id||null;if(r.aviso){tmp.tg='';setTimeout(()=>toast(r.aviso),2600)}
    if(id&&p.bs){API.descartarBorrador&&API.descartarBorrador(p.bs);delete p.bs;delete p.bEst;delete p.bMotivo}
  }
  if(id){Object.assign(p,tmp);toast('Cambios guardados')}else{S.plans.push({...tmp,id:newId(),status:st,views:0,created:iso(today)});toast(st=='borrador'?'Borrador guardado':(tmp.remoto?'Plan publicado en NYXA':'Plan publicado'))}save();closeDrw();renderDash()};
  $('#esv').onclick=()=>sv(id?p.status:'activo');const d=$('#edr');if(d)d.onclick=()=>sv('borrador')}
+/* Los grupos de un plan (grupos de N). Nombres, solo si el servidor los manda (negocio autorizado). */
+async function pintaGrupos(p){const A=window.NYXA_API;const el=()=>$('#grp');if(!A||!A.gruposDePlan||!el())return;
+ const d=await A.gruposDePlan(p.remoto);const box=el();if(!box)return;
+ const G=d&&Array.isArray(d.grupos)?d.grupos:null,t=(d&&d.tamano)||p.tg;
+ if(!G){box.innerHTML=`<h3>En grupos de ${esc(t)}</h3><p class="note" style="margin-top:6px">Los grupos salen aquí en cuanto se apunte alguien.</p>`;return}
+ if(!G.length){box.innerHTML=`<h3>En grupos de ${esc(t)}</h3><p class="note" style="margin-top:6px">Aún no se ha apuntado nadie. NYXA reparte a cada persona en un grupo al apuntarse.</p>`;return}
+ box.innerHTML=`<h3>En grupos de ${esc(t)} · ${G.length} ${G.length==1?'grupo':'grupos'}</h3>`+G.map(g=>`<div class="rowf" style="padding:10px 0"><div><b>Grupo ${esc(g.n)}</b>${Array.isArray(g.gente)&&g.gente.length?`<p class="mt">${g.gente.map(x=>esc(x.nombre||(x.usuario?'@'+x.usuario:'Sin nombre'))).join(', ')}</p>`:''}</div><span class="tag" style="background:var(--soft)">${esc(g.personas)} de ${esc(t)}</span></div>`).join('')+(G.some(g=>Array.isArray(g.gente))?'':'<p class="note" style="margin-top:8px">Ves cuántas personas hay en cada grupo, nunca quiénes.</p>')}
 function openDetail(id){const p=S.plans.find(x=>x.id==id);if(!p)return;if((p.remoto&&REAL())||(S.demo&&!p.remoto)){const s=seatsOf(p),no=p.dijeronNo||0;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
  <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Apuntadas</small><b>${s} / ${p.p}</b><p class="dl">ocupación ${pct(s/p.p)}</p></div><div class="box kpi"><small>Entraron</small><b>${num(p.dentro||0)}</b><p class="dl">con check-in en la puerta</p></div><div class="box kpi"><small>Dijeron que no fueron</small><b>${num(no)}</b><p class="dl">y no hicieron check-in</p></div><div class="box kpi"><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b><p class="dl">por persona</p></div></div>
+ ${p.tg?`<div class="box" id="grp" style="margin-top:14px"><h3>En grupos de ${esc(p.tg)}</h3><p class="note" style="margin-top:6px">Cargando los grupos…</p></div>`:''}
  <p class="note" style="margin-top:14px">${p.ac=='Con aprobación'&&SOL_API()?'De quien pide entrar ves su perfil público para decidir (en Planes). De quien va, solo cuántas personas.':'Nunca verás nombres ni contactos: solo cuántas personas.'} El día del plan, valida sus entradas en Check-in.</p>
- <div class="act">${p.status=='pasado'?'':`<button class="btn" data-edit="${p.id}">Editar</button>`}<button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-cancel="${p.id}">Cancelar el plan</button>`:''}</div>`);bindCommon();return}const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
+ <div class="act">${p.status=='pasado'?'':`<button class="btn" data-edit="${p.id}">Editar</button>`}<button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-cancel="${p.id}">Cancelar el plan</button>`:''}</div>`);bindCommon();if(p.tg&&p.remoto)pintaGrupos(p);return}const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
  <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Plazas</small><b>${s} / ${p.p}</b><p class="dl">${waitOf(p)?waitOf(p)+' en lista de espera':'ocupación '+pct(s/p.p)}</p></div><div class="box kpi"><small>Reservado</small><b>${eur(g)}</b><p class="dl">en plazas confirmadas</p></div><div class="box kpi"><small>Visitas</small><b>${num(p.views)}</b><p class="dl">personas lo vieron</p></div><div class="box kpi"><small>Conversión</small><b>${p.views?(Math.round(res/p.views*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visita a reserva</p></div></div>
  <div class="box" style="margin-top:14px"><h2>Reservas de este plan</h2><div style="margin-top:10px">${bookTable(bl.slice().sort((a,b)=>b.at-a.at),true)}</div></div>

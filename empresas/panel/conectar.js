@@ -577,10 +577,13 @@
      Mientras eso no se decida en el modelo de datos, aquí no se inventa. */
   API.misPlanes = async function (businessId) {
     if (!businessId) return [];
-    const { data, error } = await sb.from('plans')
-      .select('id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at,tipo_comision,access')
-      .eq('business_id', businessId)
-      .order('starts_at', { ascending: false });
+    /* tamano_grupo (grupos de N, 20270402100000): si el servidor aún no tiene la
+       columna, se vuelve a pedir sin ella y el panel sigue como antes. */
+    const COLS = 'id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at,tipo_comision,access';
+    let { data, error } = await sb.from('plans').select(COLS + ',tamano_grupo')
+      .eq('business_id', businessId).order('starts_at', { ascending: false });
+    if (error) ({ data, error } = await sb.from('plans').select(COLS)
+      .eq('business_id', businessId).order('starts_at', { ascending: false }));
     if (error || !data) return [];
 
     const ahora = Date.now();
@@ -601,6 +604,7 @@
         cat:     r.category_id || '',
         tc:      r.tipo_comision || '',
         ac:      r.access || 'Abierto a todos',
+        tg:      r.tamano_grupo ? String(r.tamano_grupo) : '',
         c:       'f',
         status:  pasado ? 'pasado' : 'activo',
         cancelado: !!r.cancelled_at,
@@ -665,6 +669,10 @@
       const { data, error } = await sb.from('plans').update(cambios).eq('id', id).select('id');
       if (error) return { ok: false, motivo: motivoEdicion(error) };
       if (!data || !data.length) return { ok: false, motivo: 'No hemos podido guardar los cambios. Sal del panel, vuelve a entrar y prueba otra vez.' };
+      if ('tg' in plan && String(plan.tg || '') !== String(plan.tg0 || '')) {
+        const g = await API.ponerGrupos(id, plan.tg);
+        if (!g.ok) return { ok: true, aviso: 'Cambios guardados, pero los grupos no: ' + g.motivo };
+      }
       return { ok: true };
     } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
   };
@@ -739,7 +747,14 @@
       const cobro = /forma de pago/i.test(m) ? 'falta' : /factura sin pagar/i.test(m) ? 'bloqueado' : '';
       return cobro ? { ok: false, motivo: m, cobro } : { ok: false, motivo: m };
     }
-    return { ok: true, id: (data && (data.id || data.plan_id)) || null };
+    const nuevo = (data && (data.id || data.plan_id)) || null;
+    /* Grupos de N: el plan ya está publicado; si poner los grupos falla, se dice
+       pero no se deshace la publicación. */
+    if (nuevo && tamanoGrupo(plan.tg)) {
+      const g = await API.ponerGrupos(nuevo, plan.tg);
+      if (!g.ok) return { ok: true, id: nuevo, aviso: 'Plan publicado, pero sin grupos: ' + g.motivo };
+    }
+    return { ok: true, id: nuevo };
   };
 
   /* ── Elegir a quién entra (migración 20270323100000, 8-dic-2026) ─────────
@@ -783,6 +798,43 @@
   }
   /* Aceptar: entra y le avisamos en la app. Si el plan se llenó o hay un
      bloqueo, el servidor la cierra sin meterla (por eso luego se recuentan las plazas). */
+  /* Abrir el perfil de quien pide (migración 20270401100000, 9-dic-2026): lo que
+     la app enseña a cualquiera (intereses, deseos, hasta 12 fotos). Nunca correo ni
+     edad. Solo con solicitud pendiente en un plan de este negocio; si no, null.
+     Si el servidor aún no tiene la función: {ok:false, ausente:true} y el panel
+     enseña lo que ya trae la lista. Nunca lanza. No se guarda en el navegador. */
+  API.perfilSolicitante = async function (plan, user) {
+    if (!API.conectado || !API.elige || !plan || !user) return { ok: false };
+    try {
+      const { data, error } = await sb.rpc('perfil_de_solicitante', { p_plan: plan, p_user: user });
+      if (error) return { ok: false, ausente: /perfil_de_solicitante|PGRST202|42883/i.test((error.code || '') + ' ' + (error.message || '')) };
+      return { ok: true, perfil: data && typeof data === 'object' ? data : null };
+    } catch (e) { return { ok: false }; }
+  };
+  /* ── Grupos de N (migración 20270402100000, 9-dic-2026) ──────────────────
+     La empresa dice «en grupos de 4» y NYXA reparte a quien se apunta en grupos
+     de desconocidos. El tamaño solo se cambia mientras no hay nadie apuntado
+     (lo vuelve a mirar el servidor). gruposDePlan: cuántos hay en cada grupo;
+     nombres, solo si el negocio está autorizado a elegir (hoy, NYXA). */
+  function tamanoGrupo(v) { const n = parseInt(v, 10); return n >= 2 && n <= 12 ? n : null; }
+  API.tamanoGrupo = tamanoGrupo;
+  API.ponerGrupos = async function (planId, tg) {
+    if (!API.conectado || !planId) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
+    try {
+      const { error } = await sb.rpc('poner_grupos_plan', { p_plan: planId, p_tamano: tamanoGrupo(tg) });
+      if (!error) return { ok: true };
+      if (ausente(error)) return { ok: false, ausente: true, motivo: 'los grupos llegan muy pronto al panel.' };
+      return { ok: false, motivo: /failed to fetch|network/i.test(error.message || '') ? 'no hay conexión.' : (error.message || 'no se ha podido.') };
+    } catch (e) { return { ok: false, motivo: 'no hay conexión.' }; }
+  };
+  API.gruposDePlan = async function (planId) {
+    if (!API.conectado || !planId) return null;
+    try {
+      const { data, error } = await sb.rpc('grupos_de_mi_plan', { p_plan: planId });
+      return !error && data && typeof data === 'object' ? data : null;
+    } catch (e) { return null; }
+  };
+
   API.aprobarSolicitud  = (plan, user) => resolverSolicitud('aprobar_solicitud_plan_uid', plan, user);
   API.rechazarSolicitud = (plan, user) => resolverSolicitud('rechazar_solicitud_plan_uid', plan, user);
 
