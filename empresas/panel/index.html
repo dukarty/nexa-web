@@ -542,13 +542,13 @@ body.en-visita{padding-bottom:70vh}
 <link rel="stylesheet" href="/marca.css">
 </head>
 <body>
-<div class="demo"><b>Vista previa</b> · datos de ejemplo<a class="cta" href="/empresas/alta/">Quiero mi panel</a><button id="reset">Reiniciar</button></div>
+<div class="demo"><b>Vista previa</b> · datos de ejemplo<a class="cta" href="/empresas/alta">Quiero mi panel</a><button id="reset">Reiniciar</button></div>
 
 <!-- GUÍA DE LA PRIMERA VEZ (1-dic). Sustituye al alta de 4 pasos con plan de
      pago y «Cobros», que no existen. Usa el mismo molde (#ob, .stp, S.step). -->
 <section class="ob" id="ob" hidden>
  <div class="ob-l">
-  <div class="ob-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a><p><span id="obDemo">¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></span><button class="btn ln" id="obLuego">Lo hago luego</button></p></div>
+  <div class="ob-top"><a class="logo" href="/empresas"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a><p><span id="obDemo">¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></span><button class="btn ln" id="obLuego">Lo hago luego</button></p></div>
   <div class="ob-prog"><b id="obPaso">Paso 1 de 4</b><div class="prog" aria-hidden="true"><i id="obBar"></i></div></div>
   <div class="stepper"><div>Tu ficha</div><div>Forma de pago</div><div>Verifica tu negocio</div><div>Tu primer plan</div><div>Listo</div></div>
   <p class="ob-aviso" id="obAviso" hidden></p>
@@ -600,7 +600,7 @@ body.en-visita{padding-bottom:70vh}
    <h1>Listo. <em>Ya estás dentro.</em></h1>
    <p class="sub">Esto es lo que tienes y lo que falta. Lo que falte lo encuentras en tu panel.</p>
    <div class="chk ob-res" id="obRes"></div>
-   <div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo pagas por plaza vendida (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p></div>
+   <div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo pagas por plaza vendida (<a href="/empresas/condiciones" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p></div>
    <div class="act"><button class="btn" id="obFin">Ir a mi panel</button></div>
   </div>
  </div>
@@ -612,7 +612,7 @@ body.en-visita{padding-bottom:70vh}
 <!-- DASHBOARD -->
 <section class="db" id="db" hidden>
  <aside class="sb">
-  <a class="logo" href="/empresas/" style="color:#fff"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small style="color:rgba(255,255,255,.5)">Empresas</small></a>
+  <a class="logo" href="/empresas" style="color:#fff"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small style="color:rgba(255,255,255,.5)">Empresas</small></a>
   <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><button class="bell como" id="comoBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>¿Cómo funciona?</button><select class="msel" id="msel" aria-label="Ir a"></select><nav id="nav"></nav>
   <div class="meter" id="meter"></div><div class="me"><span class="av" id="meA">N</span><div><b id="meN">Tu negocio</b><span id="meP">Plan</span></div></div>
  </aside>
@@ -757,7 +757,7 @@ async function cargarCnd(){const A=APIx();if(!A||!A.condicionesAlDia||!conNegoci
  CND.falta=!(await A.condicionesAlDia());if(CND.falta&&S.stage=='db')renderDash()}
 function cndHTML(){return CND.falta?'<div class="ob-aviso" id="cndAviso" style="margin:0 0 18px;max-width:none"><span><b>Hemos actualizado las condiciones para empresas.</b> Revisa qué cambia y acéptalas.</span><button type="button" class="btn sm" id="cndVer">Ver cambios</button></div>':''}
 function bindCnd(){const b=$('#cndVer');if(!b)return;
- b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026.</p><p style="margin-top:12px;color:var(--body)"><b>Qué cambia.</b> La comisión se calcula sobre las personas apuntadas con NYXA a cada plan, menos las que nos digan en la app que no fueron y no entraron con su entrada. Si nadie contesta, la plaza cuenta: por eso conviene validar las entradas en Check-in.</p><p style="margin-top:10px;color:var(--body)"><b>Qué no cambia.</b> Sin cuota y sin permanencia. Nada se aplica hacia atrás.</p><p style="margin-top:10px;color:var(--body)"><b>Desde cuándo.</b> Desde que las aceptes o, como tarde, 30 días después de nuestro aviso por escrito. Hasta entonces solo cuentan quienes entraron con su entrada o nos dijeron que fueron. Si no estás de acuerdo, puedes darte de baja sin coste antes: escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>.</p><p style="margin-top:10px"><a href="/empresas/condiciones/" target="_blank" rel="noopener">Leer las condiciones completas</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto las condiciones</button><button class="btn g" id="cndNo">Ahora no</button></div>');
+ b.onclick=()=>{openDrw('<h2>Condiciones para empresas</h2><p class="sub">Versión 3, del 2 de diciembre de&nbsp;2026.</p><p style="margin-top:12px;color:var(--body)"><b>Qué cambia.</b> La comisión se calcula sobre las personas apuntadas con NYXA a cada plan, menos las que nos digan en la app que no fueron y no entraron con su entrada. Si nadie contesta, la plaza cuenta: por eso conviene validar las entradas en Check-in.</p><p style="margin-top:10px;color:var(--body)"><b>Qué no cambia.</b> Sin cuota y sin permanencia. Nada se aplica hacia atrás.</p><p style="margin-top:10px;color:var(--body)"><b>Desde cuándo.</b> Desde que las aceptes o, como tarde, 30 días después de nuestro aviso por escrito. Hasta entonces solo cuentan quienes entraron con su entrada o nos dijeron que fueron. Si no estás de acuerdo, puedes darte de baja sin coste antes: escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>.</p><p style="margin-top:10px"><a href="/empresas/condiciones" target="_blank" rel="noopener">Leer las condiciones completas</a></p><p class="err" id="cndErr" role="alert"></p><div class="act"><button class="btn" id="cndOk">Acepto las condiciones</button><button class="btn g" id="cndNo">Ahora no</button></div>');
   $('#cndNo').onclick=()=>closeDrw();
   $('#cndOk').onclick=async()=>{const fin=ocupado($('#cndOk'),'Guardando…'),r=await APIx().aceptarCondiciones();fin();
    if(r.ok){CND.falta=false;closeDrw();renderDash();toast('Condiciones aceptadas');return}
@@ -1262,7 +1262,7 @@ function afterIngresos(){const rb=$('#repBtn');rb&&(rb.onclick=()=>L().rep?toast
    eso existe: hoy hay un plan: sin cuota, solo comisión por plaza vendida. */
 function vCuenta(){const a=activeN();
  return `<div class="mh"><div><h1>Tu plan</h1><p>Lo que tienes hoy en NYXA.</p></div></div>
- <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas por plaza vendida: del 10 al 18&nbsp;% según el plan (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
+ <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas por plaza vendida: del 10 al 18&nbsp;% según el plan (<a href="/empresas/condiciones" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
  <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver cuánta gente reserva, siempre en cifras y sin nombres</li><li>Sin permanencia</li></ul></div>`}
 function afterCuenta(){}
 

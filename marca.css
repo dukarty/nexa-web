@@ -76,3 +76,20 @@ main h1,main h2,.ph h1,.feat h2,.sec2 h2,.bz-hd h2,.bz-cta h2,.faq h2,body.legal
 
 /* El texto largo del pie no pasa de una línea cómoda de leer (antes, 1.092 px de ancho). */
 .pie__texto{max-width:78ch}
+
+/* ═══ AUDITORÍA 10-dic-2026 · restos fuera de marca ═══════════════════════════════════════════
+   Portada: «¿Alguna pregunta?» salía en blanco sobre el gris claro (regla vieja de cuando la franja era azul)
+   y los dos botones en tinta casi negra. Titular en tinta, botón principal en granate y el otro en blanco. */
+.faq h2,.faq h3{color:var(--tinta)}
+.faq .pill.w{background:var(--granate);color:#fff}
+.faq .pill.w:hover{background:var(--granate-press)}
+/* «Menos pantalla. Más esto.»: en el móvil el punto de «pantalla.» caía solo en una línea. */
+@media (max-width:480px){.vid h2{font-size:clamp(40px,12vw,56px)}}
+/* Guías de ciudad: la barra de descarga de abajo era casi negra. En claro, con el botón granate y letra de 13 px. */
+html body .dlbar{background:rgba(255,255,255,.96);color:var(--tinta);border-top:1px solid #EFE3E6;box-shadow:0 -10px 30px -18px rgba(26,18,22,.3)}
+html body .dlbar b i{color:var(--granate)}
+html body .dlbar a{background:var(--granate);color:#fff}
+html body .dlbar a:hover{background:var(--granate-press)}
+@media (max-width:560px){html body .dlbar b{font-size:13px;line-height:1.3}}
+/* Páginas de ciudad: el fondo «suave» era un azul muy claro (#F2F6FF). Pasa al granate muy claro de la marca. */
+html:root{--soft2:var(--granate-mist)}
