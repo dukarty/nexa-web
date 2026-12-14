@@ -48,7 +48,7 @@ const fechaLarga = (v) => new Date(`${v}T12:00:00Z`).toLocaleDateString('es-ES',
 /** La copia congelada: la misma página, sin indexar, con una franja arriba que lleva a la versión de ahora. */
 export function congelar(html, { nombre, url }, version) {
   const franja = `<div class="version-antigua" style="background:#0A0C11;color:#fff;padding:12px 16px;text-align:center;font:600 15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif">`
-    + `Copia de la ${nombre} publicada el ${fechaLarga(version)}. <a href="${url}" style="color:#fff;text-decoration:underline">Ver la versión de ahora</a> · `
+    + `${nombre}: copia publicada el ${fechaLarga(version)}. <a href="${url}" style="color:#fff;text-decoration:underline">Ver la versión de ahora</a> · `
     + `<a href="/legal/versiones" style="color:#fff;text-decoration:underline">Todas las versiones</a></div>`;
   return html
     .replace(/<head>/i, '<head>\n<meta name="robots" content="noindex">')
