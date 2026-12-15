@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Panel de empresas · NYXA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#A61E3C;--blue2:#861830;--soft:#F8E8EC;--amber:#A86412;--ink:#1A1216;--body:#4A3E44;--muted:#7A6D73;--line:#ECE3E5;--paper:#FBF8F6;--ok:#12A150;--okbg:#E7F6EC;--bad:#C0392B;--badbg:#FBEAE7;--s:"Archivo",system-ui,sans-serif;--t:"Plus Jakarta Sans",system-ui,sans-serif;--h:"Space Mono",monospace;--e:cubic-bezier(.2,.75,.15,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,7 +18,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .demo{background:var(--ink);color:#fff;font:600 13px var(--t);text-align:center;padding:9px 16px}
 .demo b{color:#E6B3BF}.demo button{all:unset;cursor:pointer;text-decoration:underline;margin-left:10px}
 .logo{font:900 22px/1 var(--s);letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}.logo i{font-style:normal;color:var(--blue)}
-.logo .lg{display:inline-block;vertical-align:-2px}.ig-top b .lg{display:block}
+.logo .lg{display:inline-block;vertical-align:-2px}
 .logo small{font:700 10px var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 15px/1 var(--t);padding:15px 24px;border-radius:99px;background:var(--blue);color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s var(--e),box-shadow .2s}
 .btn:hover{background:var(--blue2)}.btn:active{transform:scale(.97)}
@@ -44,13 +44,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vis-op button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .vis-pv{flex:none;width:150px}
 .vis-pv .cap{font-size:11px;text-align:center;margin-top:6px}
-.ph.vp{width:150px;border-radius:26px;padding:6px;box-shadow:none}
-.ph.vp .sc{border-radius:21px;padding:10px 8px;gap:6px;justify-content:flex-end}
-.vp-img{flex:1;border-radius:12px;background:#ccc center/cover}
-.vp-t{font:700 11px var(--t);margin:0;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.vp-tag{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font:700 9px var(--t);color:var(--ink);background:var(--line);border-radius:99px;padding:3px 7px}
-.vp-tag svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.vp-bt{display:block;text-align:center;font:700 11px var(--t);color:#fff;background:var(--blue);border-radius:99px;padding:7px 0}
 @media(max-width:560px){.vis{flex-direction:column}.vis-pv{align-self:center}}
 .err{color:var(--bad);font-size:13px;font-weight:600;min-height:20px;margin-top:14px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:30px;max-width:640px}
@@ -206,43 +199,52 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tt.on{opacity:1}.tt b{display:block;font:800 14px var(--s)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:13px 20px;border-radius:18px;font-weight:600;font-size:14px;transition:all .35s var(--e);z-index:40;max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* ---- IG-style phone ---- */
-.sc.ig{padding:0;background:#fff;gap:0;position:relative}
-.ig-sb{height:38px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 22px 6px;font:700 11px var(--t)}
-.ig-top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 10px;border-bottom:1px solid #F6F0F1}
-.ig-top b{font:900 16px var(--s);letter-spacing:-.01em}.ig-top b i{font-style:normal;color:var(--blue)}
-.ig-top span{display:flex;gap:12px;color:var(--ink)}.ig-top svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ring{padding:2.5px;border-radius:50%;background:conic-gradient(from 200deg,#A61E3C,#D98A9C,#A61E3C);display:inline-grid;flex:none}
-.ring .av{box-shadow:0 0 0 2.5px #fff}
-.ig-prof{padding:14px 14px 0}
-.ig-row{display:flex;align-items:center;gap:16px}
-.ig-row .av{width:66px;height:66px;font-size:26px}
-.ig-st{display:grid;grid-template-columns:repeat(3,1fr);flex:1;text-align:center}
-.ig-st b{display:block;font:800 15px var(--s)}.ig-st span{font-size:10.5px;color:var(--muted)}
-.ig-nm{margin-top:10px;font:800 13px var(--t);display:flex;align-items:center;gap:4px}.ig-nm svg{width:13px;height:13px}
-.ig-cat{font-size:11.5px;color:var(--muted)}
-.ig-bio{font-size:12px;line-height:1.35;margin-top:3px;color:var(--ink);word-break:break-word}
-.ig-bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.ig-bt span{text-align:center;font:700 12px var(--t);padding:7px;border-radius:9px;background:#EFF1F4}.ig-bt span:first-child{background:var(--blue);color:#fff}
-.ig-hl{display:flex;gap:8px;margin:12px 0 10px;overflow:hidden}
-.ig-hl div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:var(--ink);width:56px;text-align:center;line-height:1.2;flex:none}
-.ig-hl i{width:50px;height:50px;border-radius:50%;background:#F4F6FA center/58% no-repeat;box-shadow:inset 0 0 0 1px #E3E6EB}
-.ig-tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F6F0F1}.ig-tabs span{text-align:center;padding:8px 0;font:700 11px var(--t);color:var(--muted)}.ig-tabs span:first-child{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
-.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.ig-grid i{position:relative;aspect-ratio:1;background:#ddd center/cover;overflow:hidden}.ig-grid i em{position:absolute;inset:auto 0 0;padding:14px 5px 4px;font:700 7.5px/1.2 var(--t);font-style:normal;color:#fff;background:linear-gradient(transparent,rgba(26,18,22,.78));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ig-vac{padding:26px 14px;text-align:center;color:var(--muted);font-size:11px}
-.ig-post{display:flex;flex-direction:column}
-.ig-ph{display:flex;align-items:center;gap:9px;padding:10px 12px}
-.ig-ph .av{width:30px;height:30px;font-size:12px}.ig-ph>svg{width:18px;height:18px;flex:none;stroke:var(--ink);fill:none;stroke-width:2}
-.ig-ph div{flex:1;min-width:0}.ig-ph b{display:flex;align-items:center;gap:4px;font:800 12.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ig-ph b svg{width:12px;height:12px;flex:none}.ig-ph small{display:block;font-size:10.5px;color:var(--muted)}
-.ig-img{aspect-ratio:1/1;background:#ccc center/cover;position:relative}
-.ig-img .chip{position:absolute;left:10px;top:10px;font:700 9px var(--h);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.94);padding:5px 8px;border-radius:99px}
-.ig-img .cnt{position:absolute;right:10px;top:10px;font:700 10px var(--t);color:#fff;background:rgba(26,18,22,.55);padding:4px 8px;border-radius:99px}
-.ig-dots{display:flex;gap:4px;justify-content:center;margin-top:-16px;position:relative}.ig-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}.ig-dots i:first-child{background:#fff}
-.ig-act{display:flex;align-items:center;gap:14px;padding:12px 12px 6px}.ig-act svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ig-act .sv{margin-left:auto}
-.ig-cap{padding:0 12px;font-size:12px;line-height:1.38}.ig-cap b{font-weight:800}
-.ig-ttl{font:900 17px/1.1 var(--s);letter-spacing:-.02em;margin:4px 0 3px;word-break:break-word}
-.ig-mt{font-size:11.5px;color:var(--muted)}
-.ig-buy{display:flex;justify-content:space-between;align-items:center;margin:10px 12px 0;padding:10px 10px 10px 14px;border-radius:14px;background:var(--soft)}
-.ig-buy b{font:900 18px var(--s)}.ig-buy small{display:block;font-size:10px;color:var(--muted)}.ig-buy span{background:var(--blue);color:#fff;font:700 12px var(--t);padding:9px 14px;border-radius:99px}
-.ig-tab{position:absolute;left:0;right:0;bottom:0;height:46px;background:#fff;border-top:1px solid #F6F0F1;display:flex;justify-content:space-around;align-items:center}.ig-tab svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ig-tab .x{font:900 20px var(--s);color:var(--blue)}
+
+/* ---- Phone that looks like the NYXA app (ADRIAN 15-dic): business page and plan sheet as they are in the app today ---- */
+.sc.nx{padding:0;background:#F6F6F6;gap:0;position:relative;font-family:var(--t)}
+.nx svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-cov{position:relative;height:30%;flex:none;background:#2f5d34 center/cover}
+.nx-x{position:absolute;left:12px;top:42px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}
+.nx-x svg{width:14px;height:14px;stroke-width:2.4}
+.nx-x.ghost{background:transparent;color:#fff}
+.nx-in{padding:0 14px;display:flex;flex-direction:column;min-height:0;flex:1}
+.nx-logo{width:58px;height:58px;border-radius:13px;background:#fff center/cover;margin-top:-29px;display:grid;place-items:center;font:800 18px var(--t);color:var(--ink);border:1px solid #EEE;position:relative}
+.nx-nm{font:600 21px/1.1 "Fraunces",Georgia,serif;margin:10px 0 4px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-ver{display:flex;align-items:center;gap:5px;font:700 11px var(--t);color:var(--ink)}.nx-ver svg{width:13px;height:13px;stroke:none}
+.nx-loc{display:flex;align-items:center;gap:5px;font:500 11px var(--t);color:#5D6573;margin-top:7px}.nx-loc svg{width:12px;height:12px}
+.nx-h{font:800 13px var(--t);color:var(--ink);margin:14px 0 3px;display:flex;justify-content:space-between;align-items:baseline}
+.nx-h span{font:700 11px var(--t);color:var(--blue)}
+.nx-p{font:500 11px/1.4 var(--t);color:#5D6573;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nx-btn{display:block;text-align:center;font:700 12px var(--t);color:#fff;background:var(--blue);border-radius:99px;padding:10px 0;margin-top:12px}
+.nx-btn.ink{background:#0A0C11}
+.nx-card{position:relative;height:88px;border-radius:12px;background:#ccc center/cover;margin-top:6px;flex:none}
+.nx-card i{position:absolute;left:8px;top:8px;font:600 9.5px var(--t);font-style:normal;color:#fff;background:rgba(0,0,0,.42);padding:4px 8px;border-radius:99px}
+.nx-vac{font:500 11px var(--t);color:#5D6573;margin-top:6px}
+.nx-dim{height:16%;flex:none;background:#BDBEC1}
+.nx-sh{flex:1;min-height:0;background:#F6F6F6;border-radius:18px 18px 0 0;margin-top:-14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.nx-sh .nx-cov{height:34%}
+.nx-sh .nx-x{top:10px}
+.nx-t{font:800 16px/1.15 var(--t);letter-spacing:-.01em;color:var(--ink);margin:12px 0 8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nx-org{display:flex;align-items:center;gap:8px;background:#EDEDED;border-radius:99px;padding:6px 10px 6px 6px}
+.nx-org .nx-logo{width:28px;height:28px;border-radius:7px;margin:0;font-size:10px}
+.nx-org div{flex:1;min-width:0}.nx-org b{display:flex;align-items:center;gap:3px;font:800 11px var(--t);white-space:nowrap;overflow:hidden}.nx-org b svg{width:11px;height:11px;stroke:none;flex:none}
+.nx-org small{display:block;font:500 9.5px var(--t);color:#5D6573;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nx-org small em{font-style:normal;font-weight:700;color:var(--ink)}
+.nx-org>svg{width:12px;height:12px;color:#5D6573;flex:none}
+.nx-rows{margin-top:8px}
+.nx-row{display:flex;align-items:center;gap:9px;border-top:1px solid #E4E4E4;padding:8px 0;font:500 11.5px var(--t);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-row svg{width:15px;height:15px;flex:none}
+.nx-tag{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font:700 9.5px var(--t);color:var(--ink);background:#E6E6E6;border-radius:99px;padding:3px 8px;margin:-2px 0 6px}.nx-tag svg{width:10px;height:10px}
+.nx-foot{margin-top:auto;padding:10px 14px 14px;border-top:1px solid #E4E4E4;background:#F6F6F6}.nx-foot .nx-btn{margin:0}
+.ph.mini{zoom:.5;box-shadow:none}
+/* «Nuevo plan» paso a paso (ADRIAN 15-dic: «es solamente un formulario enorme y largo») */
+.pgrp{display:contents}
+.pasos .pgrp{display:none}.pasos .pgrp.on{display:contents}
+.pg-h{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
+.pg-h b{font:800 20px var(--s);letter-spacing:-.01em}.pg-h span{font:700 12px var(--t);color:var(--muted);white-space:nowrap}
+.pg-bar{grid-column:1/-1;height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:-6px}.pg-bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s var(--e)}
+.pg-nav{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:4px}
+.edit .pg-h{margin-top:10px}.edit .pg-h:first-child{margin-top:0}.edit .pg-bar,.edit .pg-h span{display:none}
+
 
 .sb .grp{font:700 10px var(--h);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:14px 12px 6px}
 .sb nav .bd{margin-left:auto;font:800 11px var(--t);background:#fff;color:var(--ink);border-radius:99px;padding:2px 7px}
@@ -727,20 +729,50 @@ const icV=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${VIS_ICO[k]}</svg>`;
 const VISIB=[['Abierto a todos','world','Público','Sale en la app y entra quien quiera.'],
  ['Con aprobación','lock','Con aprobación','Sale en la app. Piden entrar y tú decides.'],
  ['Oculto','link','Oculto','No sale en la app. Solo con el enlace.']];
+/* «Nuevo plan» in short steps (ADRIAN 15-dic: «es solamente un formulario enorme y largo»): Qué · Cuándo · Dónde ·
+   Plazas y precio · Cómo es · Visibilidad. The fields are the same ones as before (same ids, same getPF/setPF): only one
+   group shows at a time, with «Atrás» / «Siguiente» (cableaPasos). Editing a plan shows every group at once, with titles. */
 function planFormHTML(pre){return `
+ <div class="pgrp" data-pg="0"><div class="pg-h"><b>Qué</b><span></span></div><div class="pg-bar"><i></i></div>
  <div class="f full" data-req><label for="${pre}t">Título</label><input id="${pre}t" maxlength="80" placeholder="Pirineos de aventura · 3 días"><small>Lo primero que lee la gente. Corto y concreto.</small></div>
+ <div class="f full" data-req><label for="${pre}cat">Actividad</label><select id="${pre}cat"><option value="">Elige…</option></select><small>Con ella NYXA se lo enseña a quien le encaja.</small></div>
+ <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div></div>
+ <div class="pgrp" data-pg="1"><div class="pg-h"><b>Cuándo</b><span></span></div><div class="pg-bar"><i></i></div>
  <div class="f" data-req><label for="${pre}d">Fecha</label><input id="${pre}d" type="date"><small>El día que quedáis.</small></div>
- <div class="f"><label for="${pre}h">Hora</label><input id="${pre}h" type="time"><small>A qué hora empieza.</small></div>
+ <div class="f"><label for="${pre}h">Hora</label><input id="${pre}h" type="time"><small>A qué hora empieza.</small></div></div>
+ <div class="pgrp" data-pg="2"><div class="pg-h"><b>Dónde</b><span></span></div><div class="pg-bar"><i></i></div>
+ <div class="f full"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"><small>Dónde quedáis.</small></div></div>
+ <div class="pgrp" data-pg="3"><div class="pg-h"><b>Plazas y precio</b><span></span></div><div class="pg-bar"><i></i></div>
  <div class="f" data-req><label for="${pre}p">Aforo</label><input id="${pre}p" type="number" min="1" max="200" inputmode="numeric"><small>Cuántas personas caben.</small></div>
- <div class="f" data-req><label for="${pre}cat">Actividad</label><select id="${pre}cat"><option value="">Elige…</option></select><small>Con ella NYXA se lo enseña a quien le encaja.</small></div>
- <div class="f"><label for="${pre}l">Lugar</label><input id="${pre}l" placeholder="Salida desde Valencia"><small>Dónde quedáis.</small></div>
  <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><label class="grt"><input type="checkbox" id="${pre}gr"> Es gratis</label><small id="${pre}prn">Lo que cuesta ir.</small></div>
- <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
- <div class="f full" id="${pre}acw" hidden><span class="lb" id="${pre}acl">Visibilidad</span><div class="vis"><div class="vis-op" role="radiogroup" aria-labelledby="${pre}acl">${VISIB.map(v=>`<button type="button" role="radio" aria-checked="false" data-ac="${v[0]}">${icV(v[1])}<span><b>${v[2]}</b><small>${v[3]}</small></span></button>`).join('')}</div><div class="vis-pv" id="${pre}acpv" aria-hidden="true"></div></div><select id="${pre}ac" hidden>${VISIB.map(v=>`<option value="${v[0]}">${v[2]}</option>`).join('')}</select><small id="${pre}acn"></small></div>
- <div class="f full"><label for="${pre}tg">Cómo se juntan</label><select id="${pre}tg"><option value="">Todos juntos, sin grupos</option>${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">En grupos de ${n}</option>`).join('')}</select><small id="${pre}tgn">Con grupos, NYXA reparte a quien se apunta en grupos de desconocidos: mesas, equipos, parejas…</small></div>
+ <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div></div>
+ <div class="pgrp" data-pg="4"><div class="pg-h"><b>Cómo es</b><span></span></div><div class="pg-bar"><i></i></div>
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
- <div class="f full"><label for="${pre}file">Foto del plan</label><input type="file" id="${pre}file" accept="image/*"><small id="${pre}fmsg">La tuya es la que mejor funciona. Hasta 8 MB.</small><p class="sub2">O elige una de las nuestras:</p><div class="pics" id="${pre}pics">${PICS.map(p=>`<button type="button" style="background-image:url(${p})" data-p="${p}" aria-label="Elegir foto"></button>`).join('')}</div></div>`}
+ <div class="f full"><label for="${pre}tg">Cómo se juntan</label><select id="${pre}tg"><option value="">Todos juntos, sin grupos</option>${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">En grupos de ${n}</option>`).join('')}</select><small id="${pre}tgn">Con grupos, NYXA reparte a quien se apunta en grupos de desconocidos: mesas, equipos, parejas…</small></div></div>
+ <div class="pgrp" data-pg="5"><div class="pg-h"><b>Visibilidad</b><span></span></div><div class="pg-bar"><i></i></div>
+ <div class="f full" id="${pre}acw" hidden><span class="lb" id="${pre}acl">Visibilidad</span><div class="vis"><div class="vis-op" role="radiogroup" aria-labelledby="${pre}acl">${VISIB.map(v=>`<button type="button" role="radio" aria-checked="false" data-ac="${v[0]}">${icV(v[1])}<span><b>${v[2]}</b><small>${v[3]}</small></span></button>`).join('')}</div><div class="vis-pv" id="${pre}acpv" aria-hidden="true"></div></div><select id="${pre}ac" hidden>${VISIB.map(v=>`<option value="${v[0]}">${v[2]}</option>`).join('')}</select><small id="${pre}acn"></small></div></div>`}
 $('#pform').innerHTML=planFormHTML('o');
+/* One group of «Nuevo plan» at a time. `fin(true|false)` shows or hides the buttons that save (only on the last group).
+   `act` is the row of buttons under the form: «Anterior» / «Siguiente» go in that same row (one row, not two); its own
+   «Atrás» (back to the previous step of the guide) only shows on the first group.
+   «Siguiente» checks what that group needs (title and activity, then the date) and says what is missing in `err`. */
+function cableaPasos(root,pre,err,fin,act){if(!root)return;root.classList.add('pasos');root.classList.remove('edit');
+ const G=[...root.querySelectorAll('.pgrp')].filter(g=>{const w=g.querySelector('#'+pre+'acw');return !(w&&w.hidden)});
+ let nav=act||root.querySelector('.pg-nav');if(!act&&!nav){nav=document.createElement('div');nav.className='pg-nav';root.appendChild(nav)}
+ if(!nav.querySelector('[data-ps]')){const t=document.createElement('template');t.innerHTML='<button type="button" class="btn g" data-pa>Anterior</button><button type="button" class="btn" data-ps>Siguiente</button>';const pv=nav.querySelector('[data-prev]');pv?pv.after(t.content):nav.prepend(t.content)}
+ const atras=nav.querySelector('[data-prev]');
+ let i=Math.min(+root.dataset.pi||0,G.length-1);
+ const falta=()=>{const v=k=>{const e=$('#'+pre+k);return e&&!e.disabled&&!String(e.value||'').trim()};
+  if(i==0&&v('t'))return 'Escribe el título del plan.';if(i==0&&v('cat'))return 'Elige la actividad.';if(i==1&&v('d'))return 'Elige una fecha.';return ''};
+ const pinta=()=>{root.dataset.pi=i;[...root.querySelectorAll('.pgrp')].forEach(g=>g.classList.toggle('on',g===G[i]));
+  G.forEach((g,n)=>{const sp=g.querySelector('.pg-h span');if(sp)sp.textContent='Paso '+(n+1)+' de '+G.length;const bar=g.querySelector('.pg-bar i');if(bar)bar.style.width=((n+1)/G.length*100)+'%'});
+  nav.querySelector('[data-pa]').hidden=i==0;if(atras)atras.hidden=i>0;nav.querySelector('[data-ps]').hidden=i==G.length-1;fin(i==G.length-1)};
+ nav.querySelector('[data-pa]').onclick=()=>{if(err)err.textContent='';i=Math.max(0,i-1);pinta()};
+ nav.querySelector('[data-ps]').onclick=()=>{const m=falta();if(m){if(err)err.textContent=m;return}if(err)err.textContent='';i=Math.min(G.length-1,i+1);pinta();const f=G[i].querySelector('input,select,textarea');f&&f.focus()};
+ pinta()}
+/* Editing a plan that exists: every group at once, each with its title (nothing hidden behind «Siguiente»). */
+function todoElFormulario(root){if(!root)return;root.classList.remove('pasos');root.classList.add('edit')}
+
 /* 'cat' es la categoría del catálogo real de NYXA: el servidor la exige
    para publicar (crear_plan_negocio → public.categories). */
 const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac','tg'];
@@ -804,10 +836,7 @@ function cableaAcceso(pre,o){const w=$('#'+pre+'acw'),el=$('#'+pre+'ac');if(!w||
   const nx=bs[(i+d+bs.length)%bs.length];el.value=nx.dataset.ac;pinta();nx.focus()};
  el.value=si&&o.ac&&(o.ac!='Con aprobación'||puede)?o.ac:'Abierto a todos';pinta()}
 /* El móvil pequeño de al lado: cómo verá la gente el botón del plan en la app según la visibilidad. */
-function muestraAcceso(v,o){const t=esc(($('#et')&&$('#et').value)||o.t||'Tu plan'),img=esc(o.img||PICS[0]);
- const sello=v=='Con aprobación'?`<span class="vp-tag">${icV('lock')}Con aprobación</span>`:v=='Oculto'?`<span class="vp-tag">${icV('link')}Solo con enlace</span>`:'';
- const bt=v=='Con aprobación'?'Pedir entrar':'Apuntarme';
- return `<div class="ph vp"><div class="sc"><div class="vp-img" style="background-image:url('${img}')"></div><p class="vp-t">${t}</p>${sello}<span class="vp-bt">${bt}</span></div></div><p class="cap">Así lo verá la gente</p>`}
+function muestraAcceso(v,o){const x={...o};getPF('e',x);return nxPlan(x,v,true)+'<p class="cap">Así lo verá la gente</p>'}
 function getPF(pre,o){FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let v=el.value;if(k=='p')v=Math.max(1,parseInt(v)||1);if(k=='pr')v=Math.max(0,parseFloat(v)||0);if(typeof v=='string')v=v.trim();o[k]=v})}
 function plansHTML(){return PLANS.map(p=>`<button type="button" class="pl${S.plan==p[0]?' on':''}" data-pl="${p[0]}" aria-pressed="${S.plan==p[0]}">${p[0]=='dentro'?'<span class="tg">Ahora mismo</span>':'<span class="tg" style="background:var(--grey);color:var(--muted)">Próximamente</span>'}<h3>${p[1]}</h3><div class="pr">${eur(p[2])} <span>al mes</span></div>${p[3]?`<p class="fr">${p[3]}</p>`:''}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}
 function comText(){return 'Tu comisión como '+sectName(S.biz.s).toLowerCase()+': '+COM[S.biz.s].t+' Si no se reserva, no hay comisión.'}
@@ -994,7 +1023,7 @@ const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bn
 function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
 function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
 function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
-function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fs').value=b.s||'viajes';$('#fc').value=b.c||'';$('#fd').value=b.d||'';setPF('o',S.draft);fillVerif();pintaFoto()}
+function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fs').value=b.s||'viajes';$('#fc').value=b.c||'';$('#fd').value=b.d||'';setPF('o',S.draft);cableaPasos($('#pform'),'o',$('#e2'),u=>{$('#ob2').hidden=!u},$('[data-s="3"] .act'));fillVerif();pintaFoto()}
 /* Lo que falta se marca en la etiqueta («Falta»), campo a campo. */
 function marcaFaltas(){$$('#ob .f[data-req]').forEach(f=>{let vac;if(f.dataset.req==='foto')vac=!S.biz.logo;else{const el=f.querySelector('input:not([type=file]),select,textarea');vac=!el||!String(el.value||'').trim()}f.classList.toggle('falta',vac)})}
 function pintaFoto(){const v=$('#fotV');if(!v)return;v.style.backgroundImage=S.biz.logo?'url("'+S.biz.logo+'")':'';v.textContent=S.biz.logo?'':(S.biz.n||'N')[0].toUpperCase()}
@@ -1028,29 +1057,30 @@ function pintaResumen(){const pl=planGuia(),b=S.biz;
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
  $$('#obRes [data-ir]').forEach(x=>x.onclick=()=>go(+x.dataset.ir))}
 const avSt=()=>S.biz.logo?` style="background:center/cover url('${esc(S.biz.logo)}');color:transparent"`:'';
-const ICO={heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',save:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',msg:'<path d="M4 4h16v12H7l-3 3z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'};
-const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 const vf='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#A61E3C"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const igBar='<div class="ig-sb"><span>9:41</span><span>●●● 100%</span></div>';
-const igTab=`<div class="ig-tab">${ic('home')}${ic('search')}<span class="x">✕</span>${ic('msg')}${ic('user')}</div>`;
-const HL={viajes:['viajes','bici','sol','pin'],turismo:['bici','sol','pin','camara'],catas:['estrella','fiesta','corazon','camara'],talleres:['camara','estrella','corazon','fiesta'],clases:['fiesta','luna','corazon','estrella'],cenas:['fiesta','corazon','luna','estrella'],ocio:['fiesta','luna','entradas','estrella'],deporte:['bici','sol','reloj','pin'],otra:['estrella','corazon','fiesta','camara']};
-function igProfile(){const b=S.biz,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio'),user=esc((b.n||'tunegocio').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,''))||'tunegocio';
- const des=DESEOS[b.s],hic=HL[b.s].map(x=>x=='viajes'?'pin':x),hl=(S.prof.hl||[0,1,2,3]).slice(0,4);/* Lo que sale en el perfil de un negocio son SUS PLANES, no fotos sueltas.
-   Antes esta cuadrícula se rellenaba con PICS —el catálogo de archivo— hasta
-   llegar a seis, así que un negocio sin un solo plan veía seis fotos que no
-   eran suyas, como si lo fueran. Ahora: primero los planes publicados, luego
-   el que esté creando en el alta, y si no hay ninguno no se inventa nada. */
-const gal=S.plans.filter(p=>p.status!='borrador').map(p=>({img:p.img,t:p.t}))
-  .concat(S.draft&&S.draft.img&&S.draft.t?[{img:S.draft.img,t:S.draft.t}]:[])
-  .concat((S.prof.gal||[]).map(u=>({img:u,t:''})))
-  .slice(0,6);
- /* Era Math.max(1, …): con cero planes ponía «1 planes». */
-const np=S.plans.filter(p=>p.status!='borrador').length,went=S.book.filter(x=>x.status=='confirmada'&&(S.plans.find(p=>p.id==x.pid)||{}).status=='pasado').reduce((a,x)=>a+x.seats,0),rv=S.reviews.length?(S.reviews.reduce((a,r)=>a+r.s,0)/S.reviews.length).toFixed(1).replace('.',','):'—';
- return `<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>${user}</b><span>${ic('plus')}${ic('more')}</span></div><div class="ig-prof"><div class="ig-row"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div class="ig-st"><div><b>${np}</b><span>planes</span></div><div><b>${went}</b><span>han ido</span></div></div></div><p class="ig-nm">${nm} ${vf}</p><p class="ig-cat">${esc(sectName(b.s))} · ${esc(b.c||'Valencia')}</p><p class="ig-bio">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><div class="ig-bt"><span>Seguir</span><span>Ver planes</span></div></div><div class="ig-tabs"><span>Planes</span></div>${gal.length?`<div class="ig-grid">${gal.map(x=>`<i style="background-image:url(${x.img})">${x.t?`<em>${esc(x.t)}</em>`:''}</i>`).join('')}</div>`:`<p class="ig-vac">Aquí saldrán tus planes.</p>`}${igTab}</div></div>`}
+/* The phones on the right look like the NYXA app TODAY (ADRIAN 15-dic): the business page (cover, square logo, name,
+   «Empresa verificada», place, «Sobre nosotros», «Seguir», its plans) and the plan sheet (cover, title, grey «Organiza» row,
+   when / where / price rows and «Apuntarme» at the bottom). Same shapes and words as src/pages/organizer/BusinessPage.jsx and
+   src/components/nexa/explorar/FichaPlanPublico.jsx in the app. Before, they copied another social network's profile and post. */
+const NXI={x:'<path d="M18 6 6 18M6 6l12 12"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ticket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/>',go:'<path d="m9 6 6 6-6 6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/>'};
+const nxi=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NXI[k]}</svg>`;
+const nxLogo=()=>{const b=S.biz;return `<span class="nx-logo"${b.logo?` style="background-image:url('${esc(b.logo)}');color:transparent"`:''}>${esc(((b.n||'N').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('')||'N').toUpperCase())}</span>`};
+function igProfile(){const b=S.biz,nm=esc(b.n||'Tu negocio');
+ /* Its plans, not stock photos: the published ones, then the one being made in the guide. None = say so. */
+ const pl=S.plans.filter(p=>p.status!='borrador').concat(S.draft&&S.draft.t?[S.draft]:[]).filter(p=>p&&p.img);
+ const cov=pl[0]?`background-image:url('${esc(pl[0].img)}')`:'';
+ const card=pl[0]?`<div class="nx-card" style="background-image:url('${esc(pl[0].img)}')"><i>${pl[0].d?esc(fmtD(pl[0].d,{weekday:'short',day:'numeric',month:'short'}))+(pl[0].h?' '+esc(pl[0].h):''):'Fecha por definir'}</i></div>`:`<p class="nx-vac">Aquí saldrán tus planes.</p>`;
+ return `<div class="ph"><div class="sc nx"><div class="nx-cov" style="${cov}"><span class="nx-x">${nxi('x')}</span></div><div class="nx-in">${nxLogo()}<p class="nx-nm">${nm}</p><p class="nx-ver">${vf}Empresa verificada</p><p class="nx-loc">${nxi('pin')}${esc(b.c||'Valencia')}</p><p class="nx-h">Sobre nosotros</p><p class="nx-p">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><span class="nx-btn">Seguir</span><p class="nx-h">Planes${pl.length?'<span>Ver todos</span>':''}</p>${card}</div></div></div>`}
+/* The plan sheet as the app shows it. `v` = visibility: «Con aprobación» → «Pedir entrar»; «Oculto» → «Solo con enlace». */
+function nxPlan(o,v,mini){const b=S.biz,t=esc(o.t||'Tu plan aquí'),img=esc(o.img||PICS[0]);
+ const cuando=o.d?esc(fmtD(o.d,{weekday:'short',day:'numeric',month:'short'}))+(o.h?' · '+esc(o.h):''):'Fecha por definir';
+ const pr=Number(o.pr)>0?eur(Number(o.pr)):'Gratis';
+ const tag=v=='Con aprobación'?`<span class="nx-tag">${nxi('lock')}Con aprobación</span>`:v=='Oculto'?`<span class="nx-tag">${nxi('link')}Solo con enlace</span>`:'';
+ return `<div class="ph${mini?' mini':''}"><div class="sc nx"><div class="nx-dim"></div><div class="nx-sh"><div class="nx-cov" style="background-image:url('${img}')"><span class="nx-x ghost">${nxi('x')}</span></div><div class="nx-in"><p class="nx-t">${t}</p>${tag}<div class="nx-org">${nxLogo()}<div><b>${esc(b.n||'Tu negocio')} ${vf}</b><small>Organiza · <em>Empresa verificada</em></small></div>${nxi('go')}</div><div class="nx-rows"><div class="nx-row">${nxi('clock')}${cuando}</div><div class="nx-row">${nxi('pin')}${esc(o.l||b.c||'Dónde quedáis')}</div><div class="nx-row">${nxi('ticket')}${pr}</div></div></div><div class="nx-foot"><span class="nx-btn ink">${v=='Con aprobación'?'Pedir entrar':'Apuntarme'}</span></div></div></div></div>`}
 function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
  if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>La gente se apunta en NYXA y te paga a ti</span></div><div class="ln2 pasos"><span>2</span><span>El día 10 te facturamos la comisión del mes anterior</span></div><div class="ln2 pasos"><span>3</span><span>Se cobra sola, por domiciliación o tarjeta</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
  else if(S.step==2){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
- else if(S.step==3){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b class="lgb" role="img" aria-label="NYXA"><svg class="lg" width="50" height="13" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
+ else if(S.step==3){h=nxPlan(p,'Abierto a todos')+'<p class="cap">Así lo verá la gente</p>'}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
 function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
@@ -1571,7 +1601,7 @@ function closeDrw(){$('#drw').classList.remove('on');$('#drw').setAttribute('ari
 $('#drwX').onclick=closeDrw;$('#drw').onclick=e=>{if(e.target.id=='drw')closeDrw()};addEventListener('keydown',e=>{if(e.key=='Escape')closeDrw()});
 function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'',h:'10:00',l:S.biz.c,p:15,pr:30,c:'f',img:PICS[0],desc:''});
  openDrw(`<h2>${id?'Editar plan':'Nuevo plan'}</h2>${id&&p.remoto?`<p class="avisoR">Este plan ya está en NYXA. Lo que cambies se ve en la app al momento. Si cambias la fecha, el sitio o el precio, avisamos a quien se ha apuntado. El tipo de plan no se cambia, y el precio no se puede bajar con gente apuntada.</p>`:''}<div class="form">${planFormHTML('e')}</div><p class="err" id="ee" role="alert"></p><div class="act"><button class="btn" id="esv">${id?'Guardar cambios':'Publicar plan'}</button>${id?'':'<button class="btn g" id="edr">Guardar borrador</button>'}</div>`);
- const tmp={...p,tg0:p.tg||''};setPF('e',tmp);if(id&&p.remoto){const s=$('#etc');if(s){s.disabled=true;s.title='El tipo de plan no se cambia una vez publicado'}
+ const tmp={...p,tg0:p.tg||''};setPF('e',tmp);if(id)todoElFormulario($('#drwB .form'));else cableaPasos($('#drwB .form'),'e',$('#ee'),u=>{['esv','edr'].forEach(k=>{const b=$('#'+k);if(b)b.hidden=!u})},$('#drwB .act'));if(id&&p.remoto){const s=$('#etc');if(s){s.disabled=true;s.title='El tipo de plan no se cambia una vez publicado'}
   const g=$('#etg');if(g&&seatsOf(p)>0){g.disabled=true;$('#etgn').textContent=(p.tg?'En grupos de '+p.tg+'. ':'')+'Ya hay gente apuntada: cómo se juntan ya no se cambia.'}}
  const sv=async st=>{getPF('e',tmp);if(st=='activo'&&(!id||p.status!='activo')&&activeN()>=L().plans){closeDrw();openUp('plans');return}if(!tmp.t){$('#ee').textContent='Escribe qué organizas.';return}if(st!='borrador'&&!tmp.d){$('#ee').textContent='Elige una fecha.';return}if(st=='activo'&&new Date(tmp.d+'T23:59')<today){$('#ee').textContent='La fecha ya ha pasado. Elige una a partir de hoy.';return}if(id&&tmp.p<seatsOf(p)){$('#ee').textContent='Ya tienes '+seatsOf(p)+' plazas reservadas. No puedes poner menos plazas.';return}
   
