@@ -29,7 +29,6 @@ jobs:
       - name: Congelar copia y apuntar la versión
         env:
           LEGAL_VERSIONS_URL: ${{ secrets.LEGAL_VERSIONS_URL }}
-          LEGAL_VERSIONS_ANON_KEY: ${{ secrets.LEGAL_VERSIONS_ANON_KEY }}
           LEGAL_VERSIONS_SECRET: ${{ secrets.LEGAL_VERSIONS_SECRET }}
         run: node scripts/legal-versions.mjs "${{ github.event.before }}" "${{ github.sha }}"
       - name: Guardar las copias en main

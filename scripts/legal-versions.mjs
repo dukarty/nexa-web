@@ -14,7 +14,7 @@
  * Una línea «Resumen: …» en el mensaje es lo que lee la gente en el aviso (opcional, corta).
  *
  * Uso: node scripts/legal-versions.mjs <commit-anterior> <commit-nuevo>
- * Variables: LEGAL_VERSIONS_URL (https://<proyecto>.supabase.co), LEGAL_VERSIONS_ANON_KEY, LEGAL_VERSIONS_SECRET.
+ * Variables: LEGAL_VERSIONS_URL (https://<proyecto>.supabase.co), LEGAL_VERSIONS_SECRET (el mismo que el secreto LEGAL_VERSIONS_SECRET de las funciones de Supabase).
  * Sin ellas (o con DRY_RUN=1) congela las copias y no escribe en la base.
  */
 import { execFileSync } from 'node:child_process';
@@ -81,12 +81,12 @@ ${bloques}
 }
 
 async function apuntar(fila) {
-  const { LEGAL_VERSIONS_URL: url, LEGAL_VERSIONS_ANON_KEY: key, LEGAL_VERSIONS_SECRET: secreto, DRY_RUN } = process.env;
-  if (DRY_RUN || !url || !key || !secreto) { console.log('  (sin escribir en la base)', JSON.stringify(fila)); return; }
-  const r = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/registrar_version_legal`, {
+  const { LEGAL_VERSIONS_URL: url, LEGAL_VERSIONS_SECRET: secreto, DRY_RUN } = process.env;
+  if (DRY_RUN || !url || !secreto) { console.log('  (sin escribir en la base)', JSON.stringify(fila)); return; }
+  const r = await fetch(`${url.replace(/\/$/, '')}/functions/v1/registrarVersionLegal`, {
     method: 'POST',
-    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_secret: secreto, ...Object.fromEntries(Object.entries(fila).map(([k, v]) => [`p_${k}`, v])) }),
+    headers: { 'x-legal-secret': secreto, 'Content-Type': 'application/json' },
+    body: JSON.stringify(fila),
   });
   const texto = await r.text();
   if (!r.ok) throw new Error(`la base dijo ${r.status}: ${texto}`);
