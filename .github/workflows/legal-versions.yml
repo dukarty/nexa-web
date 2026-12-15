@@ -1,0 +1,40 @@
+# HISTORIAL DE LOS TEXTOS LEGALES (ADRIAN 14-dic): cuando llega a main un cambio en un texto legal, congela la copia,
+# rehace legal/versiones.html y apunta la versión en la base de NYXA para que la app avise sola.
+# Nivel en el título del PR: [aceptar] / [aviso] / nada. Ver scripts/legal-versions.mjs.
+name: Historial de textos legales
+on:
+  push:
+    branches: [main]
+    paths:
+      - privacidad.html
+      - terminos.html
+      - cookies.html
+      - aviso-legal.html
+      - empresas/condiciones/index.html
+permissions:
+  contents: write
+concurrency:
+  group: legal-versions
+  cancel-in-progress: false
+jobs:
+  apuntar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Congelar copia y apuntar la versión
+        env:
+          LEGAL_VERSIONS_URL: ${{ secrets.LEGAL_VERSIONS_URL }}
+          LEGAL_VERSIONS_SECRET: ${{ secrets.LEGAL_VERSIONS_SECRET }}
+        run: node scripts/legal-versions.mjs "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Guardar las copias en main
+        run: |
+          git add legal/
+          if git diff --cached --quiet; then echo "Nada que guardar"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore(legal): copia congelada de los textos legales"
+          git push
