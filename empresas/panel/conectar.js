@@ -125,6 +125,8 @@
         const locales = (S2.plans || []).filter(x => x.status === 'borrador' && !x.remoto);
         S2.plans = reales.concat(API.juntarBorradores(locales, delServidor));
         guardar(); pintar();
+        /* Una entrada abierta con la cámara del móvil (QR de la app) se valida ahora, con los planes ya cargados. */
+        try { if (window.ciDesdeEnlace) await window.ciDesdeEnlace(); } catch (e) {}
         if (await API.puedeElegir()) { await API.solicitudes(); pintar(); }
 
         /* Borradores que solo existen en este navegador (de antes de hoy, o
@@ -1173,7 +1175,10 @@
     /* «Iniciar sesión» de las páginas de empresas llega aquí con ?entrar=1:
        la ventana se abre sola, sin que haya que buscar un botón pequeño
        dentro de la banda. */
-    if (!session && /[?&]entrar=1/.test(location.search)) {
+    /* Entrada abierta con la cámara del móvil sin haber entrado: primero entrar con la cuenta del negocio. */
+    if (!session && window.ciPendiente && window.ciPendiente()) {
+      setTimeout(() => { try { toast('Entra con la cuenta de tu negocio para validar esta entrada.'); } catch (e) {} entrar(''); }, 120);
+    } else if (!session && /[?&]entrar=1/.test(location.search)) {
       history.replaceState({}, '', location.pathname);
       setTimeout(() => entrar(altaMia && alta.e ? alta.e : ''), 120);
     }

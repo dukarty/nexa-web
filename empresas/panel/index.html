@@ -1370,6 +1370,28 @@ let ciP=null;
    check_in_entrada(). Sin conexión, la vista de ejemplo de siempre. */
 const CI={res:null,cam:null,ausente:false};
 const CI_L=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+/* ENTRADA DESDE LA CÁMARA DEL MÓVIL (ADRIAN 15-dic). El QR de «Tu entrada» en la app es una dirección:
+   https://holanyxa.com/empresas/panel#entrada=<plan>.<CÓDIGO>. La cámara normal del iPhone la abre aquí y el panel valida esa
+   entrada solo: abre Check-in con su plan y dice «Dentro ✓», «Ya había entrado» o por qué no vale. El código va detrás de «#»,
+   así que no llega a los registros del servidor web. Si quien la abre aún no ha entrado con la cuenta del negocio, se le pide
+   entrar y la entrada espera 30 minutos en este navegador. El QR viejo (nyxa:entrada:<plan>:<código>) se sigue leyendo. */
+const CI_PEND='nyxa_entrada_pendiente',CI_ESPERA=30*60e3;
+function ciLeerQR(txt){const t=String(txt||'').trim();
+ let m=t.match(/[#&?]entrada=([0-9a-f-]{36})\.([a-z0-9]{6})(?![a-z0-9])/i)||t.match(/^nyxa:entrada:([0-9a-f-]{36}):([a-z0-9]{6})$/i);
+ if(m)return{plan:m[1].toLowerCase(),code:m[2].toUpperCase()};
+ if(/^https?:/i.test(t))return null;   /* otra dirección cualquiera: no es una entrada de NYXA */
+ const c=CI_L(t);return c.length==6?{plan:null,code:c}:null}
+(()=>{const d=ciLeerQR(location.hash);if(!d||!d.plan)return;
+ try{localStorage.setItem(CI_PEND,JSON.stringify({...d,at:Date.now()}))}catch(e){}
+ history.replaceState(null,'',location.pathname+location.search)})();
+function ciPendiente(){let d=null;try{d=JSON.parse(localStorage.getItem(CI_PEND)||'null')}catch(e){}
+ if(d&&!(Date.now()-d.at<CI_ESPERA)){try{localStorage.removeItem(CI_PEND)}catch(e){}d=null}return d}
+const ciVerResultado=()=>{const r=$('.ci-res');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})};
+async function ciDesdeEnlace(){const d=ciPendiente();if(!d||!conNegocio())return;try{localStorage.removeItem(CI_PEND)}catch(e){}
+ S.stage='db';S.view='checkin';const p=S.plans.find(x=>x.remoto&&String(x.remoto).toLowerCase()==d.plan);
+ if(!p){CI.res={t:'Esta entrada no es de tus planes',s:'Entra con la cuenta del negocio del plan.',mal:true};save();show();ciVerResultado();return}
+ ciP=p.id;CI.res=null;save();show();await ciValidar(d.code,null);ciVerResultado()}
+window.ciDesdeEnlace=ciDesdeEnlace;window.ciPendiente=ciPendiente;
 function ciPlanes(){return S.plans.filter(p=>comoRemoto(p)&&p.status!='borrador'&&!p.cancelado).sort((a,b)=>Math.abs(new Date(a.d)-today)-Math.abs(new Date(b.d)-today))}
 function vCheckinReal(){const cand=ciPlanes(),cab=`<div class="mh"><div><h1>Check-in</h1><p>El día del plan, escribe el código de cada persona o escanea su QR.</p></div></div>`;
  if(CI.ausente)return cab+'<div class="estado ko"><b>Muy pronto podrás validar entradas aquí.</b><p>Mientras, el plan sigue su curso.</p></div>';
@@ -1408,7 +1430,10 @@ function afterCheckinReal(){const s=$('#ciSel');if(!s)return;s.onchange=e=>{ciP=
  const q=$('#ciQR');if(q)q.onclick=async()=>{const v=$('#ciVid'),e=$('#ciErr');
   try{CI.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=CI.cam;v.hidden=false;await v.play()}catch(x){ciParar();e.textContent='No he podido abrir la cámara. Escribe el código.';return}
   let leer;try{leer=await ciLector()}catch(x){ciParar();e.textContent='No he podido abrir el lector de QR. Escribe el código.';return}
-  const vuelta=async()=>{if(!CI.cam)return;try{const txt=await leer(v);if(txt){const m=CI_L(txt).match(/[A-Z0-9]{6}$/);ciParar();if(m){ciValidar(m[0],/^nyxa:entrada:/i.test(String(txt).trim())?String(txt).trim():null);return}e.textContent='Ese QR no es de NYXA.';return}}catch(x){}setTimeout(vuelta,250)};vuelta()}}
+  const vuelta=async()=>{if(!CI.cam)return;try{const txt=await leer(v);if(txt){const d=ciLeerQR(txt);ciParar();if(!d){e.textContent='Ese QR no es de NYXA.';return}
+   /* La entrada dice de qué plan es: si es de otro de tus planes, se cambia a ese; si no es de ninguno, se dice. */
+   if(d.plan){const p=ciPlanes().find(x=>String(x.remoto).toLowerCase()==d.plan);if(!p){CI.res={t:'Esta entrada no es de tus planes',mal:true};renderDash();return}if(p.id!=ciP){ciP=p.id;CI.res=null;renderDash()}}
+   ciValidar(d.code,null);return}}catch(x){}setTimeout(vuelta,250)};vuelta()}}
 function vCheckin(){if(conNegocio()||S.demo)return vCheckinReal();const cand=S.plans.filter(p=>p.status!='borrador').sort((a,b)=>Math.abs(new Date(a.d)-today)-Math.abs(new Date(b.d)-today));if(!cand.length)return `<div class="mh"><div><h1>Check-in</h1></div></div>`+emptyBox('Aquí marcarás quién llega el día del plan, uno a uno o por código.',accPlan());
  if(!ciP||!S.plans.find(p=>p.id==ciP))ciP=cand[0].id;const p=S.plans.find(x=>x.id==ciP);const bl=S.book.filter(b=>b.pid==p.id&&conf(b));const tot=bl.reduce((a,b)=>a+b.seats,0),inn=bl.filter(b=>b.in).reduce((a,b)=>a+b.seats,0);
  return `<div class="mh"><div><h1>Check-in</h1><p>El día del plan, marca quién llega con su código o su QR.</p></div><div class="ctl"><select class="srch" id="ciSel" aria-label="Elegir plan">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div></div>
