@@ -87,6 +87,8 @@
     S.real = { nivel: p.nivel ?? null, incluido: p.incluido ?? null,
                precio: p.precio ?? null, mes: m, cuando: Date.now() };
     API.negocio = n;
+    /* El correo de contacto no viene en panel_datos: se lee aparte (mi_negocio), sin frenar nada. */
+    if (API.cargarCorreoContacto) API.cargarCorreoContacto().then((v) => { if (v !== null && S.biz) { S.biz.ce = v; guardar(); } });
 
     /* Un negocio de verdad no puede estar viendo los planes y las reservas
        de la demo. Si venía del panel de ejemplo, eso se va: lo suyo todavía
@@ -591,10 +593,12 @@
     /* tamano_grupo (grupos de N, 20270402100000): si el servidor aún no tiene la
        columna, se vuelve a pedir sin ella y el panel sigue como antes. */
     const COLS = 'id,title,starts_at,capacity,price_cents,place,cover_url,description,category_id,cancelled_at,tipo_comision,access';
-    let { data, error } = await sb.from('plans').select(COLS + ',tamano_grupo')
-      .eq('business_id', businessId).order('starts_at', { ascending: false });
-    if (error) ({ data, error } = await sb.from('plans').select(COLS)
-      .eq('business_id', businessId).order('starts_at', { ascending: false }));
+    /* Lo de la entrada (NEXA-APP 20270501100000): correo, cancelación y «Siguiente paso». Sin esas columnas, como antes. */
+    const ENTRADA = ',contact_email_mode,contact_email,cancel_policy,cancel_hours_before,package_trip,next_step_text,next_step_kind,next_step_value';
+    const pedir = (cols) => sb.from('plans').select(cols).eq('business_id', businessId).order('starts_at', { ascending: false });
+    let { data, error } = await pedir(COLS + ',tamano_grupo' + ENTRADA);
+    if (error) ({ data, error } = await pedir(COLS + ',tamano_grupo'));
+    if (error) ({ data, error } = await pedir(COLS));
     if (error || !data) return [];
 
     const ahora = Date.now();
@@ -616,6 +620,7 @@
         tc:      r.tipo_comision || '',
         ac:      r.access || 'Abierto a todos',
         tg:      r.tamano_grupo ? String(r.tamano_grupo) : '',
+        ...entradaDesdeFila(r),
         c:       'f',
         status:  pasado ? 'pasado' : 'activo',
         cancelado: !!r.cancelled_at,
@@ -651,6 +656,82 @@
     return m || 'No se han podido guardar los cambios. Prueba otra vez.';
   };
 
+  /* ── Lo de la entrada (NEXA-APP 20270501100000, ADRIAN 16-dic) ──────────
+     Por plan: qué correo de contacto ve quien tiene entrada (el de la empresa,
+     ninguno u otro), la cancelación (sin devolución o hasta X días/horas antes;
+     un viaje combinado nunca «sin devolución») y «Siguiente paso» (texto y un
+     botón a un enlace https, un correo o un WhatsApp). El servidor lo vuelve a
+     comprobar y congela la cancelación en cuanto hay alguien apuntado. */
+  const CORREO_OK = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) && v.length <= 254;
+  function entradaDesdeFila(r) {
+    const h = r.cancel_hours_before | 0;
+    return {
+      cem: r.contact_email_mode || 'business', cev: r.contact_email || '',
+      cp: r.cancel_policy || '', ch: h ? String(h % 24 === 0 ? h / 24 : h) : '', chu: h && h % 24 !== 0 ? 'h' : 'd',
+      pk: !!r.package_trip,
+      nst: r.next_step_text || '', nsk: r.next_step_kind || '', nsv: r.next_step_value || ''
+    };
+  }
+  API.entradaDelPlan = function (plan) {
+    const p = plan || {};
+    const c = {};
+    const cem = ['business', 'none', 'other'].includes(p.cem) ? p.cem : 'business';
+    const cev = String(p.cev || '').trim().toLowerCase();
+    if (cem === 'other' && !CORREO_OK(cev)) return { ok: false, motivo: 'Revisa el correo de contacto de este plan.' };
+    c.contact_email_mode = cem; c.contact_email = cem === 'other' ? cev : null;
+    if (p.cp === 'no_refund') {
+      if (p.pk) return { ok: false, motivo: 'Un viaje combinado no puede ser «Sin devolución»: la ley deja cancelar siempre.' };
+      c.cancel_policy = 'no_refund'; c.cancel_hours_before = null;
+    } else if (p.cp === 'free_until') {
+      const n = parseInt(p.ch, 10), horas = p.chu === 'h' ? n : n * 24;
+      if (!(horas >= 1 && horas <= 2160)) return { ok: false, motivo: 'La devolución va de 1 hora a 90 días antes.' };
+      c.cancel_policy = 'free_until'; c.cancel_hours_before = horas;
+    } else { c.cancel_policy = null; c.cancel_hours_before = null; }
+    c.package_trip = !!p.pk;
+    const texto = String(p.nst || '').trim().slice(0, 200);
+    let tipo = ['link', 'email', 'whatsapp'].includes(p.nsk) ? p.nsk : '';
+    let valor = String(p.nsv || '').trim();
+    if (tipo && !valor) tipo = '';
+    if (tipo === 'link') { if (!/^https?:\/\//i.test(valor)) valor = 'https://' + valor; valor = valor.replace(/^http:\/\//i, 'https://');
+      if (!/^https:\/\/\S{3,300}$/i.test(valor)) return { ok: false, motivo: 'Revisa el enlace del botón: por ejemplo, https://tuweb.com/formulario' }; }
+    if (tipo === 'email' && !CORREO_OK(valor.toLowerCase())) return { ok: false, motivo: 'Revisa el correo del botón.' };
+    if (tipo === 'whatsapp') { valor = valor.replace(/[\s().-]/g, ''); if (!/^\+?\d{8,15}$/.test(valor)) return { ok: false, motivo: 'Revisa el WhatsApp: el número con prefijo, por ejemplo +34 600 111 222.' }; }
+    c.next_step_text = texto || null; c.next_step_kind = tipo || null; c.next_step_value = tipo ? (tipo === 'email' ? valor.toLowerCase() : valor) : null;
+    return { ok: true, cambios: c };
+  };
+  /* Se guarda aparte del resto del plan: si el servidor aún no tiene estas columnas, el plan se guarda igual y se dice. */
+  async function guardarEntrada(id, plan) {
+    const e = API.entradaDelPlan(plan);
+    if (!e.ok) return e;
+    try {
+      const { error } = await sb.from('plans').update(e.cambios).eq('id', id).select('id');
+      if (!error) return { ok: true };
+      if (/column|schema cache|42703|PGRST204/i.test(String(error.message || '') + (error.code || ''))) return { ok: false, motivo: 'esto aún no está disponible.' };
+      return { ok: false, motivo: motivoEdicion(error) };
+    } catch (err) { return { ok: false, motivo: motivoEdicion(err) }; }
+  }
+
+  /* ── Correo de contacto de la empresa (NEXA-APP 20270501100000) ──────────
+     Se pone en el alta y en «Perfil en NYXA». Solo lo ve quien tiene entrada
+     (y cada plan elige si se enseña u otro). No es el correo de la cuenta. */
+  API.guardarCorreoContacto = async function (correo) {
+    if (!API.conectado || !API.negocio || !API.negocio.id) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
+    const v = String(correo || '').trim().toLowerCase();
+    if (v && !CORREO_OK(v)) return { ok: false, motivo: 'Revisa el correo de contacto.' };
+    try {
+      const { error } = await sb.from('businesses').update({ contact_email: v || null }).eq('id', API.negocio.id);
+      if (error) return { ok: false, motivo: /column|schema cache/i.test(String(error.message)) ? 'esto aún no está disponible.' : error.message };
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: 'No hay conexión.' }; }
+  };
+  API.cargarCorreoContacto = async function () {
+    try {
+      const { data, error } = await sb.rpc('mi_negocio');
+      if (error || !Array.isArray(data) || !data[0]) return null;
+      return data[0].contact_email || '';
+    } catch (e) { return null; }
+  };
+
   /* ── Editar un plan publicado ────────────────────────────────────────────
      El dueño puede actualizar su plan (policy p_plans_write). El servidor
      protege el resto: columnas internas, aforo por debajo de los apuntados,
@@ -663,6 +744,8 @@
     if (!plan.d) return { ok: false, motivo: 'Elige una fecha.' };
     const cuando = new Date(plan.d + 'T' + (plan.h || '10:00'));
     if (isNaN(cuando)) return { ok: false, motivo: 'Revisa la fecha y la hora.' };
+    const ent = API.entradaDelPlan(plan);
+    if (!ent.ok) return ent;
     const cambios = {
       title:       String(plan.t).slice(0, 80),
       starts_at:   cuando.toISOString(),
@@ -684,6 +767,8 @@
         const g = await API.ponerGrupos(id, plan.tg);
         if (!g.ok) return { ok: true, aviso: 'Cambios guardados, pero los grupos no: ' + g.motivo };
       }
+      const en = await guardarEntrada(id, plan);
+      if (!en.ok) return { ok: true, aviso: 'Cambios guardados, pero lo de la entrada no: ' + en.motivo };
       return { ok: true };
     } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
   };
@@ -730,6 +815,8 @@
     if (isNaN(cuando) || cuando <= new Date())
       return { ok: false, motivo: 'La fecha y la hora tienen que estar en el futuro.' };
 
+    const ent = API.entradaDelPlan(plan);
+    if (!ent.ok) return ent;
     const precio = Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null;
 
     const args = {
@@ -758,7 +845,12 @@
       const cobro = /forma de pago/i.test(m) ? 'falta' : /factura sin pagar/i.test(m) ? 'bloqueado' : '';
       return cobro ? { ok: false, motivo: m, cobro } : { ok: false, motivo: m };
     }
-    const nuevo = (data && (data.id || data.plan_id)) || null;
+    const nuevo = (data && (data.id || data.plan_id)) || (typeof data === 'string' ? data : null);
+    /* Lo de la entrada: el plan ya está publicado; si falla, se dice pero no se deshace. */
+    if (nuevo) {
+      const en = await guardarEntrada(nuevo, plan);
+      if (!en.ok) return { ok: true, id: nuevo, aviso: 'Plan publicado, pero lo de la entrada no: ' + en.motivo };
+    }
     /* Grupos de N: el plan ya está publicado; si poner los grupos falla, se dice
        pero no se deshace la publicación. */
     if (nuevo && tamanoGrupo(plan.tg)) {
