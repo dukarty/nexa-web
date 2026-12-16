@@ -756,8 +756,8 @@ function planFormHTML(pre){return `
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
  <div class="f full"><label for="${pre}tg">Cómo se juntan</label><select id="${pre}tg"><option value="">Todos juntos, sin grupos</option>${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">En grupos de ${n}</option>`).join('')}</select><small id="${pre}tgn">Con grupos, NYXA reparte a quien se apunta en grupos de desconocidos: mesas, equipos, parejas…</small></div></div>
  <div class="pgrp" data-pg="5"><div class="pg-h"><b>Después de apuntarse</b><span></span></div><div class="pg-bar"><i></i></div>
- <div class="f full"><label for="${pre}cem">Correo de contacto en la entrada</label><select id="${pre}cem"><option value="business">El de mi empresa</option><option value="other">Otro correo</option><option value="none">No enseñar ninguno</option></select><small id="${pre}cemn"></small></div>
- <div class="f full" id="${pre}cevw" hidden><label for="${pre}cev">Otro correo</label><input id="${pre}cev" type="email" maxlength="254" placeholder="reservas@tunegocio.com"></div>
+ <div class="f full"><label for="${pre}cems">Correo de contacto en la entrada</label><select id="${pre}cems"></select><input type="hidden" id="${pre}cem"><small id="${pre}cemn">Lo ve quien tiene entrada, para escribirte.</small></div>
+ <div class="f full" id="${pre}cevw" hidden><label for="${pre}cev">Correo nuevo</label><input id="${pre}cev" type="email" maxlength="254" placeholder="reservas@tunegocio.com"></div>
  <div class="f full"><label for="${pre}nst">Siguiente paso (opcional)</label><textarea id="${pre}nst" maxlength="200" placeholder="Mándanos tu DNI y te contamos la ruta."></textarea><small>Lo que tiene que hacer quien se apunta. Sale en su entrada con un botón.</small></div>
  <div class="f"><label for="${pre}nsk">El botón lleva a</label><select id="${pre}nsk"><option value="">Sin botón</option><option value="link">Un enlace</option><option value="email">Un correo</option><option value="whatsapp">Un WhatsApp</option></select></div>
  <div class="f" id="${pre}nsvw" hidden><label for="${pre}nsv" id="${pre}nsvl">Enlace</label><input id="${pre}nsv" maxlength="300"></div></div>
@@ -853,14 +853,22 @@ function cableaAcceso(pre,o){const w=$('#'+pre+'acw'),el=$('#'+pre+'ac');if(!w||
 function muestraAcceso(v,o){const x={...o};getPF('e',x);return nxPlan(x,v,true)+'<p class="cap">Así lo verá la gente</p>'}
 /* What the business sets for the entry (NEXA-APP 20270501100000): show/hide the fields that depend on a choice. */
 function cableaEntrada(pre,o){const g=k=>$('#'+pre+k);if(!g('cp'))return;
- if(!o.cem)g('cem').value='business';if(!o.chu)g('chu').value='d';const pk=g('pk');pk.checked=!!o.pk;
+ if(!o.chu)g('chu').value='d';const pk=g('pk');pk.checked=!!o.pk;
  const ce=(S.biz&&S.biz.ce)||'';
+ /* The email shown in the entry (ADRIAN 16-dic): a list of the real addresses — the business's, the ones used in other plans —
+    plus «Añadir otro correo…» and «No enseñar ninguno». Underneath it is still mode (business|other|none) + the address. */
+ const otros=[...new Set((S.plans||[]).filter(p=>p.cem==='other'&&p.cev).map(p=>p.cev).concat(o.cem==='other'&&o.cev?[o.cev]:[]))].filter(x=>x!==ce);
+ const sel=g('cems');sel.innerHTML=(ce?`<option value="business">${esc(ce)}</option>`:'')+otros.map(x=>`<option value="other:${esc(x)}">${esc(x)}</option>`).join('')+'<option value="new">Añadir otro correo…</option><option value="none">No enseñar ninguno</option>';
+ sel.value=o.cem==='none'?'none':o.cem==='other'&&o.cev?'other:'+o.cev:ce?'business':'new';
+ const elige=()=>{const v=sel.value;if(v==='business'){g('cem').value='business';g('cev').value=''}else if(v==='none'){g('cem').value='none';g('cev').value=''}
+  else if(v==='new'){g('cem').value='other';if(!g('cevw').hidden&&g('cev').value)return;g('cev').value=''}else{g('cem').value='other';g('cev').value=v.slice(6)}};
+ sel.addEventListener('change',()=>{elige();pinta();if(sel.value==='new')g('cev').focus()});elige();
  const pinta=()=>{const cp=g('cp').value;g('chw').hidden=g('chuw').hidden=cp!=='free_until';
   const nr=g('cp').querySelector('option[value="no_refund"]');nr.disabled=pk.checked;if(pk.checked&&cp==='no_refund'){g('cp').value='free_until';g('chw').hidden=g('chuw').hidden=false}
-  const m=g('cem').value;g('cevw').hidden=m!=='other';g('cemn').textContent=m==='business'?(ce?'Se enseña '+ce+'.':'Aún no has puesto el correo de tu empresa: ponlo en «Perfil en NYXA».'):m==='none'?'La entrada no enseña ningún correo.':'Solo para este plan.';
+  g('cevw').hidden=sel.value!=='new';g('cemn').textContent=sel.value==='none'?'La entrada no enseña ningún correo.':'Lo ve quien tiene entrada, para escribirte.';
   const k=g('nsk').value;g('nsvw').hidden=!k;g('nsvl').textContent=k==='email'?'Correo':k==='whatsapp'?'Número de WhatsApp':'Enlace';
   g('nsv').placeholder=k==='email'?'viajes@tunegocio.com':k==='whatsapp'?'+34 600 111 222':'https://tuweb.com/formulario';g('nsv').type=k==='email'?'email':k==='whatsapp'?'tel':'url'};
- ['cp','cem','nsk'].forEach(k=>g(k).onchange=pinta);pk.onchange=pinta;pinta()}
+ ['cp','nsk'].forEach(k=>g(k).onchange=pinta);pk.onchange=pinta;pinta()}
 function getPF(pre,o){const pk=$('#'+pre+'pk');if(pk)o.pk=pk.checked;FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let v=el.value;if(k=='p')v=Math.max(1,parseInt(v)||1);if(k=='pr')v=Math.max(0,parseFloat(v)||0);if(typeof v=='string')v=v.trim();o[k]=v})}
 function plansHTML(){return PLANS.map(p=>`<button type="button" class="pl${S.plan==p[0]?' on':''}" data-pl="${p[0]}" aria-pressed="${S.plan==p[0]}">${p[0]=='dentro'?'<span class="tg">Ahora mismo</span>':'<span class="tg" style="background:var(--grey);color:var(--muted)">Próximamente</span>'}<h3>${p[1]}</h3><div class="pr">${eur(p[2])} <span>al mes</span></div>${p[3]?`<p class="fr">${p[3]}</p>`:''}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}
 function comText(){return 'Tu comisión como '+sectName(S.biz.s).toLowerCase()+': '+COM[S.biz.s].t+' Si no se reserva, no hay comisión.'}
