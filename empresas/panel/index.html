@@ -187,16 +187,48 @@ button,input,select,textarea{font:inherit;color:inherit}
 .amenu .mnl button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 12px;border-radius:9px;font:600 13.5px var(--t);color:var(--ink)}
 .amenu .mnl button:hover,.amenu .mnl button:focus-visible{background:var(--bg,#f6f3f1)}
 .amenu .mnl button.rojo{color:var(--red,#CE3A30)}
-.ptool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.ptool .srch{flex:1 1 240px;width:auto;font-size:16px;border-radius:12px;height:44px;padding:0 14px}
-.ptool .ib{height:44px;border-radius:12px;padding:0 16px}
-.pfil .srch{border-radius:12px}
-.ptool select.srch{flex:0 1 220px}
-.pfil{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;background:#fff;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:inset 0 0 0 1px var(--line)}
-.pfil label{display:grid;gap:4px;font:700 12px var(--t);color:var(--muted)}
-.pfil .srch{width:100%;font-size:16px}
-.pfil .fin{display:flex;align-items:end;gap:8px}
-.pres{font-size:13px;color:var(--muted);margin:0 0 10px}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
+.ptabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-bottom:-1px}
+.ptabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:12px 0 13px;font:600 14.5px var(--t);color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.ptabs button span{font:700 11.5px var(--t);padding:2px 7px;border-radius:99px;background:var(--line);color:var(--body)}
+.ptabs button:hover{color:var(--ink)}
+.ptabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.ptabs button.on span{background:var(--ink);color:#fff}
+.ptabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ptool{display:flex;align-items:center;gap:8px;padding-bottom:10px;flex:1 1 360px;justify-content:flex-end}
+.pbus{flex:0 1 280px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted)}
+.pbus:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pbus svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.pbus input{all:unset;flex:1;min-width:0;font:500 16px var(--t);color:var(--ink)}
+.ptool .ib{height:40px}
+.ptool .ib{white-space:nowrap}
+.ptool .ib .lb{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.ib.act{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ib .nb{font:700 11px var(--t);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.amenu.pop .mnl{top:calc(100% + 6px);bottom:auto;min-width:220px}
+.amenu.pop .mnl>.mt{padding:6px 12px 4px;font:700 12px var(--t)}
+.amenu .mnl button{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
+.amenu .mnl button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.amenu .mnl.pfil{width:320px;max-width:calc(100vw - 32px);padding:14px;display:none;gap:14px}
+.amenu.on .mnl.pfil{display:grid}
+.pfil .fg .mt{font:700 12px var(--t);margin-bottom:8px}
+.pfil .fops{display:flex;flex-wrap:wrap;gap:6px}
+.amenu .mnl .fop{all:unset;cursor:pointer;display:inline-flex!important;width:auto;padding:8px 12px;border-radius:99px;font:600 13px var(--t);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.amenu .mnl .fop:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.amenu .mnl .fop.on{background:var(--ink);color:#fff;box-shadow:none}
+.pfil .fdt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.pfil .fdt input{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 10px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);font:500 14px var(--t);color:var(--ink);background:#fff}
+.pfil .fpie{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
+.amenu .mnl .fpie .btn.ln{display:inline!important;width:auto;padding:0}
+.pchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;min-height:0}
+.pchips:empty{display:none}
+.pchips .pn{font:600 13px var(--t);color:var(--muted);margin-right:4px}
+.fchip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:600 13px var(--t);color:var(--ink)}
+.fchip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.fchip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pchips .btn.ln{font-size:13px;margin-left:4px}
+#pcw{margin-top:16px}
+@media(max-width:700px){.ptool{flex-wrap:wrap;justify-content:stretch}.pbus{flex:1 1 100%}.ptool .amenu{flex:1}.ptool .amenu>.ib{width:100%}.amenu.pop:last-child .mnl{right:0}.amenu.pop:nth-child(2) .mnl{left:0;right:auto}}
 .pc .bd h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pc .ac .btn{justify-content:center;text-align:center}.pc .mt{font-size:13px;color:var(--muted)}
 .pc .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
@@ -1325,8 +1357,8 @@ function bookTable(list,mini){if(!list.length)return vacio(sinPlanes()?'Todavía
 
 let pTab='todos';
 /* Buscar, filtrar y ordenar planes (ADRIAN 21-dic). Vive solo en esta pantalla. */
-const P0={q:'',orden:'proximos',precio:'',plazas:'',vis:'',desde:'',hasta:'',abierto:false};let PF={...P0};
-const ORDENES=[['proximos','Fecha: más próximos'],['lejanos','Fecha: más lejanos'],['apuntadas','Más apuntadas'],['llenos','Más llenos'],['barato','Precio: más barato'],['caro','Precio: más caro'],['nombre','Nombre (A-Z)']];
+const P0={q:'',orden:'proximos',precio:'',plazas:'',vis:'',desde:'',hasta:''};let PF={...P0};
+const ORDENES=[['proximos','Más próximos'],['lejanos','Más lejanos'],['apuntadas','Más apuntadas'],['llenos','Más llenos'],['barato','Más baratos'],['caro','Más caros'],['nombre','Nombre (A-Z)']];
 const sinTilde=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const filtrando=()=>!!(PF.q||PF.precio||PF.plazas||PF.vis||PF.desde||PF.hasta);
 const nFiltros=()=>['precio','plazas','vis','desde','hasta'].filter(k=>PF[k]).length;
@@ -1339,41 +1371,50 @@ function planesVista(L){const q=sinTilde(PF.q).trim();L=L.filter(p=>{const s=sea
  const f=p=>p.d+' '+p.h,oc=p=>seatsOf(p)/(p.p||1);
  const C={proximos:(a,b)=>f(a)<f(b)?-1:1,lejanos:(a,b)=>f(a)<f(b)?1:-1,apuntadas:(a,b)=>seatsOf(b)-seatsOf(a),llenos:(a,b)=>oc(b)-oc(a),barato:(a,b)=>(a.pr||0)-(b.pr||0),caro:(a,b)=>(b.pr||0)-(a.pr||0),nombre:(a,b)=>a.t.localeCompare(b.t,'es')};
  return L.slice().sort(C[PF.orden]||C.proximos)}
-function presTxt(L){return filtrando()?`${L.length} ${L.length==1?'plan':'planes'} · <button class="btn ln" data-pclear>Quitar filtros</button>`:''}
-const opt=(v,t,cur)=>`<option value="${v}"${cur==v?' selected':''}>${t}</option>`;
-function pToolHTML(){const n=nFiltros();return `<div class="ptool"><input class="srch" id="pq" type="search" placeholder="Buscar por nombre o lugar" aria-label="Buscar planes" value="${esc(PF.q)}">
- <select class="srch" id="pord" aria-label="Ordenar planes">${ORDENES.map(o=>opt(o[0],o[1],PF.orden)).join('')}</select>
- <button class="ib" id="pfb" aria-expanded="${PF.abierto}"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros${n?' · '+n:''}</button></div>
- ${PF.abierto?`<div class="pfil" id="pfil">
- <label>Precio<select class="srch" data-pf="precio">${opt('','Todos',PF.precio)+opt('gratis','Gratis',PF.precio)+opt('pago','De pago',PF.precio)}</select></label>
- <label>Plazas<select class="srch" data-pf="plazas">${opt('','Todas',PF.plazas)+opt('libres','Con plazas libres',PF.plazas)+opt('llenos','Completos',PF.plazas)}</select></label>
- <label>Visibilidad<select class="srch" data-pf="vis">${opt('','Todas',PF.vis)+VISIB.map(v=>opt(v[0],v[2],PF.vis)).join('')}</select></label>
- <label>Desde<input class="srch" type="date" data-pf="desde" value="${esc(PF.desde)}"></label>
- <label>Hasta<input class="srch" type="date" data-pf="hasta" value="${esc(PF.hasta)}"></label>
- </div>`:''}`}
+const ICO_BUS='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',ICO_ORD='<svg viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>',ICO_FIL='<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',ICO_OK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',ICO_X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const FGRUPOS=[['precio','Precio',[['gratis','Gratis'],['pago','De pago']]],['plazas','Plazas',[['libres','Con plazas libres'],['llenos','Completos']]],['vis','Visibilidad',VISIB.map(v=>[v[0],v[2]])]];
+const fmtCorto=d=>{try{return new Date(d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'})}catch(e){return d}};
+function chipsActivos(){const c=[];FGRUPOS.forEach(g=>{if(PF[g[0]]){const o=g[2].find(x=>x[0]==PF[g[0]]);c.push([g[0],o?o[1]:PF[g[0]]])}});
+ if(PF.desde||PF.hasta)c.push(['fechas',PF.desde&&PF.hasta?fmtCorto(PF.desde)+' – '+fmtCorto(PF.hasta):PF.desde?'Desde el '+fmtCorto(PF.desde):'Hasta el '+fmtCorto(PF.hasta)]);return c}
+function presTxt(L){if(!filtrando())return '';return `<span class="pn">${L.length} ${L.length==1?'plan':'planes'}</span>${chipsActivos().map(c=>`<button class="fchip" data-pquita="${c[0]}" aria-label="Quitar filtro ${esc(c[1])}">${esc(c[1])}${ICO_X}</button>`).join('')}${PF.q?`<button class="fchip" data-pquita="q" aria-label="Quitar búsqueda">«${esc(PF.q)}»${ICO_X}</button>`:''}<button class="btn ln" data-pclear>Quitar todo</button>`}
+function pToolHTML(){const n=nFiltros(),ord=ORDENES.find(o=>o[0]==PF.orden)||ORDENES[0];return `<div class="ptool">
+ <label class="pbus">${ICO_BUS}<input id="pq" type="search" placeholder="Buscar plan o lugar" aria-label="Buscar planes" value="${esc(PF.q)}"></label>
+ <div class="amenu pop"><button class="ib" data-mn aria-haspopup="menu" aria-expanded="false">${ICO_ORD}<span class="lb">${ord[1]}</span></button><div class="mnl" role="menu"><p class="mt">Ordenar por</p>${ORDENES.map(o=>`<button role="menuitemradio" aria-checked="${o[0]==PF.orden}" data-pord="${o[0]}">${o[1]}${o[0]==PF.orden?ICO_OK:''}</button>`).join('')}</div></div>
+ <div class="amenu pop"><button class="ib${n?' act':''}" data-mn aria-haspopup="dialog" aria-expanded="false">${ICO_FIL}Filtros${n?`<b class="nb">${n}</b>`:''}</button><div class="mnl pfil" role="dialog" aria-label="Filtros">
+ ${FGRUPOS.map(g=>`<div class="fg"><p class="mt">${g[1]}</p><div class="fops">${g[2].map(o=>`<button class="fop${PF[g[0]]==o[0]?' on':''}" aria-pressed="${PF[g[0]]==o[0]}" data-pfv="${g[0]}|${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div></div>`).join('')}
+ <div class="fg"><p class="mt">Fechas</p><div class="fdt"><input type="date" data-pf="desde" aria-label="Desde" value="${esc(PF.desde)}"><span>–</span><input type="date" data-pf="hasta" aria-label="Hasta" value="${esc(PF.hasta)}"></div></div>
+ <div class="fpie"><button class="btn ln" data-pclear>Quitar filtros</button></div></div></div></div>`}
 const ICO_EDIT='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',ICO_MAS='<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>';
 function accionesPlan(p){const R=comoRemoto(p),m=[];
  if(R){if(p.status=='activo')m.push(`<button data-dup="${p.id}">Otra fecha</button>`,`<button class="rojo" data-cancel="${p.id}">Cancelar plan</button>`);else m.push(`<button data-dup="${p.id}">Otra fecha</button>`)}
  else{if(p.status=='activo')m.push(`<button data-pause="${p.id}">Pausar</button>`);if(p.status=='pausado'||p.status=='borrador')m.push(`<button data-pub="${p.id}">Publicar</button>`);m.push(`<button data-dup="${p.id}">Duplicar</button>`)}
  const edit=!(R&&p.status=='pasado');
  return `<div class="ac"><button class="ver" data-open="${p.id}">Ver detalle <span aria-hidden="true">→</span></button>${edit?`<button class="ib" data-edit="${p.id}">${ICO_EDIT}Editar</button>`:''}${m.length?`<div class="amenu"><button class="ib" data-mn aria-haspopup="menu" aria-expanded="false" aria-label="Más acciones">${ICO_MAS}</button><div class="mnl" role="menu">${m.join('')}</div></div>`:''}</div>`}
-function pintaPlanes(){const L=planesVista(S.plans.filter(p=>pTab=='todos'||p.status==pTab));const w=$('#pcw');if(!w)return renderDash();
- const html=vPlanes();const t=document.createElement('div');t.innerHTML=html;const nw=t.querySelector('#pcw');if(nw)w.innerHTML=nw.innerHTML;$('#pres').innerHTML=presTxt(L);
- const b=$('#pfb');if(b)b.innerHTML=b.innerHTML.replace(/Filtros.*$/,'Filtros'+(nFiltros()?' · '+nFiltros():''));bindCommon();bindPlanes()}
+function pintaPlanes(abierto){const L=planesVista(S.plans.filter(p=>pTab=='todos'||p.status==pTab));const w=$('#pcw');if(!w)return renderDash();
+ const t=document.createElement('div');t.innerHTML=vPlanes();const nw=t.querySelector('#pcw');if(nw)w.innerHTML=nw.innerHTML;$('#pres').innerHTML=presTxt(L);
+ const tool=$('.pbar .ptool'),nt=t.querySelector('.pbar .ptool');if(tool&&nt){const q=$('#pq'),foco=document.activeElement==q,pos=q&&q.selectionStart;
+  const nn=[...nt.querySelectorAll('.amenu')];$$('.ptool .amenu').forEach((m,i)=>{if(nn[i])m.replaceWith(nn[i])});
+  if(abierto!=null){const m=$$('.ptool .amenu')[abierto];if(m){m.classList.add('on');m.firstChild.setAttribute('aria-expanded','true')}}
+  if(foco&&q){q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}}
+ bindCommon();bindPlanes()}
 function bindPlanes(){$$('[data-mn]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.parentNode,on=!m.classList.contains('on');$$('.amenu.on').forEach(x=>{x.classList.remove('on');x.firstChild.setAttribute('aria-expanded','false')});if(on){m.classList.add('on');b.setAttribute('aria-expanded','true')}});
- $$('.amenu .mnl button').forEach(b=>b.addEventListener('click',()=>b.closest('.amenu').classList.remove('on')));
- $$('[data-pclear]').forEach(b=>b.onclick=()=>{PF={...P0,orden:PF.orden,abierto:PF.abierto};renderDash()})}
+ $$('.amenu .mnl:not(.pfil) button').forEach(b=>b.addEventListener('click',()=>b.closest('.amenu').classList.remove('on')));
+ $$('[data-pclear]').forEach(b=>b.onclick=()=>{PF={...P0,orden:PF.orden};pintaPlanes()});
+ $$('[data-pquita]').forEach(b=>b.onclick=()=>{const k=b.dataset.pquita;if(k=='fechas'){PF.desde='';PF.hasta=''}else PF[k]='';if(k=='q'){const q=$('#pq');if(q)q.value=''}pintaPlanes()});
+ const idx=el=>$$('.ptool .amenu').indexOf(el.closest('.amenu'));
+ $$('[data-pord]').forEach(b=>b.onclick=()=>{PF.orden=b.dataset.pord;pintaPlanes()});
+ $$('[data-pfv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[k,v]=b.dataset.pfv.split('|');PF[k]=PF[k]==v?'':v;pintaPlanes(idx(b))});
+ $$('.pfil').forEach(f=>f.addEventListener('click',e=>e.stopPropagation()));
+ $$('[data-pf]').forEach(el=>el.onchange=()=>{PF[el.dataset.pf]=el.value;pintaPlanes(idx(el))})}
 document.addEventListener('click',e=>{if(!e.target.closest('.amenu'))$$('.amenu.on').forEach(x=>x.classList.remove('on'))});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$$('.amenu.on').forEach(x=>x.classList.remove('on'))});
 function vPlanes(){const tabs=[['todos','Todos'],['activo','Publicados'],['borrador','Borradores'],['pausado','Pausados'],['pasado','Terminados']].filter(t=>!(COMO_REAL()&&t[0]=='pausado'));const list=planesVista(S.plans.filter(p=>pTab=='todos'||p.status==pTab));
  return `<div class="mh"><div><h1>Planes</h1><p>Todo lo que tienes en NYXA. ${demoPill()}</p></div><button class="btn sm" data-new>Nuevo plan</button></div>
- ${solHTML()}<div class="tabs seg" id="ptabs" style="display:inline-flex">${tabs.map(t=>`<button data-t="${t[0]}" class="${pTab==t[0]?'on':''}">${t[1]} · ${t[0]=='todos'?S.plans.length:S.plans.filter(p=>p.status==t[0]).length}</button>`).join('')}</div>${pToolHTML()}<p class="pres" id="pres">${presTxt(list)}</p><div id="pcw">
+ ${solHTML()}<div class="pbar"><div class="ptabs" id="ptabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${pTab==t[0]}" data-t="${t[0]}" class="${pTab==t[0]?'on':''}">${t[1]}<span>${t[0]=='todos'?S.plans.length:S.plans.filter(p=>p.status==t[0]).length}</span></button>`).join('')}</div>${pToolHTML()}</div><div class="pchips" id="pres">${presTxt(list)}</div><div id="pcw">
  ${list.length?`<div class="pcards">${list.map(p=>{const s=seatsOf(p),g=grossOf(S.book.filter(b=>b.pid==p.id));return `<div class="pc"><div class="im" style="background-image:url(${p.img})">${statusTag(pStatus(p))}</div><div class="bd"><h3>${esc(p.t)}</h3><p class="mt">${fmtD(p.d)} · ${esc(p.h)} · ${esc(p.l||'')}</p>${bNota(p)}${solNota(p)}<div class="bar" style="max-width:none"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p class="mt">${s} de ${p.p} plazas</p>${comoRemoto(p)?`<div class="nums"><div><small>Apuntadas</small><b>${num(s)}</b></div><div><small>Entraron</small><b>${num(p.dentro||0)}</b></div><div><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div></div>`:`<div class="nums"><div><small>Visitas</small><b>${num(p.views)}</b></div><div><small>Precio</small><b>${eur(p.pr)}</b></div><div><small>Vendido</small><b>${eur(g)}</b></div></div>`}${accionesPlan(p)}</div></div>`}).join('')}</div>`:emptyBox(filtrando()?'Ningún plan coincide con la búsqueda.':pTab=='todos'?'Todavía no has creado ningún plan.':'No tienes planes en esta pestaña.','<button class="btn sm" data-new>Publicar un plan</button>')}</div>`}
 function afterPlanes(){$$('#ptabs button').forEach(b=>b.onclick=()=>{pTab=b.dataset.t;renderDash()});afterSol();bindPlanes();
  const q=$('#pq');if(q)q.oninput=()=>{PF.q=q.value;pintaPlanes()};
- const o=$('#pord');if(o)o.onchange=()=>{PF.orden=o.value;pintaPlanes()};
- const fb=$('#pfb');if(fb)fb.onclick=()=>{PF.abierto=!PF.abierto;renderDash();const f=$('#pfil [data-pf]');f&&f.focus()};
- $$('[data-pf]').forEach(el=>el.onchange=()=>{PF[el.dataset.pf]=el.value;pintaPlanes()})}
+}
 
 /* ---------- SOLICITUDES (toda empresa verificada, NEXA-APP#1290) ----------
    La gente pide entrar en un plan «Con aprobación» desde la app. De cada persona
