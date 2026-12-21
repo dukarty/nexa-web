@@ -241,7 +241,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pasos .pgrp{display:none}.pasos .pgrp.on{display:contents}
 .pg-h{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
 .pg-h b{font:800 20px var(--s);letter-spacing:-.01em}.pg-h span{font:700 12px var(--t);color:var(--muted);white-space:nowrap}
-.pg-bar{grid-column:1/-1;height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:-6px}.pg-bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s var(--e)}
+.pg-bar{display:none!important;grid-column:1/-1;height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:-6px}.pg-bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s var(--e)}
 .pg-nav{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:4px}
 .edit .pg-h{margin-top:10px}.edit .pg-h:first-child{margin-top:0}.edit .pg-bar,.edit .pg-h span{display:none}
 
@@ -312,7 +312,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:980px){.sb nav button.on{background:var(--blue)}.ob{grid-template-columns:1fr}.ob-r{padding:40px 20px}.pls{grid-template-columns:1fr}
 .db{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}
 .sb nav{display:flex;flex-wrap:wrap;gap:4px}.sb nav button{padding:8px 11px;font-size:13.5px}.sb nav button svg{display:none}.sb .me{display:none}.g3,.g2{grid-template-columns:1fr}}
-@media(max-width:560px){.form,.drw .form{grid-template-columns:1fr}.stepper div{font-size:0}.g4{grid-template-columns:1fr 1fr}.kpi b{font-size:24px}.hb .r{grid-template-columns:90px minmax(0,1fr) 48px}.fn .st{grid-template-columns:90px minmax(0,1fr)}.prow{grid-template-columns:52px minmax(0,1fr)}.prow .th{width:52px;height:52px}.prow .tag{grid-column:2;justify-self:start}.hm{grid-template-columns:54px repeat(7,minmax(0,1fr))}}
+@media(max-width:560px){.ob-prog{display:block}.ob-prog .prog{display:none}.form,.drw .form{grid-template-columns:1fr}.stepper div{font-size:0}.g4{grid-template-columns:1fr 1fr}.kpi b{font-size:24px}.hb .r{grid-template-columns:90px minmax(0,1fr) 48px}.fn .st{grid-template-columns:90px minmax(0,1fr)}.prow{grid-template-columns:52px minmax(0,1fr)}.prow .th{width:52px;height:52px}.prow .tag{grid-column:2;justify-self:start}.hm{grid-template-columns:54px repeat(7,minmax(0,1fr))}}
 .mob{display:none}@media(max-width:560px){.mob{display:inline;font-size:12px;color:var(--muted)}.tbl.full th:nth-child(2),.tbl.full td:nth-child(2),.tbl.full th:nth-child(6),.tbl.full td:nth-child(6){display:none}.seg{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -465,7 +465,7 @@ em[style*="12A150"],.up,.pos,.tag.a,.ok{color:#0B7A3B!important}
 /* ---------- GUÍA DE LA PRIMERA VEZ (1-dic) ---------- */
 .ob h1{text-transform:uppercase}
 .ob-top p{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
-.ob-prog{margin-top:34px;max-width:720px}
+.ob-prog{margin-top:34px;max-width:720px;display:none}
 .ob-prog b{font:700 11.5px var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .ob-prog .prog{margin:10px 0 0}.ob-prog .prog i{transition:width .3s var(--e)}
 .ob .stepper{margin:16px 0 30px}
@@ -779,7 +779,7 @@ function cableaPasos(root,pre,err,fin,act){if(!root)return;root.classList.add('p
   if(G[i].querySelector('#'+pre+'cp,#'+pre+'cem')&&window.NYXA_API&&window.NYXA_API.entradaDelPlan){const x={};getPF(pre,x);const r=window.NYXA_API.entradaDelPlan(x);if(!r.ok)return r.motivo}
   return ''};
  const pinta=()=>{root.dataset.pi=i;[...root.querySelectorAll('.pgrp')].forEach(g=>g.classList.toggle('on',g===G[i]));
-  G.forEach((g,n)=>{const sp=g.querySelector('.pg-h span');if(sp)sp.textContent='Paso '+(n+1)+' de '+G.length;const bar=g.querySelector('.pg-bar i');if(bar)bar.style.width=((n+1)/G.length*100)+'%'});
+  G.forEach((g,n)=>{const sp=g.querySelector('.pg-h span');if(sp)sp.textContent=(n+1)+' de '+G.length;const bar=g.querySelector('.pg-bar i');if(bar)bar.style.width=((n+1)/G.length*100)+'%'});
   nav.querySelector('[data-pa]').hidden=i==0;if(atras)atras.hidden=i>0;nav.querySelector('[data-ps]').hidden=i==G.length-1;fin(i==G.length-1)};
  nav.querySelector('[data-pa]').onclick=()=>{if(err)err.textContent='';i=Math.max(0,i-1);pinta()};
  nav.querySelector('[data-ps]').onclick=()=>{const m=falta();if(m){if(err)err.textContent=m;return}if(err)err.textContent='';i=Math.min(G.length-1,i+1);pinta();const f=G[i].querySelector('input,select,textarea');f&&f.focus()};
@@ -862,7 +862,7 @@ function cableaEntrada(pre,o){const g=k=>$('#'+pre+k);if(!g('cp'))return;
  sel.value=o.cem==='none'?'none':o.cem==='other'&&o.cev?'other:'+o.cev:ce?'business':'new';
  const elige=()=>{const v=sel.value;if(v==='business'){g('cem').value='business';g('cev').value=''}else if(v==='none'){g('cem').value='none';g('cev').value=''}
   else if(v==='new'){g('cem').value='other';if(!g('cevw').hidden&&g('cev').value)return;g('cev').value=''}else{g('cem').value='other';g('cev').value=v.slice(6)}};
- sel.addEventListener('change',()=>{elige();pinta();if(sel.value==='new')g('cev').focus()});elige();
+ sel.onchange=()=>{elige();pinta();if(sel.value==='new')g('cev').focus()};elige();
  const pinta=()=>{const cp=g('cp').value;g('chw').hidden=g('chuw').hidden=cp!=='free_until';
   const nr=g('cp').querySelector('option[value="no_refund"]');nr.disabled=pk.checked;if(pk.checked&&cp==='no_refund'){g('cp').value='free_until';g('chw').hidden=g('chuw').hidden=false}
   g('cevw').hidden=sel.value!=='new';g('cemn').textContent=sel.value==='none'?'La entrada no enseña ningún correo.':'Lo ve quien tiene entrada, para escribirte.';
@@ -1054,8 +1054,10 @@ async function subirBorrador(pl){if(!enServidor())return {ok:true,local:true};co
 const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bno">No se pudo publicar: ${esc(p.bMotivo||'revísalo')}</p>`:'<p class="mt bsi">Se publica solo en cuanto te verifiquemos.</p>';
 function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
 function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
+/* El correo de contacto empieza con el del alta (ADRIAN 21-dic: salía vacío). Se puede cambiar. */
+function correoDeAlta(){const A=APIx();return String(S.biz.e||(A&&A.sesion&&A.sesion.user&&A.sesion.user.email)||'').trim().toLowerCase()}
 function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.ce=($('#fce').value||'').trim().toLowerCase();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
-function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fce').value=b.ce||'';$('#fs').value=b.s||'viajes';$('#fc').value=b.c||'';$('#fd').value=b.d||'';setPF('o',S.draft);cableaPasos($('#pform'),'o',$('#e2'),u=>{$('#ob2').hidden=!u},$('[data-s="3"] .act'));fillVerif();pintaFoto()}
+function fillOB(){const b=S.biz;$('#fn').value=b.n||'';$('#fce').value=b.ce||correoDeAlta();$('#fs').value=b.s||'viajes';$('#fc').value=b.c||'';$('#fd').value=b.d||'';setPF('o',S.draft);cableaPasos($('#pform'),'o',$('#e2'),u=>{$('#ob2').hidden=!u},$('[data-s="3"] .act'));fillVerif();pintaFoto()}
 /* Lo que falta se marca en la etiqueta («Falta»), campo a campo. */
 function marcaFaltas(){$$('#ob .f[data-req]').forEach(f=>{let vac;if(f.dataset.req==='foto')vac=!S.biz.logo;else{const el=f.querySelector('input:not([type=file]),select,textarea');vac=!el||!String(el.value||'').trim()}f.classList.toggle('falta',vac)})}
 function pintaFoto(){const v=$('#fotV');if(!v)return;v.style.backgroundImage=S.biz.logo?'url("'+S.biz.logo+'")':'';v.textContent=S.biz.logo?'':(S.biz.n||'N')[0].toUpperCase()}
@@ -1118,7 +1120,9 @@ function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),
  else if(S.step==3){h=nxPlan(p,'Abierto a todos')+'<p class="cap">Así lo verá la gente</p>'}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
-function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();
+ /* La lista de correos del plan se monta otra vez al llegar al plan: la ficha ya tiene su correo (ADRIAN 21-dic: «Revisa el correo de contacto» sin campo). */
+ if(n===3&&S.draft)cableaEntrada('o',S.draft);$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
@@ -1333,9 +1337,22 @@ function rFiltered(){const q=rQ.toLowerCase();return S.book.filter(b=>(rSt=='tod
 const FACTURA_DESDE='2027-01-01';
 function filasReservas(){return S.plans.filter(p=>comoRemoto(p)&&p.status!='borrador').slice().sort((a,b)=>(a.d+a.h)<(b.d+b.h)?1:-1).map(p=>{const ap=seatsOf(p),no=p.dijeronNo||0;return {p,ap,dentro:p.dentro||0,no,cuentan:p.cancelado||(!S.demo&&String(p.d||'')<FACTURA_DESDE)?null:Math.max(0,ap-no)}})}
 function vReservasReal(){const F=filasReservas();
- return `<div class="mh"><div><h1>Reservas</h1><p>Cuánta gente se apunta a cada plan. Nunca nombres ni contactos.</p></div>${F.length?'<div class="ctl"><button class="btn sm g" id="csv">Descargar CSV</button></div>':''}</div>
- ${F.length?`<div class="box"><div class="tw"><table class="tbl full"><tr><th>Plan</th><th>Fecha</th><th class="r">Apuntadas</th><th class="r">Entraron</th><th class="r">Dijeron que no fueron</th><th class="r">Cuentan para la comisión</th></tr>${F.map(f=>`<tr><td><b>${esc(f.p.t)}</b>${f.p.cancelado?' <span class="tag xx">Cancelado</span>':''}</td><td>${fmtD(f.p.d)} · ${esc(f.p.h)}</td><td class="r">${num(f.ap)} de ${num(f.p.p)}</td><td class="r">${num(f.dentro)}</td><td class="r">${num(f.no)}</td><td class="r"><b>${f.cuentan==null?'—':num(f.cuentan)}</b></td></tr>`).join('')}</table></div><p class="note" style="margin-top:12px">Quien hace check-in en la puerta cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta. Un plan cancelado antes de empezar no cuenta. Los planes de antes del 1 de enero de 2027 no se facturan.</p></div>`:emptyBox('Todavía no hay reservas, porque aún no has publicado ningún plan.',accPlan())}`}
-function afterReservas(){if(COMO_REAL()){const c=$('#csv');if(c)c.onclick=()=>{const rows=[['Plan','Fecha','Hora','Aforo','Apuntadas','Entraron','Dijeron que no fueron','Cuentan para la comisión']].concat(filasReservas().map(f=>[f.p.t,f.p.d,f.p.h,f.p.p,f.ap,f.dentro,f.no,f.cuentan==null?'':f.cuentan]));const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='reservas-nyxa.csv';a.click()};return}
+ return `<div class="mh"><div><h1>Reservas</h1><p>Quién va a cada plan. De cada persona ves su nombre y su primera foto, nunca sus contactos.</p></div>${F.length?'<div class="ctl"><button class="btn sm g" id="csv">Descargar CSV</button></div>':''}</div>
+ ${F.length?`<div class="box"><div class="tw"><table class="tbl full"><tr><th>Plan</th><th>Fecha</th><th class="r">Apuntadas</th><th class="r">Entraron</th><th class="r">Dijeron que no fueron</th><th class="r">Cuentan para la comisión</th></tr>${F.map(f=>`<tr><td><b>${esc(f.p.t)}</b>${f.p.cancelado?' <span class="tag xx">Cancelado</span>':''}</td><td>${fmtD(f.p.d)} · ${esc(f.p.h)}</td><td class="r">${num(f.ap)} de ${num(f.p.p)}</td><td class="r">${num(f.dentro)}</td><td class="r">${num(f.no)}</td><td class="r"><b>${f.cuentan==null?'—':num(f.cuentan)}</b></td></tr>`).join('')}</table></div><p class="note" style="margin-top:12px">Quien hace check-in en la puerta cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta. Un plan cancelado antes de empezar no cuenta. Los planes de antes del 1 de enero de 2027 no se facturan.</p></div>${genteHTML(F)}`:emptyBox('Todavía no hay reservas, porque aún no has publicado ningún plan.',accPlan())}`}
+/* Quién va (NEXA-APP 20270503100000, ADRIAN 21-dic): nombre y 1.ª foto de cada persona, y si ya ha entrado. Los planes de hoy en adelante. */
+const GENTE={};
+const diaDeHoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function genteHTML(F){const fut=F.filter(f=>!f.p.cancelado&&String(f.p.d||'')>=diaDeHoy()&&GENTE[f.p.remoto]);if(!fut.length)return '';
+ return `<div class="box sol" style="margin-top:16px"><h2>Quién va</h2>${fut.map(f=>{const L=GENTE[f.p.remoto];
+  return `<div class="solp"><h3>${esc(f.p.t)}</h3><p class="mt">${fmtD(f.p.d)} · ${esc(f.p.h)} · ${num(L.length)} de ${num(f.p.p)}</p>${L.length?L.map(x=>`<div class="solr"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} role="img" aria-label="Foto de ${esc(x.nombre)}">${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(x.nombre)}</b></div>${x.dentro?'<span class="tag a">Dentro</span>':''}</div>`).join(''):'<p class="note">Nadie todavía.</p>'}</div>`}).join('')}</div>`}
+/* Al entrar en Reservas se vuelve a mirar (si hace más de 15 s): cifras y quién va. Antes se quedaba con lo de al entrar al panel. */
+let genteAt=0;
+async function refrescaReservas(){const A=APIx();if(!A||!A.conectado||Date.now()-genteAt<15000)return;genteAt=Date.now();
+ if(A.plazas){const c=await A.plazas();if(c)S.plans.forEach(p=>{const k=c[p.remoto];if(k){p.apuntadas=k.apuntadas;p.dentro=k.dentro;p.dijeronNo=k.dijeron_no}});save()}
+ if(A.genteDePlan){const fut=filasReservas().filter(f=>!f.p.cancelado&&String(f.p.d||'')>=diaDeHoy()).slice(0,10);
+  await Promise.all(fut.map(async f=>{const L=await A.genteDePlan(f.p.remoto);if(L)GENTE[f.p.remoto]=L}))}
+ if(S.view=='reservas')renderDash()}
+function afterReservas(){if(COMO_REAL()){refrescaReservas();const c=$('#csv');if(c)c.onclick=()=>{const rows=[['Plan','Fecha','Hora','Aforo','Apuntadas','Entraron','Dijeron que no fueron','Cuentan para la comisión']].concat(filasReservas().map(f=>[f.p.t,f.p.d,f.p.h,f.p.p,f.ap,f.dentro,f.no,f.cuentan==null?'':f.cuentan]));const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='reservas-nyxa.csv';a.click()};return}
  const draw=()=>{$('#rbox').innerHTML=bookTable(rFiltered())};draw();$('#rq').oninput=e=>{rQ=e.target.value;draw()};$$('#rst button').forEach(b=>b.onclick=()=>{rSt=b.dataset.s;$$('#rst button').forEach(x=>x.classList.toggle('on',x==b));draw()});
  $('#csv').onclick=()=>{const rows=[['Reserva','Plan','Plazas','Importe','Estado','Reservada']].concat(rFiltered().map(b=>[b.code,(S.plans.find(p=>p.id==b.pid)||{t:''}).t,b.seats,b.amount,b.status,new Date(b.at).toISOString()]));const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='reservas-nyxa.csv';a.click();toast('Descargando reservas')}}
 

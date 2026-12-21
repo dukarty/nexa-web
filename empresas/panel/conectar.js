@@ -646,6 +646,18 @@
     } catch (e) { return null; }
   };
 
+  /* ── Quién va a un plan (NEXA-APP 20270503100000, ADRIAN 30-nov y 21-dic) ──
+     De cada persona SOLO nombre, 1.ª foto, cuándo se apuntó y si ya entró.
+     Nunca correo ni edad. null = el servidor aún no lo tiene. */
+  API.genteDePlan = async function (planId) {
+    if (!API.conectado || !planId) return null;
+    try {
+      const { data, error } = await sb.rpc('gente_de_mi_plan', { p_plan: planId });
+      if (error || !Array.isArray(data)) return null;
+      return data.map(r => ({ nombre: r.nombre || 'Sin nombre', foto: r.foto || '', dentro: !!r.dentro, at: r.apuntada_at }));
+    } catch (e) { return null; }
+  };
+
   /* Los errores de editar o cancelar ya vienen en castellano de los guardianes
      del servidor (plans_guardar_edicion, t_plans_cobro, t_plans_precio_empresa).
      Lo técnico se traduce. */
@@ -959,7 +971,14 @@
         p_id:            id || null
       });
       if (error) return ausente(error) ? { ok: false, ausente: true } : { ok: false, motivo: error.message };
-      return { ok: true, id: (data && data.id) || null };
+      const borrador = (data && data.id) || id || null;
+      /* Lo de la entrada y los grupos (NEXA-APP 20270503100000, ADRIAN 21-dic): sin esto se perdían al publicarse. */
+      const en = API.entradaDelPlan(plan);
+      if (borrador && en.ok) {
+        const r = await sb.rpc('guardar_entrada_borrador', { p_id: borrador, p_entrada: en.cambios, p_tamano_grupo: tamanoGrupo(plan.tg) });
+        if (r.error && !ausente(r.error)) return { ok: false, motivo: r.error.message };
+      }
+      return { ok: true, id: borrador };
     } catch (e) { return { ok: false, motivo: 'No hay conexión.' }; }
   };
 
@@ -969,10 +988,11 @@
   API.borradores = async function () {
     if (!API.conectado) return null;
     try {
-      const { data, error } = await sb.from('business_plan_drafts')
-        .select('id,title,starts_at,capacity,category_id,place,cover_url,description,price_cents,tipo_comision,estado,motivo')
-        .in('estado', ['pendiente', 'fallido'])
-        .order('created_at', { ascending: true });
+      const pedir = (cols) => sb.from('business_plan_drafts').select(cols)
+        .in('estado', ['pendiente', 'fallido']).order('created_at', { ascending: true });
+      const COLS = 'id,title,starts_at,capacity,category_id,place,cover_url,description,price_cents,tipo_comision,estado,motivo';
+      let { data, error } = await pedir(COLS + ',entrada,tamano_grupo');
+      if (error) ({ data, error } = await pedir(COLS));
       if (error) return null;
       return data || [];
     } catch (e) { return null; }
@@ -996,6 +1016,7 @@
       h: cuando ? cuando.toTimeString().slice(0, 5) : '10:00',
       l: b.place || '', p: b.capacity || 1, pr: b.price_cents ? b.price_cents / 100 : 0,
       img: b.cover_url || '', desc: b.description || '', cat: b.category_id || '', tc: b.tipo_comision || '',
+      tg: b.tamano_grupo ? String(b.tamano_grupo) : '', ...entradaDesdeFila(b.entrada || {}),
       c: 'f', status: 'borrador', views: 0, created: (b.starts_at || '').slice(0, 10)
     };
   }
