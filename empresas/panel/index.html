@@ -619,6 +619,54 @@ body.en-visita{padding-bottom:70vh}
   .ob,.db,.ok{min-height:calc((100vh - 38px) / var(--pz))}
   .sb{height:calc((100vh - 38px) / var(--pz))}
 }
+
+/* Desplegables: uno para todo el panel (ADRIAN 22-dic: «más bonito y acorde a la estética»). */
+#main select,.f select,select.srch{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:50px;padding:0 44px 0 14px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1216' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;font:600 16px var(--t);color:var(--ink);cursor:pointer;width:100%;max-width:100%;text-overflow:ellipsis;transition:box-shadow .15s}
+#main select:hover,.f select:hover,select.srch:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+#main select:focus,.f select:focus,select.srch:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+/* Check-in */
+.cibox{display:grid;gap:16px;max-width:560px}
+.cibox .f{margin:0}
+.cibox .ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:0}
+.cibox .ci .ci-in{box-sizing:border-box;width:100%;max-width:none;height:56px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;padding:0 14px;font:700 24px var(--m,monospace);letter-spacing:.28em}
+.cibox .ci .ci-in:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.cibox .ci .btn{height:56px;border-radius:12px;padding:0 26px}
+.cibox .ciqr{width:100%;height:52px;border-radius:12px;gap:10px}
+.cibox .ciqr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cibox .o{display:flex;align-items:center;gap:12px;color:var(--muted);font:600 12.5px var(--t)}
+.cibox .o:before,.cibox .o:after{content:"";flex:1;height:1px;background:var(--line)}
+.cibox .ci-vid{max-width:none}
+@media(max-width:560px){.cibox .ci{grid-template-columns:1fr}.cibox .ci .btn{width:100%}}
+/* Reservas: «Quién va» plegable */
+.qv{border-top:1px solid var(--line)}
+.qv:first-of-type{border-top:0}
+.qv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 4px}
+.qv summary::-webkit-details-marker{display:none}
+.qv summary h3{font:800 15px/1.25 var(--s);margin:0}
+.qv summary .mt{font-size:13px;color:var(--muted);margin-top:2px}
+.qv .caras{display:flex}
+.qv .caras i{width:30px;height:30px;border-radius:50%;margin-left:-8px;box-shadow:0 0 0 2px #fff;background:#EFE7E9 center/cover;display:grid;place-items:center;font:700 12px var(--t);font-style:normal;color:var(--blue)}
+.qv .caras i:first-child{margin-left:0}
+.qv .chev{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.qv[open] .chev{transform:rotate(180deg)}
+.qv .qvl{padding:0 4px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.qv .qvl .solr{margin:0}
+.qvmas{margin-top:8px}
+@media(max-width:560px){.qv .caras{display:none}}
+/* Calendario: cabecera */
+.calnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.calnav .mes{font:800 18px var(--s);min-width:170px}
+.calnav .grp{display:inline-flex;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;overflow:hidden}
+.calnav .grp button{all:unset;cursor:pointer;height:40px;min-width:40px;padding:0 12px;display:grid;place-items:center;font:700 13.5px var(--t);color:var(--ink)}
+.calnav .grp button+button{box-shadow:inset 1.5px 0 0 var(--line)}
+.calnav .grp button:hover{background:#F6F2F1}
+.calnav .grp button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.calnav .grp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.calnav .btn{height:40px;border-radius:12px}
+/* Tu plan: qué incluye */
+.incl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.incl li{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;background:#FAF6F5;font:600 14.5px/1.35 var(--t);color:var(--ink)}
+.incl li svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--ink);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -1455,9 +1503,13 @@ function vReservasReal(){const F=filasReservas();
 /* Quién va (NEXA-APP 20270503100000, ADRIAN 21-dic): nombre y 1.ª foto de cada persona, y si ya ha entrado. Los planes de hoy en adelante. */
 const GENTE={};
 const diaDeHoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function genteHTML(F){const fut=F.filter(f=>!f.p.cancelado&&String(f.p.d||'')>=diaDeHoy()&&GENTE[f.p.remoto]);if(!fut.length)return '';
- return `<div class="box sol" style="margin-top:16px"><h2>Quién va</h2>${fut.map(f=>{const L=GENTE[f.p.remoto];
-  return `<div class="solp"><h3>${esc(f.p.t)}</h3><p class="mt">${fmtD(f.p.d)} · ${esc(f.p.h)} · ${num(L.length)} de ${num(f.p.p)}</p>${L.length?L.map(x=>`<div class="solr"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} role="img" aria-label="Foto de ${esc(x.nombre)}">${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(x.nombre)}</b></div>${x.dentro?'<span class="tag a">Dentro</span>':''}</div>`).join(''):'<p class="note">Nadie todavía.</p>'}</div>`}).join('')}</div>`}
+let qvTodos=false;
+function genteHTML(F){const fut=F.filter(f=>!f.p.cancelado&&String(f.p.d||'')>=diaDeHoy()&&GENTE[f.p.remoto]).sort((a,b)=>(a.p.d+a.p.h)<(b.p.d+b.p.h)?-1:1);if(!fut.length)return '';
+ const ver=qvTodos?fut:fut.slice(0,5),cara=x=>`<i${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''}>${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</i>`;
+ return `<div class="box sol" style="margin-top:16px"><h2>Quién va</h2><p class="mt" style="margin-bottom:6px">Tus próximos planes. Toca uno para ver la lista.</p>${ver.map((f,i)=>{const L=GENTE[f.p.remoto],dentro=L.filter(x=>x.dentro).length;
+  return `<details class="qv"${i==0?' open':''}><summary><div><h3>${esc(f.p.t)}</h3><p class="mt">${fmtD(f.p.d)} · ${esc(f.p.h)} · ${num(L.length)} de ${num(f.p.p)}${dentro?` · ${num(dentro)} dentro`:''}</p></div><span class="caras" aria-hidden="true">${L.slice(0,4).map(cara).join('')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="qvl">${L.length?L.map(x=>`<div class="solr"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} role="img" aria-label="Foto de ${esc(x.nombre)}">${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(x.nombre)}</b></div>${x.dentro?'<span class="tag a">Dentro</span>':''}</div>`).join(''):'<p class="note">Nadie todavía.</p>'}</div></details>`}).join('')}${fut.length>5?`<button class="btn sm g qvmas" id="qvMas">${qvTodos?'Ver menos':`Ver los ${num(fut.length)} planes`}</button>`:''}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('#qvMas')){qvTodos=!qvTodos;renderDash()}});
 /* Al entrar en Reservas se vuelve a mirar (si hace más de 15 s): cifras y quién va. Antes se quedaba con lo de al entrar al panel. */
 let genteAt=0;
 async function refrescaReservas(){const A=APIx();if(!A||!A.conectado||Date.now()-genteAt<15000)return;genteAt=Date.now();
@@ -1503,7 +1555,7 @@ function afterIngresos(){const rb=$('#repBtn');rb&&(rb.onclick=()=>L().rep?toast
 function vCuenta(){const a=activeN();
  return `<div class="mh"><div><h1>Tu plan</h1><p>Lo que tienes hoy en NYXA.</p></div></div>
  <div class="box"><span class="pill2">Comisión por plaza</span><h2 style="margin-top:12px">Sin cuota ni permanencia</h2><p style="color:var(--body);margin-top:6px">Solo pagas por plaza vendida: del 10 al 18&nbsp;% según el plan (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p><div class="prog" style="margin-top:16px"><i style="width:${Math.min(100,a*10)}%"></i></div><p class="note">${a} de 10 planes publicados ahora mismo.</p></div>
- <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="ben" style="margin-top:12px"><li>Tu ficha de empresa en NYXA</li><li>Publicar tus planes, hasta 10 a la vez</li><li>Ver cuánta gente reserva, siempre en cifras y sin nombres</li><li>Sin permanencia</li></ul></div>`}
+ <div class="box" style="margin-top:14px"><h2>Qué incluye</h2><ul class="incl"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Tu ficha de empresa en NYXA</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hasta 10 planes publicados a la vez</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Quién va a cada plan: nombre y primera foto</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Check-in con QR en la puerta</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Sin cuota ni permanencia</li></ul></div>`}
 function afterCuenta(){}
 
 function vAjustes(){const b=S.biz,n=S.notif;const tg=(k,t,d)=>`<div class="tgl"><div><b>${t}</b><p>${d}</p></div><button class="sw ${n[k]?'on':''}" data-sw="${k}" role="switch" aria-checked="${!!n[k]}" aria-label="${t}"></button></div>`;
@@ -1555,9 +1607,9 @@ function tipsBox(){if(COMO_REAL())return '';const O=opps(),tot=O.reduce((a,o)=>a
 let calRef=null;
 function vCalendario(){const base=new Date(today.getFullYear(),today.getMonth()+S.calM,1);const start=new Date(base);start.setDate(1-((base.getDay()+6)%7));const cells=[];for(let i=0;i<42;i++){const d=new Date(+start+i*DAY+3600e3);cells.push(d)}
  let mlab=base.toLocaleDateString('es-ES',{month:'long',year:'numeric'});mlab=mlab[0].toUpperCase()+mlab.slice(1);
- return `<div class="mh"><div><h1>Calendario</h1><p>Todos tus planes, de un vistazo. ${demoPill()}</p></div><div class="ctl"><button class="btn sm g" id="cPrev" aria-label="Mes anterior">‹</button><b style="font:800 16px var(--s);min-width:150px;text-align:center">${mlab}</b><button class="btn sm g" id="cNext" aria-label="Mes siguiente">›</button><button class="btn sm" data-new>Nuevo plan</button></div></div>
+ return `<div class="mh"><div><h1>Calendario</h1><p>Todos tus planes, de un vistazo. ${demoPill()}</p></div><div class="calnav"><b class="mes">${mlab}</b><div class="grp"><button id="cPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="cHoy">Hoy</button><button id="cNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="btn sm" data-new>Nuevo plan</button></div></div>
  <div class="cal">${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${cells.map(d=>{const k=iso(d),ps=S.plans.filter(p=>p.d==k&&p.status!='borrador');return `<div class="d ${d.getMonth()!=base.getMonth()?'o':''} ${k==iso(today)?'t':''}"><small>${d.getDate()}</small>${ps.map(p=>`<button class="${p.status=='pasado'?'pa':p.status=='pausado'?'pp':''}" data-open="${p.id}">${esc(p.h)} · ${esc(p.t)}</button>`).join('')}</div>`}).join('')}</div>`}
-function afterCalendario(){$('#cPrev').onclick=()=>{S.calM--;save();renderDash()};$('#cNext').onclick=()=>{S.calM++;save();renderDash()}}
+function afterCalendario(){$('#cPrev').onclick=()=>{S.calM--;save();renderDash()};$('#cNext').onclick=()=>{S.calM++;save();renderDash()};$('#cHoy').onclick=()=>{S.calM=0;save();renderDash()}}
 
 let ciP=null;
 
@@ -1595,10 +1647,10 @@ function vCheckinReal(){const cand=ciPlanes(),cab=`<div class="mh"><div><h1>Chec
  if(!ciP||!cand.find(p=>p.id==ciP))ciP=cand[0].id;
  const r=CI.res,cls=!r?'':r.mal?'ko':'oky';
  const grande=r?`<div class="ci-res ${r.mal?'mal':''}" role="status" aria-live="polite"><b>${esc(r.t)}</b>${r.s?`<span>${esc(r.s)}</span>`:''}</div>`:'';
- return cab+`<div class="box"><div class="f" style="max-width:420px"><label for="ciSel">Plan</label><select class="srch" id="ciSel">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div>
- <div class="ci" style="margin-top:14px"><input id="ciCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M4PX" aria-label="Código de 6 caracteres" class="ci-in"><button class="btn" id="ciGo">Validar</button>${(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?'<button class="btn g" id="ciQR">Escanear QR</button>':''}</div>
+ return cab+`<div class="box"><div class="cibox"><div class="f"><label for="ciSel">Plan</label><select id="ciSel">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div>
+ <div class="f"><label for="ciCode">Código de la entrada</label><div class="ci"><input id="ciCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M4PX" class="ci-in"><button class="btn" id="ciGo">Validar</button></div></div>${(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?'<p class="o">o</p><button class="btn g ciqr" id="ciQR"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg>Escanear QR con la cámara</button>':''}
  <video id="ciVid" class="ci-vid" playsinline muted hidden></video><p class="err" id="ciErr" role="alert"></p>${grande}
- <p class="note">Solo se ve cuánta gente ha entrado, nunca quién. Una entrada no se puede deshacer.</p></div>`}
+ <p class="note">Una entrada validada no se puede deshacer.</p></div></div>`}
 /* LECTOR DE QR. Chrome/Android traen BarcodeDetector; el Safari del iPhone no. Ahí se lee con jsQR
    (empresas/panel/jsQR.min.js, Apache-2.0), que se carga la primera vez que alguien pulsa «Escanear QR». */
 let ciJsQR=null;
