@@ -827,7 +827,7 @@ body.en-visita{padding-bottom:70vh}
 
   <div class="stp" data-s="1" hidden>
    <h1>Tu forma de <em>pago.</em></h1>
-   <p class="sub">Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>. Se cobra por domiciliación.</p>
+   <p class="sub">Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>.</p>
    <div id="pagoBox"></div>
    <p class="err" id="eP" role="alert"></p>
    <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="obP">Guardar y seguir</button><button class="btn ln" data-skip>Saltar este paso</button></div>
@@ -979,7 +979,7 @@ function planFormHTML(pre){return `
  <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
  <div class="f full"><label for="${pre}cp">Cancelación</label><select id="${pre}cp"><option value="">Sin decir</option><option value="no_refund">Sin devolución</option><option value="free_until">Devolución hasta…</option></select><small>Se enseña antes de apuntarse. Con gente apuntada solo puedes dar más margen.</small></div>
  <div class="f" id="${pre}chw" hidden><label for="${pre}ch">Hasta</label><input id="${pre}ch" type="number" min="1" max="90" inputmode="numeric" placeholder="15"></div>
- <div class="f" id="${pre}chuw" hidden><label for="${pre}chu">Antes del plan</label><select id="${pre}chu"><option value="d">días antes</option><option value="h">horas antes</option></select></div>
+ <div class="f" id="${pre}chuw" hidden><label for="${pre}chu">Antes del plan</label><select id="${pre}chu"><option value="h">horas antes</option><option value="d">días antes</option></select></div>
  <div class="f full"><label class="grt"><input type="checkbox" id="${pre}pk"> Es un viaje combinado (transporte y alojamiento)</label><small>Por ley, en un viaje combinado siempre se puede cancelar.</small></div></div>
  <div class="pgrp" data-pg="4"><div class="pg-h"><b>Cómo es</b><span></span></div><div class="pg-bar"><i></i></div>
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
@@ -1082,7 +1082,7 @@ function cableaAcceso(pre,o){const w=$('#'+pre+'acw'),el=$('#'+pre+'ac');if(!w||
 function muestraAcceso(v,o){const x={...o};getPF('e',x);return nxPlan(x,v,true)+'<p class="cap">Así lo verá la gente</p>'}
 /* What the business sets for the entry (NEXA-APP 20270501100000): show/hide the fields that depend on a choice. */
 function cableaEntrada(pre,o){const g=k=>$('#'+pre+k);if(!g('cp'))return;
- if(!o.chu)g('chu').value='d';const pk=g('pk');pk.checked=!!o.pk;
+ if(!o.chu)g('chu').value='h';const pk=g('pk');pk.checked=!!o.pk;
  const ce=(S.biz&&S.biz.ce)||'';
  /* The email shown in the entry (ADRIAN 16-dic): a list of the real addresses — the business's, the ones used in other plans —
     plus «Añadir otro correo…» and «No enseñar ninguno». Underneath it is still mode (business|other|none) + the address. */
@@ -1127,7 +1127,7 @@ function bindCnd(){const b=$('#cndVer');if(!b)return;
    Mientras sea false NO se pide la domiciliación: una cuenta de pruebas no sirve para cobrar de verdad y la empresa
    tendría que repetirla. Se pone a true el día que Stripe pase a real, como un paso más de esa guía. */
 const COBRO_REAL=false;
-const ESPERA_COBRO='<div class="estado oky"><b>Hasta enero no tienes que hacer nada aquí.</b><p>La comisión se factura desde el 1 de enero de 2027. Antes de tu primera factura (el 10 de febrero) te avisamos para añadir la domiciliación. Hasta entonces no se cobra nada.</p></div>';
+const ESPERA_COBRO='<div class="estado oky"><b>No tienes que hacer nada aquí.</b><p>Cada persona paga su entrada en NYXA. NYXA se queda la comisión y te paga el resto.</p></div>';
 const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,verif:null,
  ver(){return this.estado==='ok'},
  cobroListo(){return !!(this.data&&this.data.cobro_listo)}};
@@ -1213,14 +1213,14 @@ function declHTML(dc){
   <td data-l="Precio">${l.precio_cents?eur(cent(l.precio_cents)):'Gratis'}</td><td data-l="Tipo">${tipoTxt(l.tipo_comision,pct)}</td><td data-l="Apuntadas"><b>${n('apuntadas_nyxa')}</b></td><td data-l="Entraron (check-in)">${n('check_in')}</td>
   <td data-l="Dijeron en la app que no fueron">${n('dijeron_no')}</td><td data-l="Se facturan"><b>${n('plazas_facturables')}</b></td><td data-l="Base" class="nw">${eur(cent(l.base_cents))}</td><td class="r" data-l="Comisión"><b class="nw">${eur(cent(l.comision_cents))}</b></td></tr>`};
  const tot=dc.total_comision_cents!=null?cent(dc.total_comision_cents):ls.reduce((t,l)=>t+cent(l.comision_cents),0);
- return `<div class="box" style="margin-top:14px"><div class="bh"><div><h2>Cuenta de ${esc(MESL(dc.mes))}</h2><p>Lo calcula NYXA con su registro: quién se apuntó, quién entró con su código y quién dijo en la app que no fue. Se cobra sola el día 10.</p></div>${estTag(dc.estado)}</div>
+ return `<div class="box" style="margin-top:14px"><div class="bh"><div><h2>Cuenta de ${esc(MESL(dc.mes))}</h2><p>Lo calcula NYXA con su registro: quién se apuntó, quién entró con su código y quién dijo en la app que no fue.</p></div>${estTag(dc.estado)}</div>
  <div class="tw" style="margin-top:10px"><table class="fz"><thead><tr><th>Plan</th><th>Precio</th><th>Tipo</th><th>Apuntadas</th><th>Entraron (check-in)</th><th>Dijeron en la app que no fueron</th><th>Se facturan</th><th>Base</th><th class="r">Comisión</th></tr></thead><tbody>${ls.map(fila).join('')}</tbody></table></div>
  <div class="fz-tot"><p class="note" style="margin:0;display:block">Total del mes: <b class="nw">${eur(tot)} + IVA</b></p></div>
  <p class="note" style="display:block">Importes sin IVA. La factura añade el IVA (21&nbsp;%).</p>
  <p class="note" style="display:block">¿Algo no cuadra? Escríbenos a <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a>${hasta?' hasta el '+esc(hasta)+' incluido':''}.</p></div>`}
 function facturasHTML(fs){
  const cab='<div class="box" style="margin-top:14px"><h2>Facturas</h2>';
- if(!fs||!fs.length)return cab+'<p class="note" style="margin-top:6px">Aún no hay facturas. La primera sale el día 10, por las plazas del mes anterior.</p></div>';
+ if(!fs||!fs.length)return cab+'<p class="note" style="margin-top:6px">Aún no hay facturas.</p></div>';
  return cab+`<div class="tw" style="margin-top:10px"><table class="tbl"><tr><th>Mes</th><th class="r">Comisión</th><th>Estado</th><th></th></tr>${fs.map(f=>`<tr><td>${esc(MESL(f.mes))}</td><td class="r"><b class="nw">${eur(cent(f.total_comision_cents))} + IVA</b></td><td>${estTag(f.estado)}</td><td class="r nw">${enlaceOk(f.hosted_invoice_url)?`<a href="${esc(f.hosted_invoice_url)}" target="_blank" rel="noopener noreferrer">Ver factura</a>`:''}${enlaceOk(f.invoice_pdf)?` · <a href="${esc(f.invoice_pdf)}" target="_blank" rel="noopener noreferrer">PDF</a>`:''}</td></tr>`).join('')}</table></div><p class="note" style="display:block;margin-top:10px">El importe exacto con IVA (21&nbsp;%) está en cada factura.</p></div>`}
 function fiscalBox(listo,blq,sinPago){
  return `<div class="box" style="margin-top:14px"><h2>${listo||sinPago?'Datos fiscales':'Datos fiscales y forma de pago'}</h2><p class="note" style="margin-top:6px">${listo||sinPago?'Los de tus facturas. Puedes corregirlos.':'Los de tus facturas. Después te llevamos a Stripe a añadir la domiciliación.'}</p>${fiscalHTML('zf')}<p class="err" id="facFe" role="alert"></p>
@@ -1344,7 +1344,7 @@ function nxPlan(o,v,mini){const b=S.biz,t=esc(o.t||'Tu plan aquí'),img=esc(o.im
  const tag=v=='Con aprobación'?`<span class="nx-tag">${nxi('lock')}Con aprobación</span>`:v=='Oculto'?`<span class="nx-tag">${nxi('link')}Solo con enlace</span>`:'';
  return `<div class="ph${mini?' mini':''}"><div class="sc nx"><div class="nx-dim"></div><div class="nx-sh"><div class="nx-cov" style="background-image:url('${img}')"><span class="nx-x ghost">${nxi('x')}</span></div><div class="nx-in"><p class="nx-t">${t}</p>${tag}<div class="nx-org">${nxLogo()}<div><b>${esc(b.n||'Tu negocio')} ${vf}</b><small>Organiza · <em>Empresa verificada</em></small></div>${nxi('go')}</div><div class="nx-rows"><div class="nx-row">${nxi('clock')}${cuando}</div><div class="nx-row">${nxi('pin')}${esc(o.l||b.c||'Dónde quedáis')}</div><div class="nx-row">${nxi('ticket')}${pr}</div>${cancelTxt(o)?`<div class="nx-row">${nxi('back')}${cancelTxt(o)}</div>`:''}</div></div><div class="nx-foot"><span class="nx-btn ink">${v=='Con aprobación'?'Pedir entrar':'Apuntarme'}</span></div></div></div></div>`}
 function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
- if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>La gente se apunta en NYXA y te paga a ti</span></div><div class="ln2 pasos"><span>2</span><span>El día 10 te facturamos la comisión del mes anterior</span></div><div class="ln2 pasos"><span>3</span><span>Se cobra sola, por domiciliación o tarjeta</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
+ if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>Cada persona paga su entrada en NYXA</span></div><div class="ln2 pasos"><span>2</span><span>NYXA se queda la comisión</span></div><div class="ln2 pasos"><span>3</span><span>Te pagamos el resto</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
  else if(S.step==2){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
  else if(S.step==3){h=nxPlan(p,'Abierto a todos')+'<p class="cap">Así lo verá la gente</p>'}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
@@ -1442,6 +1442,18 @@ function seedDemo(){const r=rng(7+S.biz.n.length*13);const ex=EX[S.biz.s];const 
 
 /* ---------- DERIVED ---------- */
 const conf=b=>b.status=='confirmada';
+/* Cifras de cada plan al día (ADRIAN 22-dic: «0 de 6 plazas» con Lucía ya pagada hasta recargar). Se vuelven a pedir al abrir
+   Resumen, Planes, Calendario o Reservas (como mucho cada 15 s), al volver a la pestaña y cada 30 s con el panel delante.
+   Solo se repinta si algo ha cambiado. `forzar` = ya, sin esperar los 15 s. */
+let cifrasAt=0;const VISTAS_CIFRAS=['resumen','planes','calendario','reservas'];
+async function refrescaCifras(forzar){const A=APIx();if(!A||!A.conectado||!A.plazas)return false;if(!forzar&&Date.now()-cifrasAt<15000)return false;cifrasAt=Date.now();
+ const c=await A.plazas();if(!c)return false;let cambio=false;
+ S.plans.forEach(p=>{const k=c[p.remoto];if(!k)return;if(p.apuntadas!==k.apuntadas||p.dentro!==k.dentro||p.dijeronNo!==k.dijeron_no){p.apuntadas=k.apuntadas;p.dentro=k.dentro;p.dijeronNo=k.dijeron_no;cambio=true}});
+ if(cambio){save();if(!forzar&&S.stage=='db'&&VISTAS_CIFRAS.includes(S.view)&&!$('#drw.on'))renderDash()}return cambio}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.stage=='db')refrescaCifras()});
+setInterval(()=>{if(document.visibilityState=='visible'&&S.stage=='db'&&VISTAS_CIFRAS.includes(S.view))refrescaCifras()},30000);
+/* ¿Ya ha empezado? (con la hora del plan). Empezado: no se quita a nadie (el servidor tampoco deja). */
+const yaEmpezo=p=>{try{return new Date(p.d+'T'+(p.h||'00:00'))<=new Date()}catch(e){return false}};
 function seatsOf(p){if(p&&p.remoto&&typeof p.apuntadas=='number')return p.apuntadas;return S.book.filter(b=>b.pid==p.id&&conf(b)).reduce((a,b)=>a+b.seats,0)}
 function waitOf(p){return S.book.filter(b=>b.pid==p.id&&b.status=='espera').reduce((a,b)=>a+b.seats,0)}
 function grossOf(list){return list.filter(conf).reduce((a,b)=>a+b.amount,0)}
@@ -1516,7 +1528,7 @@ function vResumen(){if(COMO_REAL())return vResumenReal();const R=S.range,cur=inR
  <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${next.length?next.slice(0,RES_MAX).map(prow).join('')+verMas(next.length):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
  <div class="box"><div class="bh"><h2>Últimas reservas</h2><button class="btn ln" data-go="reservas">Ver todas</button></div>${bookTable(S.book.slice().sort((a,b)=>b.at-a.at).slice(0,6),true)}</div></div>`}
 function prow(p){const s=seatsOf(p);return `<button class="prow" data-open="${p.id}"><div class="th" style="background-image:url(${p.img})"></div><div><h3>${esc(p.t)}</h3><p>${fmtD(p.d)} · ${esc(p.h)} · ${eur(p.pr)}</p><div class="bar"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p>${s} de ${p.p} plazas${waitOf(p)?' · '+waitOf(p)+' en lista de espera':''}</p></div>${statusTag(pStatus(p))}</button>`}
-function afterResumen(){if(COMO_REAL())return;const R=S.range;const vals=dailySeries(R);const labels=vals.map((v,i)=>fmtD(iso(+today-(R-1-i)*DAY),{day:'numeric',month:'short'}));lineChart($('#chLine'),labels,vals,v=>num(v)+' plazas','Plazas reservadas por día');withTable($('#bxLine'),['Día','Plazas'],labels.map((l,i)=>[l,vals[i]]).filter(r=>r[1]));
+function afterResumen(){if(COMO_REAL()){refrescaCifras();return}const R=S.range;const vals=dailySeries(R);const labels=vals.map((v,i)=>fmtD(iso(+today-(R-1-i)*DAY),{day:'numeric',month:'short'}));lineChart($('#chLine'),labels,vals,v=>num(v)+' plazas','Plazas reservadas por día');withTable($('#bxLine'),['Día','Plazas'],labels.map((l,i)=>[l,vals[i]]).filter(r=>r[1]));
  const views=S.plans.reduce((a,p)=>a+p.views,0);const resv=S.book.filter(conf).reduce((a,b)=>a+b.seats,0);const past=S.book.filter(b=>conf(b)&&(S.plans.find(x=>x.id==b.pid)||{}).status=='pasado');const pastS=past.reduce((a,b)=>a+b.seats,0),att=past.filter(b=>b.in).reduce((a,b)=>a+b.seats,0);
  const st=[['Vieron tus planes',views],['Reservaron plaza',resv],['Fueron (check-in)',att]];const mx=Math.max(1,st[0][1]);
  $('#fnl').innerHTML=st.map(s=>`<div class="st"><span>${s[0]}</span><div style="width:${Math.max(14,s[1]/mx*100)}%">${num(s[1])}</div></div>`).join('')+`<p class="note" style="margin-top:6px">${pastS?'De las '+num(pastS)+' plazas de planes ya terminados, '+pct(att/pastS)+' hizo check-in.':'"Fueron" se rellena con el check-in de tus planes terminados.'}</p>`;
@@ -1528,7 +1540,7 @@ function vResumenReal(){const act=S.plans.filter(p=>p.status=='activo');const pr
  return `<div class="mh"><div><h1>Hola, ${esc(S.biz.n)}</h1><p>Así van tus planes en NYXA.</p></div><div class="ctl"><button class="btn sm" data-new>Nuevo plan</button></div></div>
  ${solAviso()}${stepsBox()}<div class="grid g4"><div class="box kpi bl"><small>Apuntadas</small><b>${num(ap)}</b><p class="dl">en tus próximos planes</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${cap?pct(ap/cap):'—'}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Entraron</small><b>${num(dentro)}</b><p class="dl">${apH?'con check-in, de '+num(apH)+' apuntadas en planes ya hechos':'con check-in en la puerta'}</p></div></div>
  <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${prox.length?prox.slice(0,RES_MAX).map(prow).join('')+verMas(prox.length):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
- <div class="box cobra"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><div class="cobra2"><div><img src="/o/moneda.png" alt=""><p>A cada persona le cobras tú, como siempre. Cada mes NYXA te factura solo la comisión de las plazas que te llegaron el mes anterior, y se cobra sola el día 10.</p></div><div><img src="/o/check.png" alt=""><p>Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div></div></div>`}
+ <div class="box cobra"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><div class="cobra2"><div><img src="/o/moneda.png" alt=""><p>Cada persona paga su entrada en NYXA. NYXA se queda la comisión y te paga el resto.</p></div><div><img src="/o/check.png" alt=""><p>Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div></div></div>`}
 
 function bookTable(list,mini){if(!list.length)return vacio(sinPlanes()?'Todavía no hay reservas, porque aún no has publicado ningún plan.':'Todavía no hay reservas. En cuanto alguien coja plaza, aparece aquí.',mini?'':accPlan());
  const st={confirmada:'<span class="tag a">Confirmada</span>',cancelada:'<span class="tag xx">Cancelada</span>',espera:'<span class="tag p">Lista de espera</span>'};
@@ -1567,6 +1579,7 @@ const ICO_EDIT='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><p
 function accionesPlan(p){const R=comoRemoto(p),m=[];
  if(R){if(p.status=='activo')m.push(`<button data-dup="${p.id}">Otra fecha</button>`,`<button class="rojo" data-cancel="${p.id}">Cancelar plan</button>`);else m.push(`<button data-dup="${p.id}">Otra fecha</button>`)}
  else{if(p.status=='activo')m.push(`<button data-pause="${p.id}">Pausar</button>`);if(p.status=='pausado'||p.status=='borrador')m.push(`<button data-pub="${p.id}">Publicar</button>`);m.push(`<button data-dup="${p.id}">Duplicar</button>`)}
+ if(puedeBorrar(p))m.push(`<button class="rojo" data-del="${p.id}">Borrar</button>`);
  const edit=!(R&&p.status=='pasado');
  return `<div class="ac"><button class="ver" data-open="${p.id}">Ver detalle <span aria-hidden="true">→</span></button>${edit?`<button class="ib" data-edit="${p.id}">${ICO_EDIT}Editar</button>`:''}${m.length?`<div class="amenu"><button class="ib" data-mn aria-haspopup="menu" aria-expanded="false" aria-label="Más acciones">${ICO_MAS}</button><div class="mnl" role="menu">${m.join('')}</div></div>`:''}</div>`}
 function pintaPlanes(abierto){const L=planesVista(S.plans.filter(p=>pTab=='todos'||p.status==pTab));const w=$('#pcw');if(!w)return renderDash();
@@ -1591,7 +1604,7 @@ function vPlanes(){const tabs=[['todos','Todos'],['activo','Publicados'],['borra
  return `<div class="mh"><div><h1>Planes</h1><p>Todo lo que tienes en NYXA. ${demoPill()}</p></div><button class="btn sm" data-new>Nuevo plan</button></div>
  ${solHTML()}<div class="pbar"><div class="ptabs" id="ptabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${pTab==t[0]}" data-t="${t[0]}" class="${pTab==t[0]?'on':''}">${t[1]}<span>${t[0]=='todos'?S.plans.length:S.plans.filter(p=>p.status==t[0]).length}</span></button>`).join('')}</div>${pToolHTML()}</div><div class="pchips" id="pres">${presTxt(list)}</div><div id="pcw">
  ${list.length?`<div class="pcards">${list.map(p=>{const s=seatsOf(p),g=grossOf(S.book.filter(b=>b.pid==p.id));return `<div class="pc"><div class="im" style="background-image:url(${p.img})">${statusTag(pStatus(p))}</div><div class="bd"><h3>${esc(p.t)}</h3><p class="mt">${fmtD(p.d)} · ${esc(p.h)} · ${esc(p.l||'')}</p>${bNota(p)}${solNota(p)}<div class="bar" style="max-width:none"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p class="mt">${s} de ${p.p} plazas</p>${comoRemoto(p)?`<div class="nums"><div><small>Apuntadas</small><b>${num(s)}</b></div><div><small>Entraron</small><b>${num(p.dentro||0)}</b></div><div><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div></div>`:`<div class="nums"><div><small>Visitas</small><b>${num(p.views)}</b></div><div><small>Precio</small><b>${eur(p.pr)}</b></div><div><small>Vendido</small><b>${eur(g)}</b></div></div>`}${accionesPlan(p)}</div></div>`}).join('')}</div>`:emptyBox(filtrando()?'Ningún plan coincide con la búsqueda.':pTab=='todos'?'Todavía no has creado ningún plan.':'No tienes planes en esta pestaña.','<button class="btn sm" data-new>Publicar un plan</button>')}</div>`}
-function afterPlanes(){$$('#ptabs button').forEach(b=>b.onclick=()=>{pTab=b.dataset.t;renderDash()});afterSol();bindPlanes();
+function afterPlanes(){refrescaCifras();$$('#ptabs button').forEach(b=>b.onclick=()=>{pTab=b.dataset.t;renderDash()});afterSol();bindPlanes();
  const q=$('#pq');if(q)q.oninput=()=>{PF.q=q.value;pintaPlanes()};
 }
 
@@ -1639,12 +1652,12 @@ function genteHTML(F){const fut=F.filter(f=>!f.p.cancelado&&String(f.p.d||'')>=d
  const ver=qvTodos?fut:fut.slice(0,5),cara=x=>`<i${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''}>${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</i>`;
  return `<div class="box sol" style="margin-top:16px"><h2>Quién va</h2><p class="mt" style="margin-bottom:6px">Tus próximos planes. Toca uno para ver la lista.</p>${ver.map((f,i)=>{const L=GENTE[f.p.remoto],dentro=L.filter(x=>x.dentro).length;
   return `<details class="qv"${i==0?' open':''}><summary><div><h3>${esc(f.p.t)}</h3><p class="mt">${fmtD(f.p.d)} · ${esc(f.p.h)} · ${num(L.length)} de ${num(f.p.p)}${dentro?` · ${num(dentro)} dentro`:''}</p></div><span class="caras" aria-hidden="true">${L.slice(0,4).map(cara).join('')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-  <div class="qvl">${L.length?L.map(x=>`<div class="solr"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} role="img" aria-label="Foto de ${esc(x.nombre)}">${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(x.nombre)}</b></div>${x.dentro?'<span class="tag a">Dentro</span>':''}</div>`).join(''):'<p class="note">Nadie todavía.</p>'}</div></details>`}).join('')}${fut.length>5?`<button class="btn sm g qvmas" id="qvMas">${qvTodos?'Ver menos':`Ver los ${num(fut.length)} planes`}</button>`:''}</div>`}
+  <div class="qvl">${L.length?L.map(x=>filaPersona(x,f.p)).join(''):'<p class="note">Nadie todavía.</p>'}</div></details>`}).join('')}${fut.length>5?`<button class="btn sm g qvmas" id="qvMas">${qvTodos?'Ver menos':`Ver los ${num(fut.length)} planes`}</button>`:''}</div>`}
 document.addEventListener('click',e=>{if(e.target.closest('#qvMas')){qvTodos=!qvTodos;renderDash()}});
 /* Al entrar en Reservas se vuelve a mirar (si hace más de 15 s): cifras y quién va. Antes se quedaba con lo de al entrar al panel. */
 let genteAt=0;
 async function refrescaReservas(){const A=APIx();if(!A||!A.conectado||Date.now()-genteAt<15000)return;genteAt=Date.now();
- if(A.plazas){const c=await A.plazas();if(c)S.plans.forEach(p=>{const k=c[p.remoto];if(k){p.apuntadas=k.apuntadas;p.dentro=k.dentro;p.dijeronNo=k.dijeron_no}});save()}
+ await refrescaCifras(true);
  if(A.genteDePlan){const fut=filasReservas().filter(f=>!f.p.cancelado&&String(f.p.d||'')>=diaDeHoy()).slice(0,10);
   await Promise.all(fut.map(async f=>{const L=await A.genteDePlan(f.p.remoto);if(L)GENTE[f.p.remoto]=L}))}
  if(S.view=='reservas')renderDash()}
@@ -1967,14 +1980,43 @@ function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.oncl
    p.remoto=r.id||null;p.status='activo';save();renderDash();toast('Plan publicado en NYXA');return}
   p.status='activo';save();renderDash();toast('Plan publicado')});
  $$('[data-cancel]').forEach(b=>b.onclick=()=>pedirCancelar(b.dataset.cancel));
+ $$('[data-del]').forEach(b=>b.onclick=()=>pedirBorrar(b.dataset.del));
  $$('[data-dup]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.dup);let d='';try{d=iso(+new Date(p.d+'T12:00')+14*DAY)}catch(e){}if(p.remoto&&REAL()){if(new Date(d+'T23:59')<today)d='';closeDrw();openEdit(null,{t:p.t,d,h:p.h,l:p.l,p:p.p,pr:p.pr,c:p.c,img:p.img,desc:p.desc,cat:p.cat,tc:p.tc});return}const n={...p,id:newId(),d,status:'activo',views:0,created:iso(today)};
   const w=S.book.filter(x=>x.pid==p.id&&x.status=='espera');w.forEach(x=>{x.pid=n.id;x.status='confirmada'});S.plans.push(n);save();closeDrw();renderDash();toast(w.length?'Nueva fecha publicada. La lista de espera ya tiene plaza.':'Plan duplicado con nueva fecha')})}
 
-function pedirCancelar(id){const p=S.plans.find(x=>x.id==id);if(!p||!comoRemoto(p))return;const s=seatsOf(p);
- openDrw(`<h2>¿Cancelar «${esc(p.t)}»?</h2><p style="margin-top:10px;color:var(--body)">${s?`Avisamos ahora a ${s===1?'la persona apuntada':'las '+num(s)+' personas apuntadas'}. Si ya les habías cobrado la plaza, devuélvesela según tu política de cancelación.`:'Todavía no se ha apuntado nadie. El plan deja de verse en la app.'}</p><p style="margin-top:8px;color:var(--muted);font-size:14px">Cancelar no se puede deshacer. Si solo cambia la fecha o el sitio, mejor edítalo: avisamos igual a quien iba.</p><p class="err" id="ce" role="alert"></p><div class="act"><button class="btn" id="cSi">Sí, cancelar el plan</button><button class="btn g" id="cNo">No, mantenerlo</button></div>`);
+async function pedirCancelar(id){const p=S.plans.find(x=>x.id==id);if(!p||!comoRemoto(p))return;await refrescaCifras(true);const s=seatsOf(p);
+ /* ADRIAN 22-dic: decía «Todavía no se ha apuntado nadie» con gente que ya había pagado, y no se le devolvía nada. Ahora la cifra es la
+    de ahora mismo y, al cancelar, NYXA devuelve el dinero entero a quien pagó (y le avisa). */
+ const quien=s===1?'1 persona apuntada':num(s)+' personas apuntadas',les=s===1?'Le':'Les';
+ openDrw(`<h2>¿Cancelar «${esc(p.t)}»?</h2><p style="margin-top:10px;color:var(--body)">${s?`Hay ${quien}. ${les} avisamos${p.pr?' y '+les.toLowerCase()+' devolvemos el dinero':''}.`:'Todavía no se ha apuntado nadie. El plan deja de verse en la app.'}</p><p style="margin-top:8px;color:var(--muted);font-size:14px">No se puede deshacer. Si solo cambia la fecha o el sitio, mejor edítalo.</p><p class="err" id="ce" role="alert"></p><div class="act"><button class="btn" id="cSi">Sí, cancelar el plan</button><button class="btn g" id="cNo">No, mantenerlo</button></div>`);
  $('#cNo').onclick=closeDrw;
  $('#cSi').onclick=async()=>{if(S.demo&&!p.remoto){p.cancelado=true;p.status='pasado';save();closeDrw();renderDash();toast('Plan cancelado (ejemplo).');return}const A=APIx();if(!A||!A.cancelarPlan)return;const b=$('#cSi');b.disabled=true;b.textContent='Cancelando…';const r=await A.cancelarPlan(p.remoto);b.disabled=false;b.textContent='Sí, cancelar el plan';
-  if(!r.ok){$('#ce').textContent=r.motivo;return}p.cancelado=true;p.status='pasado';save();closeDrw();renderDash();toast(s?'Plan cancelado. Ya hemos avisado a quien iba.':'Plan cancelado.')}}
+  if(!r.ok){$('#ce').textContent=r.motivo;return}p.cancelado=true;p.status='pasado';save();closeDrw();renderDash();toast(s?(p.pr?'Plan cancelado. Avisados y con su dinero devuelto.':'Plan cancelado. Ya hemos avisado a quien iba.'):'Plan cancelado.')}}
+
+/* Borrar un plan (ADRIAN 22-dic). Un borrador, siempre. Uno publicado, solo si no tiene a nadie: si ya hay gente, se cancela
+   (se avisa y se devuelve). El servidor lo vuelve a mirar (borrar_mi_plan). */
+const puedeBorrar=p=>!comoRemoto(p)||(!p.cancelado&&!seatsOf(p));
+async function pedirBorrar(id){const p=S.plans.find(x=>x.id==id);if(!p)return;if(comoRemoto(p))await refrescaCifras(true);
+ if(!puedeBorrar(p)){toast('Este plan ya tiene gente. Cancélalo: les avisamos y les devolvemos el dinero.');return}
+ openDrw(`<h2>¿Borrar «${esc(p.t||'Sin título')}»?</h2><p style="margin-top:10px;color:var(--body)">${comoRemoto(p)?'Deja de verse en la app y desaparece del panel.':'Desaparece el borrador.'} No se puede deshacer.</p><p class="err" id="be" role="alert"></p><div class="act"><button class="btn" id="bSi">Sí, borrar</button><button class="btn g" id="bNo">No</button></div>`);
+ $('#bNo').onclick=closeDrw;
+ $('#bSi').onclick=async()=>{const A=APIx(),b=$('#bSi');b.disabled=true;b.textContent='Borrando…';
+  if(comoRemoto(p)&&p.remoto&&!(S.demo&&!REAL())){const r=A&&A.borrarPlan?await A.borrarPlan(p.remoto):{ok:false,motivo:'Entra con tu cuenta de empresa.'};if(!r.ok){b.disabled=false;b.textContent='Sí, borrar';$('#be').textContent=r.motivo;return}}
+  if(p.bs&&A&&A.descartarBorrador)await A.descartarBorrador(p.bs);
+  S.plans=S.plans.filter(x=>x.id!=p.id);save();closeDrw();renderDash();toast(comoRemoto(p)?'Plan borrado.':'Borrador borrado.')}}
+
+/* Quitar a una persona de un plan (ADRIAN 22-dic). Solo antes de empezar. Se le avisa, no puede volver y, si pagó, se le devuelve. */
+function pedirQuitar(pid,ref,nombre){const p=S.plans.find(x=>x.remoto==pid);if(!p)return;
+ openDrw(`<h2>¿Quitar a ${esc(nombre)} de «${esc(p.t)}»?</h2><p style="margin-top:10px;color:var(--body)">Le avisamos${p.pr?' y le devolvemos el dinero':''}. No podrá volver a apuntarse.</p><p class="err" id="qe" role="alert"></p><div class="act"><button class="btn" id="qSi">Sí, quitar</button><button class="btn g" id="qNo">No</button></div>`);
+ $('#qNo').onclick=closeDrw;
+ $('#qSi').onclick=async()=>{const A=APIx(),b=$('#qSi');if(!A||!A.quitarPersona)return;b.disabled=true;b.textContent='Quitando…';const r=await A.quitarPersona(pid,ref);
+  if(!r.ok){b.disabled=false;b.textContent='Sí, quitar';$('#qe').textContent=r.motivo;return}
+  if(GENTE[pid])GENTE[pid]=GENTE[pid].filter(x=>x.ref!=ref);await refrescaCifras(true);closeDrw();renderDash();toast(r.devolver?`${nombre} ya no está. Le devolvemos el dinero.`:`${nombre} ya no está en el plan.`)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-quitar]');if(!b)return;const [pid,ref]=b.dataset.quitar.split('|');pedirQuitar(pid,ref,b.dataset.nombre||'esta persona')});
+
+/* Una persona que va a un plan: cara, nombre, «Dentro» y, si se puede, «Quitar». La misma fila en Reservas y en el detalle del plan. */
+function filaPersona(x,p){const q=!x.dentro&&x.ref&&p&&p.remoto&&!p.cancelado&&!yaEmpezo(p);
+ return `<div class="solr"><div class="sola"${fotoOk(x.foto)?` style="background-image:url('${esc(x.foto)}')"`:''} role="img" aria-label="Foto de ${esc(x.nombre)}">${fotoOk(x.foto)?'':esc(x.nombre.slice(0,1).toUpperCase())}</div><div class="solt"><b>${esc(x.nombre)}</b></div>${x.dentro?'<span class="tag a">Dentro</span>':''}${q?`<button class="btn sm g" data-quitar="${esc(p.remoto)}|${esc(x.ref)}" data-nombre="${esc(x.nombre)}" aria-label="Quitar a ${esc(x.nombre)}">Quitar</button>`:''}</div>`}
 
 /* ---------- DRAWERS ---------- */
 function openDrw(h){$('#drwB').innerHTML=h;$('#drw').classList.add('on');$('#drw').setAttribute('aria-hidden','false');setTimeout(()=>{const f=$('#drwB input,#drwB button');f&&f.focus()},50)}
@@ -2029,12 +2071,15 @@ async function pintaGrupos(p){const A=window.NYXA_API;const el=()=>$('#grp');if(
  if(!G){box.innerHTML=`<h3>En grupos de ${esc(t)}</h3><p class="note" style="margin-top:6px">Los grupos salen aquí en cuanto se apunte alguien.</p>`;return}
  if(!G.length){box.innerHTML=`<h3>En grupos de ${esc(t)}</h3><p class="note" style="margin-top:6px">Aún no se ha apuntado nadie. NYXA reparte a cada persona en un grupo al apuntarse.</p>`;return}
  box.innerHTML=`<h3>En grupos de ${esc(t)} · ${G.length} ${G.length==1?'grupo':'grupos'}</h3>`+G.map(g=>`<div class="rowf" style="padding:10px 0"><div><b>Grupo ${esc(g.n)}</b>${Array.isArray(g.gente)&&g.gente.length?`<p class="mt">${g.gente.map(x=>esc(x.nombre||(x.usuario?'@'+x.usuario:'Sin nombre'))).join(', ')}</p>`:''}</div><span class="tag" style="background:var(--soft)">${esc(g.personas)} de ${esc(t)}</span></div>`).join('')+(G.some(g=>Array.isArray(g.gente))?'':'<p class="note" style="margin-top:8px">Ves cuántas personas hay en cada grupo, nunca quiénes.</p>')}
+/* «Quién va» dentro del detalle de un plan: nombre y 1.ª foto (nunca contactos), con «Quitar» antes de empezar. */
+async function pintaQuienVa(p){const box=$('#qvd'),A=APIx();if(!box||!A||!A.genteDePlan)return;const L=await A.genteDePlan(p.remoto);if(!L||!$('#qvd'))return;GENTE[p.remoto]=L;
+ box.innerHTML='<h3>Quién va</h3>'+(L.length?L.map(x=>filaPersona(x,p)).join(''):'<p class="note" style="margin-top:6px">Nadie todavía.</p>')}
 function openDetail(id){const p=S.plans.find(x=>x.id==id);if(!p)return;if((p.remoto&&REAL())||(S.demo&&!p.remoto)){const s=seatsOf(p),no=p.dijeronNo||0;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
  <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Apuntadas</small><b>${s} / ${p.p}</b><p class="dl">ocupación ${pct(s/p.p)}</p></div><div class="box kpi"><small>Entraron</small><b>${num(p.dentro||0)}</b><p class="dl">con check-in en la puerta</p></div><div class="box kpi"><small>Dijeron que no fueron</small><b>${num(no)}</b><p class="dl">y no hicieron check-in</p></div><div class="box kpi"><small>Precio</small><b>${p.pr?eur(p.pr):'Gratis'}</b><p class="dl">por persona</p></div></div>
  ${p.tg?`<div class="box" id="grp" style="margin-top:14px"><h3>En grupos de ${esc(p.tg)}</h3><p class="note" style="margin-top:6px">Cargando los grupos…</p></div>`:''}
- <p class="note" style="margin-top:14px">${p.ac=='Con aprobación'&&SOL_API()?'De quien pide entrar ves su perfil público para decidir (en Planes). De quien va, solo cuántas personas.':'Nunca verás nombres ni contactos: solo cuántas personas.'} El día del plan, valida sus entradas en Check-in.</p>
- <div class="act">${p.status=='pasado'?'':`<button class="btn" data-edit="${p.id}">Editar</button>`}<button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-cancel="${p.id}">Cancelar el plan</button>`:''}</div>`);bindCommon();if(p.tg&&p.remoto)pintaGrupos(p);return}const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
+ ${p.remoto&&s?`<div class="box sol" id="qvd" style="margin-top:14px"><h3>Quién va</h3><p class="note" style="margin-top:6px">Cargando…</p></div>`:''}
+ <div class="act">${p.status=='pasado'?'':`<button class="btn" data-edit="${p.id}">Editar</button>`}<button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-cancel="${p.id}">Cancelar el plan</button>`:''}${puedeBorrar(p)?`<button class="btn g" data-del="${p.id}">Borrar</button>`:''}</div>`);bindCommon();if(p.tg&&p.remoto)pintaGrupos(p);if(p.remoto)pintaQuienVa(p);return}const bl=S.book.filter(b=>b.pid==id);const s=seatsOf(p),g=grossOf(bl),c=comOfList(bl),res=bl.filter(conf).length;
  openDrw(`<span>${statusTag(pStatus(p))}</span><h2 style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--muted);margin-top:4px">${fmtD(p.d,{weekday:'long',day:'numeric',month:'long'})} · ${esc(p.h)} · ${esc(p.l||'')}</p>
  <div class="grid g2" style="margin-top:20px"><div class="box kpi"><small>Plazas</small><b>${s} / ${p.p}</b><p class="dl">${waitOf(p)?waitOf(p)+' en lista de espera':'ocupación '+pct(s/p.p)}</p></div><div class="box kpi"><small>Reservado</small><b>${eur(g)}</b><p class="dl">en plazas confirmadas</p></div><div class="box kpi"><small>Visitas</small><b>${num(p.views)}</b><p class="dl">personas lo vieron</p></div><div class="box kpi"><small>Conversión</small><b>${p.views?(Math.round(res/p.views*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visita a reserva</p></div></div>
  <div class="box" style="margin-top:14px"><h2>Reservas de este plan</h2><div style="margin-top:10px">${bookTable(bl.slice().sort((a,b)=>b.at-a.at),true)}</div></div>

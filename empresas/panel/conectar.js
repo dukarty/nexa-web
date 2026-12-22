@@ -654,7 +654,7 @@
     try {
       const { data, error } = await sb.rpc('gente_de_mi_plan', { p_plan: planId });
       if (error || !Array.isArray(data)) return null;
-      return data.map(r => ({ nombre: r.nombre || 'Sin nombre', foto: r.foto || '', dentro: !!r.dentro, at: r.apuntada_at }));
+      return data.map(r => ({ nombre: r.nombre || 'Sin nombre', foto: r.foto || '', dentro: !!r.dentro, at: r.apuntada_at, ref: r.ref || '' }));
     } catch (e) { return null; }
   };
 
@@ -679,7 +679,7 @@
     const h = r.cancel_hours_before | 0;
     return {
       cem: r.contact_email_mode || 'business', cev: r.contact_email || '',
-      cp: r.cancel_policy || '', ch: h ? String(h % 24 === 0 ? h / 24 : h) : '', chu: h && h % 24 !== 0 ? 'h' : 'd',
+      cp: r.cancel_policy || '', ch: h ? String(h % 24 === 0 ? h / 24 : h) : '', chu: h && h % 24 === 0 ? 'd' : 'h',   // sin nada: en HORAS (22-dic: «24» eran 24 días)
       pk: !!r.package_trip,
       nst: r.next_step_text || '', nsk: r.next_step_kind || '', nsv: r.next_step_value || ''
     };
@@ -786,7 +786,8 @@
   };
 
   /* ── Cancelar un plan ────────────────────────────────────────────────────
-     Marca cancelled_at; el servidor avisa a los apuntados (notif_plan_cambios).
+     Marca cancelled_at; el servidor avisa a los apuntados (notif_plan_cambios)
+     y deja sus pagos «por devolver», que se devuelven aquí mismo (22-dic).
      Un plan cancelado después de empezar se factura igual (el cobro mira
      cancelled_at >= starts_at): cancelar no sirve para no pagar. */
   API.cancelarPlan = async function (id) {
@@ -797,6 +798,52 @@
         .eq('id', id).is('cancelled_at', null).select('id');
       if (error) return { ok: false, motivo: motivoEdicion(error) };
       if (!data || !data.length) return { ok: false, motivo: 'Este plan ya estaba cancelado.' };
+      /* Quien había pagado recupera su dinero (el servidor ya lo ha marcado al cancelar). */
+      await API.devolverPagos(id);
+      return { ok: true };
+    } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
+  };
+
+  /* ── Devolver el dinero (NEXA-APP 20270504100000, ADRIAN 22-dic) ─────────
+     Al cancelar un plan o quitar a alguien, sus pagos quedan «por devolver» en
+     NYXA. Esto pide a la función `devolverPagosPlan` que lo devuelva ya en
+     Stripe. Si falla, el dinero sigue marcado y se devuelve en el siguiente
+     intento: nunca se pierde. Nunca lanza. */
+  API.devolverPagos = async function (planId) {
+    if (!API.conectado) return { ok: false };
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return { ok: false };
+      const r = await fetch(CFG.SUPABASE_URL + '/functions/v1/devolverPagosPlan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': CFG.SUPABASE_ANON_KEY },
+        body: JSON.stringify(planId ? { plan_id: planId } : {})
+      });
+      const j = await r.json().catch(() => null);
+      return { ok: r.ok, devueltos: (j && j.devueltos) | 0, pendientes: (j && j.pendientes) | 0 };
+    } catch (e) { return { ok: false }; }
+  };
+
+  /* ── Quitar a una persona de un plan (quitar_de_mi_plan) ──────────────────
+     `ref` es la referencia que da genteDePlan (nunca quién es). Sale del plan,
+     no puede volver a entrar, se le avisa y, si pagó, se le devuelve. */
+  API.quitarPersona = async function (planId, ref) {
+    if (!API.conectado) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
+    try {
+      const { data, error } = await sb.rpc('quitar_de_mi_plan', { p_plan: planId, p_ref: ref });
+      if (error) return { ok: false, motivo: motivoEdicion(error) };
+      if (data && data.devolver) await API.devolverPagos(planId);
+      return { ok: true, devolver: !!(data && data.devolver) };
+    } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
+  };
+
+  /* ── Borrar un plan SIN gente (borrar_mi_plan) ───────────────────────────
+     Si ya tiene gente, el servidor dice que se cancele (y se devuelve). */
+  API.borrarPlan = async function (id) {
+    if (!API.conectado) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
+    try {
+      const { error } = await sb.rpc('borrar_mi_plan', { p_plan: id });
+      if (error) return { ok: false, motivo: motivoEdicion(error) };
       return { ok: true };
     } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
   };
