@@ -721,6 +721,60 @@ body.en-visita{padding-bottom:70vh}
 #main h3{font-family:var(--s);font-weight:800;font-size:16px;line-height:1.25;letter-spacing:-.005em}
 #main .box .bh p,#main .box>p.mt,#main .box h2+p.note,#main .box h2+p.mt{font:500 13.5px/1.45 var(--t);color:var(--muted)}
 .note{font-size:13.5px}
+
+/* Calendario (22-dic): mes a la izquierda, día elegido a la derecha. */
+.calw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.calb{padding:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{padding:2px 8px 6px}
+.cal .d{min-height:112px;border-radius:12px;padding:8px;gap:4px;cursor:pointer;transition:box-shadow .15s,background .15s}
+.cal .d:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cal .d:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cal .d.o{opacity:.45}
+.cal .d .n{font:700 13px/1 var(--t);color:var(--ink);width:26px;height:26px;display:grid;place-items:center;border-radius:99px;margin:-2px 0 2px -2px}
+.cal .d.t{box-shadow:inset 0 0 0 1px var(--line)}
+.cal .d.t .n{background:var(--blue);color:#fff}
+.cal .d.sel{box-shadow:inset 0 0 0 2px var(--ink);background:#FCFAF9}
+.cal .evs{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal .d .ev{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px/1.2 var(--t);padding:5px 7px 5px 9px;border-radius:7px;background:#F6F2F1;color:var(--ink);box-shadow:inset 3px 0 0 var(--c,var(--blue))}
+.cal .d .ev b{display:block;font-weight:800;font-size:11.5px;color:var(--c)}
+.cal .d .ev.st-l b,.cal .d .ev.st-x b{color:var(--muted)}
+.cal .d .ev:hover{background:#EFE8E6}
+.cal .d .ev.st-x{color:var(--muted)}
+.cal .d .ev.st-k{text-decoration:line-through;color:var(--muted)}
+.cal .mas{font:700 12px var(--t);color:var(--muted);padding:2px 4px}
+.cal .dots{display:none}
+.st-a{--c:var(--blue)}.st-l{--c:var(--ink)}.st-p{--c:#C77A16}.st-x{--c:#B9B1B0}.st-k{--c:#CE3A30}
+.calley{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding:0 4px;font:600 12.5px var(--t);color:var(--muted)}
+.calley span{display:inline-flex;align-items:center;gap:6px}
+.calley i,.cal .dots i{width:8px;height:8px;border-radius:99px;background:var(--c)}
+.cald{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.cald-h h2{margin:0}
+.cald-l{display:flex;flex-direction:column;gap:8px}
+.cald-p{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);position:relative}
+.cald-p:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cald-p:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cald-p .th{width:52px;height:52px;border-radius:10px;background:#ddd center/cover}
+.cald-p .hr{font:800 13px var(--t);color:var(--c)}
+.cald-p.st-l .hr,.cald-p.st-x .hr{color:var(--muted)}
+.cald-p h3{margin:2px 0 6px;font-size:15px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cald-p .bar{margin:0 0 4px}
+.cald-p .tag{font-size:11.5px}
+.cald-p .hrw{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cald-v{padding:18px 0;justify-content:center}
+.cald-n{width:100%;justify-content:center}
+@media(max-width:980px){
+ .calw{grid-template-columns:1fr}
+ .calb{padding:8px}
+ .cal{gap:3px}
+ .cal .h{padding:2px 0 4px;text-align:center}
+ .cal .d{min-height:56px;padding:6px 2px;align-items:center;border-radius:10px}
+ .cal .d .n{margin:0}
+ .cal .evs{display:none}
+ .cal .dots{display:flex;gap:3px;align-items:center;margin-top:2px}
+ .cal .dots small{font:800 10px/1 var(--t);color:var(--muted)}
+ .cald{position:static}
+}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -1659,11 +1713,32 @@ function tips(){const T=[];const act=S.plans.filter(p=>p.status=='activo');
 function tipsBox(){if(COMO_REAL())return '';const O=opps(),tot=O.reduce((a,o)=>a+o.v,0);if(O.length)return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Para vender más esta semana</h2><p>${tot?'Tienes hasta '+eur(tot)+' en juego en tus próximos planes':'Sugerencias de NYXA según tus datos'}</p></div><button class="btn ln" data-go="oportunidades">Ver todas</button></div><div class="tips">${O.slice(0,3).map(o=>`<div class="tipc"><img src="/o/${o.ic}.png" alt=""><div><b>${esc(o.t)}</b><p>${esc(o.d)}</p></div><button class="btn sm" ${o.a}>${o.b}</button></div>`).join('')}</div></div>`;const T=tips();if(!T.length)return '';return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Para vender más esta semana</h2><p>Sugerencias de NYXA según tus datos</p></div></div><div class="tips">${T.map(x=>`<div class="tipc"><img src="/o/${x[0]}.png" alt=""><div><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div><button class="btn sm" ${x[4]}>${x[3]}</button></div>`).join('')}</div></div>`}
 
 let calRef=null;
+/* CALENDARIO (ADRIAN 22-dic): un día puede tener todos los planes que quieras. Cada día enseña hasta 2 y «+N más»;
+   al tocar un día, el panel de la derecha (debajo en el móvil) lista TODOS sus planes y deja crear uno ese día. */
+const CAL_MAX=2;
+const calSt=p=>{const s=pStatus(p);return s=='activo'?'a':s=='lleno'?'l':s=='pasado'?'x':s=='pausado'?'p':s=='cancelado'?'k':'a'};
+const calPlanes=k=>S.plans.filter(p=>p.d==k&&p.status!='borrador').sort((a,b)=>String(a.h).localeCompare(String(b.h)));
+function calDiaHTML(k){const ps=calPlanes(k),x=new Date(k+'T12:00'),es=k==iso(today);
+ let tt=x.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});tt=tt[0].toUpperCase()+tt.slice(1);
+ return `<aside class="box cald"><div class="cald-h"><div><h2>${es?'Hoy':tt}</h2><p class="mt">${es?tt+' · ':''}${ps.length?ps.length+(ps.length==1?' plan':' planes'):'Sin planes'}</p></div></div>
+ ${ps.length?`<div class="cald-l">${ps.map(p=>{const st=seatsOf(p);return `<button class="cald-p st-${calSt(p)}" data-open="${p.id}"><div class="th" style="background-image:url(${p.img})"></div><div class="tx"><div class="hrw"><b class="hr">${esc(p.h)}</b>${statusTag(pStatus(p))}</div><h3>${esc(p.t)}</h3><div class="bar" style="max-width:none"><i style="width:${p.p?Math.min(100,st/p.p*100):0}%"></i></div><p class="mt">${num(st)} de ${num(p.p)} plazas</p></div></button>`}).join('')}</div>`:`<p class="note cald-v">Nada este día.</p>`}
+ ${k>=iso(today)?`<button class="btn g cald-n" data-newday="${k}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nuevo plan este día</button>`:''}</aside>`}
 function vCalendario(){const base=new Date(today.getFullYear(),today.getMonth()+S.calM,1);const start=new Date(base);start.setDate(1-((base.getDay()+6)%7));const cells=[];for(let i=0;i<42;i++){const d=new Date(+start+i*DAY+3600e3);cells.push(d)}
  let mlab=base.toLocaleDateString('es-ES',{month:'long',year:'numeric'});mlab=mlab[0].toUpperCase()+mlab.slice(1);
- return `<div class="mh"><div><h1>Calendario</h1><p>Todos tus planes, de un vistazo. ${demoPill()}</p></div><div class="calnav"><b class="mes">${mlab}</b><div class="grp"><button id="cPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="cHoy">Hoy</button><button id="cNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="btn sm" data-new>Nuevo plan</button></div></div>
- <div class="cal">${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${cells.map(d=>{const k=iso(d),ps=S.plans.filter(p=>p.d==k&&p.status!='borrador');return `<div class="d ${d.getMonth()!=base.getMonth()?'o':''} ${k==iso(today)?'t':''}"><small>${d.getDate()}</small>${ps.map(p=>`<button class="${p.status=='pasado'?'pa':p.status=='pausado'?'pp':''}" data-open="${p.id}">${esc(p.h)} · ${esc(p.t)}</button>`).join('')}</div>`}).join('')}</div>`}
-function afterCalendario(){$('#cPrev').onclick=()=>{S.calM--;save();renderDash()};$('#cNext').onclick=()=>{S.calM++;save();renderDash()};$('#cHoy').onclick=()=>{S.calM=0;save();renderDash()}}
+ const mk=iso(base).slice(0,7);
+ if(!S.calSel||S.calSel.slice(0,7)!=mk){const hoy=iso(today);S.calSel=hoy.slice(0,7)==mk?hoy:(S.plans.filter(p=>p.status!='borrador'&&String(p.d).slice(0,7)==mk).map(p=>p.d).sort()[0]||iso(base))}
+ return `<div class="mh"><div><h1>Calendario</h1><p>Todos tus planes, de un vistazo. ${demoPill()}</p></div><div class="calnav"><b class="mes">${mlab}</b><div class="grp"><button id="cPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="cHoy">Hoy</button><button id="cNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="btn" data-new>Nuevo plan</button></div></div>
+ <div class="calw"><div class="box calb"><div class="cal">${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${cells.map(d=>{const k=iso(d),ps=calPlanes(k),mas=ps.length-CAL_MAX;
+  return `<div class="d ${d.getMonth()!=base.getMonth()?'o':''} ${k==iso(today)?'t':''} ${k==S.calSel?'sel':''} ${ps.length?'con':''}" data-day="${k}" tabindex="0" role="button" aria-label="${fmtD(k,{weekday:'long',day:'numeric',month:'long'})}: ${ps.length} planes"><span class="n">${d.getDate()}</span>
+  <div class="evs">${ps.slice(0,CAL_MAX).map(p=>`<button class="ev st-${calSt(p)}" data-open="${p.id}" title="${esc(p.h)} · ${esc(p.t)}"><b>${esc(p.h)}</b>${esc(p.t)}</button>`).join('')}${mas>0?`<span class="mas">+${mas} más</span>`:''}</div>
+  ${ps.length?`<span class="dots">${ps.slice(0,3).map(p=>`<i class="st-${calSt(p)}"></i>`).join('')}${ps.length>3?'<small>+</small>':''}</span>`:''}</div>`}).join('')}</div>
+  <div class="calley"><span><i class="st-a"></i>Publicado</span><span><i class="st-l"></i>Completo</span><span><i class="st-p"></i>Pausado</span><span><i class="st-x"></i>Terminado</span></div></div>
+ ${calDiaHTML(S.calSel)}</div>`}
+function afterCalendario(){$('#cPrev').onclick=()=>{S.calM--;S.calSel=null;save();renderDash()};$('#cNext').onclick=()=>{S.calM++;S.calSel=null;save();renderDash()};$('#cHoy').onclick=()=>{S.calM=0;S.calSel=iso(today);save();renderDash()};
+ const elige=k=>{S.calSel=k;save();const a=$('.cald');a.outerHTML=calDiaHTML(k);$$('.cal .d.sel').forEach(x=>x.classList.remove('sel'));const c=$(`.cal .d[data-day="${k}"]`);c&&c.classList.add('sel');bindCal();bindCommon();if(innerWidth<=980)$('.cald').scrollIntoView({behavior:'smooth',block:'start'})};
+ $$('.cal .d[data-day]').forEach(c=>{c.onclick=e=>{if(e.target.closest('[data-open]'))return;elige(c.dataset.day)};c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();elige(c.dataset.day)}}});
+ bindCal()}
+function bindCal(){$$('[data-newday]').forEach(b=>b.onclick=()=>openEdit(null,{t:'',d:b.dataset.newday,h:'10:00',l:S.biz.c,p:15,pr:30,c:'f',img:PICS[0],desc:''}))}
 
 let ciP=null;
 
