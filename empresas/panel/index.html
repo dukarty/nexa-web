@@ -678,6 +678,26 @@ body.en-visita{padding-bottom:70vh}
 .ayu-nyxa>p:not(.mt){margin-bottom:16px}
 .ayu-guias .guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 @media(max-width:760px){.ayu{grid-template-columns:1fr}.ayu-como{grid-template-columns:1fr}.ayu-como .btn{width:100%}}
+
+/* Sin huecos (ADRIAN 22-dic) */
+.facv .estado{max-width:none}
+.facg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start;margin-top:14px}
+.facg .facm>.box,.facg .facs>.box{margin-top:0!important}
+.facs{display:grid;gap:14px}
+.cig{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:stretch}
+.cig .cibox{max-width:none}
+.cistat{display:flex;flex-direction:column;gap:6px}
+.cistat .big{font:900 56px/1 var(--s);color:var(--ink);margin-top:4px}
+.cistat .big span{font:800 22px var(--s);color:var(--muted)}
+.cistat .bar{margin:10px 0 6px}
+.cipl{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.cipl .th{flex:none;width:56px;height:56px;border-radius:12px;background:#ddd center/cover}
+.cipl h3{font:800 15px/1.25 var(--s);margin:0}
+.cobra2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.cobra2>div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#FAF6F5}
+.cobra2 img{width:36px;height:36px;flex:none}
+.cobra2 p{font-size:14px;color:var(--body);margin:0}
+@media(max-width:900px){.facg,.cig,.cobra2{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -1126,7 +1146,7 @@ function vFacturacion(){
  const est=!COBRO_REAL&&!listo?ESPERA_COBRO:listo?`<div class="estado oky fac-est"><div><b>✓ ${met} lista.</b><p>Cobramos ahí la factura de cada mes.</p></div><span class="tag a">Listo</span></div>`
   :`<div class="estado ko fac-est"><div><b>Falta tu forma de pago.</b><p>Sin ella no puedes publicar planes. Los borradores sí.</p></div><span class="tag p">Falta</span></div>`;
  const bq=blq?'<div class="estado fac-est bad"><div><b>Tienes una factura sin pagar.</b><p>No puedes publicar planes nuevos. Los ya vendidos siguen. Paga la factura y se desbloquea.</p></div><span class="tag xx">Bloqueado</span></div>':'';
- return cab+av+est+bq+(listo?'':fiscalBox(false,false,!COBRO_REAL))+declHTML(d.declaracion_abierta)+facturasHTML(d.facturas)+(listo?fiscalBox(true):'')}
+ return cab+`<div class="facv">`+av+est+bq+`<div class="facg"><div class="facm">${fiscalBox(listo,false,!listo&&!COBRO_REAL)}</div><div class="facs">${declHTML(d.declaracion_abierta)}${facturasHTML(d.facturas)}</div></div></div>`}
 function afterFacturacion(){
  const en=$('#facEntrar');if(en)en.onclick=()=>APIx().entrar(S.biz.e||'');
  const re=$('#facRe');if(re)re.onclick=()=>cargarFac();
@@ -1393,7 +1413,7 @@ function vResumen(){if(COMO_REAL())return vResumenReal();const R=S.range,cur=inR
  ${stepsBox()}${tipsBox()}<div class="grid g4"><div class="box kpi bl"><small>Plazas reservadas</small><b>${num(cs)}</b><p class="dl">${delta(cs,ps)}</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${pct(occ)}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Conversión</small><b>${views?(Math.round(conv*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visitas a reserva</p></div></div>
  <div class="grid g21" style="margin-top:14px"><div class="box" id="bxLine"><div class="bh"><div><h2>Plazas reservadas por día</h2><p>Últimos ${R} días</p></div><button class="tvb">Ver como tabla</button></div><div class="chart" id="chLine"></div><div class="tvh"></div></div>
  <div class="box"><div class="bh"><div><h2>Del vistazo a la reserva</h2><p>Todos tus planes</p></div></div><div class="fn" id="fnl"></div></div></div>
- <div class="grid g2" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${next.length?next.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
+ <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${next.length?next.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
  <div class="box"><div class="bh"><h2>Últimas reservas</h2><button class="btn ln" data-go="reservas">Ver todas</button></div>${bookTable(S.book.slice().sort((a,b)=>b.at-a.at).slice(0,6),true)}</div></div>`}
 function prow(p){const s=seatsOf(p);return `<button class="prow" data-open="${p.id}"><div class="th" style="background-image:url(${p.img})"></div><div><h3>${esc(p.t)}</h3><p>${fmtD(p.d)} · ${esc(p.h)} · ${eur(p.pr)}</p><div class="bar"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p>${s} de ${p.p} plazas${waitOf(p)?' · '+waitOf(p)+' en lista de espera':''}</p></div>${statusTag(pStatus(p))}</button>`}
 function afterResumen(){if(COMO_REAL())return;const R=S.range;const vals=dailySeries(R);const labels=vals.map((v,i)=>fmtD(iso(+today-(R-1-i)*DAY),{day:'numeric',month:'short'}));lineChart($('#chLine'),labels,vals,v=>num(v)+' plazas','Plazas reservadas por día');withTable($('#bxLine'),['Día','Plazas'],labels.map((l,i)=>[l,vals[i]]).filter(r=>r[1]));
@@ -1407,8 +1427,8 @@ function vResumenReal(){const act=S.plans.filter(p=>p.status=='activo');const pr
  const hechos=S.plans.filter(p=>comoRemoto(p)&&p.status=='pasado'&&!p.cancelado);const dentro=hechos.reduce((a,p)=>a+(p.dentro||0),0),apH=hechos.reduce((a,p)=>a+seatsOf(p),0);
  return `<div class="mh"><div><h1>Hola, ${esc(S.biz.n)}</h1><p>Así van tus planes en NYXA.</p></div><div class="ctl"><button class="btn sm" data-new>Nuevo plan</button></div></div>
  ${stepsBox()}<div class="grid g4"><div class="box kpi bl"><small>Apuntadas</small><b>${num(ap)}</b><p class="dl">en tus próximos planes</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${cap?pct(ap/cap):'—'}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Entraron</small><b>${num(dentro)}</b><p class="dl">${apH?'con check-in, de '+num(apH)+' apuntadas en planes ya hechos':'con check-in en la puerta'}</p></div></div>
- <div class="grid g2" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${prox.length?prox.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
- <div class="box"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><p class="note">A cada persona le cobras tú, como siempre. Cada mes NYXA te factura solo la comisión de las plazas que te llegaron el mes anterior, y se cobra sola el día 10.</p><p class="note" style="margin-top:8px">Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div>`}
+ <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${prox.length?prox.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
+ <div class="box cobra"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><div class="cobra2"><div><img src="/o/moneda.png" alt=""><p>A cada persona le cobras tú, como siempre. Cada mes NYXA te factura solo la comisión de las plazas que te llegaron el mes anterior, y se cobra sola el día 10.</p></div><div><img src="/o/check.png" alt=""><p>Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div></div></div>`}
 
 function bookTable(list,mini){if(!list.length)return vacio(sinPlanes()?'Todavía no hay reservas, porque aún no has publicado ningún plan.':'Todavía no hay reservas. En cuanto alguien coja plaza, aparece aquí.',mini?'':accPlan());
  const st={confirmada:'<span class="tag a">Confirmada</span>',cancelada:'<span class="tag xx">Cancelada</span>',espera:'<span class="tag p">Lista de espera</span>'};
@@ -1485,7 +1505,7 @@ const solDe=p=>{const A=SOL_API();return A&&p.remoto?A.sol.filter(x=>x.plan_id==
 const solNota=p=>{if(p.ac=='Oculto')return '<p class="mt bsi">Oculto · solo con el enlace</p>';const A=SOL_API();if(!A||p.ac!='Con aprobación')return '';const n=solDe(p).length;return `<p class="mt bsi">Lo eliges tú${n?' · <b>'+n+(n==1?' solicitud':' solicitudes')+'</b>':''}</p>`};
 const fotoOk=u=>/^https:\/\/[^\s"'<>()]+$/.test(String(u||''));
 function solHTML(){const A=SOL_API();if(!A)return '';const L=A.sol||[];
- if(!L.length)return `<div class="box sol"><h2>Solicitudes para entrar</h2><p class="note" style="margin-top:6px">Nadie está esperando. En los planes «Lo elijo yo», la gente pide entrar desde la app y aquí decides tú.</p></div>`;
+ if(!L.length)return '';
  const porPlan={};L.forEach(x=>(porPlan[x.plan_id]=porPlan[x.plan_id]||[]).push(x));
  return `<div class="box sol"><h2>Solicitudes para entrar · ${L.length}</h2><p class="note" style="margin-top:6px">De cada persona ves su nombre y su primera foto. Al aceptar, entra y le avisamos. Al rechazar, no se le dice nada más.</p>${Object.keys(porPlan).map(pid=>{const p=S.plans.find(x=>x.remoto==pid)||{t:'Plan',p:0,d:'',h:''};const s=seatsOf(p);
   return `<div class="solp"><h3>${esc(p.t)}</h3><p class="mt">${p.d?fmtD(p.d)+' · '+esc(p.h)+' · ':''}${num(s)} de ${num(p.p)} plazas ocupadas</p>${porPlan[pid].map(x=>{const nom=x.nombre||'Sin nombre';
@@ -1658,10 +1678,13 @@ function vCheckinReal(){const cand=ciPlanes(),cab=`<div class="mh"><div><h1>Chec
  if(!ciP||!cand.find(p=>p.id==ciP))ciP=cand[0].id;
  const r=CI.res,cls=!r?'':r.mal?'ko':'oky';
  const grande=r?`<div class="ci-res ${r.mal?'mal':''}" role="status" aria-live="polite"><b>${esc(r.t)}</b>${r.s?`<span>${esc(r.s)}</span>`:''}</div>`:'';
- return cab+`<div class="box"><div class="cibox"><div class="f"><label for="ciSel">Plan</label><select id="ciSel">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div>
+ const cp=cand.find(x=>x.id==ciP)||cand[0],cs=seatsOf(cp),cd=cp.dentro||0;
+ return cab+`<div class="cig"><div class="box"><div class="cibox"><div class="f"><label for="ciSel">Plan</label><select id="ciSel">${cand.map(x=>`<option value="${x.id}" ${x.id==ciP?'selected':''}>${esc(x.t)} · ${fmtD(x.d,{day:'numeric',month:'short'})}</option>`).join('')}</select></div>
  <div class="f"><label for="ciCode">Código de la entrada</label><div class="ci"><input id="ciCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M4PX" class="ci-in"><button class="btn" id="ciGo">Validar</button></div></div>${(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?'<p class="o">o</p><button class="btn g ciqr" id="ciQR"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg>Escanear QR con la cámara</button>':''}
  <video id="ciVid" class="ci-vid" playsinline muted hidden></video><p class="err" id="ciErr" role="alert"></p>${grande}
- <p class="note">Una entrada validada no se puede deshacer.</p></div></div>`}
+ <p class="note">Una entrada validada no se puede deshacer.</p></div></div>
+ <div class="box cistat"><p class="mt">En la puerta</p><b class="big">${num(cd)}<span> de ${num(cs)}</span></b><p class="mt">han entrado</p><div class="bar" style="max-width:none"><i style="width:${cs?Math.min(100,cd/cs*100):0}%"></i></div>
+ <div class="cipl"><div class="th" style="background-image:url(${cp.img})"></div><div><h3>${esc(cp.t)}</h3><p class="mt">${fmtD(cp.d)} · ${esc(cp.h)}${cp.l?' · '+esc(cp.l):''}</p></div></div></div></div>`}
 /* LECTOR DE QR. Chrome/Android traen BarcodeDetector; el Safari del iPhone no. Ahí se lee con jsQR
    (empresas/panel/jsQR.min.js, Apache-2.0), que se carga la primera vez que alguien pulsa «Escanear QR». */
 let ciJsQR=null;
