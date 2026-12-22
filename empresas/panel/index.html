@@ -667,6 +667,17 @@ body.en-visita{padding-bottom:70vh}
 .incl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .incl li{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;background:#FAF6F5;font:600 14.5px/1.35 var(--t);color:var(--ink)}
 .incl li svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--ink);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+.ayu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ayu .ayu-como,.ayu .ayu-guias{grid-column:1/-1}
+.ayu-como{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
+.ayu-como img{width:56px;height:56px}
+.ayu-como p,.ayu-nyxa p{color:var(--body);margin-top:6px}
+.ayu-nyxa{display:flex;flex-direction:column;align-items:flex-start}
+.ayu-nyxa .btn{margin-top:auto}
+.ayu-nyxa .mt{font-size:13px;color:var(--muted)}
+.ayu-nyxa>p:not(.mt){margin-bottom:16px}
+.ayu-guias .guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+@media(max-width:760px){.ayu{grid-template-columns:1fr}.ayu-como{grid-template-columns:1fr}.ayu-como .btn{width:100%}}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -749,7 +760,7 @@ body.en-visita{padding-bottom:70vh}
 <section class="db" id="db" hidden>
  <aside class="sb">
   <a class="logo" href="/empresas/" style="color:#fff"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small style="color:rgba(255,255,255,.5)">Empresas</small></a>
-  <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><button class="bell como" id="comoBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>¿Cómo funciona?</button><select class="msel" id="msel" aria-label="Ir a"></select><nav id="nav"></nav>
+  <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><select class="msel" id="msel" aria-label="Ir a"></select><nav id="nav"></nav>
   <div class="meter" id="meter"></div><div class="me"><span class="av" id="meA">N</span><div><b id="meN">Tu negocio</b><span id="meP">Plan</span></div></div>
  </aside>
  <main class="mn" id="main"></main>
@@ -1743,10 +1754,14 @@ function vEquipo(){return `<div class="mh"><div><h1>Equipo</h1><p>Da acceso a tu
 function afterEquipo(){$('#tmS').onclick=()=>{if(S.team.length>=L().team){openUp('team');return}const e=$('#tmE').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){$('#tmX').textContent='Revisa el email.';return}S.team.push({e,r:$('#tmR').value,st:'Invitación enviada'});save();renderDash();toast('En el panel real le llega la invitación por email')}}
 
 function vAyuda(){const st=steps(),n=st.filter(s=>s[1]).length;const G=[['camara','Una portada que vende','Luz natural, gente disfrutando y el sitio de verdad. Es lo primero que se ve del plan.'],['ticket','Cómo poner precio','Mira lo que cobran planes parecidos y piensa en el +1: mucha gente se apunta de dos en dos.'],['reloj','Cuándo publicar','Con 2 o 3 semanas de margen: da tiempo a que la gente se organice y se apunte.'],['trato','Check-in en la puerta','Valida cada entrada con su QR o su código. Quien entra cuenta siempre; quien dice que no fue y no entró, no.']];
- return `<div class="mh"><div><h1>Ayuda</h1><p>Estamos para que te vaya bien. Si te va bien a ti, nos va bien a nosotros.</p></div></div>
- <div class="grid g21"><div><div class="box"><div class="bh"><div><h2>Tus primeros pasos</h2><p>${n} de ${st.length} hechos</p></div></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${chkHTML(st)}</div><div class="act" style="margin-top:16px"><button class="btn sm g" data-como>¿Cómo funciona? Visita o guía</button></div></div>
- <div class="box" style="margin-top:14px"><div class="bh"><h2>Guías rápidas</h2></div><div class="guide">${G.map(g=>`<div class="gd"><img src="/o/${g[0]}.png" alt=""><b>${g[1]}</b><p>${g[2]}</p></div>`).join('')}</div></div></div>
- <div class="box"><h2>Habla con NYXA</h2><p style="color:var(--body);margin-top:8px">Te ayudamos a montar tu ficha y tus planes. Te respondemos en horario laboral.</p><div class="act"><a class="btn" href="mailto:hola@holanyxa.com?subject=${encodeURIComponent('Panel de empresas')}">Escribir a NYXA</a></div></div></div>`}
+ const mail=`mailto:hola@holanyxa.com?subject=${encodeURIComponent('Panel de empresas')}`;
+ return `<div class="mh"><div><h1>Ayuda</h1><p>Todo lo que necesitas para empezar y vender más.</p></div></div>
+ <div class="ayu">
+ <div class="box ayu-como"><img src="/o/estrella.png" alt=""><div><h2>¿Cómo funciona?</h2><p>Una visita por el panel o una guía de 4 pasos: tu ficha, la verificación y tu primer plan.</p></div><button class="btn" data-como>Ver cómo funciona</button></div>
+ <div class="box"><div class="bh"><div><h2>Tus primeros pasos</h2><p>${n} de ${st.length} hechos</p></div></div><div class="prog"><i style="width:${n/st.length*100}%"></i></div><div class="chk">${chkHTML(st)}</div></div>
+ <div class="box ayu-nyxa"><h2>Habla con NYXA</h2><p>Te ayudamos a montar tu ficha y tus planes. Te respondemos en horario laboral.</p><a class="btn g" href="${mail}">Escribir a NYXA</a><p class="mt">hola@holanyxa.com</p></div>
+ <div class="box ayu-guias"><div class="bh"><h2>Guías rápidas</h2></div><div class="guide">${G.map(g=>`<div class="gd"><img src="/o/${g[0]}.png" alt=""><b>${g[1]}</b><p>${g[2]}</p></div>`).join('')}</div></div>
+ </div>`}
 function afterAyuda(){}
 
 
@@ -1883,7 +1898,7 @@ function openDetail(id){const p=S.plans.find(x=>x.id==id);if(!p)return;if((p.rem
 const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&!conNegocio();
 function show(){const cer=S.stage=='ob'&&altaCerrada();$('#cerr').hidden=!cer;$('#cerr').style.display=cer?'grid':'none';if(cer)$('#cerrDemo').onclick=()=>$('#seeDemo').click();$('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok';$('#db').hidden=S.stage!='db';if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db')renderDash();window.scrollTo(0,0)}
 $('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-$('#comoBtn').onclick=()=>comoFunciona();
+
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
 show();
 </script>
