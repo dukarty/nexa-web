@@ -3,98 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entra en NYXA · Empresas</title>
-<meta name="description" content="Da de alta tu negocio en NYXA y entra ya en tu panel. Sin cuota ni permanencia: solo pagas comisión por plaza vendida.">
+<title>Próximamente · NYXA para empresas</title>
+<meta name="description" content="Próximamente abriremos la incorporación de nuevas empresas a NYXA.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://holanyxa.com/empresas/alta">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NYXA">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://holanyxa.com/empresas/alta">
-<meta property="og:title" content="Entra en NYXA · Empresas">
-<meta property="og:description" content="Da de alta tu negocio en NYXA y entra ya en tu panel.">
+<meta property="og:title" content="Próximamente · NYXA para empresas">
+<meta property="og:description" content="Próximamente abriremos la incorporación de nuevas empresas a NYXA.">
 <meta property="og:image" content="https://holanyxa.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Entra en NYXA · Empresas">
-<meta name="twitter:description" content="Da de alta tu negocio en NYXA y entra ya en tu panel.">
+<meta name="twitter:title" content="Próximamente · NYXA para empresas">
+<meta name="twitter:description" content="Próximamente abriremos la incorporación de nuevas empresas a NYXA.">
 <meta name="twitter:image" content="https://holanyxa.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/s.css">
 <link rel="stylesheet" href="/tinder.css">
 <style>
-/* ─── ALTA DE EMPRESA ─────────────────────────────────────────────────────
-   Mismo sistema que el resto de la web: el papel, el azul de marca, Archivo
-   para los titulares y las entradas .rv. Solo lo propio del formulario. */
-.alta{padding:clamp(120px,13vw,180px) 20px clamp(70px,8vw,110px);background:var(--grey)}
-.alta .wrap{max-width:620px;margin:0 auto}
-.alta .intro{text-align:center;margin-bottom:clamp(26px,3.4vw,40px)}
-.alta .intro h1,.alta .intro .lead{margin-inline:auto}
-
-.alta h1{font:900 clamp(36px,4.6vw,58px)/1.05 var(--s);letter-spacing:-.03em;color:var(--ink);max-width:16ch}
+/* ─── ALTA DE EMPRESAS · CERRADA TEMPORALMENTE (23-dic-2026, decisión de David) ───
+   Aquí estaba el formulario. Para volver a abrir: revertir este cambio, que devuelve el
+   formulario, y poner ALTA_EMPRESAS_ABIERTA a true en /config.js. */
+.alta{padding:clamp(130px,15vw,210px) 20px clamp(90px,11vw,150px);background:var(--grey)}
+.alta .wrap{max-width:680px;margin:0 auto;text-align:center}
+.alta .lbl{display:block;color:var(--muted);margin-bottom:18px}
+.alta h1{font:900 clamp(36px,5vw,62px)/1.04 var(--s);letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);max-width:14ch;margin-inline:auto}
 .alta h1 em{font-style:normal;color:var(--blue)}
-.alta .lead{margin-top:18px;color:var(--body);font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.55;max-width:48ch}
-
-.gan{margin-top:clamp(28px,3.4vw,42px);display:grid;gap:16px}
-.gan li{display:flex;gap:13px;align-items:flex-start;list-style:none}
-.gan svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px;color:var(--blue)}
-.gan b{display:block;font:800 15.5px var(--t);color:var(--ink)}
-.gan span{color:var(--body);font-size:14.5px;line-height:1.5}
-
-.card{background:#fff;border-radius:26px;padding:clamp(24px,3vw,36px);
-  box-shadow:0 20px 50px -28px rgba(26,18,22,.3),inset 0 0 0 1px var(--line)}
-.card h2{font:800 20px var(--s);letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
-.card .sb{color:var(--muted);font-size:13.5px;margin-bottom:22px}
-.row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
-.fld label{font:700 13px var(--t);color:var(--ink)}
-.fld input,.fld select,.fld textarea{font:500 15px var(--t);color:var(--ink);background:#fff;
-  padding:13px 15px;border:0;border-radius:13px;box-shadow:inset 0 0 0 1px var(--line);width:100%;
-  transition:box-shadow .2s var(--e)}
-.fld input:hover,.fld select:hover,.fld textarea:hover{box-shadow:inset 0 0 0 1px #cfd6e4}
-.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{
-  outline:3px solid var(--blue);outline-offset:2px;box-shadow:inset 0 0 0 1px var(--blue)}
-.fld textarea{resize:vertical;min-height:86px;line-height:1.5}
-.fld .pie{display:flex;justify-content:space-between;gap:10px;min-height:16px}
-.fld .pie small{color:var(--muted);font-size:12.5px}
-.fld .mal{color:#C0392B;font-size:12.5px}
-.fld.ko input,.fld.ko select,.fld.ko textarea{box-shadow:inset 0 0 0 1.5px #C0392B}
-.enviar{width:100%;justify-content:center;margin-top:8px}
-.enviar[disabled]{opacity:.5;pointer-events:none}
-.nota{margin-top:15px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.55}
-.nota a{color:var(--body);text-decoration:underline}
-
-.alta h1{text-transform:uppercase}
-/* `.btn` no existe en s.css (allí es .pill): sin esto el botón salía gris, de sistema. */
-.alta .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
-  font:700 16px/1 var(--t);padding:17px 26px;border-radius:99px;background:var(--blue);color:#fff;
-  transition:background .2s,transform .2s var(--e)}
+.alta .lead{margin:20px auto 0;color:var(--body);font-size:clamp(16px,1.25vw,18px);line-height:1.6;max-width:46ch}
+.alta .acc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.alta .btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 var(--t);padding:17px 26px;border-radius:99px;
+  background:var(--blue);color:#fff;text-decoration:none;transition:background .2s,transform .2s var(--e)}
 .alta .btn:hover{background:var(--blue2)}.alta .btn:active{transform:scale(.98)}
-.alta .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.cod{text-align:center}
-.cod h2{font:900 clamp(24px,2.6vw,32px)/1.1 var(--s);letter-spacing:-.025em;text-transform:uppercase;margin-bottom:10px}
-.cod .cod-txt{color:var(--body);line-height:1.55;margin-bottom:22px;overflow-wrap:anywhere}
-.cod form{text-align:left}
-.cod #cod{font:700 24px/1 var(--t);letter-spacing:.22em;text-align:center;padding:16px 12px}
-.cod #cod::placeholder{color:#D8CDD0}
-.cod-mas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:18px}
-.lnk{all:unset;cursor:pointer;color:var(--blue);font:700 14px var(--t);text-decoration:underline;text-underline-offset:3px}
-.lnk:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
-.lnk[disabled]{color:var(--muted);cursor:default;text-decoration:none}
-.trampa{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-.sug{all:unset;cursor:pointer;margin-top:2px;color:var(--blue);font:700 13px var(--t);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.mal-env{margin-top:12px;text-align:center;min-height:0}
-.aviso-ses{margin-bottom:20px;padding:14px 16px;border-radius:14px;background:var(--grey);color:var(--body);font-size:14px;line-height:1.5}
-.aviso-ses p{overflow-wrap:anywhere}.aviso-ses>div{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
-.alta .btn.sm{padding:11px 18px;font-size:14px}
-.cod-ok{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grey);color:var(--ink);font:600 14px/1.5 var(--t)}
-.aviso-ko{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grey);color:var(--body);font-size:13.5px;line-height:1.5;text-align:left}
-.alta .acepto{margin:6px 0 14px}.alta .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer;color:var(--body,#4A3E44)}
-.alta .chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#A61E3C}.alta .chk a{color:#A61E3C;font-weight:700}
-.alta .acepto.ko .chk{color:#c8401c}
+.alta .btn:focus-visible,.alta .ya a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.alta .ya{margin-top:26px;color:var(--muted);font-size:14.5px;line-height:1.55}
+.alta .ya a{color:var(--blue);font-weight:700;text-underline-offset:3px}
 </style>
 <link rel="stylesheet" href="/pie.css">
 <link rel="stylesheet" href="/marca.css">
@@ -113,108 +59,13 @@
 
 <section class="alta">
  <div class="wrap">
-
-  <div class="rv intro">
-   <span class="eye">NYXA para empresas</span>
-   <h1>Cuéntanos <em>qué hacéis.</em></h1>
-   <p class="lead">Rellena esto y entras ya en tu panel. Sin cuota ni permanencia: solo pagas por plaza vendida.</p>
+  <div>
+   <span class="lbl">NYXA para empresas</span>
+   <h1>Abrimos <em>muy pronto.</em></h1>
+   <p class="lead">Próximamente abriremos la incorporación de nuevas empresas. Estamos cuidando cada detalle para que publicar vuestros planes en NYXA sea fácil desde el primer día.</p>
+   <div class="acc"><a class="btn" href="/empresas/">Ver NYXA para empresas</a></div>
+   <p class="ya">¿Tu negocio ya tiene cuenta? <a href="/empresas/panel/?entrar=1">Entra en tu panel</a>.</p>
   </div>
-
-  <div class="rv">
-   <div class="card" id="form-lado">
-    <h2>Tus datos</h2>
-    <p class="sb">Un minuto. Con esto montamos tu ficha.</p>
-
-    <div class="aviso-ses" id="aviso-ses" hidden>
-     <p>Has entrado como <b id="ses-correo"></b>. ¿Es tu negocio?</p>
-     <div><a class="btn sm" href="/empresas/panel/">Ir a mi panel</a><button type="button" class="lnk" id="ses-salir">Salir y usar otro correo</button></div>
-    </div>
-    <form id="f" novalidate>
-     <!-- Trampa para robots: una persona no lo ve ni lo rellena. -->
-     <div class="trampa" aria-hidden="true"><label for="web_empresa">No rellenes esto</label><input id="web_empresa" name="web_empresa" tabindex="-1" autocomplete="off"></div>
-     <div class="fld" id="w-negocio">
-      <label for="negocio">Nombre del negocio</label>
-      <input id="negocio" name="negocio" autocomplete="organization" maxlength="80" required>
-      <div class="pie"><small></small><div class="mal" id="e-negocio"></div></div>
-     </div>
-
-     <div class="row">
-      <div class="fld" id="w-sector">
-       <label for="sector">Qué ofrecéis</label>
-       <select id="sector" name="sector" required>
-        <option value="">Elige…</option>
-        <option value="viajes">Viajes y escapadas</option>
-        <option value="turismo">Turismo activo</option>
-        <option value="catas">Catas y bodegas</option>
-        <option value="talleres">Talleres</option>
-        <option value="clases">Clases y escuelas</option>
-        <option value="cenas">Restaurantes y cenas</option>
-        <option value="ocio">Ocio nocturno</option>
-        <option value="deporte">Deporte social</option>
-        <option value="otra">Otra cosa</option>
-       </select>
-       <div class="pie"><small></small><div class="mal" id="e-sector"></div></div>
-      </div>
-      <div class="fld" id="w-ciudad">
-       <label for="ciudad">Ciudad</label>
-       <input id="ciudad" name="ciudad" value="Valencia" autocomplete="address-level2" maxlength="60" required>
-       <div class="pie"><small></small><div class="mal" id="e-ciudad"></div></div>
-      </div>
-     </div>
-
-     <div class="row">
-      <div class="fld" id="w-email">
-       <label for="email">Email de contacto</label>
-       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required>
-       <div class="pie"><small></small><div class="mal" id="e-email"></div></div>
-       <button type="button" class="sug" id="sug-email" hidden></button>
-      </div>
-      <div class="fld" id="w-tel">
-       <label for="tel">Teléfono</label>
-       <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required>
-       <div class="pie"><small></small><div class="mal" id="e-tel"></div></div>
-      </div>
-     </div>
-
-     <div class="fld" id="w-que">
-      <label for="que">Qué organizáis, en una línea</label>
-      <textarea id="que" name="que" maxlength="200" minlength="10" required
-       placeholder="Rutas en kayak por la Albufera, grupos de 8 personas, fines de semana."></textarea>
-      <div class="pie"><small><span id="cnt">0</span>/200</small><div class="mal" id="e-que"></div></div>
-     </div>
-
-     <div class="fld acepto" id="w-acepto">
-      <label class="chk"><input type="checkbox" id="acepto" name="acepto" required> <span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>: sin cuota, y del 10 al 18&nbsp;% por plaza vendida con NYXA.</span></label>
-      <div class="mal" id="e-acepto"></div>
-     </div>
-
-     <button class="btn enviar" id="enviar" type="submit">Entrar en mi panel</button>
-     <p class="mal mal-env" id="e-enviar" role="alert"></p>
-     <p class="nota">Te mandamos un código a ese correo para entrar: sin contraseñas. Cómo tratamos tus datos, en <a href="/privacidad">privacidad</a>.</p>
-    </form>
-   </div>
-
-   <div class="card cod" id="codigo-lado" hidden>
-    <h2>Mira tu correo.</h2>
-    <p class="cod-txt">Te hemos mandado un código a <b id="cod-email"></b>.</p>
-    <form id="fcod" novalidate>
-     <div class="fld" id="w-cod">
-      <label for="cod">Pega aquí el código</label>
-      <input id="cod" name="cod" inputmode="numeric" autocomplete="one-time-code" placeholder="12345678" maxlength="24" aria-describedby="cod-pista e-cod">
-      <div class="pie"><small id="cod-pista">8 cifras. El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small></div>
-      <div class="mal" id="e-cod" role="alert"></div>
-     </div>
-     <button class="btn enviar" id="entrar" type="submit" disabled>Entrar</button>
-    </form>
-    <div class="cod-mas">
-     <button type="button" class="lnk" id="reenviar">Reenviar código</button>
-     <button type="button" class="lnk" id="cambiar">¿Correo equivocado? Cámbialo</button>
-    </div>
-    <p class="cod-ok" id="cod-ok" role="status" hidden></p>
-    <p class="nota">Entras con lo que acabas de escribir. Dentro te guiamos paso a paso.</p>
-   </div>
-  </div>
-
  </div>
 </section>
 
@@ -257,351 +108,5 @@
 
 <script src="/config.js"></script>
 <script src="/app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/empresas/codigo.js"></script>
-<script src="/empresas/validar.js"></script>
-<script>
-/* Alta de empresa, sin esperas (1-dic).
-
-   1. Guarda el contacto en leads_organizadores (INSERT público, no deja leer).
-   2. Pide el código de acceso a ese correo (crea la cuenta si no existe).
-   3. La misma tarjeta pasa a «pega aquí el código»; al comprobarlo, el negocio
-      entra en /empresas/panel/ ya con sesión, y el panel monta su ficha con lo
-      que escribió aquí (localStorage nyxa_alta_v1, mismo origen).
-
-   Antes se le decía «te escribimos para montarlo contigo» y se quedaba
-   esperando, aunque el correo ya le traía un código para entrar solo.
-
-   Lo que puede salir mal está cubierto aquí y probado sin tocar producción:
-   correo con erratas o temporal, teléfono raro, robots, doble clic, sin red,
-   contacto repetido, código mal pegado / caducado / demasiados intentos,
-   correo que ya tenía cuenta (con o sin negocio) y sesión de otra persona. */
-(() => {
-  const $ = s => document.querySelector(s);
-  const f = $('#f'), btn = $('#enviar'), C = window.NEXA || {};
-  const COD = window.NYXA_CODIGO, V = window.NYXA_VALIDAR;
-  const aviso = t => (window.NX && NX.toast) ? NX.toast(t) : alert(t);
-  const ESPERA = 60;          // segundos entre un código y el siguiente
-  const MAX_REENVIOS = 3;     // después, que mire en spam o nos escriba
-  const MAX_FALLOS = 5;       // códigos mal puestos antes de pedir uno nuevo
-  const MIN_MS = 3000;        // nadie rellena esto en menos de 3 s; un robot, sí
-  const BORRADOR = 'nyxa_alta_borrador';
-  const CONDICIONES = '2026-12-02-v3';   // versión de /empresas/condiciones/ que acepta
-  const t0 = Date.now();
-  const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
-  const escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-
-  $('#que').addEventListener('input', e => $('#cnt').textContent = e.target.value.length);
-
-  /* ── Lo escrito no se pierde: borrador en el navegador ─────────────── */
-  const CAMPOS = ['negocio', 'sector', 'ciudad', 'email', 'tel', 'que'];
-  const b0 = leer(BORRADOR);
-  if (b0) CAMPOS.forEach(k => { if (b0[k] && $('#' + k)) $('#' + k).value = b0[k]; });
-  /* El enlace de nuestros correos trae el nombre, el tipo y qué hacen, para que solo
-     tenga que repasarlo y poner su correo y su teléfono (estos nunca van en el enlace). */
-  try {
-    const q = new URLSearchParams(location.search);
-    [['negocio', 'negocio'], ['sector', 'sector'], ['que', 'que'], ['ciudad', 'ciudad']].forEach(([p, k]) => {
-      const v = (q.get(p) || '').slice(0, k === 'que' ? 200 : 80);
-      const el = $('#' + k);
-      if (v && el && !(b0 && b0[k])) el.value = v;
-    });
-  } catch (e) {}
-  $('#cnt').textContent = $('#que').value.length;
-  f.addEventListener('input', () => {
-    const b = {}; CAMPOS.forEach(k => b[k] = $('#' + k).value); escribir(BORRADOR, b);
-    $('#e-enviar').textContent = '';
-  });
-
-  const limpiar = () => {
-    document.querySelectorAll('#f .mal').forEach(e => e.textContent = '');
-    document.querySelectorAll('#f .fld').forEach(e => e.classList.remove('ko'));
-  };
-  const fallo = (c, t) => { $('#e-' + c).textContent = t; $('#w-' + c).classList.add('ko'); return false; };
-
-  /* ── «¿Querías decir …?» ───────────────────────────────────────────── */
-  let sugIgnorada = '';
-  const sug = $('#sug-email');
-  function mirarErrata() {
-    const e = V.limpio($('#email').value).toLowerCase(), bueno = V.sugerencia(e);
-    if (bueno && e !== sugIgnorada) { sug.textContent = '¿Querías decir ' + bueno + '?'; sug.dataset.bueno = bueno; sug.hidden = false; return true; }
-    sug.hidden = true; return false;
-  }
-  $('#email').addEventListener('blur', mirarErrata);
-  $('#email').addEventListener('input', () => { sug.hidden = true; });
-  sug.addEventListener('click', () => {
-    $('#email').value = sug.dataset.bueno; sug.hidden = true;
-    $('#e-email').textContent = ''; $('#w-email').classList.remove('ko');
-    f.dispatchEvent(new Event('input'));
-  });
-
-  function valida(d) {
-    limpiar();
-    let ok = true, m;
-    if ((m = V.nombre(d.negocio)))  ok = fallo('negocio', m);
-    if (!d.sectorCod)               ok = fallo('sector', 'Elige qué ofrecéis (o «Otra cosa»).');
-    if (d.ciudad.length < 2 || !/\p{L}/u.test(d.ciudad)) ok = fallo('ciudad', 'Dinos la ciudad.');
-    if ((m = V.correo(d.email)))    ok = fallo('email', m);
-    else if (mirarErrata()) {       // errata probable: se avisa una vez; si vuelve a pulsar, sigue
-      sugIgnorada = d.email;
-      ok = fallo('email', 'Revisa el correo: ahí te llega el código para entrar.');
-    }
-    if ((m = V.telefono(d.tel)))    ok = fallo('tel', m);
-    if (d.que.length < 10)          ok = fallo('que', 'Cuéntanos un poco más (mínimo 10 letras).');
-    if (!d.acepto)                  ok = fallo('acepto', 'Marca la casilla para aceptar las condiciones.');
-    return ok;
-  }
-
-  /* ── Guardar el contacto ───────────────────────────────────────────── */
-  const enviarLead = cuerpo => fetch(C.SUPABASE_URL + '/rest/v1/leads_organizadores', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'apikey': C.SUPABASE_ANON_KEY,
-      'Authorization': 'Bearer ' + C.SUPABASE_ANON_KEY,
-      'Prefer': 'return=minimal'
-    },
-    body: JSON.stringify(cuerpo)
-  });
-  /* Repetido (409 / 23505) cuenta como guardado: ya lo teníamos. */
-  async function yaEsta(r) {
-    if (!r) return false;
-    if (r.ok || r.status === 409) return true;
-    try { const j = await r.clone().json(); return j && j.code === '23505'; } catch (e) { return false; }
-  }
-  const espera = ms => new Promise(r => setTimeout(r, ms));
-  async function guardarLead(d) {
-    const con = { que_organiza: d.sector + ' · ' + d.que, nombre_negocio: d.negocio, telefono: d.tel,
-                  ciudad: d.ciudad, origen: 'web_empresas', email: d.email };
-    for (let i = 0; i < 2; i++) {               // un reintento si falla la red
-      let r = null;
-      try { r = await enviarLead(con); } catch (e) {}
-      if (await yaEsta(r)) return 'ok';
-      if (r && r.status >= 400 && r.status < 500) {
-        /* Si la columna email aún no estuviera en producción, se reenvía con
-           el correo dentro del texto, antes que perder el contacto. */
-        const sin = { ...con, que_organiza: con.que_organiza + ' · Email: ' + d.email }; delete sin.email;
-        let r2 = null;
-        try { r2 = await enviarLead(sin); } catch (e) {}
-        return (await yaEsta(r2)) ? 'ok' : 'ko';
-      }
-      if (i === 0) await espera(1200);
-    }
-    return 'sin-red';
-  }
-
-  /* ── Supabase ──────────────────────────────────────────────────────── */
-  /* El cliente se crea al usarlo, con `fetch` resuelto en cada llamada: guarda
-     la sesión en el localStorage de este origen, que es el que lee el panel. */
-  let _sb = null;
-  const sb = () => {
-    if (_sb) return _sb;
-    if (!window.supabase || !C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return null;
-    _sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
-      global: { fetch: (...a) => window.fetch(...a) }
-    });
-    return _sb;
-  };
-  const esRed = e => /failed to fetch|networkerror|load failed|network/i.test(String((e && e.message) || e || ''));
-  const esLimite = e => e && (Number(e.status) === 429 || /rate.?limit|security purposes|after \d+ seconds/i.test(String(e.message || '') + ' ' + String(e.code || '')));
-
-  async function pedirCodigo(email) {
-    const cli = sb();
-    if (!cli) return { ok: false, motivo: 'No podemos mandarte el código ahora. Escríbenos a hola@holanyxa.com.' };
-    try {
-      const { error } = await cli.auth.signInWithOtp({
-        email,
-        options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/empresas/panel/' }
-      });
-      if (error) return { ok: false, red: esRed(error), limite: esLimite(error), motivo: COD.humano(error, 'enviar') };
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, red: true, motivo: COD.humano(e, 'enviar') };
-    }
-  }
-
-  /* ── Ya hay una sesión en este navegador ───────────────────────────── */
-  (async () => {
-    const cli = sb(); if (!cli) return;
-    let ses = null;
-    try { ({ data: { session: ses } } = await cli.auth.getSession()); } catch (e) {}   // local, no llama a nadie
-    const correoSes = ses && ses.user && ses.user.email;
-    if (!correoSes) return;
-    $('#ses-correo').textContent = correoSes;
-    $('#aviso-ses').hidden = false;
-  })();
-  $('#ses-salir').addEventListener('click', async () => {
-    const cli = sb();
-    try { await cli.auth.signOut({ scope: 'local' }); } catch (e) {}
-    $('#aviso-ses').hidden = true;
-    const e = $('#email'); e.focus();
-    aviso('Has salido. Escribe el correo de tu negocio.');
-  });
-
-  /* ── La tarjeta del código ─────────────────────────────────────────── */
-  let correo = '', reloj = null, reenvios = 0, fallos = 0, tInicio = 0;
-  const campo = $('#cod'), entrar = $('#entrar'), reenviar = $('#reenviar');
-  const errCod = t => { $('#e-cod').textContent = t || ''; $('#w-cod').classList.toggle('ko', !!t); };
-
-  function cuentaAtras(seg) {
-    clearInterval(reloj);
-    if (reenvios >= MAX_REENVIOS) {
-      reenviar.disabled = true; reenviar.textContent = 'Ya te hemos mandado varios códigos';
-      return;
-    }
-    let n = seg;
-    const pinta = () => {
-      if (n <= 0) { clearInterval(reloj); reenviar.disabled = false; reenviar.textContent = 'Reenviar código'; return; }
-      reenviar.disabled = true; reenviar.textContent = 'Reenviar código (' + n + ' s)'; n--;
-    };
-    pinta(); reloj = setInterval(pinta, 1000);
-  }
-
-  function aCodigo(email, motivo, seg) {
-    correo = email; fallos = 0; tInicio = Date.now();
-    $('#cod-email').textContent = email;
-    $('#cod-ok').hidden = true;
-    campo.value = ''; campo.disabled = false; entrar.disabled = true; entrar.textContent = 'Entrar'; errCod(motivo || '');
-    $('#form-lado').hidden = true;
-    $('#codigo-lado').hidden = false;
-    cuentaAtras(seg || ESPERA);
-    $('#codigo-lado').scrollIntoView({ block: 'center', behavior: 'smooth' });
-    setTimeout(() => campo.focus({ preventScroll: true }), 350);
-  }
-
-  campo.addEventListener('input', () => {
-    const d = COD.limpiar(campo.value);
-    // Si lo pegan con espacios, guiones o texto, se queda solo con las cifras.
-    if (/\D/.test(campo.value)) campo.value = d;
-    if (fallos >= MAX_FALLOS) { entrar.disabled = true; return; }   // el aviso se queda hasta pedir otro
-    errCod('');
-    entrar.disabled = d.length < COD.MINIMO;
-    if (d.length === COD.LARGO) $('#fcod').requestSubmit();
-  });
-
-  /* Después de entrar: ¿esta cuenta ya existía? ¿ya tenía negocio? */
-  async function queHay(cli, user) {
-    const out = { negocio: false, cuentaVieja: false };
-    try {
-      const { data } = await cli.rpc('panel_datos');
-      out.negocio = !!(data && !data.sin_negocio && data.negocio);
-    } catch (e) {}
-    const creada = user && user.created_at ? Date.parse(user.created_at) : NaN;
-    out.cuentaVieja = !isNaN(creada) && creada < t0 - 5 * 60 * 1000;   // existía antes de abrir esta página
-    return out;
-  }
-
-  let comprobando = false;
-  $('#fcod').addEventListener('submit', async ev => {
-    ev.preventDefault();
-    if (comprobando) return;
-    if (fallos >= MAX_FALLOS) { errCod('Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».'); return; }
-    const token = COD.limpiar(campo.value);
-    if (token.length < COD.MINIMO) { errCod('El código tiene 8 cifras.'); campo.focus(); return; }
-    const cli = sb();
-    if (!cli) { errCod('No podemos comprobarlo ahora. Escríbenos a hola@holanyxa.com.'); return; }
-    comprobando = true; entrar.disabled = true; entrar.textContent = 'Comprobando…';
-    let error = null, data = null;
-    try { ({ data, error } = await cli.auth.verifyOtp({ email: correo, token, type: 'email' })); }
-    catch (e) { error = e; }
-    if (error) {
-      comprobando = false;
-      if (!esRed(error) && !esLimite(error)) fallos++;
-      entrar.textContent = 'Entrar';
-      if (fallos >= MAX_FALLOS) {
-        entrar.disabled = true;
-        errCod('Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».');
-        if (!reenviar.disabled || reenvios < MAX_REENVIOS) { clearInterval(reloj); reenviar.disabled = false; reenviar.textContent = 'Reenviar código'; }
-      } else { entrar.disabled = false; errCod(COD.humano(error, 'comprobar')); campo.select(); }
-      return;
-    }
-    try { localStorage.removeItem(BORRADOR); } catch (e) {}
-    entrar.textContent = 'Dentro.';
-    const q = await queHay(cli, data && data.user);
-    let msj = '';
-    if (q.negocio) msj = 'Ya tienes cuenta. Te llevamos a tu panel.';
-    else if (q.cuentaVieja) msj = 'Este correo ya tiene cuenta en la app de NYXA. Usarás la misma cuenta para tu negocio.';
-    try { if (msj) sessionStorage.setItem('nyxa_aviso_panel', msj); } catch (e) {}
-    if (msj) { $('#cod-ok').textContent = msj; $('#cod-ok').hidden = false; await espera(1800); }
-    location.href = '/empresas/panel/';
-  });
-
-  reenviar.addEventListener('click', async () => {
-    if (reenviar.disabled || !correo) return;
-    if (reenvios >= MAX_REENVIOS) return;
-    reenviar.disabled = true; reenviar.textContent = 'Enviando…';
-    if (leadPendiente) { const st = await guardarLead(leadPendiente); if (st === 'ok') leadPendiente = null; }
-    const r = await pedirCodigo(correo);
-    if (r.ok) {
-      reenvios++; fallos = 0; campo.disabled = false; errCod('');
-      aviso('Código nuevo enviado a ' + correo);
-      if (reenvios >= MAX_REENVIOS) errCod('Si no te llega, mira en spam o escríbenos a hola@holanyxa.com.');
-      cuentaAtras(ESPERA);
-    } else { errCod(r.motivo); cuentaAtras(r.limite ? ESPERA : 15); }
-  });
-
-  $('#cambiar').addEventListener('click', () => {
-    clearInterval(reloj); reenvios = 0;
-    $('#codigo-lado').hidden = true;
-    $('#form-lado').hidden = false;
-    btn.disabled = false; btn.textContent = 'Entrar en mi panel';
-    const e = $('#email'); e.focus(); e.select();
-  });
-
-  /* ── Enviar el formulario ──────────────────────────────────────────── */
-  let enviando = false, leadPendiente = null;
-  f.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    if (enviando) return;                           // sin dobles envíos
-    $('#e-enviar').textContent = '';
-    const sel = $('#sector');
-    const d = {
-      negocio: V.limpio($('#negocio').value).slice(0, 80),
-      sector: sel.selectedOptions[0] ? sel.selectedOptions[0].text : '',
-      sectorCod: sel.value,
-      ciudad: V.limpio($('#ciudad').value).slice(0, 60),
-      email: V.limpio($('#email').value).toLowerCase(),
-      tel: $('#tel').value, que: V.limpio($('#que').value).slice(0, 200),
-      acepto: $('#acepto').checked
-    };
-    if (!valida(d)) { document.querySelector('.fld.ko')?.scrollIntoView({block:'center',behavior:'smooth'}); return; }
-    d.tel = V.telefonoNormal(d.tel);
-    $('#tel').value = d.tel;
-
-    /* Robots: la casilla trampa, o rellenarlo todo en menos de 3 segundos. A
-       la trampa no se le dice nada (no se envía nada); a la prisa, sí. */
-    if ($('#web_empresa').value) { aCodigo(d.email, ''); return; }
-    if (Date.now() - t0 < MIN_MS) { $('#e-enviar').textContent = 'Vas muy rápido. Revisa los datos y vuelve a pulsar.'; return; }
-
-    if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) {
-      $('#e-enviar').textContent = 'No podemos enviarlo ahora. Escríbenos a hola@holanyxa.com.'; return;
-    }
-
-    /* Antes de enviar nada, lo escrito queda guardado: para el panel (que no
-       se lo vuelva a pedir) y por si se corta la red. `e` sirve para no
-       usarlo con otra cuenta en el mismo equipo. */
-    escribir('nyxa_alta_v1', { n: d.negocio, s: d.sectorCod, c: d.ciudad, e: d.email, t: d.tel, d: d.que, at: Date.now(),
-                               cond: { v: CONDICIONES, at: new Date().toISOString() } });
-
-    enviando = true; btn.disabled = true;
-    const antes = btn.textContent;
-    btn.textContent = 'Enviando…';
-    const listo = () => { enviando = false; btn.disabled = false; btn.textContent = antes; };
-
-    const st = await guardarLead(d);
-    leadPendiente = st === 'ok' ? null : d;
-    if (st !== 'ok') console.warn('[NYXA] el contacto no se guardó (' + st + '); se reintenta al reenviar el código.');
-
-    const env = await pedirCodigo(d.email);
-    if (env.ok) { listo(); aCodigo(d.email, ''); return; }
-    if (env.limite) { listo(); aCodigo(d.email, env.motivo); return; }   // probablemente ya tiene uno en el correo
-    listo();
-    $('#e-enviar').textContent = (env.red
-      ? 'No hay conexión. Lo que has escrito está guardado: vuelve a pulsar cuando tengas red.'
-      : env.motivo + ' Lo que has escrito está guardado.');
-  });
-})();
-</script>
 </body>
 </html>

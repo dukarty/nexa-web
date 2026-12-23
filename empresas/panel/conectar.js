@@ -30,6 +30,10 @@
   });
   API.sb = sb;
 
+  /* Alta de empresas nuevas cerrada (config.js). Si falta el dato, también cerrada. */
+  const ALTA_ABIERTA = CFG.ALTA_EMPRESAS_ABIERTA === true;
+  const ALTA_CERRADA = 'Próximamente abriremos la incorporación de nuevas empresas.';
+
   /* ── Traer los datos reales ──────────────────────────────────────────── */
   async function traer() {
     const { data, error } = await sb.rpc('panel_datos');
@@ -171,8 +175,8 @@
     if (API.sesion && API.error === 'sin-negocio') {
       const correo = (API.sesion.user && API.sesion.user.email) || 'tu cuenta';
       banda.innerHTML = '<b>Has entrado como ' + esc(correo) + '.</b>'
-        + ' Todavía no tienes tu negocio en NYXA.'
-        + '<button id="altaEmp" class="cta">Crear mi ficha</button>'
+        + (ALTA_ABIERTA ? ' Todavía no tienes tu negocio en NYXA.<button id="altaEmp" class="cta">Crear mi ficha</button>'
+                        : ' Esta cuenta no tiene negocio en NYXA. ' + ALTA_CERRADA)
         + '<button id="salirEmp">Salir</button>';
       banda.style.background = '#861830';
       const a = document.getElementById('altaEmp');
@@ -183,7 +187,7 @@
     }
 
     banda.innerHTML = '<b>Vista previa</b> · datos de ejemplo'
-      + '<a class="cta" href="/empresas/alta/">Quiero mi panel</a>'
+      + '<a class="cta" href="/empresas/alta/">' + (ALTA_ABIERTA ? 'Quiero mi panel' : 'Próximamente') + '</a>'
       + (API.error === 'sin-config' ? '' : '<button id="entrarEmp">Ya tengo cuenta</button>')
       + '<button id="reset">Reiniciar</button>';
     const e = document.getElementById('entrarEmp');
@@ -236,9 +240,11 @@
       let error = null;
       try {
         ({ error } = await sb.auth.signInWithOtp({
-          email, options: { emailRedirectTo: location.origin + '/empresas/panel/' }
+          email, options: { shouldCreateUser: ALTA_ABIERTA, emailRedirectTo: location.origin + '/empresas/panel/' }
         }));
       } catch (e) { error = e; }
+      if (error && !ALTA_ABIERTA && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
+        return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA. ' + ALTA_CERRADA);
       if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
       pasoCodigo(email);
     };
@@ -330,6 +336,9 @@
       volcar(await traer()); avisar();
       return { ok:true, actualizado:true };
     }
+
+    if (API.error !== 'sin-negocio') return { ok:false, motivo:'No hemos podido comprobar tu cuenta. Prueba otra vez.' };
+    if (!ALTA_ABIERTA) return { ok:false, cerrada:true, motivo: ALTA_CERRADA };
 
     const { error } = await sb.from('businesses').insert({
       owner_user_id: session.user.id,   // lo exige la política de alta (= auth.uid())
@@ -1140,7 +1149,7 @@
         if (altaMia) traerDelAlta(alta, true);
         /* Entra directamente con lo que escribió: la ficha se crea sola. */
         const S = elEstado();
-        if (altaMia && S && S.biz && S.biz.n && !autoIntentado) {
+        if (ALTA_ABIERTA && altaMia && S && S.biz && S.biz.n && !autoIntentado) {
           autoIntentado = true;
           API.autoFicha = await API.altaNegocio();
           if (API.autoFicha && !API.autoFicha.ok)
@@ -1157,7 +1166,7 @@
     /* La guía de la primera vez: se abre sola hasta que la ve (o la salta). */
     const S = elEstado();
     const vista = (() => { try { return guiaVista(); } catch (e) { return true; } })();
-    if (S && !vista && (session || altaMia)) {
+    if (S && !vista && (API.conectado || (ALTA_ABIERTA && (session || altaMia)))) {
       try { abrirGuia(session && API.conectado && !(API.autoFicha && API.autoFicha.creado) ? undefined : 0); } catch (e) {}
     } else if (S && S.stage === 'ob') pintar();
 

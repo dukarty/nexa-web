@@ -19,6 +19,10 @@ window.NEXA = {
   // 3. La tabla. Déjalo así salvo que la llames de otra forma.
   TABLA: "waitlist",
 
+  // 4. ¿Se pueden dar de alta empresas NUEVAS? Cerrado el 23-dic-2026 (decisión de David).
+  // En false, el panel no crea cuentas ni fichas nuevas. Quien ya tiene negocio entra igual.
+  ALTA_EMPRESAS_ABIERTA: false,
+
 };
 
 /* Mientras estos campos estén vacíos, el formulario sigue funcionando:

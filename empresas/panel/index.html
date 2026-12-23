@@ -562,10 +562,16 @@ body.en-visita{padding-bottom:70vh}
 <link rel="stylesheet" href="/marca.css">
 </head>
 <body>
-<div class="demo"><b>Vista previa</b> · datos de ejemplo<a class="cta" href="/empresas/alta/">Quiero mi panel</a><button id="reset">Reiniciar</button></div>
+<div class="demo"><b>Vista previa</b> · datos de ejemplo<a class="cta" href="/empresas/alta/">Próximamente</a><button id="reset">Reiniciar</button></div>
 
 <!-- GUÍA DE LA PRIMERA VEZ (1-dic). Sustituye al alta de 4 pasos con plan de
      pago y «Cobros», que no existen. Usa el mismo molde (#ob, .stp, S.step). -->
+<!-- Alta de empresas nuevas cerrada (config.js → ALTA_EMPRESAS_ABIERTA). Sale en vez de la guía a quien no tiene negocio. -->
+<section id="cerr" hidden style="min-height:78vh;display:none;place-items:center;padding:60px 22px;text-align:center"><div style="max-width:560px">
+ <h1 style="font:900 clamp(34px,5vw,56px)/1.05 var(--s,Archivo,sans-serif);letter-spacing:-.03em;text-transform:uppercase;margin:0">Abrimos <em style="font-style:normal;color:#A61E3C">muy pronto.</em></h1>
+ <p style="margin:18px auto 0;line-height:1.6;max-width:44ch">Próximamente abriremos la incorporación de nuevas empresas.</p>
+ <p style="margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center"><button class="btn" id="cerrDemo">Ver un panel de ejemplo</button><a class="btn ln" href="/empresas/">NYXA para empresas</a></p>
+</div></section>
 <section class="ob" id="ob" hidden>
  <div class="ob-l">
   <div class="ob-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a><p><span id="obDemo">¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></span><button class="btn ln" id="obLuego">Lo hago luego</button></p></div>
@@ -1599,7 +1605,8 @@ function openDetail(id){const p=S.plans.find(x=>x.id==id);if(!p)return;if((p.rem
  <div class="act"><button class="btn" data-edit="${p.id}">Editar</button><button class="btn g" data-dup="${p.id}">Abrir otra fecha</button>${p.status=='activo'?`<button class="btn g" data-pause="${p.id}">Pausar</button>`:''}</div>`);bindCommon()}
 
 /* ---------- ROUTER ---------- */
-function show(){$('#ob').hidden=S.stage!='ob';$('#okv').hidden=S.stage!='ok';$('#db').hidden=S.stage!='db';if(S.stage=='ob'){fillOB();go(S.step)}if(S.stage=='db')renderDash();window.scrollTo(0,0)}
+const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&!conNegocio();
+function show(){const cer=S.stage=='ob'&&altaCerrada();$('#cerr').hidden=!cer;$('#cerr').style.display=cer?'grid':'none';if(cer)$('#cerrDemo').onclick=()=>$('#seeDemo').click();$('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok';$('#db').hidden=S.stage!='db';if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db')renderDash();window.scrollTo(0,0)}
 $('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 $('#comoBtn').onclick=()=>comoFunciona();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
@@ -1617,6 +1624,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
-<script src="/empresas/panel/conectar.js?v=15"></script>
+<script src="/empresas/panel/conectar.js?v=16"></script>
 </body>
 </html>
