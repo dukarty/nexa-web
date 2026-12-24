@@ -1164,8 +1164,9 @@
     if (error) return { ok: false, motivo: ausente(error) ? 'esto aún no está disponible.' : error.message };
     return { ok: true, data: data || {} };
   };
-  API.altaStripe = async function () {
-    const r = await llamarStripe('alta');
+  /* 'alta' = el formulario para poder cobrar · 'entrar' = su panel de Stripe (un enlace de un solo uso: no tiene usuario propio en Stripe). */
+  API.abrirStripe = async function (accion) {
+    const r = await llamarStripe(accion);
     if (!r.ok) return r;
     if (!/^https:\/\/[a-z.]+\.stripe\.com\//.test(r.data.url || '')) return { ok: false, motivo: 'La dirección de Stripe no es válida.' };
     location.href = r.data.url;

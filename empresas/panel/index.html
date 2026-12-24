@@ -1130,12 +1130,12 @@ const COBRO_REAL=false;
 const STR={data:null,ocupado:false,error:''};
 async function cargarStripe(preguntar){const A=APIx();if(!A||!A.cobroStripe||!conNegocio())return;
  const r=await A.cobroStripe(preguntar);if(r.ok)STR.data=r.data;STR.error=r.ok?'':r.motivo||'';repintaFac()}
-async function abrirStripe(){const A=APIx();if(STR.ocupado||!A||!A.altaStripe)return;STR.ocupado=true;STR.error='';
+async function abrirStripe(accion='alta'){const A=APIx();if(STR.ocupado||!A||!A.abrirStripe)return;STR.ocupado=true;STR.error='';
  $$('[data-stripe]').forEach(b=>{b.disabled=true;b.textContent='Abriendo Stripe…'});
- const r=await A.altaStripe();if(!r.ok){STR.ocupado=false;STR.error=r.motivo;repintaFac()}}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-stripe]'))abrirStripe()});
+ const r=await A.abrirStripe(accion);if(!r.ok){STR.ocupado=false;STR.error=r.motivo;repintaFac()}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stripe]');if(b)abrirStripe(b.dataset.stripe||'alta')});
 function stripeHTML(){const d=STR.data||{},b=t=>`<button type="button" class="btn" data-stripe>${t}</button>`,
-  ir='<a class="btn ln" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">Abrir Stripe</a>',
+  ir='<button type="button" class="btn ln" data-stripe="entrar">Abrir Stripe</button>',
   caja=(c,t,x,a)=>`<div class="estado ${c} fac-est"><div><b>${t}</b><p>${x}</p></div>${a}</div>${STR.error?`<p class="err" role="alert">${esc(motivoHumano(STR.error))}</p>`:''}`;
  if(!d.conectado)return caja('ko','Activa tus cobros.','Sin esto nadie puede comprar tus planes. Ten a mano tu DNI y tu IBAN.',b('Cobrar con Stripe'));
  if(!d.listo)return caja('ko','Falta terminar en Stripe.','Hasta que Stripe lo apruebe no puedes vender.',b('Seguir en Stripe'));
