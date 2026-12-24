@@ -1726,7 +1726,7 @@ function afterAjustes(){$$('[data-sw]').forEach(s=>s.onclick=()=>{const k=s.data
 /* El primer paso es verificarse, porque sin eso NO se puede publicar nada:
    crear_plan_negocio() lo comprueba antes que nada. Antes no estaba en la
    lista y un negocio se quedaba parado sin saber que le faltaba esto. */
-function steps(){return [['Completa tu ficha',pasoHecho(0),0]].concat(FAC.ver()?[['Añade tu forma de pago',pasoHecho(1),1]]:[],[['Verifica tu negocio',verificado(),2],['Prepara tu primer plan',pasoHecho(3),3]])}
+function steps(){return [['Completa tu ficha',pasoHecho(0),0]].concat(FAC.ver()?[[COBRO_REAL?'Añade tu forma de pago':'Activa tus cobros',pasoHecho(1),1]]:[],[['Verifica tu negocio',verificado(),2],['Prepara tu primer plan',pasoHecho(3),3]])}
 const chkHTML=st=>st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]}</span>${s[1]?'':`<button class="btn ln" ${s[2]==1?'data-go="facturacion"':'data-guia="'+s[2]+'"'} style="margin-left:auto">${s[2]==2&&S.verif=='pendiente'?'Ver estado':'Hacerlo'}</button>`}</div>`).join('');
 /* Pedir la verificación. Los tres datos son los que exige el servidor
    (solicitar_verificacion_negocio): nombre fiscal, CIF y un enlace que
