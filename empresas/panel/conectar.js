@@ -1159,32 +1159,86 @@
   }
   API.cobroStripe = async function (preguntar) {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
-    if (preguntar) { const r = await llamarStripe('estado'); if (!r.ok) return r; }
+    let enviado;   // solo lo sabe Stripe: formulario mandado y lo está revisando
+    if (preguntar) { const r = await llamarStripe('estado'); if (!r.ok) return r; enviado = !!r.data.enviado; }
     const { data, error } = await sb.rpc('mi_cobro_stripe');
     if (error) return { ok: false, motivo: ausente(error) ? 'esto aún no está disponible.' : error.message };
-    return { ok: true, data: data || {} };
+    return { ok: true, data: { ...data, enviado } };
   };
   /* Lo que tiene en su Stripe, en céntimos: {pendiente, disponible, ventas:[{plan, at, paid, refunded, nyxa, stripe, net}]}. */
   API.dineroStripe = async function () {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
     return llamarStripe('dinero');
   };
-  /* 'alta' = el formulario para poder cobrar · 'entrar' = su panel de Stripe (un enlace de un solo uso: no tiene usuario propio en Stripe). */
+  /* El teléfono del alta va con la petición, para que no lo escriba otra vez en Stripe (NYXA no lo guarda en su ficha). */
+  const conTelefono = () => { const S = elEstado(), telefono = S && S.biz && S.biz.t; return telefono ? { telefono } : {}; };
+
+  /* EL FORMULARIO DE STRIPE DENTRO DEL PANEL (ADRIAN 26-dic). Lo pinta Stripe en `sitio`; NYXA no ve lo que se escribe.
+     `alPintar` = ya se ve algo · `alSalir` = ha terminado o lo ha dejado · `alFallar` = no se puede abrir aquí (sin red, un bloqueador…).
+     Devuelve {ok:true} | {ok:true, fuera:true} (toca la página de Stripe) | {ok:false, motivo}. */
+  const STRIPE_JS = 'https://connect-js.stripe.com/v1.0/connect.js';
+  let cargaStripe = null, stripeDentro = null;
+  const cargarStripeJs = () => cargaStripe || (cargaStripe = new Promise((bien, mal) => {
+    const falla = () => { clearTimeout(reloj); cargaStripe = null; mal(new Error('no carga')); };
+    const reloj = setTimeout(falla, 15000);
+    window.StripeConnect = window.StripeConnect || {};
+    window.StripeConnect.onLoad = () => { clearTimeout(reloj); bien(window.StripeConnect); };
+    const js = document.createElement('script');
+    js.src = STRIPE_JS; js.async = true; js.onerror = falla;
+    document.head.appendChild(js);
+  }));
+  const pedirSesion = () => llamarStripe('formulario', conTelefono());
+
+  API.formularioStripe = async function (sitio, { alPintar, alSalir, alFallar }) {
+    if (!stripeDentro) {
+      const r = await pedirSesion();
+      if (!r.ok) return r;
+      if (!r.data.sesion || !r.data.clavePublica) return { ok: true, fuera: true };
+      let primera = r.data.sesion;   // cada sesión vale una vez: Stripe pide otra él solo cuando caduca
+      try {
+        const stripe = await cargarStripeJs();
+        const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        stripeDentro = stripe.init({
+          publishableKey: r.data.clavePublica,
+          fetchClientSecret: async () => {
+            if (primera) { const s = primera; primera = null; return s; }
+            const otra = await pedirSesion();
+            return otra.ok ? otra.data.sesion : undefined;
+          },
+          locale: 'es-ES',
+          fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap' }],
+          appearance: { overlays: 'dialog', variables: {
+            fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif', fontSizeBase: '15px', borderRadius: '14px', buttonBorderRadius: '24px', formBorderRadius: '14px',
+            colorPrimary: v('--blue'), colorBackground: '#ffffff', formBackgroundColor: '#ffffff', buttonPaddingX: '20px', buttonPaddingY: '10px', buttonLabelFontWeight: '700', colorText: v('--ink'), colorSecondaryText: v('--muted'), colorBorder: v('--line'), colorDanger: v('--bad'),
+            buttonPrimaryColorBackground: v('--blue'), buttonPrimaryColorBorder: v('--blue'), buttonPrimaryColorText: '#ffffff',
+            formAccentColor: v('--blue'), formHighlightColorBorder: v('--blue'), actionPrimaryColorText: v('--blue')
+          } }
+        });
+      } catch (e) { return { ok: true, fuera: true }; }
+    }
+    const f = stripeDentro.create('account-onboarding');
+    f.setCollectionOptions({ fields: 'eventually_due' });   // todo de una vez: que Stripe no le vuelva a pedir datos dentro de un mes
+    f.setOnLoaderStart(alPintar);
+    f.setOnExit(alSalir);
+    f.setOnLoadError((e) => { console.warn('[NYXA] formulario de Stripe:', e && e.error && e.error.type); stripeDentro = null; alFallar(); });
+    sitio.appendChild(f);
+    return { ok: true };
+  };
+
+  /* 'alta' = el formulario en la página de Stripe, si no se puede en el panel · 'entrar' = su panel de Stripe (un enlace de un solo uso: no tiene usuario propio en Stripe). */
   API.abrirStripe = async function (accion) {
-    /* El teléfono del alta va con la petición, para que no lo escriba otra vez en Stripe (NYXA no lo guarda en su ficha). */
-    const S = elEstado(), telefono = S && S.biz && S.biz.t;
-    const r = await llamarStripe(accion, accion === 'alta' && telefono ? { telefono } : {});
+    const r = await llamarStripe(accion, accion === 'alta' ? conTelefono() : {});
     if (!r.ok) return r;
     if (!/^https:\/\/[a-z.]+\.stripe\.com\//.test(r.data.url || '')) return { ok: false, motivo: 'La dirección de Stripe no es válida.' };
     location.href = r.data.url;
     return { ok: true };
   };
-  /* Vuelta del formulario: ?stripe=vuelta (hecho o a medias) | otra (el enlace ha caducado: se pide uno nuevo). */
+  /* Vuelta del formulario: ?stripe=vuelta (hecho o a medias) | otra (el enlace ha caducado: sigue en el panel). */
   function volverDeAltaStripe() {
     const v = new URLSearchParams(location.search).get('stripe');
     if (v !== 'vuelta' && v !== 'otra') return;
     history.replaceState({}, '', location.pathname);
-    try { irFacturacion(); if (v === 'otra') abrirStripe(); else cargarStripe(true); } catch (e) { console.warn('[NYXA] vuelta de Stripe:', e); }
+    try { irFacturacion(); cargarStripe(true); } catch (e) { console.warn('[NYXA] vuelta de Stripe:', e); }
   }
 
   /* Vuelta de Stripe: ?cobro=ok | cancelado. Se apunta, se limpia la URL y el
@@ -1307,6 +1361,7 @@
   /* Salir borra del navegador lo de esta cuenta (ficha, borradores, datos fiscales): en un ordenador
      compartido, la siguiente empresa no puede ver ni guardar nada de la anterior (4-dic). */
   async function salirYLimpiar() {
+    try { if (stripeDentro) await stripeDentro.logout(); } catch (e) {}
     try { await sb.auth.signOut(); } catch (e) {}
     try { localStorage.removeItem('nyxa_panel_v2'); localStorage.removeItem('nyxa_alta_v1'); } catch (e) {}
     location.reload();
