@@ -1141,6 +1141,16 @@ function stripeHTML(){const d=STR.data||{},b=t=>`<button type="button" class="bt
  if(!d.listo)return caja('ko','Falta terminar en Stripe.','Hasta que Stripe lo apruebe no puedes vender.',b('Seguir en Stripe'));
  if(d.devoluciones_pendientes)return caja('bad','Tienes devoluciones sin terminar.','No puedes vender hasta que se hagan. Mira que haya saldo en tu Stripe.',ir);
  return caja('oky','✓ Ya puedes cobrar.','El dinero de cada entrada llega a tu Stripe, menos la comisión.',ir)}
+/* EL DINERO DE LA EMPRESA (ADRIAN 26-dic): su saldo y sus últimas ventas, leídos de su cuenta de Stripe al abrir Facturación. */
+const MON={data:null,t:0,ocupado:false,error:''};
+async function cargarDinero(){const A=APIx();if(MON.ocupado||!A||!A.dineroStripe||!(STR.data&&STR.data.listo)||Date.now()-MON.t<15000)return;MON.ocupado=true;
+ const r=await A.dineroStripe();MON.ocupado=false;MON.t=Date.now();MON.error=r.ok?'':r.motivo||'';if(r.ok)MON.data=r.data;repintaFac()}
+function dineroHTML(){if(!(STR.data&&STR.data.listo))return '';const d=MON.data,caja=x=>`<div class="box" id="dinero" style="margin-bottom:14px"><h2>Tu dinero</h2>${x}</div>`;
+ if(!d)return caja(`<p class="note" style="margin-top:6px">${MON.error?esc(motivoHumano(MON.error)):'Cargando…'}</p>`);
+ const debe=d.pendiente+d.disponible<0,menos=c=>eur(cent(-c)||0);
+ return caja(`<div class="grid g2" style="margin-top:14px"><div class="kpi"><small>Pendiente</small><b>${eur(cent(d.pendiente))}</b></div><div class="kpi"><small>Disponible</small><b>${eur(cent(d.disponible))}</b></div></div>
+ <p class="note" style="display:block;margin-top:10px">${debe?'Lo que falta se descuenta de tu próxima venta.':'Lo pendiente pasa a disponible en unos días.'}</p>
+ ${d.ventas.length?`<div class="tw" style="margin-top:10px"><table class="fz"><thead><tr><th>Venta</th><th>Pagado</th><th>Comisión con IVA</th><th>Gasto de Stripe</th><th class="r">Te queda</th></tr></thead><tbody>${d.ventas.map(v=>`<tr><td class="t"><b>${esc(v.plan||'Plan')}</b><small>${esc(new Date(v.at).toLocaleDateString('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}))}${v.refunded?' · Devuelto '+eur(cent(v.refunded)):''}</small></td><td data-l="Pagado">${eur(cent(v.paid))}</td><td data-l="Comisión con IVA">${menos(v.nyxa)}</td><td data-l="Gasto de Stripe">${menos(v.stripe)}</td><td class="r" data-l="Te queda"><b class="nw">${eur(cent(v.net))}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="note" style="display:block">Aún no hay ventas.</p>'}`)}
 const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,verif:null,
  ver(){return this.estado==='ok'},
  cobroListo(){return !!(this.data&&this.data.cobro_listo)}};
@@ -1251,13 +1261,14 @@ function vFacturacion(){
  const est=!COBRO_REAL&&!listo?stripeHTML():listo?`<div class="estado oky fac-est"><div><b>✓ ${met} lista.</b><p>Cobramos ahí la factura de cada mes.</p></div><span class="tag a">Listo</span></div>`
   :`<div class="estado ko fac-est"><div><b>Falta tu forma de pago.</b><p>Sin ella no puedes publicar planes. Los borradores sí.</p></div><span class="tag p">Falta</span></div>`;
  const bq=blq?'<div class="estado fac-est bad"><div><b>Tienes una factura sin pagar.</b><p>No puedes publicar planes nuevos. Los ya vendidos siguen. Paga la factura y se desbloquea.</p></div><span class="tag xx">Bloqueado</span></div>':'';
- return cab+`<div class="facv">`+av+est+bq+`<div class="facg"><div class="facm">${fiscalBox(listo,false,!listo&&!COBRO_REAL)}</div><div class="facs">${declHTML(d.declaracion_abierta)}${facturasHTML(d.facturas)}</div></div></div>`}
+ return cab+`<div class="facv">`+av+est+bq+dineroHTML()+`<div class="facg"><div class="facm">${fiscalBox(listo,false,!listo&&!COBRO_REAL)}</div><div class="facs">${declHTML(d.declaracion_abierta)}${facturasHTML(d.facturas)}</div></div></div>`}
 function afterFacturacion(){
  const en=$('#facEntrar');if(en)en.onclick=()=>APIx().entrar(S.biz.e||'');
  const re=$('#facRe');if(re)re.onclick=()=>cargarFac();
  if(!conNegocio()||FAC.estado=='sin'){if(conNegocio())cargarFac();return}
  if(FAC.estado=='error'||FAC.estado!='ok')return;
  if(!FAC.t||Date.now()-FAC.t>60000)cargarFac(true);
+ cargarDinero();
  if(FAC.aviso=='ok'&&!FAC.cobroListo()&&FAC.tries<4){FAC.tries++;setTimeout(()=>{if(S.stage=='db'&&S.view=='facturacion')cargarFac(true)},4000)}
  const fb=$('#facSave');
  if(fb){$('#main').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('zf'))guardaBorrador('zf')});
