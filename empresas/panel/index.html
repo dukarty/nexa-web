@@ -1126,25 +1126,44 @@ function bindCnd(){const b=$('#cndVer');if(!b)return;
    tendría que repetirla. Se pone a true el día que Stripe pase a real, como un paso más de esa guía. */
 const COBRO_REAL=false;
 /* COBRAR CON STRIPE (23-dic): cada empresa cobra sus planes en SU cuenta de Stripe. Aquí se abre esa cuenta y se dice cómo está.
-   Los datos (DNI, banco) se ponen en la página de Stripe: NYXA no los ve. */
-const STR={data:null,ocupado:false,error:''};
+   Los datos (DNI, banco) se ponen en el formulario de Stripe, que sale dentro del panel: NYXA no los ve. */
+const STR={data:null,ocupado:false,abriendo:false,error:''};
 async function cargarStripe(preguntar){const A=APIx();if(!A||!A.cobroStripe||!conNegocio())return;
- const r=await A.cobroStripe(preguntar);if(r.ok)STR.data=r.data;STR.error=r.ok?'':r.motivo||'';repintaFac()}
+ const r=await A.cobroStripe(preguntar);if(r.ok)STR.data=r.data;STR.error=r.ok?'':r.motivo||'';repintaFac();
+ /* A medias: Stripe puede haberla aprobado hace un minuto. Se le pregunta después de pintar, para no hacer esperar. */
+ if(!preguntar&&r.ok&&r.data.conectado&&!r.data.listo)cargarStripe(true)}
 /* LOS DATOS, UNA SOLA VEZ (ADRIAN 26-dic): la primera vez se guardan antes los datos fiscales que hay en pantalla y el servidor se los pasa a
    Stripe. Antes se podía abrir Stripe sin ellos y la empresa los escribía dos veces. */
-const altaStripe=()=>!(STR.data&&STR.data.conectado);
-const BTN_ALTA='<button type="button" class="btn" data-stripe>Guardar y seguir en Stripe</button>',NOTA_ALTA='Estos datos no los vuelves a escribir en Stripe. Allí solo pones quién eres y tu banco.';
+const altaStripe=()=>!(STR.abriendo||(STR.data&&STR.data.conectado));
+const BTN_ALTA='<button type="button" class="btn" data-stripe>Guardar y seguir</button>',NOTA_ALTA='Estos datos se ponen una sola vez. Después te pedimos quién eres y tu banco.';
 async function abrirStripe(accion='alta'){const A=APIx();if(STR.ocupado||!A||!A.abrirStripe)return;STR.ocupado=true;STR.error='';
  const pre=$('#zgrs')?'zg':$('#zfrs')?'zf':'';
  if(accion=='alta'&&altaStripe()&&pre&&!(await guardarFiscal(pre,$(pre=='zg'?'#eP':'#facFe')))){STR.ocupado=false;return}
- $$('[data-stripe]').forEach(b=>{b.disabled=true;b.textContent='Abriendo Stripe…'});
- const r=await A.abrirStripe(accion);if(!r.ok){STR.ocupado=false;STR.error=r.motivo;repintaFac()}}
+ if(accion=='alta'){STR.ocupado=false;STR.abriendo=true;repintaFac();const c=$$('.str-f').find(x=>x.offsetParent);if(c)c.closest('.box').scrollIntoView({block:'center'});return}
+ irAStripe(accion)}
+/* La página de Stripe: su panel de cobros, o el formulario si aquí no se puede abrir. */
+async function irAStripe(accion){STR.ocupado=true;$$('[data-stripe]').forEach(b=>{b.disabled=true;b.textContent='Abriendo Stripe…'});
+ const r=await APIx().abrirStripe(accion);if(!r.ok){STR.ocupado=false;STR.error=r.motivo;repintaFac()}return r}
+/* EL FORMULARIO DE STRIPE, EN LA MISMA PANTALLA (ADRIAN 26-dic): sale solo mientras falte activar los cobros. Su botón «Añadir información» lo pone
+   Stripe y no se puede quitar: abre la ventana donde la persona se identifica. Al terminar se pregunta a Stripe si ya puede cobrar. */
+const faltaStripe=()=>{const d=STR.data||{};return !!(d.conectado||STR.abriendo)&&!d.listo&&!d.enviado};
+/* Con el formulario puesto no se repinta su caja: se perdería lo que está escribiendo. */
+const stripePuesto=caja=>faltaStripe()&&!!caja.querySelector('.str-f.puesto');
+async function ponerStripe(caja){const sitio=caja.querySelector('.str-f');if(!sitio||sitio.classList.contains('puesto'))return;sitio.classList.add('puesto');
+ const nota=caja.querySelector('.str-n'),vivo=()=>sitio.isConnected,otraVez=()=>sitio.classList.remove('puesto');
+ const fuera=()=>{if(!vivo())return;nota.hidden=false;nota.textContent='Aquí no se ha podido abrir. Puedes hacerlo en la página de Stripe.';sitio.innerHTML='<button type="button" class="btn">Seguir en Stripe</button>';
+  const b=sitio.firstChild;b.onclick=async()=>{const fin=ocupado(b,'Abriendo Stripe…'),r=await irAStripe('alta');if(!r.ok){fin();nota.textContent=motivoHumano(r.motivo)}}};
+ const r=await APIx().formularioStripe(sitio,{alPintar:()=>{nota.hidden=true},alSalir:()=>{otraVez();cargarStripe(true)},alFallar:fuera});
+ const nueva=STR.abriendo;STR.abriendo=false;
+ if(r.ok){STR.data={...STR.data,conectado:true};if(r.fuera)fuera();return}
+ otraVez();
+ if(nueva){STR.error=r.motivo;repintaFac()}else if(vivo())nota.textContent=motivoHumano(r.motivo)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stripe]');if(b)abrirStripe(b.dataset.stripe||'alta')});
-function stripeHTML(){const d=STR.data||{},b=t=>`<button type="button" class="btn" data-stripe>${t}</button>`,
-  ir='<button type="button" class="btn ln" data-stripe="entrar">Abrir Stripe</button>',
+function stripeHTML(){const d=STR.data||{},ir='<button type="button" class="btn ln" data-stripe="entrar">Abrir Stripe</button>',
   caja=(c,t,x,a)=>`<div class="estado ${c} fac-est"><div><b>${t}</b><p>${x}</p></div>${a}</div>${STR.error?`<p class="err" role="alert">${esc(motivoHumano(STR.error))}</p>`:''}`;
+ if(faltaStripe())return '<div class="box" style="margin:14px 0"><h2>Activa tus cobros</h2><p class="note" style="margin-top:6px">Hasta entonces no puedes vender.</p><p class="note str-n" role="status" style="margin-top:14px">Cargando…</p><div class="str-f" style="margin-top:14px"></div></div>';
  if(!d.conectado)return caja('ko','Activa tus cobros.','Sin esto nadie puede comprar tus planes. Ten a mano tu DNI y tu IBAN.','');
- if(!d.listo)return caja('ko','Falta terminar en Stripe.','Hasta que Stripe lo apruebe no puedes vender.',b('Seguir en Stripe'));
+ if(!d.listo)return caja('ko','Stripe está revisando tus datos.','Suele tardar unos minutos. Después ya puedes vender.','');
  if(d.devoluciones_pendientes)return caja('bad','Tienes devoluciones sin terminar.','No puedes vender hasta que se hagan. Mira que haya saldo en tu Stripe.',ir);
  return caja('oky','✓ Ya puedes cobrar.','El dinero de cada entrada llega a tu Stripe, menos la comisión.',ir)}
 /* EL DINERO DE LA EMPRESA (ADRIAN 26-dic): su saldo y sus últimas ventas, leídos de su cuenta de Stripe al abrir Facturación. */
@@ -1165,7 +1184,7 @@ async function cargarFac(quieto){const A=APIx();if(!A||!A.facturacion||!conNegoc
  const r=await A.facturacion();
  /* Sin datos fiscales guardados: se rellenan con la razón social y el CIF de la verificación (no se piden dos veces). */
  if(r.ok&&!FAC.verif&&A.datosVerificacion){const df=(r.data&&r.data.datos_fiscales)||{};if(!df.razon_social||!df.cif){const v=await A.datosVerificacion();if(v)FAC.verif=v}}
- if(!STR.data)await cargarStripe();
+ if(!STR.data)await cargarStripe();else if(STR.data.conectado&&!STR.data.listo)cargarStripe(true);
  if(r.ok){FAC.estado='ok';FAC.data=r.data;FAC.t=Date.now()}else if(r.ausente){FAC.estado='ausente'}else{FAC.estado='error';FAC.motivo=r.motivo}
  repintaFac()}
 function repintaFac(){const f=document.activeElement;if(f&&f.closest&&f.closest('#main,#pagoBox')&&/INPUT|SELECT/.test(f.tagName))return;
@@ -1213,7 +1232,7 @@ async function domiciliar(pre,err,btn){const fin=ocupado(btn,'Abriendo…');
  err.textContent=motivoHumano(r.motivo)}
 const MUY_PRONTO='<div class="estado ko"><b>Muy pronto podrás ver aquí tus facturas.</b><p>Y añadir tu forma de pago.</p></div>';
 /* Paso del onboarding */
-function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
+function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b||stripePuesto(b))return;
  const hecho=()=>{sig.textContent='Seguir';sig.className='btn'};
  sig.onclick=async()=>{if($('#zgrs')){const fin=ocupado(sig,'Guardando…');const ok=await guardarFiscal('zg',$('#eP'));fin();if(!ok)return}$('#eP').textContent='';go(2)};
  if(!conSesion()||!conNegocio()){b.innerHTML='<div class="estado ko"><b>Primero guarda tu ficha.</b><p>Con la ficha creada, añades aquí tu forma de pago.</p></div>';hecho();return}
@@ -1222,7 +1241,7 @@ function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
  if(FAC.estado=='error'){b.innerHTML='<div class="estado ko"><b>No hemos podido cargarlo.</b><p>'+esc(motivoHumano(FAC.motivo))+'</p></div><div class="act"><button type="button" class="btn g" id="zgRe">Probar otra vez</button></div>';$('#zgRe').onclick=()=>cargarFac();hecho();return}
  if(FAC.estado!='ok'){b.innerHTML='<p class="note">Cargando…</p>';hecho();return}
  if(FAC.cobroListo()){b.innerHTML='<div class="estado oky"><b>✓ Domiciliación lista.</b><p>Ya puedes publicar planes.</p></div>';hecho();return}
- if(!COBRO_REAL){const alta=altaStripe();b.innerHTML=stripeHTML()+`<p class="note" style="margin:14px 0 8px">${alta?NOTA_ALTA:'Los datos de tus facturas:'}</p>`+fiscalHTML('zg')+(alta?`<div class="act">${BTN_ALTA}</div>`:'');sig.textContent=alta?'Guardar y dejar Stripe para luego':'Guardar datos y seguir';sig.className=alta?'btn g':'btn';b.oninput=()=>guardaBorrador('zg');return}
+ if(!COBRO_REAL){const alta=altaStripe();b.innerHTML=stripeHTML()+`<p class="note" style="margin:14px 0 8px">${alta?NOTA_ALTA:'Los datos de tus facturas:'}</p>`+fiscalHTML('zg')+(alta?`<div class="act">${BTN_ALTA}</div>`:'');sig.textContent=alta?'Guardar y dejarlo para luego':'Guardar datos y seguir';sig.className=alta?'btn g':'btn';b.oninput=()=>guardaBorrador('zg');ponerStripe(b);return}
  b.innerHTML=fiscalHTML('zg')+'<div class="act"><button type="button" class="btn" id="zgPay">Añadir domiciliación</button></div><p class="note">Te llevamos a Stripe, que guarda tus datos de pago. NYXA no los ve.</p>';
  sig.textContent='Guardar datos y seguir';sig.className='btn g';
  b.oninput=()=>guardaBorrador('zg');
@@ -1274,7 +1293,7 @@ function afterFacturacion(){
  if(!conNegocio()||FAC.estado=='sin'){if(conNegocio())cargarFac();return}
  if(FAC.estado=='error'||FAC.estado!='ok')return;
  if(!FAC.t||Date.now()-FAC.t>60000)cargarFac(true);
- cargarDinero();
+ cargarDinero();ponerStripe($('#main'));
  if(FAC.aviso=='ok'&&!FAC.cobroListo()&&FAC.tries<4){FAC.tries++;setTimeout(()=>{if(S.stage=='db'&&S.view=='facturacion')cargarFac(true)},4000)}
  const fb=$('#facSave');
  if(fb){$('#main').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('zf'))guardaBorrador('zf')});
@@ -1995,7 +2014,7 @@ function afterProgramas(){const c=$('#clubOn');c&&(c.onclick=()=>{S.club.on=!S.c
 const VIEWS={oportunidades:[vOportunidades,afterOportunidades],programas:[vProgramas,afterProgramas],calendario:[vCalendario,afterCalendario],checkin:[vCheckin,afterCheckin],promos:[vPromos,afterPromos],resenas:[vResenas,afterResenas],preguntas:[vPreguntas,afterPreguntas],perfil:[vPerfil,afterPerfil],equipo:[vEquipo,afterEquipo],ayuda:[vAyuda,afterAyuda],resumen:[vResumen,afterResumen],planes:[vPlanes,afterPlanes],reservas:[vReservas,afterReservas],publico:[vPublico,afterPublico],ingresos:[vIngresos,afterIngresos],cuenta:[vCuenta,afterCuenta],facturacion:[vFacturacion,afterFacturacion],ajustes:[vAjustes,afterAjustes]};
 /* Ingresos (comisiones, cuota, liquidaciones de Stripe) y Programas (puntos de comisión) no existen hoy: fuera del menú. */
 const OCULTAS=['ingresos','programas'];
-function renderDash(){if(OCULTAS.includes(S.view)||(COMO_REAL()&&SOLO_DEMO.includes(S.view)))S.view='resumen';renderNav();const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=cndHTML()+v[0]();bindCnd();v[1]();bindCommon()}
+function renderDash(){if(OCULTAS.includes(S.view)||(COMO_REAL()&&SOLO_DEMO.includes(S.view)))S.view='resumen';renderNav();if(S.view=='facturacion'&&stripePuesto($('#main')))return;const v=VIEWS[S.view]||VIEWS.resumen;$('#main').innerHTML=cndHTML()+v[0]();bindCnd();v[1]();bindCommon()}
 function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.onclick=()=>openUp(b.dataset.up)});$$('[data-verif]').forEach(b=>b.onclick=()=>openVerif());$$('[data-guia]').forEach(b=>b.onclick=()=>abrirGuia(+b.dataset.guia));$$('[data-como]').forEach(b=>b.onclick=()=>comoFunciona());$$('[data-newpromo]').forEach(b=>b.onclick=()=>openPromo());$$('[data-lastm]').forEach(b=>b.onclick=()=>{S.last[b.dataset.lastm]=15;save();renderDash();toast('Oferta de última hora activada: 15 % en plazas libres')});$$('[data-new]').forEach(b=>b.onclick=()=>openEdit());$$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));$$('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
  $$('[data-go]').forEach(b=>b.onclick=()=>{S.view=b.dataset.go;save();renderDash();window.scrollTo(0,0)});
  $$('[data-pause]').forEach(b=>b.onclick=()=>{const p=S.plans.find(x=>x.id==b.dataset.pause);p.status='pausado';save();renderDash();toast('Plan pausado. Ya no aparece en la app.')});
