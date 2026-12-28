@@ -1164,6 +1164,11 @@
     if (error) return { ok: false, motivo: ausente(error) ? 'esto aún no está disponible.' : error.message };
     return { ok: true, data: data || {} };
   };
+  /* Lo que tiene en su Stripe, en céntimos: {pendiente, disponible, ventas:[{plan, at, paid, refunded, nyxa, stripe, net}]}. */
+  API.dineroStripe = async function () {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    return llamarStripe('dinero');
+  };
   /* 'alta' = el formulario para poder cobrar · 'entrar' = su panel de Stripe (un enlace de un solo uso: no tiene usuario propio en Stripe). */
   API.abrirStripe = async function (accion) {
     const r = await llamarStripe(accion);
