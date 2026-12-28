@@ -176,7 +176,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pc .bd .ac{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .pc .bd .ac .ver{all:unset;white-space:nowrap;cursor:pointer;font:700 13.5px var(--t);color:var(--ink);margin-right:auto;display:inline-flex;align-items:center;gap:4px}
 .pc .bd .ac .ver:hover{color:var(--blue)}
-.ib{all:unset;box-sizing:border-box;cursor:pointer;height:36px;min-width:36px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 13px var(--t);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+.ib{all:unset;box-sizing:border-box;cursor:pointer;height:var(--ctl-sm);min-width:var(--ctl-sm);padding:0 12px;border-radius:var(--r);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 13px var(--t);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
 .ib:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .ib:focus-visible,.pc .bd .ac .ver:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -196,11 +196,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ptabs button.on span{background:var(--ink);color:#fff}
 .ptabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ptool{display:flex;align-items:center;gap:8px;padding-bottom:10px;flex:1 1 360px;justify-content:flex-end}
-.pbus{flex:0 1 280px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted)}
+.pbus{flex:0 1 280px;display:flex;align-items:center;gap:8px;height:var(--ctl);padding:0 14px;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted)}
 .pbus:focus-within{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .pbus svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
 .pbus input{all:unset;flex:1;min-width:0;font:500 16px var(--t);color:var(--ink)}
-.ptool .ib{height:40px}
 .ptool .ib{white-space:nowrap}
 .ptool .ib .lb{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .ib.act{box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -233,8 +232,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pc .ac .btn{justify-content:center;text-align:center}.pc .mt{font-size:13px;color:var(--muted)}
 .pc .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 .pc .nums small{display:block;font:700 9.5px var(--h);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.pc .nums b{font:800 17px var(--s)}
-.pc .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pc .ac .btn{padding:9px 12px;font-size:13px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pc .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{font:700 10px var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}.tbl .r{text-align:right}
@@ -621,17 +619,16 @@ body.en-visita{padding-bottom:70vh}
 }
 
 /* Desplegables: uno para todo el panel (ADRIAN 22-dic: «más bonito y acorde a la estética»). */
-#main select,.f select,select.srch{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:50px;padding:0 44px 0 14px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1216' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;font:600 16px var(--t);color:var(--ink);cursor:pointer;width:100%;max-width:100%;text-overflow:ellipsis;transition:box-shadow .15s}
+#main select,.f select,select.srch{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:var(--ctl);padding:0 44px 0 14px;border-radius:var(--r);border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1216' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;font:600 16px var(--t);color:var(--ink);cursor:pointer;width:100%;max-width:100%;text-overflow:ellipsis;transition:box-shadow .15s}
 #main select:hover,.f select:hover,select.srch:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 #main select:focus,.f select:focus,select.srch:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
 /* Check-in */
 .cibox{display:grid;gap:16px;max-width:560px}
 .cibox .f{margin:0}
 .cibox .ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:0}
-.cibox .ci .ci-in{box-sizing:border-box;width:100%;max-width:none;height:56px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;padding:0 14px;font:700 24px var(--m,monospace);letter-spacing:.28em}
+.cibox .ci .ci-in{box-sizing:border-box;width:100%;max-width:none;height:var(--ctl);border-radius:var(--r);border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:#fff;padding:0 14px;font:700 20px var(--m,monospace);letter-spacing:.28em}
 .cibox .ci .ci-in:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
-.cibox .ci .btn{height:56px;border-radius:12px;padding:0 26px}
-.cibox .ciqr{width:100%;height:52px;border-radius:12px;gap:10px}
+.cibox .ciqr{width:100%;gap:10px}
 .cibox .ciqr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cibox .o{display:flex;align-items:center;gap:12px;color:var(--muted);font:600 12.5px var(--t)}
 .cibox .o:before,.cibox .o:after{content:"";flex:1;height:1px;background:var(--line)}
@@ -662,7 +659,6 @@ body.en-visita{padding-bottom:70vh}
 .calnav .grp button:hover{background:#F6F2F1}
 .calnav .grp button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .calnav .grp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.calnav .btn{height:40px;border-radius:12px}
 /* Tu plan: qué incluye */
 .incl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .incl li{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;background:#FAF6F5;font:600 14.5px/1.35 var(--t);color:var(--ink)}
@@ -698,6 +694,33 @@ body.en-visita{padding-bottom:70vh}
 .cobra2 img{width:36px;height:36px;flex:none}
 .cobra2 p{font-size:14px;color:var(--body);margin:0}
 @media(max-width:900px){.facg,.cig,.cobra2{grid-template-columns:1fr}}
+
+/* ── Sistema común del panel (ADRIAN 22-dic: «unifica botones, inputs, títulos»).
+   Un solo tamaño de control (--ctl), uno pequeño (--ctl-sm) y un solo radio (--r). ── */
+:root{--ctl:44px;--ctl-sm:36px;--r:12px}
+/* Botones: principal (.btn), secundario (.btn.g), pequeño (.sm), enlace (.ln). .ib = secundario pequeño con icono. */
+.btn:not(.ln){box-sizing:border-box;height:var(--ctl);padding:0 20px;border-radius:var(--r);font:700 14.5px/1 var(--t);gap:8px}
+.btn.sm:not(.ln){height:var(--ctl-sm);padding:0 14px;font-size:13.5px}
+.btn svg,.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib{font:700 13.5px/1 var(--t)}
+.ptool .ib{height:var(--ctl);padding:0 16px}
+.mh .btn:not(.ln),.calnav .btn:not(.ln){height:var(--ctl);padding:0 20px;font-size:14.5px}
+.calnav .grp button{height:var(--ctl);min-width:var(--ctl)}
+/* Campos: texto, número, fecha, área de texto y desplegables con el mismo borde, radio, altura y letra. */
+.f input:not([type=file]):not([type=checkbox]):not([type=radio]),.f textarea,.pfil .fdt input,.ci input,#main input.srch{box-sizing:border-box;border:0;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:500 16px var(--t);color:var(--ink);padding:0 14px;transition:box-shadow .15s}
+.f input:not([type=file]):not([type=checkbox]):not([type=radio]),.pfil .fdt input,.ci input,#main input.srch{height:var(--ctl)}
+.f textarea{padding:12px 14px;min-height:96px;line-height:1.45}
+.f input:hover,.f textarea:hover,.pfil .fdt input:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.f input:focus,.f textarea:focus,.pfil .fdt input:focus,.ci input:focus,#main input.srch:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.f label{font:700 13.5px var(--t);color:var(--ink)}
+.f small{font-size:12.5px;color:var(--muted)}
+/* Textos: título de página, subtítulo, título de bloque, título de tarjeta y texto de ayuda. */
+.mh h1{font:900 clamp(32px,3.2vw,46px)/1.04 var(--s);letter-spacing:-.03em}
+.mh p{font:500 15px/1.45 var(--t);color:var(--muted);margin-top:6px}
+#main .box h2{font:800 20px/1.25 var(--s);letter-spacing:-.015em}
+#main h3{font-family:var(--s);font-weight:800;font-size:16px;line-height:1.25;letter-spacing:-.005em}
+#main .box .bh p,#main .box>p.mt,#main .box h2+p.note,#main .box h2+p.mt{font:500 13.5px/1.45 var(--t);color:var(--muted)}
+.note{font-size:13.5px}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
