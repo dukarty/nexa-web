@@ -767,6 +767,28 @@ body.en-visita{padding-bottom:70vh}
  .wk-ev{font-size:13px;padding:8px 10px}
  .wk-ev .t{-webkit-line-clamp:1}
 }
+
+/* Menú del móvil (ADRIAN 22-dic): solo el botón ☰ a la derecha (cada pantalla ya tiene su título); abre desde la derecha el menú con las mismas secciones. */
+.hamb{display:none}
+.navbg{position:fixed;inset:0;background:rgba(10,12,17,.42);z-index:60}
+.vermas{width:100%;justify-content:center;margin-top:10px}
+@media(max-width:980px){
+ .msel{display:none!important}
+ .sb{flex-wrap:nowrap;justify-content:space-between}
+ .sb .logo{order:1;margin:0 auto 0 0!important}
+ .hamb{all:unset;order:4;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:var(--ctl);height:var(--ctl);border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+ .hamb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .hamb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .sb .bell{order:3}
+ .sb.open nav{display:flex!important;flex-direction:column;flex-wrap:nowrap;gap:2px;position:fixed;top:0;bottom:0;right:0;left:auto;width:min(300px,84vw);z-index:61;background:var(--paper);padding:20px 14px;overflow-y:auto;box-shadow:-1px 0 0 var(--line);animation:navIn .2s ease-out}
+ .sb.open nav .grp{display:block!important;padding:14px 12px 6px;color:var(--muted)}
+ .sb.open nav .grp:first-child{padding-top:4px}
+ .sb.open nav button{padding:12px;font-size:15px;color:var(--ink)}
+ .sb.open nav button svg{display:block}
+ .sb.open nav button.on{background:var(--blue);color:#fff}
+}
+@keyframes navIn{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sb.open nav{animation:none}}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -849,7 +871,7 @@ body.en-visita{padding-bottom:70vh}
 <section class="db" id="db" hidden>
  <aside class="sb">
   <a class="logo" href="/empresas/" style="color:#fff"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small style="color:rgba(255,255,255,.5)">Empresas</small></a>
-  <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><select class="msel" id="msel" aria-label="Ir a"></select><nav id="nav"></nav>
+  <button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos<b id="bellN">0</b></button><button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="nav"></nav><div class="navbg" id="navbg" hidden></div>
   <div class="meter" id="meter"></div><div class="me"><span class="av" id="meA">N</span><div><b id="meN">Tu negocio</b><span id="meP">Plan</span></div></div>
  </aside>
  <main class="mn" id="main"></main>
@@ -1450,11 +1472,20 @@ function withTable(box,head,rows){const b=box.querySelector('.tvb');if(!b)return
 /* ---------- DASHBOARD ---------- */
 const IC2={facturacion:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',oportunidades:'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/>',programas:'<path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/>',resumen:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',calendario:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>',planes:'<path d="M4 5h16v14H4z"/><path d="M4 9h16M9 13h6"/>',reservas:'<path d="M4 7h16M4 12h16M4 17h10"/>',checkin:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 12l3 3 5-6"/>',promos:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',publico:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-6"/>',resenas:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',preguntas:'<path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/>',perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',ingresos:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',cuenta:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',equipo:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',ayuda:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'};
 const NAVG=[['Operación',[['resumen','Resumen'],['calendario','Calendario'],['planes','Planes'],['reservas','Reservas'],['checkin','Check-in']]],['Vender más',[['oportunidades','Oportunidades'],['promos','Promociones'],['publico','Público'],['resenas','Valoraciones'],['preguntas','Preguntas']]],['Tu negocio',[['perfil','Perfil en NYXA'],['cuenta','Tu plan'],['facturacion','Facturación'],['equipo','Equipo'],['ajustes','Ajustes'],['ayuda','Ayuda']]]];
-function badge(v){if(v=='oportunidades'){const n=opps().length;return n?`<span class="bd">${n}</span>`:''}if(v=='preguntas'){const n=S.qs.filter(q=>!q.a).length;return n?`<span class="bd">${n}</span>`:''}if(v=='checkin'){const n=S.plans.filter(p=>p.status=='activo'&&p.d==iso(today)).length;return n?'<span class="bd">Hoy</span>':''}return ''}
+/* Resumen (ADRIAN 22-dic): solo los 5 próximos; el resto en Planes. */
+const RES_MAX=5;
+const verMas=n=>n>RES_MAX?`<button class="btn g sm vermas" data-go="planes">Ver los ${n} planes</button>`:'';
+/* Solicitudes para entrar: número en «Planes» del menú y aviso en Resumen. */
+const solN=()=>{const A=SOL_API();return A?(A.sol||[]).length:0};
+const solAviso=()=>{const n=solN();return n?`<div class="alert"><p>${n==1?'1 persona pide':n+' personas piden'} entrar en tus planes. Tú decides quién entra.</p><button class="btn sm" data-go="planes">Ver solicitudes</button></div>`:''};
+function badge(v){if(v=='planes'){const n=solN();return n?`<span class="bd">${n}</span>`:''}if(v=='oportunidades'){const n=opps().length;return n?`<span class="bd">${n}</span>`:''}if(v=='preguntas'){const n=S.qs.filter(q=>!q.a).length;return n?`<span class="bd">${n}</span>`:''}if(v=='checkin'){const n=S.plans.filter(p=>p.status=='activo'&&p.d==iso(today)).length;return n?'<span class="bd">Hoy</span>':''}return ''}
 function notifs(){const L=[];S.book.slice().sort((a,b)=>b.at-a.at).slice(0,6).forEach(b=>{const p=S.plans.find(x=>x.id==b.pid)||{t:''};L.push({at:b.at,i:b.status=='cancelada'?'✕':b.status=='espera'?'⏳':'✓',t:b.status=='cancelada'?'Reserva cancelada':b.status=='espera'?'Alguien entra en lista de espera':`Nueva reserva de ${b.seats} plaza${b.seats>1?'s':''}`,d:p.t})});S.qs.filter(q=>!q.a).forEach(q=>L.push({at:q.at,i:'?',t:'Nueva pregunta',d:q.q}));S.reviews.forEach(r=>L.push({at:r.at,i:'★',t:`Nueva valoración de ${r.s} estrellas`,d:r.c}));return L.sort((a,b)=>b.at-a.at).slice(0,12)}
 function renderNav(){const NG=navVisible();$('#nav').innerHTML=NG.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(n=>`<button data-v="${n[0]}" class="${S.view==n[0]?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC2[n[0]]}</svg>${n[1]}${badge(n[0])}</button>`).join('')).join('');
  $$('#nav button').forEach(b=>b.onclick=()=>{FAC.aviso=null;S.view=b.dataset.v;save();renderDash();window.scrollTo(0,0)});
- $('#msel').innerHTML=NG.map(g=>`<optgroup label="${g[0]}">${g[1].map(n=>`<option value="${n[0]}" ${S.view==n[0]?'selected':''}>${n[1]}</option>`).join('')}</optgroup>`).join('');$('#msel').onchange=e=>{FAC.aviso=null;S.view=e.target.value;save();renderDash();window.scrollTo(0,0)};
+ const sb=$('.sb'),cierra=()=>{sb.classList.remove('open');$('#navbg').hidden=true;$('#hamb').setAttribute('aria-expanded','false');document.body.style.overflow=''};
+ $('#hamb').onclick=()=>{const o=!sb.classList.contains('open');if(!o)return cierra();sb.classList.add('open');$('#navbg').hidden=false;$('#hamb').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';const on=$('#nav button.on');on&&on.focus()};
+ $('#navbg').onclick=cierra;document.onkeydown=e=>{if(e.key=='Escape'&&sb.classList.contains('open'))cierra()};
+ $$('#nav button').forEach(b=>b.addEventListener('click',cierra));
  $('#bell').hidden=COMO_REAL();const nn=notifs().filter(n=>n.at>(S.seen||0)).length;$('#bellN').textContent=nn;$('#bellN').hidden=!nn||COMO_REAL();
  $('#bell').onclick=()=>{openDrw('<h2>Avisos</h2><div style="margin-top:14px">'+(notifs().map(n=>`<div class="nt"><i>${n.i}</i><div><b>${esc(n.t)}</b><p>${esc(n.d)} · ${new Date(n.at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p></div></div>`).join('')||'<p class="empty">No tienes avisos.</p>')+'</div>');S.seen=Date.now();save();$('#bellN').hidden=true};
  renderMeter();$('#meA').textContent=(S.biz.n||'N')[0].toUpperCase();$('#meN').textContent=S.biz.n||'Tu negocio';$('#meP').textContent='Comisión por plaza vendida'}
@@ -1478,11 +1509,11 @@ function vResumen(){if(COMO_REAL())return vResumenReal();const R=S.range,cur=inR
  const w=S.plans.filter(p=>p.status=='activo'&&waitOf(p)>0)[0];
  const next=act.slice().sort((a,b)=>a.d<b.d?-1:1);
  return `<div class="mh"><div><h1>Hola, ${esc(S.biz.n)}</h1><p>Así van tus planes en NYXA. ${demoPill()}</p></div><div class="ctl"><div class="seg" id="rng">${[7,30,90].map(d=>`<button data-d="${d}" class="${R==d?'on':''}">${d} días</button>`).join('')}</div><button class="btn sm" data-new>Nuevo plan</button></div></div>
- ${w?`<div class="alert"><p>${waitOf(w)} personas quieren plaza en "${esc(w.t)}" y no caben. ¿Abrimos otra fecha?</p><button class="btn sm" data-dup="${w.id}">Abrir otra fecha</button></div>`:''}
+ ${solAviso()}${w?`<div class="alert"><p>${waitOf(w)} personas quieren plaza en "${esc(w.t)}" y no caben. ¿Abrimos otra fecha?</p><button class="btn sm" data-dup="${w.id}">Abrir otra fecha</button></div>`:''}
  ${stepsBox()}${tipsBox()}<div class="grid g4"><div class="box kpi bl"><small>Plazas reservadas</small><b>${num(cs)}</b><p class="dl">${delta(cs,ps)}</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${pct(occ)}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Conversión</small><b>${views?(Math.round(conv*1000)/10).toLocaleString('es-ES')+' %':'—'}</b><p class="dl">de visitas a reserva</p></div></div>
  <div class="grid g21" style="margin-top:14px"><div class="box" id="bxLine"><div class="bh"><div><h2>Plazas reservadas por día</h2><p>Últimos ${R} días</p></div><button class="tvb">Ver como tabla</button></div><div class="chart" id="chLine"></div><div class="tvh"></div></div>
  <div class="box"><div class="bh"><div><h2>Del vistazo a la reserva</h2><p>Todos tus planes</p></div></div><div class="fn" id="fnl"></div></div></div>
- <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${next.length?next.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
+ <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${next.length?next.slice(0,RES_MAX).map(prow).join('')+verMas(next.length):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
  <div class="box"><div class="bh"><h2>Últimas reservas</h2><button class="btn ln" data-go="reservas">Ver todas</button></div>${bookTable(S.book.slice().sort((a,b)=>b.at-a.at).slice(0,6),true)}</div></div>`}
 function prow(p){const s=seatsOf(p);return `<button class="prow" data-open="${p.id}"><div class="th" style="background-image:url(${p.img})"></div><div><h3>${esc(p.t)}</h3><p>${fmtD(p.d)} · ${esc(p.h)} · ${eur(p.pr)}</p><div class="bar"><i style="width:${Math.min(100,s/p.p*100)}%"></i></div><p>${s} de ${p.p} plazas${waitOf(p)?' · '+waitOf(p)+' en lista de espera':''}</p></div>${statusTag(pStatus(p))}</button>`}
 function afterResumen(){if(COMO_REAL())return;const R=S.range;const vals=dailySeries(R);const labels=vals.map((v,i)=>fmtD(iso(+today-(R-1-i)*DAY),{day:'numeric',month:'short'}));lineChart($('#chLine'),labels,vals,v=>num(v)+' plazas','Plazas reservadas por día');withTable($('#bxLine'),['Día','Plazas'],labels.map((l,i)=>[l,vals[i]]).filter(r=>r[1]));
@@ -1495,8 +1526,8 @@ function vResumenReal(){const act=S.plans.filter(p=>p.status=='activo');const pr
  const ap=act.reduce((a,p)=>a+seatsOf(p),0),cap=act.reduce((a,p)=>a+p.p,0);
  const hechos=S.plans.filter(p=>comoRemoto(p)&&p.status=='pasado'&&!p.cancelado);const dentro=hechos.reduce((a,p)=>a+(p.dentro||0),0),apH=hechos.reduce((a,p)=>a+seatsOf(p),0);
  return `<div class="mh"><div><h1>Hola, ${esc(S.biz.n)}</h1><p>Así van tus planes en NYXA.</p></div><div class="ctl"><button class="btn sm" data-new>Nuevo plan</button></div></div>
- ${stepsBox()}<div class="grid g4"><div class="box kpi bl"><small>Apuntadas</small><b>${num(ap)}</b><p class="dl">en tus próximos planes</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${cap?pct(ap/cap):'—'}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Entraron</small><b>${num(dentro)}</b><p class="dl">${apH?'con check-in, de '+num(apH)+' apuntadas en planes ya hechos':'con check-in en la puerta'}</p></div></div>
- <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${prox.length?prox.map(prow).join(''):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
+ ${solAviso()}${stepsBox()}<div class="grid g4"><div class="box kpi bl"><small>Apuntadas</small><b>${num(ap)}</b><p class="dl">en tus próximos planes</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${cap?pct(ap/cap):'—'}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Entraron</small><b>${num(dentro)}</b><p class="dl">${apH?'con check-in, de '+num(apH)+' apuntadas en planes ya hechos':'con check-in en la puerta'}</p></div></div>
+ <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${prox.length?prox.slice(0,RES_MAX).map(prow).join('')+verMas(prox.length):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
  <div class="box cobra"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><div class="cobra2"><div><img src="/o/moneda.png" alt=""><p>A cada persona le cobras tú, como siempre. Cada mes NYXA te factura solo la comisión de las plazas que te llegaron el mes anterior, y se cobra sola el día 10.</p></div><div><img src="/o/check.png" alt=""><p>Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div></div></div>`}
 
 function bookTable(list,mini){if(!list.length)return vacio(sinPlanes()?'Todavía no hay reservas, porque aún no has publicado ningún plan.':'Todavía no hay reservas. En cuanto alguien coja plaza, aparece aquí.',mini?'':accPlan());
