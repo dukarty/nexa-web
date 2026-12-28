@@ -1144,14 +1144,14 @@
   /* Cobrar con Stripe (NEXA-APP 20270506100000): cómo está la cuenta de la
      empresa ({conectado, listo, devoluciones_pendientes}). Con `preguntar`, el
      servidor lo mira antes en Stripe (al volver del formulario). */
-  async function llamarStripe(accion) {
+  async function llamarStripe(accion, datos) {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
     try {
       const r = await fetch(CFG.SUPABASE_URL + '/functions/v1/conectarStripe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': CFG.SUPABASE_ANON_KEY },
-        body: JSON.stringify({ accion })
+        body: JSON.stringify({ accion, ...datos })
       });
       const j = await r.json().catch(() => null);
       return r.ok && j ? { ok: true, data: j } : { ok: false, motivo: (j && j.error) || 'El servidor de pagos no responde.' };
@@ -1171,7 +1171,9 @@
   };
   /* 'alta' = el formulario para poder cobrar · 'entrar' = su panel de Stripe (un enlace de un solo uso: no tiene usuario propio en Stripe). */
   API.abrirStripe = async function (accion) {
-    const r = await llamarStripe(accion);
+    /* El teléfono del alta va con la petición, para que no lo escriba otra vez en Stripe (NYXA no lo guarda en su ficha). */
+    const S = elEstado(), telefono = S && S.biz && S.biz.t;
+    const r = await llamarStripe(accion, accion === 'alta' && telefono ? { telefono } : {});
     if (!r.ok) return r;
     if (!/^https:\/\/[a-z.]+\.stripe\.com\//.test(r.data.url || '')) return { ok: false, motivo: 'La dirección de Stripe no es válida.' };
     location.href = r.data.url;

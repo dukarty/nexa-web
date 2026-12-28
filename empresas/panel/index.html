@@ -1130,14 +1130,20 @@ const COBRO_REAL=false;
 const STR={data:null,ocupado:false,error:''};
 async function cargarStripe(preguntar){const A=APIx();if(!A||!A.cobroStripe||!conNegocio())return;
  const r=await A.cobroStripe(preguntar);if(r.ok)STR.data=r.data;STR.error=r.ok?'':r.motivo||'';repintaFac()}
+/* LOS DATOS, UNA SOLA VEZ (ADRIAN 26-dic): la primera vez se guardan antes los datos fiscales que hay en pantalla y el servidor se los pasa a
+   Stripe. Antes se podía abrir Stripe sin ellos y la empresa los escribía dos veces. */
+const altaStripe=()=>!(STR.data&&STR.data.conectado);
+const BTN_ALTA='<button type="button" class="btn" data-stripe>Guardar y seguir en Stripe</button>',NOTA_ALTA='Estos datos no los vuelves a escribir en Stripe. Allí solo pones quién eres y tu banco.';
 async function abrirStripe(accion='alta'){const A=APIx();if(STR.ocupado||!A||!A.abrirStripe)return;STR.ocupado=true;STR.error='';
+ const pre=$('#zgrs')?'zg':$('#zfrs')?'zf':'';
+ if(accion=='alta'&&altaStripe()&&pre&&!(await guardarFiscal(pre,$(pre=='zg'?'#eP':'#facFe')))){STR.ocupado=false;return}
  $$('[data-stripe]').forEach(b=>{b.disabled=true;b.textContent='Abriendo Stripe…'});
  const r=await A.abrirStripe(accion);if(!r.ok){STR.ocupado=false;STR.error=r.motivo;repintaFac()}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stripe]');if(b)abrirStripe(b.dataset.stripe||'alta')});
 function stripeHTML(){const d=STR.data||{},b=t=>`<button type="button" class="btn" data-stripe>${t}</button>`,
   ir='<button type="button" class="btn ln" data-stripe="entrar">Abrir Stripe</button>',
   caja=(c,t,x,a)=>`<div class="estado ${c} fac-est"><div><b>${t}</b><p>${x}</p></div>${a}</div>${STR.error?`<p class="err" role="alert">${esc(motivoHumano(STR.error))}</p>`:''}`;
- if(!d.conectado)return caja('ko','Activa tus cobros.','Sin esto nadie puede comprar tus planes. Ten a mano tu DNI y tu IBAN.',b('Cobrar con Stripe'));
+ if(!d.conectado)return caja('ko','Activa tus cobros.','Sin esto nadie puede comprar tus planes. Ten a mano tu DNI y tu IBAN.','');
  if(!d.listo)return caja('ko','Falta terminar en Stripe.','Hasta que Stripe lo apruebe no puedes vender.',b('Seguir en Stripe'));
  if(d.devoluciones_pendientes)return caja('bad','Tienes devoluciones sin terminar.','No puedes vender hasta que se hagan. Mira que haya saldo en tu Stripe.',ir);
  return caja('oky','✓ Ya puedes cobrar.','El dinero de cada entrada llega a tu Stripe, menos la comisión.',ir)}
@@ -1216,7 +1222,7 @@ function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
  if(FAC.estado=='error'){b.innerHTML='<div class="estado ko"><b>No hemos podido cargarlo.</b><p>'+esc(motivoHumano(FAC.motivo))+'</p></div><div class="act"><button type="button" class="btn g" id="zgRe">Probar otra vez</button></div>';$('#zgRe').onclick=()=>cargarFac();hecho();return}
  if(FAC.estado!='ok'){b.innerHTML='<p class="note">Cargando…</p>';hecho();return}
  if(FAC.cobroListo()){b.innerHTML='<div class="estado oky"><b>✓ Domiciliación lista.</b><p>Ya puedes publicar planes.</p></div>';hecho();return}
- if(!COBRO_REAL){b.innerHTML=stripeHTML()+'<p class="note" style="margin:14px 0 8px">Si quieres, deja ya los datos de tus facturas:</p>'+fiscalHTML('zg');sig.textContent='Guardar datos y seguir';sig.className='btn';b.oninput=()=>guardaBorrador('zg');return}
+ if(!COBRO_REAL){const alta=altaStripe();b.innerHTML=stripeHTML()+`<p class="note" style="margin:14px 0 8px">${alta?NOTA_ALTA:'Los datos de tus facturas:'}</p>`+fiscalHTML('zg')+(alta?`<div class="act">${BTN_ALTA}</div>`:'');sig.textContent=alta?'Guardar y dejar Stripe para luego':'Guardar datos y seguir';sig.className=alta?'btn g':'btn';b.oninput=()=>guardaBorrador('zg');return}
  b.innerHTML=fiscalHTML('zg')+'<div class="act"><button type="button" class="btn" id="zgPay">Añadir domiciliación</button></div><p class="note">Te llevamos a Stripe, que guarda tus datos de pago. NYXA no los ve.</p>';
  sig.textContent='Guardar datos y seguir';sig.className='btn g';
  b.oninput=()=>guardaBorrador('zg');
@@ -1247,8 +1253,8 @@ function facturasHTML(fs){
  if(!fs||!fs.length)return cab+'<p class="note" style="margin-top:6px">Aún no hay facturas.</p></div>';
  return cab+`<div class="tw" style="margin-top:10px"><table class="tbl"><tr><th>Mes</th><th class="r">Comisión</th><th>Estado</th><th></th></tr>${fs.map(f=>`<tr><td>${esc(MESL(f.mes))}</td><td class="r"><b class="nw">${eur(cent(f.total_comision_cents))} + IVA</b></td><td>${estTag(f.estado)}</td><td class="r nw">${enlaceOk(f.hosted_invoice_url)?`<a href="${esc(f.hosted_invoice_url)}" target="_blank" rel="noopener noreferrer">Ver factura</a>`:''}${enlaceOk(f.invoice_pdf)?` · <a href="${esc(f.invoice_pdf)}" target="_blank" rel="noopener noreferrer">PDF</a>`:''}</td></tr>`).join('')}</table></div><p class="note" style="display:block;margin-top:10px">El importe exacto con IVA (21&nbsp;%) está en cada factura.</p></div>`}
 function fiscalBox(listo,blq,sinPago){
- return `<div class="box" style="margin-top:14px"><h2>${listo||sinPago?'Datos fiscales':'Datos fiscales y forma de pago'}</h2><p class="note" style="margin-top:6px">${listo||sinPago?'Los de tus facturas. Puedes corregirlos.':'Los de tus facturas. Después te llevamos a Stripe a añadir la domiciliación.'}</p>${fiscalHTML('zf')}<p class="err" id="facFe" role="alert"></p>
- <div class="act"><button class="btn ${listo||sinPago?'':'g'}" id="facSave">Guardar datos</button>${sinPago?'':`<button class="btn ${listo?'g':''}" id="facPay">${listo?'Cambiar forma de pago':'Añadir domiciliación'}</button>`}</div></div>`}
+ return `<div class="box" style="margin-top:14px"><h2>${listo||sinPago?'Datos fiscales':'Datos fiscales y forma de pago'}</h2><p class="note" style="margin-top:6px">${sinPago&&altaStripe()?NOTA_ALTA:listo||sinPago?'Los de tus facturas. Puedes corregirlos.':'Los de tus facturas. Después te llevamos a Stripe a añadir la domiciliación.'}</p>${fiscalHTML('zf')}<p class="err" id="facFe" role="alert"></p>
+ <div class="act">${sinPago&&altaStripe()?BTN_ALTA:''}<button class="btn ${listo||(sinPago&&!altaStripe())?'':'g'}" id="facSave">Guardar datos</button>${sinPago?'':`<button class="btn ${listo?'g':''}" id="facPay">${listo?'Cambiar forma de pago':'Añadir domiciliación'}</button>`}</div></div>`}
 function vFacturacion(){
  const cab=`<div class="mh"><div><h1>Facturación</h1><p>Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>.</p></div></div>`;
  if(!conNegocio()){const A=APIx();return cab+`<div class="box"><h2>Entra para ver tu facturación</h2><p class="note" style="margin-top:6px">Aquí añades tu forma de pago y ves tus facturas.</p>${A&&A.entrar?'<div class="act"><button class="btn" id="facEntrar">Entrar</button></div>':''}</div>`}
@@ -1307,7 +1313,8 @@ async function subirBorrador(pl){if(!enServidor())return {ok:true,local:true};co
  if(r.ok&&r.id){pl.bs=r.id;pl.bEst='pendiente';pl.bMotivo='';save();return {ok:true}}if(r.ausente)return {ok:true,local:true};return {ok:false,motivo:r.motivo}}
 const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bno">No se pudo publicar: ${esc(p.bMotivo||'revísalo')}</p>`:'<p class="mt bsi">Se publica solo en cuanto te verifiquemos.</p>';
 function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
-function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
+/* Razón social y CIF, si ya los puso en el paso de cobrar, no se escriben otra vez. */
+function fillVerif(vacios){const v=S.vdraft||{},f=fiscalDe(),de={vnf:f.razon_social,vcif:f.cif};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el&&!(vacios&&el.value))el.value=v[k]||de[k]||''})}
 /* El correo de contacto empieza con el del alta (ADRIAN 21-dic: salía vacío). Se puede cambiar. */
 function correoDeAlta(){const A=APIx();return String(S.biz.e||(A&&A.sesion&&A.sesion.user&&A.sesion.user.email)||'').trim().toLowerCase()}
 function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.ce=($('#fce').value||'').trim().toLowerCase();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
@@ -1348,7 +1355,7 @@ const avSt=()=>S.biz.logo?` style="background:center/cover url('${esc(S.biz.logo
 const vf='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#A61E3C"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* The phones on the right look like the NYXA app TODAY (ADRIAN 15-dic): the business page (cover, square logo, name,
    «Empresa verificada», place, «Sobre nosotros», «Seguir», its plans) and the plan sheet (cover, title, grey «Organiza» row,
-   when / where / price rows and «Apuntarme» at the bottom). Same shapes and words as src/pages/organizer/BusinessPage.jsx and
+   when / where / price rows and «Apuntarme», or «Reservar · 25 €» on a paid plan, at the bottom). Same shapes and words as src/pages/organizer/BusinessPage.jsx and
    src/components/nexa/explorar/FichaPlanPublico.jsx in the app. Before, they copied another social network's profile and post. */
 const NXI={back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ticket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/>',go:'<path d="m9 6 6 6-6 6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/>'};
 const nxi=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NXI[k]}</svg>`;
@@ -1366,7 +1373,7 @@ function nxPlan(o,v,mini){const b=S.biz,t=esc(o.t||'Tu plan aquí'),img=esc(o.im
  const cuando=o.d?esc(fmtD(o.d,{weekday:'short',day:'numeric',month:'short'}))+(o.h?' · '+esc(o.h):''):'Fecha por definir';
  const pr=Number(o.pr)>0?eur(Number(o.pr)):'Gratis';
  const tag=v=='Con aprobación'?`<span class="nx-tag">${nxi('lock')}Con aprobación</span>`:v=='Oculto'?`<span class="nx-tag">${nxi('link')}Solo con enlace</span>`:'';
- return `<div class="ph${mini?' mini':''}"><div class="sc nx"><div class="nx-dim"></div><div class="nx-sh"><div class="nx-cov" style="background-image:url('${img}')"><span class="nx-x ghost">${nxi('x')}</span></div><div class="nx-in"><p class="nx-t">${t}</p>${tag}<div class="nx-org">${nxLogo()}<div><b>${esc(b.n||'Tu negocio')} ${vf}</b><small>Organiza · <em>Empresa verificada</em></small></div>${nxi('go')}</div><div class="nx-rows"><div class="nx-row">${nxi('clock')}${cuando}</div><div class="nx-row">${nxi('pin')}${esc(o.l||b.c||'Dónde quedáis')}</div><div class="nx-row">${nxi('ticket')}${pr}</div>${cancelTxt(o)?`<div class="nx-row">${nxi('back')}${cancelTxt(o)}</div>`:''}</div></div><div class="nx-foot"><span class="nx-btn ink">${v=='Con aprobación'?'Pedir entrar':'Apuntarme'}</span></div></div></div></div>`}
+ return `<div class="ph${mini?' mini':''}"><div class="sc nx"><div class="nx-dim"></div><div class="nx-sh"><div class="nx-cov" style="background-image:url('${img}')"><span class="nx-x ghost">${nxi('x')}</span></div><div class="nx-in"><p class="nx-t">${t}</p>${tag}<div class="nx-org">${nxLogo()}<div><b>${esc(b.n||'Tu negocio')} ${vf}</b><small>Organiza · <em>Empresa verificada</em></small></div>${nxi('go')}</div><div class="nx-rows"><div class="nx-row">${nxi('clock')}${cuando}</div><div class="nx-row">${nxi('pin')}${esc(o.l||b.c||'Dónde quedáis')}</div><div class="nx-row">${nxi('ticket')}${pr}</div>${cancelTxt(o)?`<div class="nx-row">${nxi('back')}${cancelTxt(o)}</div>`:''}</div></div><div class="nx-foot"><span class="nx-btn ink">${v=='Con aprobación'?'Pedir entrar':Number(o.pr)>0?'Reservar · '+pr:'Apuntarme'}</span></div></div></div></div>`}
 function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
  if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>Cada persona paga su entrada en NYXA</span></div><div class="ln2 pasos"><span>2</span><span>NYXA se queda la comisión</span></div><div class="ln2 pasos"><span>3</span><span>Te pagamos el resto</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
  else if(S.step==2){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
@@ -1375,7 +1382,7 @@ function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),
  $('#pv').innerHTML=h}
 function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();
  /* La lista de correos del plan se monta otra vez al llegar al plan: la ficha ya tiene su correo (ADRIAN 21-dic: «Revisa el correo de contacto» sin campo). */
- if(n===3&&S.draft)cableaEntrada('o',S.draft);$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+ if(n===3&&S.draft)cableaEntrada('o',S.draft);if(n===2)fillVerif(true);$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
