@@ -658,6 +658,20 @@
     } catch (e) { return null; }
   };
 
+  /* ── Por qué cancelan (NEXA-APP 20270508100000, ADRIAN 26-dic) ──
+     Por plan: [{ reason, total }]. Solo cuántas personas, nunca quién.
+     reason null = no lo dijo. null = el servidor aún no lo tiene. */
+  API.cancellations = async function () {
+    if (!API.conectado) return null;
+    try {
+      const { data, error } = await sb.rpc('my_plan_cancellations');
+      if (error || !Array.isArray(data)) return null;
+      const m = {};
+      data.forEach(r => { (m[r.plan_id] = m[r.plan_id] || []).push({ reason: r.reason || null, total: r.total | 0 }); });
+      return m;
+    } catch (e) { return null; }
+  };
+
   /* Los errores de editar o cancelar ya vienen en castellano de los guardianes
      del servidor (plans_guardar_edicion, t_plans_cobro, t_plans_precio_empresa).
      Lo técnico se traduce. */
