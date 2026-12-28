@@ -721,6 +721,52 @@ body.en-visita{padding-bottom:70vh}
 #main h3{font-family:var(--s);font-weight:800;font-size:16px;line-height:1.25;letter-spacing:-.005em}
 #main .box .bh p,#main .box>p.mt,#main .box h2+p.note,#main .box h2+p.mt{font:500 13.5px/1.45 var(--t);color:var(--muted)}
 .note{font-size:13.5px}
+
+/* Calendario (22-dic): semana con horas. */
+.wk{padding:0;overflow:hidden}
+.wk-hd,.wk-bd{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr))}
+.wk-hd{border-bottom:1px solid var(--line)}
+.wk-hd>button{padding:12px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wk-hd small{font:700 10.5px var(--h);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wk-hd b{font:800 20px/1 var(--s);width:36px;height:36px;display:grid;place-items:center;border-radius:99px;color:var(--ink)}
+.wk-hd .hoy small{color:var(--blue)}
+.wk-hd .hoy b{background:var(--blue);color:#fff}
+.wk-bd{position:relative;box-sizing:content-box;padding-bottom:8px;background:repeating-linear-gradient(to bottom,transparent 0 55px,var(--line) 55px 56px)}
+.wk-hr{position:relative}
+.wk-hr span{position:absolute;right:8px;transform:translateY(-50%);font:600 11px var(--t);color:var(--muted);background:#fff;padding:0 2px}
+.wk-hr span:first-child{transform:none;top:2px!important}
+.wk-col{position:relative;border-left:1px solid var(--line)}
+.wk-col[data-newday]:not([data-newday=""]){cursor:copy}
+.wk-col[data-newday]:not([data-newday=""]):hover{background:rgba(0,0,0,.015)}
+.wk-col.hoy{background:rgba(166,30,60,.035)}
+.wk-now{position:absolute;left:0;right:0;height:2px;background:#CE3A30;z-index:2}
+.wk-now:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:99px;background:#CE3A30}
+.wk-ev{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:1;display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 12%,#fff);box-shadow:inset 3px 0 0 var(--c);font:600 12px/1.25 var(--t);color:var(--ink)}
+.wk-ev:hover{background:color-mix(in srgb,var(--c) 20%,#fff)}
+.wk-ev:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.wk-ev b{font:800 11.5px var(--t);color:var(--c)}
+.wk-ev .t{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wk-ev .s{font-size:11px;color:var(--muted);white-space:nowrap}
+.wk-ev.st-x{opacity:.7}.wk-ev.st-k .t{text-decoration:line-through}
+.st-a{--c:var(--blue)}.st-l{--c:var(--ink)}.st-p{--c:#C77A16}.st-x{--c:#8E8584}.st-k{--c:#CE3A30}
+.wk-hd button{all:unset;cursor:default;padding:12px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wk-hd .pts{display:none}
+@media(max-width:980px){
+ /* Móvil, como Google Calendar: tira de 7 días arriba y debajo las horas del día que tocas. */
+ .wk-hd{grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 4px}
+ .wk-hd>span{display:none}
+ .wk-hd button{cursor:pointer;padding:8px 0 6px;border-radius:12px}
+ .wk-hd button b{font-size:17px;width:32px;height:32px}
+ .wk-hd button.sel{background:#F6F2F1}
+ .wk-hd button.sel:not(.hoy) b{background:var(--ink);color:#fff}
+ .wk-hd .pts{display:flex;gap:2px;height:6px}
+ .wk-hd .pts i{width:5px;height:5px;border-radius:99px;background:var(--c)}
+ .wk-bd{grid-template-columns:48px minmax(0,1fr)}
+ .wk-col:not(.sel){display:none}
+ .wk-col.hoy{background:none}
+ .wk-ev{font-size:13px;padding:8px 10px}
+ .wk-ev .t{-webkit-line-clamp:1}
+}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -1659,11 +1705,34 @@ function tips(){const T=[];const act=S.plans.filter(p=>p.status=='activo');
 function tipsBox(){if(COMO_REAL())return '';const O=opps(),tot=O.reduce((a,o)=>a+o.v,0);if(O.length)return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Para vender más esta semana</h2><p>${tot?'Tienes hasta '+eur(tot)+' en juego en tus próximos planes':'Sugerencias de NYXA según tus datos'}</p></div><button class="btn ln" data-go="oportunidades">Ver todas</button></div><div class="tips">${O.slice(0,3).map(o=>`<div class="tipc"><img src="/o/${o.ic}.png" alt=""><div><b>${esc(o.t)}</b><p>${esc(o.d)}</p></div><button class="btn sm" ${o.a}>${o.b}</button></div>`).join('')}</div></div>`;const T=tips();if(!T.length)return '';return `<div class="box" style="margin-bottom:14px"><div class="bh"><div><h2>Para vender más esta semana</h2><p>Sugerencias de NYXA según tus datos</p></div></div><div class="tips">${T.map(x=>`<div class="tipc"><img src="/o/${x[0]}.png" alt=""><div><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div><button class="btn sm" ${x[4]}>${x[3]}</button></div>`).join('')}</div></div>`}
 
 let calRef=null;
-function vCalendario(){const base=new Date(today.getFullYear(),today.getMonth()+S.calM,1);const start=new Date(base);start.setDate(1-((base.getDay()+6)%7));const cells=[];for(let i=0;i<42;i++){const d=new Date(+start+i*DAY+3600e3);cells.push(d)}
- let mlab=base.toLocaleDateString('es-ES',{month:'long',year:'numeric'});mlab=mlab[0].toUpperCase()+mlab.slice(1);
- return `<div class="mh"><div><h1>Calendario</h1><p>Todos tus planes, de un vistazo. ${demoPill()}</p></div><div class="calnav"><b class="mes">${mlab}</b><div class="grp"><button id="cPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="cHoy">Hoy</button><button id="cNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="btn sm" data-new>Nuevo plan</button></div></div>
- <div class="cal">${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${cells.map(d=>{const k=iso(d),ps=S.plans.filter(p=>p.d==k&&p.status!='borrador');return `<div class="d ${d.getMonth()!=base.getMonth()?'o':''} ${k==iso(today)?'t':''}"><small>${d.getDate()}</small>${ps.map(p=>`<button class="${p.status=='pasado'?'pa':p.status=='pausado'?'pp':''}" data-open="${p.id}">${esc(p.h)} · ${esc(p.t)}</button>`).join('')}</div>`}).join('')}</div>`}
-function afterCalendario(){$('#cPrev').onclick=()=>{S.calM--;save();renderDash()};$('#cNext').onclick=()=>{S.calM++;save();renderDash()};$('#cHoy').onclick=()=>{S.calM=0;save();renderDash()}}
+/* CALENDARIO (ADRIAN 22-dic): SEMANA CON HORAS, como un calendario normal. Lunes a domingo en columnas, las horas en vertical
+   y cada plan como un bloque en su hora (todos los del día, a la hora que sean). En el móvil, la misma semana en lista por días. */
+const CAL_H=56,CAL_DUR=1.5;
+const calSt=p=>{const s=pStatus(p);return s=='activo'?'a':s=='lleno'?'l':s=='pasado'?'x':s=='pausado'?'p':s=='cancelado'?'k':'a'};
+const calPlanes=k=>S.plans.filter(p=>p.d==k&&p.status!='borrador').sort((a,b)=>String(a.h).localeCompare(String(b.h)));
+const calHora=h=>{const m=String(h||'10:00').match(/(\d+):(\d+)/);return m?+m[1]+(+m[2])/60:10};
+function calSemana(){const t=new Date(today.getFullYear(),today.getMonth(),today.getDate()+7*(S.calW||0));const l=new Date(t);l.setDate(t.getDate()-((t.getDay()+6)%7));
+ return [...Array(7)].map((_,i)=>new Date(l.getFullYear(),l.getMonth(),l.getDate()+i,12))}
+function calCols(dias){/* planes que se pisan en un mismo día van lado a lado */
+ return dias.map(d=>{const ps=calPlanes(iso(d)).map(p=>({p,a:calHora(p.h),b:calHora(p.h)+CAL_DUR}));const cols=[];
+  ps.forEach(x=>{let c=cols.findIndex(e=>e<=x.a);if(c<0){c=cols.length;cols.push(0)}cols[c]=x.b;x.c=c});
+  ps.forEach(x=>{x.n=Math.max(1,...ps.filter(y=>y.a<x.b&&x.a<y.b).map(y=>y.c+1))});return ps})}
+function vCalendario(){const dias=calSemana(),hoy=iso(today),cols=calCols(dias);
+ if(!dias.some(d=>iso(d)==S.calDia))S.calDia=dias.some(d=>iso(d)==hoy)?hoy:iso(dias[0]);
+ const todas=cols.flat();let h0=8,h1=22;todas.forEach(x=>{h0=Math.min(h0,Math.floor(x.a));h1=Math.max(h1,Math.ceil(x.b))});
+ const f=(d,o)=>d.toLocaleDateString('es-ES',o);
+ let rango=dias[0].getMonth()==dias[6].getMonth()?`${dias[0].getDate()} – ${f(dias[6],{day:'numeric',month:'long',year:'numeric'})}`:`${f(dias[0],{day:'numeric',month:'short'})} – ${f(dias[6],{day:'numeric',month:'short',year:'numeric'})}`;
+ const bloque=x=>{const p=x.p,st=seatsOf(p);return `<button class="wk-ev st-${calSt(p)}" data-open="${p.id}" style="top:${(x.a-h0)*CAL_H}px;height:${CAL_DUR*CAL_H-4}px;left:calc(${x.c/x.n*100}% + 2px);width:calc(${100/x.n}% - 4px)"><b>${esc(p.h)}</b><span class="t">${esc(p.t)}</span><span class="s">${num(st)}/${num(p.p)} plazas</span></button>`};
+ const ahora=today.getHours()+today.getMinutes()/60;
+ return `<div class="mh"><div><h1>Calendario</h1><p>Todos tus planes, de un vistazo. ${demoPill()}</p></div><div class="calnav"><b class="mes">${rango}</b><div class="grp"><button id="cPrev" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="cHoy">Hoy</button><button id="cNext" aria-label="Semana siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="btn" data-new>Nuevo plan</button></div></div>
+ <div class="box wk"><div class="wk-hd"><span></span>${dias.map((d,i)=>`<button class="${iso(d)==hoy?'hoy':''} ${iso(d)==S.calDia?'sel':''}" data-dia="${iso(d)}"><small>${DAYS[(d.getDay()+6)%7]}</small><b>${d.getDate()}</b><span class="pts">${cols[i].slice(0,3).map(x=>`<i class="st-${calSt(x.p)}"></i>`).join('')}</span></button>`).join('')}</div>
+ <div class="wk-bd" style="height:${(h1-h0)*CAL_H}px"><div class="wk-hr">${[...Array(h1-h0)].map((_,i)=>`<span style="top:${i*CAL_H}px">${String(h0+i).padStart(2,'0')}:00</span>`).join('')}</div>
+ ${dias.map((d,i)=>`<div class="wk-col ${iso(d)==hoy?'hoy':''} ${iso(d)==S.calDia?'sel':''}" data-dia="${iso(d)}" data-newday="${iso(d)>=hoy?iso(d):''}">${cols[i].map(bloque).join('')}${iso(d)==hoy&&ahora>=h0&&ahora<=h1?`<i class="wk-now" style="top:${(ahora-h0)*CAL_H}px"></i>`:''}</div>`).join('')}</div></div>`}
+function afterCalendario(){const go=n=>{S.calW=n;S.calDia=null;save();renderDash()};
+ $$('.wk-hd [data-dia]').forEach(b=>b.onclick=()=>{S.calDia=b.dataset.dia;save();$$('.wk-hd .sel,.wk-col.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const c=$(`.wk-col[data-dia="${b.dataset.dia}"]`);c&&c.classList.add('sel')});$('#cPrev').onclick=()=>go((S.calW||0)-1);$('#cNext').onclick=()=>go((S.calW||0)+1);$('#cHoy').onclick=()=>go(0);
+ /* tocar un hueco libre de un día que no ha pasado = nuevo plan ese día a esa hora */
+ $$('.wk-col[data-newday]').forEach(c=>{if(!c.dataset.newday)return;c.onclick=e=>{if(e.target.closest('[data-open]'))return;const r=c.getBoundingClientRect(),h0=parseInt($('.wk-hr span').textContent),hh=Math.min(23,h0+Math.floor((e.clientY-r.top)/CAL_H));
+  openEdit(null,{t:'',d:c.dataset.newday,h:String(hh).padStart(2,'0')+':00',l:S.biz.c,p:15,pr:30,c:'f',img:PICS[0],desc:''})}})}
 
 let ciP=null;
 
