@@ -670,8 +670,7 @@
 
   /* ── Lo de la entrada (NEXA-APP 20270501100000, ADRIAN 16-dic) ──────────
      Por plan: qué correo de contacto ve quien tiene entrada (el de la empresa,
-     ninguno u otro), la cancelación (sin devolución o hasta X días/horas antes;
-     un viaje combinado nunca «sin devolución») y «Siguiente paso» (texto y un
+     ninguno u otro), la cancelación (devolución hasta 24 h, 48 h o 7 días antes) y «Siguiente paso» (texto y un
      botón a un enlace https, un correo o un WhatsApp). El servidor lo vuelve a
      comprobar y congela la cancelación en cuanto hay alguien apuntado. */
   const CORREO_OK = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) && v.length <= 254;
@@ -679,7 +678,7 @@
     const h = r.cancel_hours_before | 0;
     return {
       cem: r.contact_email_mode || 'business', cev: r.contact_email || '',
-      cp: r.cancel_policy || '', ch: h ? String(h % 24 === 0 ? h / 24 : h) : '', chu: h && h % 24 === 0 ? 'd' : 'h',   // sin nada: en HORAS (22-dic: «24» eran 24 días)
+      cp: [24, 48, 168].includes(h) ? String(h) : '',   // las horas; un plazo de antes sale sin elegir
       pk: !!r.package_trip,
       nst: r.next_step_text || '', nsk: r.next_step_kind || '', nsv: r.next_step_value || ''
     };
@@ -691,14 +690,9 @@
     const cev = String(p.cev || '').trim().toLowerCase();
     if (cem === 'other' && !CORREO_OK(cev)) return { ok: false, motivo: 'Revisa el correo de contacto de este plan.' };
     c.contact_email_mode = cem; c.contact_email = cem === 'other' ? cev : null;
-    if (p.cp === 'no_refund') {
-      if (p.pk) return { ok: false, motivo: 'Un viaje combinado no puede ser «Sin devolución»: la ley deja cancelar siempre.' };
-      c.cancel_policy = 'no_refund'; c.cancel_hours_before = null;
-    } else if (p.cp === 'free_until') {
-      const n = parseInt(p.ch, 10), horas = p.chu === 'h' ? n : n * 24;
-      if (!(horas >= 1 && horas <= 2160)) return { ok: false, motivo: 'La devolución va de 1 hora a 90 días antes.' };
-      c.cancel_policy = 'free_until'; c.cancel_hours_before = horas;
-    } else { c.cancel_policy = null; c.cancel_hours_before = null; }
+    const horas = [24, 48, 168].find((h) => String(h) === String(p.cp || ''));
+    if (horas) { c.cancel_policy = 'free_until'; c.cancel_hours_before = horas; }
+    else if (Number(p.pr) > 0) return { ok: false, motivo: 'Elige hasta cuándo se puede cancelar con devolución.' };
     c.package_trip = !!p.pk;
     const texto = String(p.nst || '').trim().slice(0, 200);
     let tipo = ['link', 'email', 'whatsapp'].includes(p.nsk) ? p.nsk : '';
@@ -1147,6 +1141,45 @@
     return { ok: true, url: j.url };
   };
 
+  /* Cobrar con Stripe (NEXA-APP 20270506100000): cómo está la cuenta de la
+     empresa ({conectado, listo, devoluciones_pendientes}). Con `preguntar`, el
+     servidor lo mira antes en Stripe (al volver del formulario). */
+  async function llamarStripe(accion) {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return { ok: false, motivo: 'Entra con tu cuenta de empresa.' };
+    try {
+      const r = await fetch(CFG.SUPABASE_URL + '/functions/v1/conectarStripe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': CFG.SUPABASE_ANON_KEY },
+        body: JSON.stringify({ accion })
+      });
+      const j = await r.json().catch(() => null);
+      return r.ok && j ? { ok: true, data: j } : { ok: false, motivo: (j && j.error) || 'El servidor de pagos no responde.' };
+    } catch (e) { return { ok: false, motivo: 'No hay conexión.' }; }
+  }
+  API.cobroStripe = async function (preguntar) {
+    if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
+    if (preguntar) { const r = await llamarStripe('estado'); if (!r.ok) return r; }
+    const { data, error } = await sb.rpc('mi_cobro_stripe');
+    if (error) return { ok: false, motivo: ausente(error) ? 'esto aún no está disponible.' : error.message };
+    return { ok: true, data: data || {} };
+  };
+  /* 'alta' = el formulario para poder cobrar · 'entrar' = su panel de Stripe (un enlace de un solo uso: no tiene usuario propio en Stripe). */
+  API.abrirStripe = async function (accion) {
+    const r = await llamarStripe(accion);
+    if (!r.ok) return r;
+    if (!/^https:\/\/[a-z.]+\.stripe\.com\//.test(r.data.url || '')) return { ok: false, motivo: 'La dirección de Stripe no es válida.' };
+    location.href = r.data.url;
+    return { ok: true };
+  };
+  /* Vuelta del formulario: ?stripe=vuelta (hecho o a medias) | otra (el enlace ha caducado: se pide uno nuevo). */
+  function volverDeAltaStripe() {
+    const v = new URLSearchParams(location.search).get('stripe');
+    if (v !== 'vuelta' && v !== 'otra') return;
+    history.replaceState({}, '', location.pathname);
+    try { irFacturacion(); if (v === 'otra') abrirStripe(); else cargarStripe(true); } catch (e) { console.warn('[NYXA] vuelta de Stripe:', e); }
+  }
+
   /* Vuelta de Stripe: ?cobro=ok | cancelado. Se apunta, se limpia la URL y el
      panel enseña el aviso dentro de «Facturación». */
   function volverDeCobro() {
@@ -1344,6 +1377,7 @@
     }
     await volverDeStripe();
     volverDeCobro();
+    volverDeAltaStripe();
     if (API.conectado) { pintar(); try { cargarFac(); } catch (e) {} try { cargarCnd(); } catch (e) {} }
   }
 

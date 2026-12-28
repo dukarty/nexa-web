@@ -925,6 +925,8 @@ const comLabel=()=>{const c=comDe();return c.f?c.f+' €':Math.round(c.p*100)+' 
 $('#fs').innerHTML=SECT.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
 /* Tipo de plan = comisión (decisión 1-dic-2026). Se propone por precio; no se
    puede bajar a un % menor del que corresponde al precio. */
+/* Hasta cuándo se puede cancelar con devolución (23-dic): en horas, las mismas tres que acepta el servidor. */
+const CANCEL=[['24','24 horas antes'],['48','48 horas antes'],['168','7 días antes']];
 const TIPOS=[['clubs','Clubs y bajo coste',10],['experiencias','Experiencias',15],['viajes','Viajes y escapadas',15],['premium','Ocio premium',18]];
 const tipoDe=pr=>pr<=15?'clubs':pr>=60?'premium':'experiencias';
 /* «Es gratis» (9-dic): un plan gratis no pide precio ni enseña comisión (no hay
@@ -977,9 +979,7 @@ function planFormHTML(pre){return `
  <div class="f" data-req><label for="${pre}p">Aforo</label><input id="${pre}p" type="number" min="1" max="200" inputmode="numeric"><small>Cuántas personas caben.</small></div>
  <div class="f"><label for="${pre}pr">Precio por persona (€)</label><input id="${pre}pr" type="number" min="0" step="0.5" inputmode="decimal"><label class="grt"><input type="checkbox" id="${pre}gr"> Es gratis</label><small id="${pre}prn">Lo que cuesta ir.</small></div>
  <div class="f full" id="${pre}tcw"><label for="${pre}tc">Tipo de plan</label><select id="${pre}tc">${TIPOS.map(t=>`<option value="${t[0]}">${t[1]} · ${t[2]}\u00a0%</option>`).join('')}</select><small id="${pre}tcn">Fija la comisión de este plan.</small></div>
- <div class="f full"><label for="${pre}cp">Cancelación</label><select id="${pre}cp"><option value="">Sin decir</option><option value="no_refund">Sin devolución</option><option value="free_until">Devolución hasta…</option></select><small>Se enseña antes de apuntarse. Con gente apuntada solo puedes dar más margen.</small></div>
- <div class="f" id="${pre}chw" hidden><label for="${pre}ch">Hasta</label><input id="${pre}ch" type="number" min="1" max="90" inputmode="numeric" placeholder="15"></div>
- <div class="f" id="${pre}chuw" hidden><label for="${pre}chu">Antes del plan</label><select id="${pre}chu"><option value="h">horas antes</option><option value="d">días antes</option></select></div>
+ <div class="f full"><label for="${pre}cp">Cancelar con devolución</label><select id="${pre}cp"><option value="">Elige</option>${CANCEL.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select><small>Hasta entonces, quien cancele recupera todo su dinero.</small></div>
  <div class="f full"><label class="grt"><input type="checkbox" id="${pre}pk"> Es un viaje combinado (transporte y alojamiento)</label><small>Por ley, en un viaje combinado siempre se puede cancelar.</small></div></div>
  <div class="pgrp" data-pg="4"><div class="pg-h"><b>Cómo es</b><span></span></div><div class="pg-bar"><i></i></div>
  <div class="f full"><label for="${pre}desc">Qué incluye</label><textarea id="${pre}desc" maxlength="200" placeholder="Transporte, alojamiento y actividades. Grupo reducido."></textarea><small>Lo que se lleva quien va.</small></div>
@@ -1018,7 +1018,7 @@ function todoElFormulario(root){if(!root)return;root.classList.remove('pasos');r
 
 /* 'cat' es la categoría del catálogo real de NYXA: el servidor la exige
    para publicar (crear_plan_negocio → public.categories). */
-const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac','tg','cp','ch','chu','cem','cev','nst','nsk','nsv'];
+const FIELDS=['t','d','h','l','p','pr','c','cat','desc','tc','ac','tg','cp','cem','cev','nst','nsk','nsv'];
 /* El selector de actividad se rellena con el catálogo REAL de NYXA. Sin
    sesión no hay catálogo: se deja deshabilitado y se dice por qué, en vez
    de ofrecer una lista inventada que luego el servidor rechazaría. */
@@ -1082,7 +1082,7 @@ function cableaAcceso(pre,o){const w=$('#'+pre+'acw'),el=$('#'+pre+'ac');if(!w||
 function muestraAcceso(v,o){const x={...o};getPF('e',x);return nxPlan(x,v,true)+'<p class="cap">Así lo verá la gente</p>'}
 /* What the business sets for the entry (NEXA-APP 20270501100000): show/hide the fields that depend on a choice. */
 function cableaEntrada(pre,o){const g=k=>$('#'+pre+k);if(!g('cp'))return;
- if(!o.chu)g('chu').value='h';const pk=g('pk');pk.checked=!!o.pk;
+ const pk=g('pk');pk.checked=!!o.pk;
  const ce=(S.biz&&S.biz.ce)||'';
  /* The email shown in the entry (ADRIAN 16-dic): a list of the real addresses — the business's, the ones used in other plans —
     plus «Añadir otro correo…» and «No enseñar ninguno». Underneath it is still mode (business|other|none) + the address. */
@@ -1092,12 +1092,10 @@ function cableaEntrada(pre,o){const g=k=>$('#'+pre+k);if(!g('cp'))return;
  const elige=()=>{const v=sel.value;if(v==='business'){g('cem').value='business';g('cev').value=''}else if(v==='none'){g('cem').value='none';g('cev').value=''}
   else if(v==='new'){g('cem').value='other';if(!g('cevw').hidden&&g('cev').value)return;g('cev').value=''}else{g('cem').value='other';g('cev').value=v.slice(6)}};
  sel.onchange=()=>{elige();pinta();if(sel.value==='new')g('cev').focus()};elige();
- const pinta=()=>{const cp=g('cp').value;g('chw').hidden=g('chuw').hidden=cp!=='free_until';
-  const nr=g('cp').querySelector('option[value="no_refund"]');nr.disabled=pk.checked;if(pk.checked&&cp==='no_refund'){g('cp').value='free_until';g('chw').hidden=g('chuw').hidden=false}
-  g('cevw').hidden=sel.value!=='new';g('cemn').textContent=sel.value==='none'?'La entrada no enseña ningún correo.':'Lo ve quien tiene entrada, para escribirte.';
+ const pinta=()=>{g('cevw').hidden=sel.value!=='new';g('cemn').textContent=sel.value==='none'?'La entrada no enseña ningún correo.':'Lo ve quien tiene entrada, para escribirte.';
   const k=g('nsk').value;g('nsvw').hidden=!k;g('nsvl').textContent=k==='email'?'Correo':k==='whatsapp'?'Número de WhatsApp':'Enlace';
   g('nsv').placeholder=k==='email'?'viajes@tunegocio.com':k==='whatsapp'?'+34 600 111 222':'https://tuweb.com/formulario';g('nsv').type=k==='email'?'email':k==='whatsapp'?'tel':'url'};
- ['cp','nsk'].forEach(k=>g(k).onchange=pinta);pk.onchange=pinta;pinta()}
+ g('nsk').onchange=pinta;pinta()}
 function getPF(pre,o){const pk=$('#'+pre+'pk');if(pk)o.pk=pk.checked;FIELDS.forEach(k=>{const el=$('#'+pre+k);if(!el)return;let v=el.value;if(k=='p')v=Math.max(1,parseInt(v)||1);if(k=='pr')v=Math.max(0,parseFloat(v)||0);if(typeof v=='string')v=v.trim();o[k]=v})}
 function plansHTML(){return PLANS.map(p=>`<button type="button" class="pl${S.plan==p[0]?' on':''}" data-pl="${p[0]}" aria-pressed="${S.plan==p[0]}">${p[0]=='dentro'?'<span class="tg">Ahora mismo</span>':'<span class="tg" style="background:var(--grey);color:var(--muted)">Próximamente</span>'}<h3>${p[1]}</h3><div class="pr">${eur(p[2])} <span>al mes</span></div>${p[3]?`<p class="fr">${p[3]}</p>`:''}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('')}
 function comText(){return 'Tu comisión como '+sectName(S.biz.s).toLowerCase()+': '+COM[S.biz.s].t+' Si no se reserva, no hay comisión.'}
@@ -1127,7 +1125,22 @@ function bindCnd(){const b=$('#cndVer');if(!b)return;
    Mientras sea false NO se pide la domiciliación: una cuenta de pruebas no sirve para cobrar de verdad y la empresa
    tendría que repetirla. Se pone a true el día que Stripe pase a real, como un paso más de esa guía. */
 const COBRO_REAL=false;
-const ESPERA_COBRO='<div class="estado oky"><b>No tienes que hacer nada aquí.</b><p>Cada persona paga su entrada en NYXA. NYXA se queda la comisión y te paga el resto.</p></div>';
+/* COBRAR CON STRIPE (23-dic): cada empresa cobra sus planes en SU cuenta de Stripe. Aquí se abre esa cuenta y se dice cómo está.
+   Los datos (DNI, banco) se ponen en la página de Stripe: NYXA no los ve. */
+const STR={data:null,ocupado:false,error:''};
+async function cargarStripe(preguntar){const A=APIx();if(!A||!A.cobroStripe||!conNegocio())return;
+ const r=await A.cobroStripe(preguntar);if(r.ok)STR.data=r.data;STR.error=r.ok?'':r.motivo||'';repintaFac()}
+async function abrirStripe(accion='alta'){const A=APIx();if(STR.ocupado||!A||!A.abrirStripe)return;STR.ocupado=true;STR.error='';
+ $$('[data-stripe]').forEach(b=>{b.disabled=true;b.textContent='Abriendo Stripe…'});
+ const r=await A.abrirStripe(accion);if(!r.ok){STR.ocupado=false;STR.error=r.motivo;repintaFac()}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stripe]');if(b)abrirStripe(b.dataset.stripe||'alta')});
+function stripeHTML(){const d=STR.data||{},b=t=>`<button type="button" class="btn" data-stripe>${t}</button>`,
+  ir='<button type="button" class="btn ln" data-stripe="entrar">Abrir Stripe</button>',
+  caja=(c,t,x,a)=>`<div class="estado ${c} fac-est"><div><b>${t}</b><p>${x}</p></div>${a}</div>${STR.error?`<p class="err" role="alert">${esc(motivoHumano(STR.error))}</p>`:''}`;
+ if(!d.conectado)return caja('ko','Activa tus cobros.','Sin esto nadie puede comprar tus planes. Ten a mano tu DNI y tu IBAN.',b('Cobrar con Stripe'));
+ if(!d.listo)return caja('ko','Falta terminar en Stripe.','Hasta que Stripe lo apruebe no puedes vender.',b('Seguir en Stripe'));
+ if(d.devoluciones_pendientes)return caja('bad','Tienes devoluciones sin terminar.','No puedes vender hasta que se hagan. Mira que haya saldo en tu Stripe.',ir);
+ return caja('oky','✓ Ya puedes cobrar.','El dinero de cada entrada llega a tu Stripe, menos la comisión.',ir)}
 const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,verif:null,
  ver(){return this.estado==='ok'},
  cobroListo(){return !!(this.data&&this.data.cobro_listo)}};
@@ -1136,6 +1149,7 @@ async function cargarFac(quieto){const A=APIx();if(!A||!A.facturacion||!conNegoc
  const r=await A.facturacion();
  /* Sin datos fiscales guardados: se rellenan con la razón social y el CIF de la verificación (no se piden dos veces). */
  if(r.ok&&!FAC.verif&&A.datosVerificacion){const df=(r.data&&r.data.datos_fiscales)||{};if(!df.razon_social||!df.cif){const v=await A.datosVerificacion();if(v)FAC.verif=v}}
+ if(!STR.data)await cargarStripe();
  if(r.ok){FAC.estado='ok';FAC.data=r.data;FAC.t=Date.now()}else if(r.ausente){FAC.estado='ausente'}else{FAC.estado='error';FAC.motivo=r.motivo}
  repintaFac()}
 function repintaFac(){const f=document.activeElement;if(f&&f.closest&&f.closest('#main,#pagoBox')&&/INPUT|SELECT/.test(f.tagName))return;
@@ -1192,7 +1206,7 @@ function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
  if(FAC.estado=='error'){b.innerHTML='<div class="estado ko"><b>No hemos podido cargarlo.</b><p>'+esc(motivoHumano(FAC.motivo))+'</p></div><div class="act"><button type="button" class="btn g" id="zgRe">Probar otra vez</button></div>';$('#zgRe').onclick=()=>cargarFac();hecho();return}
  if(FAC.estado!='ok'){b.innerHTML='<p class="note">Cargando…</p>';hecho();return}
  if(FAC.cobroListo()){b.innerHTML='<div class="estado oky"><b>✓ Domiciliación lista.</b><p>Ya puedes publicar planes.</p></div>';hecho();return}
- if(!COBRO_REAL){b.innerHTML=ESPERA_COBRO+'<p class="note" style="margin:14px 0 8px">Si quieres, deja ya los datos de tus facturas:</p>'+fiscalHTML('zg');sig.textContent='Guardar datos y seguir';sig.className='btn';b.oninput=()=>guardaBorrador('zg');return}
+ if(!COBRO_REAL){b.innerHTML=stripeHTML()+'<p class="note" style="margin:14px 0 8px">Si quieres, deja ya los datos de tus facturas:</p>'+fiscalHTML('zg');sig.textContent='Guardar datos y seguir';sig.className='btn';b.oninput=()=>guardaBorrador('zg');return}
  b.innerHTML=fiscalHTML('zg')+'<div class="act"><button type="button" class="btn" id="zgPay">Añadir domiciliación</button></div><p class="note">Te llevamos a Stripe, que guarda tus datos de pago. NYXA no los ve.</p>';
  sig.textContent='Guardar datos y seguir';sig.className='btn g';
  b.oninput=()=>guardaBorrador('zg');
@@ -1234,7 +1248,7 @@ function vFacturacion(){
  const d=FAC.data||{},listo=FAC.cobroListo(),blq=!!d.cobro_bloqueado;
  const av=FAC.aviso=='ok'?`<div class="estado oky" style="margin-bottom:14px"><b>${listo?'✓ Domiciliación lista.':'Domiciliación añadida.'}</b><p>${listo?'Ya puedes publicar planes.':'Stripe nos lo confirma en unos segundos.'}</p></div>`:FAC.aviso=='cancelado'?'<div class="estado ko" style="margin-bottom:14px"><b>Has cancelado.</b><p>No se ha guardado ninguna forma de pago.</p></div>':'';
  const met=d.cobro_metodo=='sepa'?'Domiciliación SEPA':d.cobro_metodo=='card'?'Tarjeta':'Domiciliación';
- const est=!COBRO_REAL&&!listo?ESPERA_COBRO:listo?`<div class="estado oky fac-est"><div><b>✓ ${met} lista.</b><p>Cobramos ahí la factura de cada mes.</p></div><span class="tag a">Listo</span></div>`
+ const est=!COBRO_REAL&&!listo?stripeHTML():listo?`<div class="estado oky fac-est"><div><b>✓ ${met} lista.</b><p>Cobramos ahí la factura de cada mes.</p></div><span class="tag a">Listo</span></div>`
   :`<div class="estado ko fac-est"><div><b>Falta tu forma de pago.</b><p>Sin ella no puedes publicar planes. Los borradores sí.</p></div><span class="tag p">Falta</span></div>`;
  const bq=blq?'<div class="estado fac-est bad"><div><b>Tienes una factura sin pagar.</b><p>No puedes publicar planes nuevos. Los ya vendidos siguen. Paga la factura y se desbloquea.</p></div><span class="tag xx">Bloqueado</span></div>':'';
  return cab+`<div class="facv">`+av+est+bq+`<div class="facg"><div class="facm">${fiscalBox(listo,false,!listo&&!COBRO_REAL)}</div><div class="facs">${declHTML(d.declaracion_abierta)}${facturasHTML(d.facturas)}</div></div></div>`}
@@ -1297,7 +1311,7 @@ function cableaFotoFicha(){const inp=$('#ffile'),msg=$('#ffmsg'),A=APIx();if(!in
   const r=await A.subirFoto(f);inp.disabled=false;if(!r.ok){msg.textContent=r.motivo;return}
   S.biz.logo=r.url;save();msg.textContent='Lista. Es la que verá la gente.';pintaFoto();marcaFaltas();preview();
   if(A.guardarLogo&&conNegocio())A.guardarLogo(r.url)}}
-function pasoHecho(i){if(i==0)return (conNegocio()||S.demo)&&!!S.biz.d&&!!S.biz.logo;if(i==1)return !FAC.ver()||!COBRO_REAL||!!FAC.cobroListo();if(i==2)return verificado()||S.verif=='pendiente';if(i==3)return !!planGuia();return false}
+function pasoHecho(i){if(i==0)return (conNegocio()||S.demo)&&!!S.biz.d&&!!S.biz.logo;if(i==1)return !FAC.ver()||(!COBRO_REAL&&!!(STR.data&&STR.data.listo))||!!FAC.cobroListo();if(i==2)return verificado()||S.verif=='pendiente';if(i==3)return !!planGuia();return false}
 function pasoPendiente(){for(let i=0;i<4;i++)if(!pasoHecho(i))return i;return 4}
 function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesion();
  if(conSesion()||!A||!A.entrar){a.hidden=true;return}
@@ -1315,7 +1329,7 @@ function pintaResumen(){const pl=planGuia(),b=S.biz;
  const ficha=conNegocio()?(b.d&&b.logo?'Creada y completa.':'Creada. '+(!b.logo?'Falta la foto.':'Falta contar qué hacéis.')):(conSesion()?'Sin guardar todavía.':'Sin guardar: entra con tu correo para guardarla.');
  const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
  const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Se publica solo en cuanto te verifiquemos.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
- const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?'En enero. Hasta entonces no se cobra nada.':'Sin añadir. Sin ella no se publica.';
+ const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?(STR.data&&STR.data.listo?'Lista. Ya puedes cobrar.':'Sin activar. Hasta entonces nadie puede comprar tus planes.'):'Sin añadir. Sin ella no se publica.';
  const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2],['Tu primer plan',plan,pasoHecho(3),3]]);
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
  $$('#obRes [data-ir]').forEach(x=>x.onclick=()=>go(+x.dataset.ir))}
@@ -1336,8 +1350,7 @@ function igProfile(){const b=S.biz,nm=esc(b.n||'Tu negocio');
  return `<div class="ph"><div class="sc nx"><div class="nx-cov" style="${cov}"><span class="nx-x">${nxi('x')}</span></div><div class="nx-in">${nxLogo()}<p class="nx-nm">${nm}</p><p class="nx-ver">${vf}Empresa verificada</p><p class="nx-loc">${nxi('pin')}${esc(b.c||'Valencia')}</p><p class="nx-h">Sobre nosotros</p><p class="nx-p">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><span class="nx-btn">Seguir</span><p class="nx-h">Planes${pl.length?'<span>Ver todos</span>':''}</p>${card}</div></div></div>`}
 /* The plan sheet as the app shows it. `v` = visibility: «Con aprobación» → «Pedir entrar»; «Oculto» → «Solo con enlace». */
 /* The cancellation, in the same words as the app (src/lib/ticketSettings.js). */
-function cancelTxt(o){if(o.cp==='no_refund')return 'Sin devolución';const n=parseInt(o.ch,10);if(o.cp!=='free_until'||!(n>=1))return '';
- return o.chu==='h'?'Devolución hasta '+n+(n==1?' hora':' horas')+' antes':'Devolución hasta '+n+(n==1?' día':' días')+' antes'}
+function cancelTxt(o){const c=CANCEL.find(c=>c[0]===String(o.cp||''));return c?'Devolución hasta '+c[1]:''}
 function nxPlan(o,v,mini){const b=S.biz,t=esc(o.t||'Tu plan aquí'),img=esc(o.img||PICS[0]);
  const cuando=o.d?esc(fmtD(o.d,{weekday:'short',day:'numeric',month:'short'}))+(o.h?' · '+esc(o.h):''):'Fecha por definir';
  const pr=Number(o.pr)>0?eur(Number(o.pr)):'Gratis';
@@ -1540,7 +1553,7 @@ function vResumenReal(){const act=S.plans.filter(p=>p.status=='activo');const pr
  return `<div class="mh"><div><h1>Hola, ${esc(S.biz.n)}</h1><p>Así van tus planes en NYXA.</p></div><div class="ctl"><button class="btn sm" data-new>Nuevo plan</button></div></div>
  ${solAviso()}${stepsBox()}<div class="grid g4"><div class="box kpi bl"><small>Apuntadas</small><b>${num(ap)}</b><p class="dl">en tus próximos planes</p></div><div class="box kpi"><small>Planes publicados</small><b>${act.length}</b><p class="dl">de 10 a la vez</p></div><div class="box kpi"><small>Ocupación</small><b>${cap?pct(ap/cap):'—'}</b><p class="dl">de tus planes publicados</p></div><div class="box kpi"><small>Entraron</small><b>${num(dentro)}</b><p class="dl">${apH?'con check-in, de '+num(apH)+' apuntadas en planes ya hechos':'con check-in en la puerta'}</p></div></div>
  <div class="grid" style="margin-top:14px"><div class="box"><div class="bh"><h2>Próximos planes</h2><button class="btn ln" data-go="planes">Ver todos</button></div><div class="list">${prox.length?prox.slice(0,RES_MAX).map(prow).join('')+verMas(prox.length):vacio('Aquí verás los planes que tienes por delante.',accPlan())}</div></div>
- <div class="box cobra"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><div class="cobra2"><div><img src="/o/moneda.png" alt=""><p>Cada persona paga su entrada en NYXA. NYXA se queda la comisión y te paga el resto.</p></div><div><img src="/o/check.png" alt=""><p>Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div></div></div>`}
+ <div class="box cobra"><div class="bh"><h2>Cómo se cobra</h2><button class="btn ln" data-go="facturacion">Facturación</button></div><div class="cobra2"><div><img src="/o/moneda.png" alt=""><p>Cada persona paga su entrada en NYXA. El dinero llega a tu Stripe, menos la comisión.</p></div><div><img src="/o/check.png" alt=""><p>Haz el check-in en la puerta: quien entra cuenta siempre. Quien nos dice en la app que no fue, y no entró, no cuenta.</p></div></div></div></div>`}
 
 function bookTable(list,mini){if(!list.length)return vacio(sinPlanes()?'Todavía no hay reservas, porque aún no has publicado ningún plan.':'Todavía no hay reservas. En cuanto alguien coja plaza, aparece aquí.',mini?'':accPlan());
  const st={confirmada:'<span class="tag a">Confirmada</span>',cancelada:'<span class="tag xx">Cancelada</span>',espera:'<span class="tag p">Lista de espera</span>'};
@@ -1713,7 +1726,7 @@ function afterAjustes(){$$('[data-sw]').forEach(s=>s.onclick=()=>{const k=s.data
 /* El primer paso es verificarse, porque sin eso NO se puede publicar nada:
    crear_plan_negocio() lo comprueba antes que nada. Antes no estaba en la
    lista y un negocio se quedaba parado sin saber que le faltaba esto. */
-function steps(){return [['Completa tu ficha',pasoHecho(0),0]].concat(FAC.ver()?[['Añade tu forma de pago',pasoHecho(1),1]]:[],[['Verifica tu negocio',verificado(),2],['Prepara tu primer plan',pasoHecho(3),3]])}
+function steps(){return [['Completa tu ficha',pasoHecho(0),0]].concat(FAC.ver()?[[COBRO_REAL?'Añade tu forma de pago':'Activa tus cobros',pasoHecho(1),1]]:[],[['Verifica tu negocio',verificado(),2],['Prepara tu primer plan',pasoHecho(3),3]])}
 const chkHTML=st=>st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]}</span>${s[1]?'':`<button class="btn ln" ${s[2]==1?'data-go="facturacion"':'data-guia="'+s[2]+'"'} style="margin-left:auto">${s[2]==2&&S.verif=='pendiente'?'Ver estado':'Hacerlo'}</button>`}</div>`).join('');
 /* Pedir la verificación. Los tres datos son los que exige el servidor
    (solicitar_verificacion_negocio): nombre fiscal, CIF y un enlace que
