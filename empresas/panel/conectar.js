@@ -133,7 +133,7 @@
 
         /* Borradores que solo existen en este navegador (de antes de hoy, o
            guardados sin conexión): si el negocio aún no está verificado, se
-           suben, para que se publiquen solos al verificarlo. */
+           suben, para que pasen a revisión al verificarlo. */
         if (delServidor && !n.verified) {
           for (const x of S2.plans.filter(p => p.status === 'borrador' && !p.bs && !p.remoto)) {
             const r = await API.guardarBorrador(x, S2.biz && S2.biz.c);
@@ -600,6 +600,7 @@
     if (error) ({ data, error } = await pedir(COLS + ',tamano_grupo'));
     if (error) ({ data, error } = await pedir(COLS));
     if (error || !data) return [];
+    const revs = await API.planReviews();
 
     const ahora = Date.now();
     return data.map(r => {
@@ -621,6 +622,7 @@
         ac:      r.access || 'Abierto a todos',
         tg:      r.tamano_grupo ? String(r.tamano_grupo) : '',
         ...entradaDesdeFila(r),
+        rv:      revs[r.id] || null,
         c:       'f',
         status:  pasado ? 'pasado' : 'activo',
         cancelado: !!r.cancelled_at,
@@ -628,6 +630,33 @@
         created: (r.starts_at || '').slice(0, 10)
       };
     });
+  };
+
+  /* ── Cambios que esperan a NYXA (NEXA-APP 20270509100000, ADRIAN 27-dic) ──
+     Lo que se cambia de un plan publicado (título, texto, foto, sitio, precio,
+     actividad y «Siguiente paso») lo revisa una persona; mientras, sale como
+     estaba. Por plan: { est: 'en_revision' | 'rechazado' | 'retirado', motivo,
+     cambios } con los nombres de campo del panel. {} si no hay o el servidor
+     aún no lo tiene. */
+  const CAMPO = { title: 't', description: 'desc', cover_url: 'img', place: 'l', category_id: 'cat',
+    next_step_text: 'nst', next_step_kind: 'nsk', next_step_value: 'nsv' };
+  API.planReviews = async function (planId) {
+    const m = {};
+    try {
+      let q = sb.from('business_plan_reviews').select('plan_id,estado,motivo,changes');
+      if (planId) q = q.eq('plan_id', planId);
+      const { data, error } = await q;
+      if (error || !data) return m;
+      data.forEach(r => {
+        const cambios = {};
+        Object.entries(r.changes || {}).forEach(([k, v]) => {
+          if (k === 'price_cents') cambios.pr = v ? v / 100 : 0;
+          else if (CAMPO[k]) cambios[CAMPO[k]] = v || '';
+        });
+        m[r.plan_id] = { est: r.estado, motivo: r.motivo || '', cambios };
+      });
+    } catch (e) { /* sin conexión: como si no hubiera */ }
+    return m;
   };
 
   /* ── Cuánta gente va a cada plan ─────────────────────────────────────────
@@ -785,11 +814,12 @@
       if (!data || !data.length) return { ok: false, motivo: 'No hemos podido guardar los cambios. Sal del panel, vuelve a entrar y prueba otra vez.' };
       if ('tg' in plan && String(plan.tg || '') !== String(plan.tg0 || '')) {
         const g = await API.ponerGrupos(id, plan.tg);
-        if (!g.ok) return { ok: true, aviso: 'Cambios guardados, pero los grupos no: ' + g.motivo };
+        if (!g.ok) return { ok: true, rv: (await API.planReviews(id))[id] || null, aviso: 'Cambios guardados, pero los grupos no: ' + g.motivo };
       }
       const en = await guardarEntrada(id, plan);
-      if (!en.ok) return { ok: true, aviso: 'Cambios guardados, pero lo de la entrada no: ' + en.motivo };
-      return { ok: true };
+      const rv = (await API.planReviews(id))[id] || null;
+      if (!en.ok) return { ok: true, rv, aviso: 'Cambios guardados, pero lo de la entrada no: ' + en.motivo };
+      return { ok: true, rv };
     } catch (e) { return { ok: false, motivo: motivoEdicion(e) }; }
   };
 
@@ -871,7 +901,17 @@
      Una imagen del propio sitio (/i/…) no pasaría la comprobación del
      servidor y haría fallar la creación entera, así que en ese caso va null.
 
-     Devuelve {ok:true, id} o {ok:false, motivo} — nunca lanza. */
+     Desde el 27-dic NYXA revisa cada plan (NEXA-APP 20270509100000): se guarda
+     como borrador y se manda a revisión. Devuelve {ok:true, revision:true, id}
+     con el id del BORRADOR; el plan sale cuando alguien lo aprueba. Si el
+     servidor aún no lo tiene, se publica como antes: {ok:true, id}. Si no, {ok:false, motivo}
+     (con `bs` si llegó a guardarse el borrador) — nunca lanza. */
+  const motivoPublicar = (error) => {
+    const m = String(error.message || '');
+    if (/failed to fetch|network/i.test(m)) return { ok: false, motivo: 'No hay conexión. Prueba otra vez en un momento.' };
+    const cobro = /forma de pago/i.test(m) ? 'falta' : /factura sin pagar/i.test(m) ? 'bloqueado' : '';
+    return cobro ? { ok: false, motivo: m, cobro } : { ok: false, motivo: m };
+  };
   API.publicarPlan = async function (plan, ciudad) {
     if (!API.conectado) return { ok: false, motivo: 'no-conectado' };
     if (!plan || !plan.t) return { ok: false, motivo: 'Falta el título del plan.' };
@@ -884,6 +924,14 @@
 
     const ent = API.entradaDelPlan(plan);
     if (!ent.ok) return ent;
+
+    const g = await API.guardarBorrador(plan, ciudad, plan.bs);
+    if (g.ok && g.id) {
+      const { data: rev, error: eRev } = await sb.rpc('send_plan_for_review', { p_id: g.id });
+      if (!eRev) return { ok: true, revision: true, id: g.id, estado: (rev && rev.estado) || 'en_revision' };
+      if (!ausente(eRev)) return { bs: g.id, ...motivoPublicar(eRev) };
+    } else if (!g.ausente && !/ya está verificado/i.test(g.motivo || '')) return g;
+
     const precio = Number(plan.pr) > 0 ? Math.round(Number(plan.pr) * 100) : null;
 
     const args = {
@@ -907,11 +955,7 @@
     const conTipo = TIPOS_OK.includes(plan.tc);
     let { data, error } = await sb.rpc('crear_plan_negocio', conTipo ? { ...args, p_tipo_comision: plan.tc } : args);
     if (error && conTipo && ausente(error)) ({ data, error } = await sb.rpc('crear_plan_negocio', args));
-    if (error) {
-      const m = String(error.message || '');
-      const cobro = /forma de pago/i.test(m) ? 'falta' : /factura sin pagar/i.test(m) ? 'bloqueado' : '';
-      return cobro ? { ok: false, motivo: m, cobro } : { ok: false, motivo: m };
-    }
+    if (error) return motivoPublicar(error);
     const nuevo = (data && (data.id || data.plan_id)) || (typeof data === 'string' ? data : null);
     /* Lo de la entrada: el plan ya está publicado; si falla, se dice pero no se deshace. */
     if (nuevo) {
@@ -999,8 +1043,8 @@
      Antes de que verifiquemos el negocio, crear_plan_negocio dice que no.
      Hasta hoy ese primer plan se quedaba en ESTE navegador y al aprobar no
      pasaba nada. Ahora se guarda en el servidor (guardar_borrador_plan) y,
-     en cuanto se verifica el negocio, el servidor lo publica solo con las
-     mismas reglas que si lo publicara la empresa (migración 20270322100000).
+     en cuanto se verifica el negocio, pasa a revisión (20270509100000; antes se
+     publicaba solo). Un negocio verificado también guarda aquí lo que manda a revisar.
      Si el servidor aún no lo tiene, {ok:false, ausente:true}: el panel sigue
      como antes (borrador local). Nunca lanza. */
   API.guardarBorrador = async function (plan, ciudad, id) {
@@ -1030,21 +1074,22 @@
       /* Lo de la entrada y los grupos (NEXA-APP 20270503100000, ADRIAN 21-dic): sin esto se perdían al publicarse. */
       const en = API.entradaDelPlan(plan);
       if (borrador && en.ok) {
-        const r = await sb.rpc('guardar_entrada_borrador', { p_id: borrador, p_entrada: en.cambios, p_tamano_grupo: tamanoGrupo(plan.tg) });
+        const access = plan.ac === 'Oculto' || (API.elige && plan.ac === 'Con aprobación') ? { access: plan.ac } : {};
+        const r = await sb.rpc('guardar_entrada_borrador', { p_id: borrador, p_entrada: { ...en.cambios, ...access }, p_tamano_grupo: tamanoGrupo(plan.tg) });
         if (r.error && !ausente(r.error)) return { ok: false, motivo: r.error.message };
       }
       return { ok: true, id: borrador };
     } catch (e) { return { ok: false, motivo: 'No hay conexión.' }; }
   };
 
-  /* Los borradores que siguen esperando (pendiente) o que no se pudieron
-     publicar al verificar (fallido, con su motivo). null = el servidor aún no
+  /* Los borradores que esperan (pendiente), los que está mirando NYXA
+     (en_revision) y los que no salieron (rechazado o fallido, con su motivo). null = el servidor aún no
      los tiene. Los publicados ya vienen como planes normales (misPlanes). */
   API.borradores = async function () {
     if (!API.conectado) return null;
     try {
       const pedir = (cols) => sb.from('business_plan_drafts').select(cols)
-        .in('estado', ['pendiente', 'fallido']).order('created_at', { ascending: true });
+        .in('estado', ['pendiente', 'fallido', 'en_revision', 'rechazado']).order('created_at', { ascending: true });
       const COLS = 'id,title,starts_at,capacity,category_id,place,cover_url,description,price_cents,tipo_comision,estado,motivo';
       let { data, error } = await pedir(COLS + ',entrada,tamano_grupo');
       if (error) ({ data, error } = await pedir(COLS));
@@ -1072,6 +1117,7 @@
       l: b.place || '', p: b.capacity || 1, pr: b.price_cents ? b.price_cents / 100 : 0,
       img: b.cover_url || '', desc: b.description || '', cat: b.category_id || '', tc: b.tipo_comision || '',
       tg: b.tamano_grupo ? String(b.tamano_grupo) : '', ...entradaDesdeFila(b.entrada || {}),
+      ac: (b.entrada && b.entrada.access) || 'Abierto a todos',
       c: 'f', status: 'borrador', views: 0, created: (b.starts_at || '').slice(0, 10)
     };
   }
