@@ -19,9 +19,10 @@ window.NEXA = {
   // 3. La tabla. Déjalo así salvo que la llames de otra forma.
   TABLA: "waitlist",
 
-  // 4. ¿Se pueden dar de alta empresas NUEVAS? Cerrado el 23-dic-2026 (decisión de David).
-  // En false, el panel no crea cuentas ni fichas nuevas. Quien ya tiene negocio entra igual.
-  ALTA_EMPRESAS_ABIERTA: false,
+  // 4. ¿Se pueden dar de alta empresas NUEVAS? Reabierto el 30-dic-2026.
+  // Una empresa nueva crea su cuenta y su ficha, pero NO publica nada hasta que NYXA la verifica
+  // (lo frena el servidor en crear_plan_negocio). En false, el panel no crea cuentas ni fichas.
+  ALTA_EMPRESAS_ABIERTA: true,
 
 };
 
