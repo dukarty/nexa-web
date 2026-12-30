@@ -129,7 +129,7 @@
 
         /* Borradores que solo existen en este navegador (de antes de hoy, o
            guardados sin conexión): si el negocio aún no está verificado, se
-           suben, para que se publiquen solos al verificarlo. */
+           suben, para que la empresa los publique al verificarlo. */
         if (delServidor && !n.verified) {
           for (const x of S2.plans.filter(p => p.status === 'borrador' && !p.bs && !p.remoto)) {
             const r = await API.guardarBorrador(x, S2.biz && S2.biz.c);
@@ -838,8 +838,8 @@
      Antes de que verifiquemos el negocio, crear_plan_negocio dice que no.
      Hasta hoy ese primer plan se quedaba en ESTE navegador y al aprobar no
      pasaba nada. Ahora se guarda en el servidor (guardar_borrador_plan) y,
-     en cuanto se verifica el negocio, el servidor lo publica solo con las
-     mismas reglas que si lo publicara la empresa (migración 20270322100000).
+     al verificar el negocio NO se publica solo (20270430200000): la empresa
+     lo publica desde Planes con crear_plan_negocio.
      Si el servidor aún no lo tiene, {ok:false, ausente:true}: el panel sigue
      como antes (borrador local). Nunca lanza. */
   API.guardarBorrador = async function (plan, ciudad, id) {

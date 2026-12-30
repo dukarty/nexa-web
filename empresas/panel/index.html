@@ -985,12 +985,12 @@ const SOLO_DEMO=['oportunidades','promos','publico','resenas','preguntas','equip
 const navVisible=()=>COMO_REAL()?NAVG.map(g=>[g[0],g[1].filter(n=>!SOLO_DEMO.includes(n[0]))]).filter(g=>g[1].length):NAVG;
 const verificado=()=>['verificado','aprobada'].includes(S.verif||'');
 const planGuia=()=>S.plans.find(x=>x.id===S.guiaPlan)||(!S.demo&&S.plans.find(x=>x.status!='pasado'))||null;
-/* Borrador EN NYXA (7-dic-2026): sin verificar, el plan se guarda en el servidor y se publica solo al verificar el
+/* Borrador EN NYXA (7-dic-2026): sin verificar, el plan se guarda en el servidor; al verificar el negocio NO sale solo (30-dic): lo publica la empresa. El
    negocio. {ok:true} si quedó en el servidor (pl.bs) o si el servidor aún no lo tiene (se queda aquí, como antes). */
 const enServidor=()=>!!(window.NYXA_API&&window.NYXA_API.conectado&&window.NYXA_API.guardarBorrador&&conNegocio()&&!S.demo&&!verificado());
 async function subirBorrador(pl){if(!enServidor())return {ok:true,local:true};const r=await window.NYXA_API.guardarBorrador(pl,S.biz.c,pl.bs);
  if(r.ok&&r.id){pl.bs=r.id;pl.bEst='pendiente';pl.bMotivo='';save();return {ok:true}}if(r.ausente)return {ok:true,local:true};return {ok:false,motivo:r.motivo}}
-const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bno">No se pudo publicar: ${esc(p.bMotivo||'revísalo')}</p>`:'<p class="mt bsi">Se publica solo en cuanto te verifiquemos.</p>';
+const bNota=p=>p.status!='borrador'||!p.bs?'':p.bEst=='fallido'?`<p class="mt bno">No se pudo publicar: ${esc(p.bMotivo||'revísalo')}</p>`:'<p class="mt bsi">Cuando te verifiquemos, publícalo desde Planes.</p>';
 function readVerif(){const v=S.vdraft||(S.vdraft={});['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value.trim()})}
 function fillVerif(){const v=S.vdraft||{};['vnf','vcif','vurl'].forEach(k=>{const el=$('#'+k);if(el)el.value=v[k]||''})}
 function readOB(){const b=S.biz;b.n=$('#fn').value.trim();b.s=$('#fs').value||b.s;b.c=$('#fc').value.trim();b.d=$('#fd').value.trim();getPF('o',S.draft);readVerif();save()}
@@ -1013,16 +1013,16 @@ function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesio
  $('#obEntrar').onclick=()=>{readOB();A.entrar(S.biz.e||'')}}
 function pintaVerif(){const v=S.verif||'',form=$('#vForm');let h='';
  if(verificado()){h='<div class="estado oky"><b>✓ Tu negocio está verificado.</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
- else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan: se publica solo en cuanto te verifiquemos.</p></div>';form.hidden=true}
+ else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan. Cuando te verifiquemos, lo publicas tú desde Planes.</p></div>';form.hidden=true}
  else{if(v=='rechazada')h='<div class="estado ko"><b>La última solicitud no pasó.</b><p>Revisa los datos y vuelve a pedirla. Si tienes dudas, escríbenos a hola@holanyxa.com.</p></div>';form.hidden=false}
  $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación';$('[data-s="2"] [data-skip]').hidden=form.hidden}
 function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();
- $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':(enServidor()?'Lo guardamos en NYXA y se publica solo en cuanto te verifiquemos: no tienes que volver a hacer nada. A la derecha ves cómo lo verá la gente.':'Hasta que te verifiquemos lo guardamos como borrador. Cuando estés verificado, publícalo desde Planes con un toque.');
+ $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':(enServidor()?'Lo guardamos en NYXA. Cuando te verifiquemos, lo publicas tú desde Planes. A la derecha ves cómo lo verá la gente.':'Hasta que te verifiquemos lo guardamos como borrador. Cuando estés verificado, publícalo desde Planes con un toque.');
  $('#ob2').textContent=ya&&ya.status=='activo'?'Seguir':(ver?'Publicar mi plan':'Guardar mi plan')}
 function pintaResumen(){const pl=planGuia(),b=S.biz;
  const ficha=conNegocio()?(b.d&&b.logo?'Creada y completa.':'Creada. '+(!b.logo?'Falta la foto.':'Falta contar qué hacéis.')):(conSesion()?'Sin guardar todavía.':'Sin guardar: entra con tu correo para guardarla.');
  const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
- const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Se publica solo en cuanto te verifiquemos.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
+ const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Cuando te verifiquemos, publícalo desde Planes.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
  const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?'En enero. Hasta entonces no se cobra nada.':'Sin añadir. Sin ella no se publica.';
  const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2],['Tu primer plan',plan,pasoHecho(3),3]]);
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
@@ -1114,7 +1114,7 @@ $('#ob2').onclick=async()=>{readOB();const p=S.draft,ya=planGuia(),e=$('#e2');if
  save();let enNyxa=false;
  if(!remoto){const pl=planGuia();if(pl){const fin=ocupado($('#ob2'),'Guardando…');const r=await subirBorrador(pl);fin();
   if(!r.ok){e.textContent=motivoHumano(r.motivo);return}enNyxa=!!pl.bs}}
- toast(remoto?'Plan publicado en NYXA':enNyxa?'Guardado. Se publica solo en cuanto te verifiquemos.':'Plan guardado como borrador');go(4)};
+ toast(remoto?'Plan publicado en NYXA':enNyxa?'Guardado. Cuando te verifiquemos, publícalo desde Planes.':'Plan guardado como borrador');go(4)};
 $('#obFin').onclick=()=>salirGuia();
 $('#obLuego').onclick=()=>salirGuia('La guía está en «¿Cómo funciona?» cuando quieras.');
 function newId(){return 'p'+Math.random().toString(36).slice(2,8)}
@@ -1328,7 +1328,7 @@ const chkHTML=st=>st.map(s=>`<div class="${s[1]?'dn':''}"><i>✓</i><span>${s[0]
    permita comprobar que el negocio existe de verdad. */
 function openVerif(){const v=S.verif||'';
  if(v=='verificado'||v=='aprobada'){openDrw('<h2>Negocio verificado</h2><p class="sub">Ya puedes publicar planes en NYXA.</p>');return}
- if(v=='pendiente'){openDrw('<h2>Verificación pedida</h2><p class="sub">La estamos revisando. Te avisamos en cuanto esté: normalmente el mismo día. Mientras, prepara tus planes: se publican solos en cuanto te verifiquemos.</p>');return}
+ if(v=='pendiente'){openDrw('<h2>Verificación pedida</h2><p class="sub">La estamos revisando. Te avisamos en cuanto esté: normalmente el mismo día. Mientras, prepara tus planes. Cuando te verifiquemos, los publicas tú desde Planes.</p>');return}
  /* Si ya dio sus datos fiscales en Facturación, no se los pedimos otra vez. */
  const dfv=(FAC.data&&FAC.data.datos_fiscales)||{},tdv=S.fdraft||{},vnfV=dfv.razon_social||tdv.razon_social||'',vcifV=dfv.cif||tdv.cif||'';
  openDrw(`<h2>Verifica tu negocio</h2><p class="sub">Es lo que nos deja publicar tus planes ante la gente. Lo revisa una persona, normalmente el mismo día.</p>`
@@ -1522,8 +1522,8 @@ function bindCommon(){$$('[data-up]').forEach(b=>{if(!b.closest('#meter'))b.oncl
  $$('[data-pub]').forEach(b=>b.onclick=async()=>{if(activeN()>=L().plans){openUp('plans');return}const p=S.plans.find(x=>x.id==b.dataset.pub);if(!p)return;
   /* Publicar un BORRADOR. Antes sólo cambiaba el estado en este navegador y decía «Plan publicado»: el plan no llegaba a NYXA y al recargar volvía a ser borrador. Con sesión de empresa se publica de verdad en el servidor, y si dice que no, se enseña su motivo. */
   const A=window.NYXA_API;
-  /* Sin verificar todavía: no se puede publicar, pero queda en NYXA y se publica solo al verificar. */
-  if(enServidor()&&!p.remoto){b.disabled=true;const r=await subirBorrador(p);b.disabled=false;renderDash();toast(r.ok?(p.bs?'Se publica solo en cuanto te verifiquemos.':'Te avisamos en cuanto te verifiquemos; entonces podrás publicarlo.'):(r.motivo||'No se ha podido guardar.'));return}
+  /* Sin verificar todavía: no se puede publicar, pero queda en NYXA; al verificarlo, lo publica la empresa. */
+  if(enServidor()&&!p.remoto){b.disabled=true;const r=await subirBorrador(p);b.disabled=false;renderDash();toast(r.ok?(p.bs?'Guardado. Cuando te verifiquemos, publícalo desde Planes.':'Te avisamos en cuanto te verifiquemos; entonces podrás publicarlo.'):(r.motivo||'No se ha podido guardar.'));return}
   if(REAL()&&!p.remoto){if(!A||!A.conectado||!A.publicarPlan){toast('Entra con tu cuenta de empresa para publicar.');return}
    b.disabled=true;const antes=b.textContent;b.textContent='Publicando…';const r=await A.publicarPlan(p,S.biz.c);b.disabled=false;b.textContent=antes;
    if(!r.ok){if(r.cobro){openEdit(p.id);avisoCobro($('#ee'),r);return}toast(r.motivo||'No se ha podido publicar.');return}
@@ -1557,14 +1557,14 @@ function openEdit(id,base){const p=id?S.plans.find(x=>x.id==id):(base||{t:'',d:'
     pasada) NO se finge que se publicó: se enseña su motivo y no se guarda
     como publicado. Sin sesión, el panel sigue siendo la maqueta de antes. */
  const API=window.NYXA_API;
- /* Sin verificar: lo que se publicaría se guarda en NYXA y se publica solo al verificar el negocio. */
+ /* Sin verificar: lo que se publicaría se guarda en NYXA; al verificar el negocio lo publica la empresa (nunca sale solo). */
  if(enServidor()&&!(id&&p.remoto)&&(st=='activo'||st=='borrador')){
    if(!tmp.d){$('#ee').textContent='Elige una fecha.';return}
    const b=$('#esv');const antes=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Guardando…'}
    let pl;if(id){Object.assign(p,tmp);p.status='borrador';pl=p}else{pl={...tmp,id:newId(),status:'borrador',views:0,created:iso(today)};S.plans.push(pl)}
    const r=await subirBorrador(pl);if(b){b.disabled=false;b.textContent=antes}
    if(!r.ok){if(!id)S.plans.splice(S.plans.indexOf(pl),1);$('#ee').textContent=motivoHumano(r.motivo);save();return}
-   save();closeDrw();renderDash();toast(pl.bs?'Guardado. Se publica solo en cuanto te verifiquemos.':'Borrador guardado');return
+   save();closeDrw();renderDash();toast(pl.bs?'Guardado. Cuando te verifiquemos, publícalo desde Planes.':'Borrador guardado');return
  }
  if(id&&p.remoto&&API&&API.conectado&&API.editarPlan){
    const b=$('#esv');const antes=b?b.textContent:'';
