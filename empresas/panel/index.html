@@ -560,15 +560,34 @@ body.en-visita{padding-bottom:70vh}
 }
 /* Entrada (30-dic): lo que ve quien no ha entrado. Mismas piezas que la guía: logo, h1, .sub, .btn. */
 .demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}
-.ent{min-height:100vh;display:flex;flex-direction:column;padding:34px clamp(24px,5vw,72px)}
-.ent-c{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:560px;padding:40px 0 12vh}
-.ent h1{font:900 clamp(38px,5vw,60px)/1.02 var(--s);letter-spacing:-.03em;text-transform:uppercase}
-.ent h1 em{font-style:normal;color:var(--blue)}
-.ent .sub{margin-top:14px;color:var(--body);font-size:17px}
-.ent-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.ent .note{margin-top:18px}
-@media(min-width:561px){.ent-c{align-self:center;align-items:center;text-align:center}.ent-b{justify-content:center}}
-@media(max-width:560px){.ent-b{flex-direction:column}.ent-b .btn{width:100%;box-sizing:border-box}}
+.ent{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ent-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;padding:0 clamp(20px,4vw,48px);background:#fff;border-bottom:1px solid var(--line)}
+.ent-reg{font:700 14px var(--t);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px}.ent-reg:hover{background:#f3f1ee}
+.ent-mos{position:absolute;inset:76px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:0 18px;pointer-events:none}
+.ent-mos div{display:flex;flex-direction:column;gap:18px}.ent-mos div:nth-child(even){margin-top:-120px}
+.ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee}
+.ent-mos img{width:100%;height:100%;object-fit:cover;display:block}
+.ent-c{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.ent-card{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:44px 40px 36px;text-align:center}
+.ent-ic{display:block;margin:0 auto 22px;color:var(--ink)}
+.ent-f h2{font:800 26px/1.2 var(--t);letter-spacing:-.01em;color:var(--ink)}
+.ent-f h2 em{font-style:normal}
+.ent-f .sub{margin-top:8px;color:var(--muted);font-size:14.5px}
+.ent-f .form{grid-template-columns:1fr;margin-top:22px;text-align:left}
+.ent-f label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ent-f input{height:54px;border-radius:12px;font-size:16px}
+.ent-f small{display:block;margin-top:8px;text-align:center}
+.ent-f .err{margin-top:10px}
+.ent-f .act{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.ent-f .act .btn.g{height:auto;padding:4px;background:none;box-shadow:none;color:var(--muted);font:600 14px var(--t);text-decoration:underline}.ent-f .act .btn.g:hover{box-shadow:none;color:var(--ink)}
+.ent-f .act .btn{width:100%;box-sizing:border-box;height:52px;border-radius:12px}
+.ent-alt{margin-top:20px;font-size:14px;color:var(--muted)}.ent-card:has(#codEnt) .ent-alt{display:none!important}
+.ent-alt a{color:var(--ink);font-weight:700}
+.ent-pie{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:18px;font-size:12px;color:var(--muted)}
+.ent-pie a{color:var(--muted);text-decoration:none}.ent-pie a:hover{color:var(--ink)}
+.demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}
+@media(max-width:1100px){.ent-mos{grid-template-columns:repeat(4,minmax(0,1fr))}.ent-mos div:nth-child(n+5){display:none}}
+@media(max-width:700px){.ent{height:auto;min-height:100vh;overflow:visible}.ent-top{height:64px}.ent-mos{display:none}.ent-c{align-items:flex-start;padding:28px 0 32px}.ent-card{max-width:none;border-radius:0;padding:12px 22px 20px}.ent-ic{display:none}}
 </style>
 <link rel="stylesheet" href="/marca.css">
 </head>
@@ -582,13 +601,19 @@ body.en-visita{padding-bottom:70vh}
      Sustituye a «Abrimos muy pronto» y a la vista previa con datos de ejemplo. Con el alta cerrada
      (config.js → ALTA_EMPRESAS_ABIERTA) no hay botón de registro, solo una línea. -->
 <section class="ent" id="entrada" hidden>
- <a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a>
- <div class="ent-c">
-  <h1>Panel de <em>empresas.</em></h1>
-  <p class="sub">Publica tus planes en NYXA.</p>
-  <div class="ent-b"><button class="btn" id="entEntrar">Entrar</button><a class="btn g" id="entAlta" href="/empresas/alta/">Registrar mi empresa</a></div>
-  <p class="note" id="entCerr">El registro de empresas abre pronto.</p>
- </div>
+ <header class="ent-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a></header>
+ <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/06.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/11.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/02.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/07.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/12.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/03.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/08.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/13.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/04.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/09.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/14.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/05.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/10.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/15.webp" alt="" loading="lazy"></figure></div></div>
+ <div class="ent-c"><div class="ent-card">
+  <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
+  <!-- El correo y el código se piden aquí mismo (conectar.js lo repinta). -->
+  <div class="ent-f" id="entForm">
+   <h2>Entra en tu panel</h2>
+   <div class="form"><div class="f full"><label for="emEnt">Correo de tu empresa</label><input id="emEnt" type="email" autocomplete="email" placeholder="Correo de tu empresa"></div></div>
+   <div class="act"><button class="btn" id="pedirAcc">Continuar</button></div>
+  </div>
+  <p class="ent-alt" id="entAlta">¿Tu empresa aún no está en NYXA? <a href="/empresas/alta/">Regístrala</a></p>
+  <p class="ent-alt" id="entCerr">El registro de empresas nuevas abre pronto.</p>
+ </div></div>
 </section>
 <section class="ob" id="ob" hidden>
  <div class="ob-l">
@@ -1628,8 +1653,7 @@ const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&
 const conToken=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}};
 const sinEntrar=()=>{const A=APIx();return !conSesion()&&(A&&A.revisado?true:!conToken())};
 function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),cer=anon||(S.stage=='ob'&&altaCerrada());
- $('#entrada').hidden=!cer;$('#entEntrar').hidden=!anon;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta;
- $('#entEntrar').onclick=()=>{const A=APIx();if(A&&A.entrar)A.entrar();else location.href=location.pathname+'?entrar=1'};
+ $('#entrada').hidden=!cer;$('#entForm').hidden=!anon;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta;
  $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer;$('#db').hidden=S.stage!='db'||cer;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
@@ -1647,6 +1671,6 @@ show();
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
-<script src="/empresas/panel/conectar.js?v=17"></script>
+<script src="/empresas/panel/conectar.js?v=19"></script>
 </body>
 </html>

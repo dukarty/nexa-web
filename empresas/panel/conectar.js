@@ -194,6 +194,7 @@
     banda.hidden = true;
     banda.innerHTML = '';
     try { show(); } catch (e) {}
+    try { const f = caja(); if (f && !f.dataset.listo) { f.dataset.listo = '1'; pasoCorreo(''); } } catch (e) {}
   }
 
   API.repintarBanda = () => avisar();
@@ -208,8 +209,23 @@
      El correo de Supabase puede traer un ENLACE, un CÓDIGO de 6 cifras o los
      dos, según la plantilla que haya puesta en Supabase — y eso se cambia sin
      tocar este repo. Así que la ventana acepta las dos vías y lo dice. */
-  const abrirDrw  = h => { try { openDrw(h); return true; } catch (e) { return false; } };
-  const cerrarDrw = () => { try { closeDrw(); } catch (e) {} };
+  /* Sin sesión, el correo y el código se piden DENTRO de la entrada del panel
+     (ADRIAN 30-dic: el panel lateral no gustaba). Con sesión, el cajón de siempre. */
+  const caja = () => { const e = document.getElementById('entrada'), f = document.getElementById('entForm'); return e && !e.hidden && f ? f : null; };
+  const abrirDrw  = h => {
+    const f = caja();
+    if (f) {
+      f.innerHTML = h;
+      f.hidden = false;
+      setTimeout(() => { const x = f.querySelector('input'); x && x.focus(); }, 50);
+      return true;
+    }
+    try { openDrw(h); return true; } catch (e) { return false; }
+  };
+  function cerrarDrw() {
+    if (caja()) return;   // en la entrada el formulario se queda puesto
+    try { closeDrw(); } catch (e) {}
+  }
 
   /* Ayudas compartidas con el alta (/empresas/codigo.js). Si no cargara, se
      sigue funcionando con lo mínimo. */
@@ -221,14 +237,13 @@
 
   function pasoCorreo(valor, aviso) {
     const ok = abrirDrw(
-      '<h2>Entrar en tu panel</h2>'
-      + '<p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>'
+      (caja() ? '<h2>Entra en tu panel</h2>' : '<h2>Entrar en tu panel</h2><p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>')
       + '<div class="form"><div class="f full">'
       +   '<label for="emEnt">Tu correo de empresa</label>'
-      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="hola@tunegocio.com" value="' + esc(valor || '') + '">'
+      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="' + (caja() ? 'Correo de tu empresa' : 'hola@tunegocio.com') + '" value="' + esc(valor || '') + '">'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
-      + '<div class="act"><button class="btn" id="pedirAcc">Mandarme el código</button></div>'
+      + '<div class="act"><button class="btn" id="pedirAcc">' + (caja() ? 'Continuar' : 'Mandarme el código') + '</button></div>'
     );
     if (!ok) return;
     const campo = document.getElementById('emEnt');
@@ -244,7 +259,7 @@
         }));
       } catch (e) { error = e; }
       if (error && !ALTA_ABIERTA && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
-        return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA. ' + ALTA_CERRADA);
+        return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA.');
       if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
       pasoCodigo(email);
     };
@@ -254,17 +269,17 @@
 
   function pasoCodigo(email, aviso) {
     const ok = abrirDrw(
-      '<h2>Mira tu correo</h2>'
+      (caja() ? '<h2>Mira tu correo</h2>' : '<h2>Mira tu correo</h2>')
       + '<p class="sub">Te hemos mandado un código a <b>' + esc(email) + '</b>.</p>'
       + '<div class="form"><div class="f full">'
       +   '<label for="codEnt">Pega aquí el código</label>'
       +   '<input id="codEnt" inputmode="numeric" autocomplete="one-time-code" maxlength="24" placeholder="12345678">'
-      +   '<small>8 cifras. El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small>'
+      +   '<small>Si no lo ves, mira en spam.</small>'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
       + '<div class="act">'
       +   '<button class="btn" id="okCod">Entrar</button>'
-      +   '<button class="btn g" id="otroCorreo">¿Correo equivocado? Cámbialo</button>'
+      +   '<button class="btn g" id="otroCorreo">' + (caja() ? 'Cambiar correo' : '¿Correo equivocado? Cámbialo') + '</button>'
       + '</div>'
     );
     if (!ok) return;
