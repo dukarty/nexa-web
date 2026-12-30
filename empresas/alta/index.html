@@ -200,8 +200,8 @@
     <form id="fcod" novalidate>
      <div class="fld" id="w-cod">
       <label for="cod">Pega aquí el código</label>
-      <input id="cod" name="cod" inputmode="numeric" autocomplete="one-time-code" placeholder="12345678" maxlength="24" aria-describedby="cod-pista e-cod">
-      <div class="pie"><small id="cod-pista">8 cifras. El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small></div>
+      <input id="cod" name="cod" inputmode="numeric" autocomplete="one-time-code" placeholder="El código del correo" maxlength="24" aria-describedby="cod-pista e-cod">
+      <div class="pie"><small id="cod-pista">El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small></div>
       <div class="mal" id="e-cod" role="alert"></div>
      </div>
      <button class="btn enviar" id="entrar" type="submit" disabled>Entrar</button>
@@ -498,7 +498,7 @@
     if (comprobando) return;
     if (fallos >= MAX_FALLOS) { errCod('Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».'); return; }
     const token = COD.limpiar(campo.value);
-    if (token.length < COD.MINIMO) { errCod('El código tiene 8 cifras.'); campo.focus(); return; }
+    if (token.length < COD.MINIMO) { errCod('Escribe el código entero, tal como llega en el correo.'); campo.focus(); return; }
     const cli = sb();
     if (!cli) { errCod('No podemos comprobarlo ahora. Escríbenos a hola@holanyxa.com.'); return; }
     comprobando = true; entrar.disabled = true; entrar.textContent = 'Comprobando…';
@@ -572,7 +572,10 @@
     /* Robots: la casilla trampa, o rellenarlo todo en menos de 3 segundos. A
        la trampa no se le dice nada (no se envía nada); a la prisa, sí. */
     if ($('#web_empresa').value) { aCodigo(d.email, ''); return; }
-    if (Date.now() - t0 < MIN_MS) { $('#e-enviar').textContent = 'Vas muy rápido. Revisa los datos y vuelve a pulsar.'; return; }
+    /* Fallo 56: con el formulario relleno solo (enlace de nuestro correo o el navegador) se pulsaba antes de 3 s y salía
+       «Vas muy rápido». Ahora no se dice nada: se espera lo que falte y se envía. La casilla trampa sigue parando a los robots. */
+    const falta = MIN_MS - (Date.now() - t0);
+    if (falta > 0) { enviando = true; btn.disabled = true; await new Promise(r => setTimeout(r, falta)); enviando = false; btn.disabled = false; }
 
     if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) {
       $('#e-enviar').textContent = 'No podemos enviarlo ahora. Escríbenos a hola@holanyxa.com.'; return;
