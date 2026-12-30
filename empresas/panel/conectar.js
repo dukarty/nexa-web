@@ -23,7 +23,7 @@
   };
   window.NYXA_API = API;
 
-  if (!LISTO) { API.error = 'sin-config'; avisar(); return; }
+  if (!LISTO) { API.error = 'sin-config'; API.revisado = true; avisar(); return; }
 
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -144,6 +144,7 @@
   function avisar() {
     const banda = document.querySelector('.demo');
     if (!banda) return;
+    banda.hidden = false;
     /* Hay una sesión de OTRA cuenta (el alta se hizo con otro correo en este
        navegador): que lo sepa antes de tocar nada. */
     if (API.sesion && API.altaAjena) {
@@ -186,14 +187,13 @@
       return;
     }
 
-    banda.innerHTML = '<b>Vista previa</b> · datos de ejemplo'
-      + '<a class="cta" href="/empresas/alta/">' + (ALTA_ABIERTA ? 'Quiero mi panel' : 'Próximamente') + '</a>'
-      + (API.error === 'sin-config' ? '' : '<button id="entrarEmp">Ya tengo cuenta</button>')
-      + '<button id="reset">Reiniciar</button>';
-    const e = document.getElementById('entrarEmp');
-    if (e) e.onclick = entrar;
-    const r = document.getElementById('reset');
-    if (r) r.onclick = () => { try { localStorage.removeItem('nyxa_panel_v2'); } catch (x) {} location.reload(); };
+    /* Sin sesión no hay banda: la entrada del panel («Entrar» / «Registrar mi
+       empresa») ya lo dice todo. Antes salía «Vista previa · datos de
+       ejemplo · Próximamente · Ya tengo cuenta · Reiniciar», que no se
+       entendía. */
+    banda.hidden = true;
+    banda.innerHTML = '';
+    try { show(); } catch (e) {}
   }
 
   API.repintarBanda = () => avisar();
@@ -1119,6 +1119,7 @@
   async function arrancarYa() {
     const { data: { session } } = await sb.auth.getSession();
     API.sesion = session;
+    API.revisado = true;
     /* El estado del panel es de UNA cuenta. Si lo dejó otra (sin pulsar «Salir»), se empieza de cero. */
     if (session) {
       const S0 = elEstado();
