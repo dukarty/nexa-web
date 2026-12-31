@@ -580,6 +580,7 @@ body.en-visita{padding-bottom:70vh}
 .ent-pie a{color:var(--muted);text-decoration:none}.ent-pie a:hover{color:var(--ink)}
 .demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}
 @media(max-width:700px){.ent{height:auto;min-height:100vh;overflow:visible}.ent-c{align-items:flex-start;padding:28px 0 32px}}
+.subir{margin:0}.subir-n{margin-left:10px;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;display:inline-block;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="/empresas/entrada.css">
 <link rel="stylesheet" href="/marca.css">
@@ -1676,5 +1677,10 @@ show();
 <script src="/empresas/validar.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
 <script src="/empresas/panel/conectar.js?v=19"></script>
+<script>
+/* Fotos (31-dic): el «Elegir archivo» del navegador se cambia por un botón nuestro. Sirve también para los campos que se pintan después. */
+(function(){function pon(){document.querySelectorAll('input[type=file]:not([data-bonito])').forEach(function(i){i.dataset.bonito='1';i.classList.add('cod-oculto');var b=document.createElement('button');b.type='button';b.className='btn g subir';b.textContent='Subir foto';var n=document.createElement('span');n.className='subir-n';b.addEventListener('click',function(){i.click()});i.addEventListener('change',function(){var f=i.files&&i.files[0];n.textContent=f?f.name:'';b.textContent=f?'Cambiar foto':'Subir foto'});i.after(b,n)})}
+pon();new MutationObserver(pon).observe(document.body,{childList:true,subtree:true})})();
+</script>
 </body>
 </html>
