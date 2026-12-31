@@ -60,6 +60,16 @@
       "permanent": true
     },
     {
+      "source": "/deck",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/deck.pdf",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/ciudades",
       "destination": "/",
       "permanent": true
