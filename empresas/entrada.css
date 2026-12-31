@@ -12,7 +12,8 @@
 .ent-top .logo{font:900 22px/1 var(--s);letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .ent-top .logo .lg{display:inline-block;vertical-align:-2px}
 .ent-top .logo small{font:700 10px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
-@media(max-width:700px){.ent-top{height:64px}.ent-mos{display:none}.ent-card{max-width:none;border-radius:0;padding:12px 22px 20px}.ent-ic{display:none}}
+/* Móvil como Airbnb: sin barra, logo encima del título, todo blanco. */
+@media(max-width:700px){.ent-top{display:none}.ent-mos{display:none}.ent-card{max-width:none;border-radius:0;padding:56px 24px 24px}.ent-ic{margin-bottom:26px}.ent-card h1,.ent-card h2{font-size:28px}}
 
 /* Código del correo: una casilla por cifra (codigo.js → NYXA_CODIGO.casillas). */
 .cod-cas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
