@@ -581,6 +581,16 @@ body.en-visita{padding-bottom:70vh}
 .demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}
 @media(max-width:700px){.ent{height:auto;min-height:100vh;overflow:visible}.ent-c{align-items:flex-start;padding:28px 0 32px}}
 .subir{margin:0;width:auto!important;display:inline-flex!important}.subir-n{margin-left:10px;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;display:inline-block;vertical-align:middle}
+/* Guía de 5 pasos (31-dic): mismo estilo que la entrada. Blanco, títulos normales y los mismos campos. */
+body:has(#ob:not([hidden])) .demo{display:none!important}
+#ob,#ob .ob-l{background:#fff}
+#ob .ob-r{background:#F6F6F7}
+#ob h1{font:800 clamp(28px,2.6vw,36px)/1.15 var(--t)!important;letter-spacing:-.01em;text-transform:none!important;max-width:none}
+#ob .sub{font-size:15px;color:var(--muted)}
+#ob .f input:not([type=file]):not([type=checkbox]):not([type=radio]),#ob .f select{height:54px;border-radius:12px;font-size:16px;border-width:1px}
+#ob .f textarea{border-radius:12px;font-size:16px;border-width:1px}
+#ob .ob-aviso,#ob .ob-res div{border-radius:12px}
+#ob .ob-prog b{display:none}
 </style>
 <link rel="stylesheet" href="/empresas/entrada.css">
 <link rel="stylesheet" href="/marca.css">
@@ -624,7 +634,7 @@ body.en-visita{padding-bottom:70vh}
   <p class="ob-aviso" id="obAviso" hidden></p>
 
   <div class="stp" data-s="0">
-   <h1>Tu <em>ficha.</em></h1>
+   <h1>Tu <em>ficha</em></h1>
    <p class="sub" id="sub0">Es lo que ve la gente en NYXA antes de apuntarse a tus planes.</p>
    <div class="form">
     <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"><small>Tal y como lo conoce tu gente.</small></div>
@@ -638,7 +648,7 @@ body.en-visita{padding-bottom:70vh}
   </div>
 
   <div class="stp" data-s="1" hidden>
-   <h1>Tu forma de <em>pago.</em></h1>
+   <h1>Tu forma de <em>pago</em></h1>
    <p class="sub">Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>. Se cobra por domiciliación.</p>
    <div id="pagoBox"></div>
    <p class="err" id="eP" role="alert"></p>
@@ -646,7 +656,7 @@ body.en-visita{padding-bottom:70vh}
   </div>
 
   <div class="stp" data-s="2" hidden>
-   <h1>Verifica tu <em>negocio.</em></h1>
+   <h1>Verifica tu <em>negocio</em></h1>
    <p class="sub">Así sabemos que existes de verdad y nadie publica en tu nombre. Lo revisa una persona, normalmente el mismo día. Mientras, puedes preparar tu primer plan.</p>
    <div id="vEstado"></div>
    <div class="form" id="vForm">
@@ -659,7 +669,7 @@ body.en-visita{padding-bottom:70vh}
   </div>
 
   <div class="stp" data-s="3" hidden>
-   <h1>Tu primer <em>plan.</em></h1>
+   <h1>Tu primer <em>plan</em></h1>
    <p class="sub" id="sub2"></p>
    <div class="form" id="pform"></div>
    <p class="err" id="e2" role="alert"></p>
@@ -667,7 +677,7 @@ body.en-visita{padding-bottom:70vh}
   </div>
 
   <div class="stp" data-s="4" hidden>
-   <h1>Listo. Ya estás <em>dentro.</em></h1>
+   <h1>Listo, ya estás <em>dentro</em></h1>
    <p class="sub">Esto es lo que tienes y lo que falta. Lo que falte lo encuentras en tu panel.</p>
    <div class="chk ob-res" id="obRes"></div>
    <div class="gratis"><b>Sin cuota ni permanencia</b><p>Solo pagas por plaza vendida (<a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>). Hasta 10 planes a la vez.</p></div>
