@@ -13,3 +13,12 @@
 .ent-top .logo .lg{display:inline-block;vertical-align:-2px}
 .ent-top .logo small{font:700 10px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
 @media(max-width:700px){.ent-top{height:64px}.ent-mos{display:none}.ent-card{max-width:none;border-radius:0;padding:12px 22px 20px}.ent-ic{display:none}}
+
+/* Código del correo: una casilla por cifra (codigo.js → NYXA_CODIGO.casillas). */
+.cod-cas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.cod-cas input{width:100%;min-width:0;height:56px;padding:0;text-align:center;font:700 22px var(--t);color:var(--ink);background:#fff;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);caret-color:var(--blue)}
+.cod-cas input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
+.cod-cas input:disabled{opacity:.5}
+.ko .cod-cas input{box-shadow:inset 0 0 0 1.5px #C0392B}
+.cod-oculto{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden}
+@media(max-width:400px){.cod-cas{gap:5px}.cod-cas input{height:48px;font-size:19px}}

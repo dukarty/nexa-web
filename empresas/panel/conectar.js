@@ -272,7 +272,7 @@
       (caja() ? '<h2>Mira tu correo</h2>' : '<h2>Mira tu correo</h2>')
       + '<p class="sub">Te hemos mandado un código a <b>' + esc(email) + '</b>.</p>'
       + '<div class="form"><div class="f full">'
-      +   '<label for="codEnt">Pega aquí el código</label>'
+      +   '<label for="codEnt">El código del correo</label>'
       +   '<input id="codEnt" inputmode="numeric" autocomplete="one-time-code" maxlength="24" placeholder="12345678">'
       +   '<small>Si no lo ves, mira en spam.</small>'
       + '</div></div>'
@@ -284,6 +284,7 @@
     );
     if (!ok) return;
     const campo = document.getElementById('codEnt');
+    COD.casillas(campo);
     const boton = document.getElementById('okCod');
     const otro  = document.getElementById('otroCorreo');
     let yendo = false;

@@ -1653,7 +1653,8 @@ const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&
 const conToken=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}};
 const sinEntrar=()=>{const A=APIx();return !conSesion()&&(A&&A.revisado?true:!conToken())};
 /* Mantenimiento: con negocio de verdad y sin verificar, el panel no se enseña (ADRIAN 31-dic). */
-const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&!verificado();
+/* La guía de la primera vez (ficha, pago, verificación, primer plan) sí se enseña: con ella nos manda lo que hace falta para verificarla. */
+const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&!verificado()&&S.stage=='db';
 function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada());
  $('#entrada').hidden=!cer;$('#entForm').hidden=!anon;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant;
  $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer;$('#db').hidden=S.stage!='db'||cer;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer)renderDash();window.scrollTo(0,0)}

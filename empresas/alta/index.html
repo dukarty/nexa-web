@@ -192,7 +192,7 @@
     <p class="cod-txt">Te hemos mandado un código a <b id="cod-email"></b>.</p>
     <form id="fcod" novalidate>
      <div class="fld" id="w-cod">
-      <label for="cod">Pega aquí el código</label>
+      <label for="cod">El código del correo</label>
       <input id="cod" name="cod" inputmode="numeric" autocomplete="one-time-code" placeholder="El código del correo" maxlength="24" aria-describedby="cod-pista e-cod">
       <div class="pie"><small id="cod-pista">El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small></div>
       <div class="mal" id="e-cod" role="alert"></div>
@@ -398,6 +398,7 @@
   /* ── La tarjeta del código ─────────────────────────────────────────── */
   let correo = '', reloj = null, reenvios = 0, fallos = 0, tInicio = 0;
   const campo = $('#cod'), entrar = $('#entrar'), reenviar = $('#reenviar');
+  COD.casillas(campo);
   const errCod = t => { $('#e-cod').textContent = t || ''; $('#w-cod').classList.toggle('ko', !!t); };
 
   function cuentaAtras(seg) {
