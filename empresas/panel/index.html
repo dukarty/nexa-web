@@ -955,11 +955,13 @@ function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
  sig.onclick=async()=>{const vacio=[...$('#pagoBox').querySelectorAll('input')].every(i=>!String(i.value||'').trim());if(vacio){$('#eP').textContent='';return go(2)}if($('#zgrs')){const fin=ocupado(sig,'Guardando…');const ok=await guardarFiscal('zg',$('#eP'));fin();if(!ok)return}$('#eP').textContent='';go(2)};
  if(!conSesion()||!conNegocio()){b.innerHTML='<div class="estado ko"><b>Primero guarda tu ficha.</b><p>Con la ficha creada, añades aquí tu forma de pago.</p></div>';hecho();return}
  if(FAC.estado=='sin')cargarFac();
- if(FAC.estado=='ausente'){b.innerHTML=MUY_PRONTO;hecho();return}
+ if(FAC.estado=='ausente'||!COBRO_REAL){b.innerHTML='';hecho();return}
  if(FAC.estado=='error'){b.innerHTML='<div class="estado ko"><b>No hemos podido cargarlo.</b><p>'+esc(motivoHumano(FAC.motivo))+'</p></div><div class="act"><button type="button" class="btn g" id="zgRe">Probar otra vez</button></div>';$('#zgRe').onclick=()=>cargarFac();hecho();return}
  if(FAC.estado!='ok'){b.innerHTML='<p class="note">Cargando…</p>';hecho();return}
  if(FAC.cobroListo()){b.innerHTML='<div class="estado oky"><b>✓ Domiciliación lista.</b><p>Ya puedes publicar planes.</p></div>';hecho();return}
- if(!COBRO_REAL){b.innerHTML=ESPERA_COBRO+'<p class="note" style="margin:14px 0 8px">Si quieres, deja ya los datos de tus facturas:</p>'+fiscalHTML('zg');sig.textContent='Guardar datos y seguir';sig.className='btn';b.oninput=()=>guardaBorrador('zg');return}
+ /* 31-dic (ADRIAN «que sea cómodo»): con los cobros apagados aquí no se pide nada. La razón social y el CIF se piden una vez,
+    en «Verifica tu negocio», y Facturación los trae ya rellenos (FAC.verif). */
+ if(!COBRO_REAL){b.innerHTML='';hecho();return}
  b.innerHTML=fiscalHTML('zg')+'<div class="act"><button type="button" class="btn" id="zgPay">Añadir domiciliación</button></div><p class="note">Te llevamos a Stripe, que guarda tus datos de pago. NYXA no los ve.</p>';
  sig.textContent='Guardar datos y seguir';sig.className='btn g';
  b.oninput=()=>guardaBorrador('zg');
