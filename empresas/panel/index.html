@@ -591,6 +591,9 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob .f textarea{border-radius:12px;font-size:16px;border-width:1px}
 #ob .ob-aviso,#ob .ob-res div{border-radius:12px}
 #ob .ob-prog b{display:none}
+/* «Saltar este paso» arriba (31-dic): gris y pequeño, que no invite. */
+#obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
+#obLuego[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/empresas/entrada.css">
 <link rel="stylesheet" href="/marca.css">
@@ -628,7 +631,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 </section>
 <section class="ob" id="ob" hidden>
  <div class="ob-l">
-  <div class="ob-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a><p><span id="obDemo">¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></span><button class="btn ln" id="obLuego">Lo hago luego</button></p></div>
+  <div class="ob-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a><p><span id="obDemo">¿Quieres verlo por dentro? <button class="btn ln" id="seeDemo">Ver un panel de ejemplo</button></span><button class="btn ln" id="obLuego">Saltar este paso</button></p></div>
   <div class="ob-prog"><b id="obPaso">Paso 1 de 4</b><div class="prog" aria-hidden="true"><i id="obBar"></i></div></div>
   <div class="stepper"><div>Tu ficha</div><div>Forma de pago</div><div>Verifica tu negocio</div><div>Tu primer plan</div><div>Listo</div></div>
   <p class="ob-aviso" id="obAviso" hidden></p>
@@ -652,7 +655,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
    <p class="sub">Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>. Se cobra por domiciliación.</p>
    <div id="pagoBox"></div>
    <p class="err" id="eP" role="alert"></p>
-   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="obP">Guardar y seguir</button><button class="btn ln" data-skip>Saltar este paso</button></div>
+   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="obP">Guardar y seguir</button></div>
   </div>
 
   <div class="stp" data-s="2" hidden>
@@ -665,7 +668,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
     <div class="f" data-req><label for="vurl">Un enlace público</label><input id="vurl" inputmode="url" maxlength="300" placeholder="instagram.com/tunegocio"><small>Tu ficha de Google Maps, tu Instagram, Facebook, TikTok o tu web. Sin acortadores.</small></div>
    </div>
    <p class="err" id="e1" role="alert"></p>
-   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="ob1">Pedir verificación</button><button class="btn ln" data-skip>Saltar este paso</button></div>
+   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="ob1">Pedir verificación</button></div>
   </div>
 
   <div class="stp" data-s="3" hidden>
@@ -673,7 +676,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
    <p class="sub" id="sub2"></p>
    <div class="form" id="pform"></div>
    <p class="err" id="e2" role="alert"></p>
-   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="ob2">Guardar mi plan</button><button class="btn ln" data-skip>Saltar este paso</button></div>
+   <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="ob2">Guardar mi plan</button></div>
   </div>
 
   <div class="stp" data-s="4" hidden>
@@ -891,7 +894,7 @@ function bindCnd(){const b=$('#cndVer');if(!b)return;
    Mientras sea false NO se pide la domiciliación: una cuenta de pruebas no sirve para cobrar de verdad y la empresa
    tendría que repetirla. Se pone a true el día que Stripe pase a real, como un paso más de esa guía. */
 const COBRO_REAL=false;
-const ESPERA_COBRO='<div class="estado oky"><b>Hasta enero no tienes que hacer nada aquí.</b><p>La comisión se factura desde el 1 de enero de 2027. Antes de tu primera factura (el 10 de febrero) te avisamos para añadir la domiciliación. Hasta entonces no se cobra nada.</p></div>';
+const ESPERA_COBRO=''; /* 31-dic: el aviso «Hasta enero…» caducaba el 1-ene-2027. */
 const FAC={estado:'sin',data:null,aviso:null,t:0,tries:0,verif:null,
  ver(){return this.estado==='ok'},
  cobroListo(){return !!(this.data&&this.data.cobro_listo)}};
@@ -949,7 +952,7 @@ const MUY_PRONTO='<div class="estado ko"><b>Muy pronto podrás ver aquí tus fac
 /* Paso del onboarding */
 function pintaPago(){const b=$('#pagoBox'),sig=$('#obP');if(!b)return;
  const hecho=()=>{sig.textContent='Seguir';sig.className='btn'};
- sig.onclick=async()=>{if($('#zgrs')){const fin=ocupado(sig,'Guardando…');const ok=await guardarFiscal('zg',$('#eP'));fin();if(!ok)return}$('#eP').textContent='';go(2)};
+ sig.onclick=async()=>{const vacio=[...$('#pagoBox').querySelectorAll('input')].every(i=>!String(i.value||'').trim());if(vacio){$('#eP').textContent='';return go(2)}if($('#zgrs')){const fin=ocupado(sig,'Guardando…');const ok=await guardarFiscal('zg',$('#eP'));fin();if(!ok)return}$('#eP').textContent='';go(2)};
  if(!conSesion()||!conNegocio()){b.innerHTML='<div class="estado ko"><b>Primero guarda tu ficha.</b><p>Con la ficha creada, añades aquí tu forma de pago.</p></div>';hecho();return}
  if(FAC.estado=='sin')cargarFac();
  if(FAC.estado=='ausente'){b.innerHTML=MUY_PRONTO;hecho();return}
@@ -1069,7 +1072,7 @@ function pintaVerif(){const v=S.verif||'',form=$('#vForm');let h='';
  if(verificado()){h='<div class="estado oky"><b>✓ Tu negocio está verificado.</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
  else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan. Cuando te verifiquemos, lo publicas tú desde Planes.</p></div>';form.hidden=true}
  else{if(v=='rechazada')h='<div class="estado ko"><b>La última solicitud no pasó.</b><p>Revisa los datos y vuelve a pedirla. Si tienes dudas, escríbenos a hola@holanyxa.com.</p></div>';form.hidden=false}
- $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación';$('[data-s="2"] [data-skip]').hidden=form.hidden}
+ $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación'}
 function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();
  $('#sub2').textContent=ver?'Tu negocio está verificado: al guardarlo, se publica en NYXA. A la derecha ves cómo lo verá la gente.':(enServidor()?'Lo guardamos en NYXA. Cuando te verifiquemos, lo publicas tú desde Planes. A la derecha ves cómo lo verá la gente.':'Hasta que te verifiquemos lo guardamos como borrador. Cuando estés verificado, publícalo desde Planes con un toque.');
  $('#ob2').textContent=ya&&ya.status=='activo'?'Seguir':(ver?'Publicar mi plan':'Guardar mi plan')}
@@ -1107,7 +1110,7 @@ function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),
  else if(S.step==3){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b class="lgb" role="img" aria-label="NYXA"><svg class="lg" width="50" height="13" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
-function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
@@ -1123,7 +1126,6 @@ function salirGuia(msg){readOB();marcarGuia();S.stage='db';save();show();
  const V=window.NYXA_VISITA;if(V&&!V.vista()){setTimeout(()=>V.empezar(),350);return}
  if(msg)toast(msg)}
 $$('[data-prev]').forEach(b=>b.onclick=()=>{readOB();go(S.step-1)});
-$$('[data-skip]').forEach(b=>b.onclick=()=>{readOB();go(S.step+1)});
 $('#ob').addEventListener('input',e=>{if(e.target.type==='file')return;$$('#ob .err').forEach(x=>x.textContent='');readOB();marcaFaltas();preview()});
 /* Lo que dice el servidor, en palabras normales. «Termina de crear tu perfil»
    sale de cuenta_operativa() (22-oct) si la cuenta no tiene perfil completo de
@@ -1170,7 +1172,8 @@ $('#ob2').onclick=async()=>{readOB();const p=S.draft,ya=planGuia(),e=$('#e2');if
   if(!r.ok){e.textContent=motivoHumano(r.motivo);return}enNyxa=!!pl.bs}}
  toast(remoto?'Plan publicado en NYXA':enNyxa?'Guardado. Cuando te verifiquemos, publícalo desde Planes.':'Plan guardado como borrador');go(4)};
 $('#obFin').onclick=()=>salirGuia();
-$('#obLuego').onclick=()=>salirGuia('La guía está en «¿Cómo funciona?» cuando quieras.');
+/* 31-dic: arriba y discreto, salta SOLO este paso (no toda la guía). En «Listo» no sale. */
+$('#obLuego').onclick=()=>{readOB();go(S.step+1)};
 function newId(){return 'p'+Math.random().toString(36).slice(2,8)}
 $('#toDash').onclick=()=>{S.stage='db';save();show()};
 $('#seeDemo').onclick=()=>{readOB();if(!S.biz.n){S.biz.n='Viatges Jet Lag';S.biz.s='viajes';S.biz.d='Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas.';S.biz.e='hola@ejemplo.es';S.biz.t='600000000'}if(!S.draft.t){S.draft={t:'Pirineos de aventura · 3 días',d:iso(+today+18*DAY),h:'08:00',l:'Salida desde Valencia',p:15,pr:290,c:'f',img:'/i/tra.webp',desc:'Transporte, alojamiento y actividades. Grupo reducido.'}}S.stripe=true;S.plans=[{...S.draft,id:newId(),status:'activo',views:0,created:iso(today)}];seedDemo();S.stage='db';save();show()};
