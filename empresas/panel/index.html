@@ -1123,7 +1123,7 @@ function comoFunciona(){openDrw(`<h2>¿Cómo funciona?</h2><p class="sub">Elige 
 function abrirGuia(n){S.stage='ob';S.step=n==null?pasoPendiente():n;save();show()}
 function salirGuia(msg){readOB();marcarGuia();S.stage='db';save();show();
  /* La primera vez, al acabar (o saltar) la guía, la visita del panel arranca sola. */
- const V=window.NYXA_VISITA;if(V&&!V.vista()){setTimeout(()=>V.empezar(),350);return}
+ const V=window.NYXA_VISITA;if(V&&!V.vista()&&!enMant()){setTimeout(()=>V.empezar(),350);return}
  if(msg)toast(msg)}
 $$('[data-prev]').forEach(b=>b.onclick=()=>{readOB();go(S.step-1)});
 $('#ob').addEventListener('input',e=>{if(e.target.type==='file')return;$$('#ob .err').forEach(x=>x.textContent='');readOB();marcaFaltas();preview()});
