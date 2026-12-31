@@ -1119,6 +1119,7 @@
 
   /* Salir borra del navegador lo de esta cuenta (ficha, borradores, datos fiscales): en un ordenador
      compartido, la siguiente empresa no puede ver ni guardar nada de la anterior (4-dic). */
+  API.salir = () => salirYLimpiar();
   async function salirYLimpiar() {
     try { await sb.auth.signOut(); } catch (e) {}
     try { localStorage.removeItem('nyxa_panel_v2'); localStorage.removeItem('nyxa_alta_v1'); } catch (e) {}

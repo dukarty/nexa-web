@@ -559,17 +559,10 @@ body.en-visita{padding-bottom:70vh}
   .sb{height:calc((100vh - 38px) / var(--pz))}
 }
 /* Entrada (30-dic): lo que ve quien no ha entrado. Mismas piezas que la guía: logo, h1, .sub, .btn. */
-.demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}
+.demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}body:has(#entMant:not([hidden])) .demo{display:none!important}
+.ent-f .sub a{color:var(--ink);font-weight:700}
 .ent{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.ent-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;padding:0 clamp(20px,4vw,48px);background:#fff;border-bottom:1px solid var(--line)}
-.ent-reg{font:700 14px var(--t);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px}.ent-reg:hover{background:#f3f1ee}
-.ent-mos{position:absolute;inset:76px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:0 18px;pointer-events:none}
-.ent-mos div{display:flex;flex-direction:column;gap:18px}.ent-mos div:nth-child(even){margin-top:-120px}
-.ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee}
-.ent-mos img{width:100%;height:100%;object-fit:cover;display:block}
 .ent-c{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}
-.ent-card{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:44px 40px 36px;text-align:center}
-.ent-ic{display:block;margin:0 auto 22px;color:var(--ink)}
 .ent-f h2{font:800 26px/1.2 var(--t);letter-spacing:-.01em;color:var(--ink)}
 .ent-f h2 em{font-style:normal}
 .ent-f .sub{margin-top:8px;color:var(--muted);font-size:14.5px}
@@ -586,9 +579,9 @@ body.en-visita{padding-bottom:70vh}
 .ent-pie{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:18px;font-size:12px;color:var(--muted)}
 .ent-pie a{color:var(--muted);text-decoration:none}.ent-pie a:hover{color:var(--ink)}
 .demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}
-@media(max-width:1100px){.ent-mos{grid-template-columns:repeat(4,minmax(0,1fr))}.ent-mos div:nth-child(n+5){display:none}}
-@media(max-width:700px){.ent{height:auto;min-height:100vh;overflow:visible}.ent-top{height:64px}.ent-mos{display:none}.ent-c{align-items:flex-start;padding:28px 0 32px}.ent-card{max-width:none;border-radius:0;padding:12px 22px 20px}.ent-ic{display:none}}
+@media(max-width:700px){.ent{height:auto;min-height:100vh;overflow:visible}.ent-c{align-items:flex-start;padding:28px 0 32px}}
 </style>
+<link rel="stylesheet" href="/empresas/entrada.css">
 <link rel="stylesheet" href="/marca.css">
 </head>
 <body>
@@ -613,6 +606,13 @@ body.en-visita{padding-bottom:70vh}
   </div>
   <p class="ent-alt" id="entAlta">¿Tu empresa aún no está en NYXA? <a href="/empresas/alta/">Regístrala</a></p>
   <p class="ent-alt" id="entCerr">El registro de empresas nuevas abre pronto.</p>
+  <!-- PANEL EN MANTENIMIENTO (31-dic): una empresa registrada que NYXA aún no ha verificado ve esto en vez del panel. -->
+  <div class="ent-f" id="entMant" hidden>
+   <h2>Tu empresa ya está en NYXA</h2>
+   <p class="sub">Estamos terminando el panel. Te escribiremos cuando puedas usarlo.</p>
+   <p class="sub">¿Dudas? <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a></p>
+   <div class="act"><button class="btn g" id="mantSalir" type="button">Salir</button></div>
+  </div>
  </div></div>
 </section>
 <section class="ob" id="ob" hidden>
@@ -1652,10 +1652,13 @@ const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&
 /* ¿Ha entrado? Hasta que conectar.js mira la sesión (API.revisado), basta con ver si Supabase dejó una guardada. */
 const conToken=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}};
 const sinEntrar=()=>{const A=APIx();return !conSesion()&&(A&&A.revisado?true:!conToken())};
-function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),cer=anon||(S.stage=='ob'&&altaCerrada());
- $('#entrada').hidden=!cer;$('#entForm').hidden=!anon;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta;
+/* Mantenimiento: con negocio de verdad y sin verificar, el panel no se enseña (ADRIAN 31-dic). */
+const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&!verificado();
+function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada());
+ $('#entrada').hidden=!cer;$('#entForm').hidden=!anon;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant;
  $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer;$('#db').hidden=S.stage!='db'||cer;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
+$('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
 show();
 </script>
