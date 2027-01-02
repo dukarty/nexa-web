@@ -517,7 +517,9 @@
     else if (q.cuentaVieja) msj = 'Este correo ya tiene cuenta en la app de NYXA. Usarás la misma cuenta para tu negocio.';
     try { if (msj) sessionStorage.setItem('nyxa_aviso_panel', msj); } catch (e) {}
     if (msj) { $('#cod-ok').textContent = msj; $('#cod-ok').hidden = false; await espera(1800); }
-    top.location.href = '/empresas/panel/';
+    /* Dentro de la entrada no se cambia de página: se avisa y la entrada pasa sola a la guía. */
+    if (top !== self) parent.postMessage({ nyxa: 'dentro' }, location.origin);
+    else location.href = '/empresas/panel/';
   });
   /* Dentro de la entrada: «Entra» no cambia de página, solo avisa a la entrada para que enseñe su tarjeta. */
   if (top !== self) $('#ya-entra').addEventListener('click', e => { e.preventDefault(); parent.postMessage({ nyxa: 'entrar' }, location.origin); });

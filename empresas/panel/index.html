@@ -1739,7 +1739,14 @@ const regMarco=()=>{let f=$('#entReg');if(!f){f=document.createElement('iframe')
 function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true);const f=on?regMarco():$('#entReg'),ya=on&&!!f.dataset.ok;/* hasta que el marco no ha cargado, se queda la tarjeta de entrar */if(f){f.classList.toggle('fuera',!ya);f.tabIndex=ya?0:-1}$('#entrada').classList.toggle('reg',ya)}
 $('#entAlta a').onclick=e=>{e.preventDefault();history.pushState(null,'','#registro');verReg()};
 addEventListener('popstate',verReg);addEventListener('hashchange',verReg);
-addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.nyxa==='entrar'){history.replaceState(null,'',location.pathname+location.search);verReg()}});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;
+ if(e.data.nyxa==='entrar'){history.replaceState(null,'',location.pathname+location.search);verReg()}
+ /* Registro terminado: la página no se recarga. Lee la sesión nueva y pasa de la tarjeta del registro a la guía de un golpe. */
+ if(e.data.nyxa==='dentro'){history.replaceState(null,'',location.pathname);const A=APIx();
+  Promise.resolve(A&&A.arrancar?A.arrancar():null).catch(()=>{}).then(()=>{if(!conSesion()){location.reload();return}show();verReg()})}});
+/* «Salir» tampoco recarga: estado en blanco, dirección limpia, tarjeta de entrar y un marco de registro nuevo (el viejo guardaba la sesión). */
+window.NYXA_A_LA_ENTRADA=()=>{S=blank();S.plan='dentro';save();history.replaceState(null,'',location.pathname);const f=$('#entReg');if(f)f.remove();show();
+ if(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)setTimeout(()=>{regMarco();verReg()},0)};
 if(sinEntrar()&&window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)setTimeout(()=>{regMarco();verReg()},0);
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};

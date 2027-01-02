@@ -298,7 +298,10 @@
       catch (e) { error = e; }
       if (error) return pasoCodigo(email, COD.humano(error, 'comprobar'));
       cerrarDrw();
-      location.reload();   // con la sesión puesta, el panel arranca de cero
+      /* Sin recargar (2-ene): se lee la sesión nueva y la página pasa sola de la entrada a lo que toque. */
+      try { await arrancar(); } catch (e) {}
+      if (!API.sesion) { location.reload(); return; }
+      pintar();
     };
     campo.oninput = () => {
       const d = COD.limpiar(campo.value);
@@ -1129,11 +1132,16 @@
   async function salirYLimpiar() {
     try { await sb.auth.signOut(); } catch (e) {}
     try { localStorage.removeItem('nyxa_panel_v2'); localStorage.removeItem('nyxa_alta_v1'); } catch (e) {}
+    /* Sin recargar la página (2-ene): recargar se veía como un parpadeo. La página vuelve sola a la entrada. */
+    API.sesion = null; API.conectado = false; API.error = null; autoIntentado = false;
+    { const bd = document.querySelector('.demo'); if (bd) bd.hidden = true; }
+    if (typeof window.NYXA_A_LA_ENTRADA === 'function') { try { window.NYXA_A_LA_ENTRADA(); return; } catch (e) {} }
     location.reload();
   }
 
   /* ── Arranque ────────────────────────────────────────────────────────── */
   let enMarcha = null, autoIntentado = false;
+  API.arrancar = () => arrancar();
   function arrancar() {
     if (!enMarcha) enMarcha = arrancarYa().finally(() => { enMarcha = null; });
     return enMarcha;
