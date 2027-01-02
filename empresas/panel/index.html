@@ -614,7 +614,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
      (config.js → ALTA_EMPRESAS_ABIERTA) no hay botón de registro, solo una línea. -->
 <section class="ent" id="entrada" hidden>
  <header class="ent-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a></header>
- <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/06.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/11.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/02.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/07.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/12.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/03.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/08.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/13.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/04.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/09.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/14.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/05.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/10.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/15.webp" alt="" loading="lazy"></figure></div></div>
+ <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt=""></figure><figure><img src="/i/ent/06.webp" alt=""></figure><figure><img src="/i/ent/11.webp" alt=""></figure></div><div><figure><img src="/i/ent/02.webp" alt=""></figure><figure><img src="/i/ent/07.webp" alt=""></figure><figure><img src="/i/ent/12.webp" alt=""></figure></div><div><figure><img src="/i/ent/03.webp" alt=""></figure><figure><img src="/i/ent/08.webp" alt=""></figure><figure><img src="/i/ent/13.webp" alt=""></figure></div><div><figure><img src="/i/ent/04.webp" alt=""></figure><figure><img src="/i/ent/09.webp" alt=""></figure><figure><img src="/i/ent/14.webp" alt=""></figure></div><div><figure><img src="/i/ent/05.webp" alt=""></figure><figure><img src="/i/ent/10.webp" alt=""></figure><figure><img src="/i/ent/15.webp" alt=""></figure></div></div>
  <div class="ent-c"><div class="ent-card">
   <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
   <!-- El correo y el código se piden aquí mismo (conectar.js lo repinta). -->
@@ -1694,13 +1694,20 @@ const queAviso=()=>S.verif=='rechazada'?'rechazada':!panelAbierto()?'obras':S.ve
 function pintaAviso(){const a=AVISOS[queAviso()],b=$('#mantIr');$('#mantT').textContent=a.t;$('#mantP').textContent=a.p;b.hidden=!a.ir;b.textContent=a.ir||''}
 const noAlta=()=>new URLSearchParams(location.search).get('registro')=='cerrado';
 function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
+ /* El panel de ejemplo ya no existe (2-ene): si este navegador lo tenía guardado, se borra. Y el panel solo se
+    enseña a una cuenta con negocio: una sesión sin negocio nunca ve «db» ni «ok». */
+ const A0=APIx(),sinNeg=!!(A0&&A0.error==='sin-negocio');
+ if(!conNegocio()&&(S.demo||(sinNeg&&S.stage!='ob'))&&(anon||sinNeg)){S=blank();S.plan='dentro';save()}
+ const sinPanel=!conNegocio()||!!S.demo;
  if(mant)pintaAviso();
  $('#entrada').hidden=!cer;$('#entForm').hidden=!anon||na;$('#entNoAlta').hidden=!na;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant||na;
- $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer;$('#db').hidden=S.stage!='db'||cer;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer)renderDash();window.scrollTo(0,0)}
+ $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
+/* Al volver con «atrás», el navegador puede enseñar la página tal como la dejó: se repinta con el estado de ahora. */
+addEventListener('pageshow',e=>{if(e.persisted)show()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
 show();
 </script>
