@@ -560,6 +560,8 @@ body.en-visita{padding-bottom:70vh}
 }
 /* Entrada (30-dic): lo que ve quien no ha entrado. Mismas piezas que la guía: logo, h1, .sub, .btn. */
 .demo[hidden],.ent[hidden],.ent [hidden]{display:none!important}body:has(#entMant:not([hidden])) .demo{display:none!important}
+/* Avisos (2-ene): en móvil, centrados en mitad de la pantalla. */
+@media(max-width:700px){.ent:has(#entMant:not([hidden])) .ent-c,.ent:has(#entNoAlta:not([hidden])) .ent-c{min-height:100dvh;display:flex;align-items:center;padding:0}.ent:has(#entMant:not([hidden])) .ent-card,.ent:has(#entNoAlta:not([hidden])) .ent-card{padding:24px}}
 .ent-f .sub a{color:var(--ink);font-weight:700}
 .ent{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .ent-c{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}
@@ -622,13 +624,20 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
    <div class="act"><button class="btn" id="pedirAcc">Continuar</button></div>
   </div>
   <p class="ent-alt" id="entAlta">¿Tu empresa aún no está en NYXA? <a href="/empresas/alta/">Regístrala</a></p>
-  <p class="ent-alt" id="entCerr">El registro de empresas nuevas abre pronto.</p>
+  <p class="ent-alt" id="entCerr">El registro de empresas nuevas está cerrado. <a href="mailto:hola@holanyxa.com?subject=Quiero%20registrar%20mi%20empresa">Escríbenos</a></p>
+  <!-- REGISTRO CERRADO (2-ene): quien llega a /empresas/alta/ con el registro cerrado ve esto. -->
+  <div class="ent-f" id="entNoAlta" hidden>
+   <h2>El registro está cerrado</h2>
+   <p class="sub">Ahora no aceptamos empresas nuevas. Escríbenos y te avisamos cuando abra.</p>
+   <div class="act"><a class="btn" href="mailto:hola@holanyxa.com?subject=Quiero%20registrar%20mi%20empresa">Escribirnos</a></div>
+   <p class="ent-alt">¿Ya tienes cuenta? <a href="/empresas/panel/" id="noAltaEntrar">Entra</a></p>
+  </div>
   <!-- PANEL EN MANTENIMIENTO (31-dic): una empresa registrada que NYXA aún no ha verificado ve esto en vez del panel. -->
   <div class="ent-f" id="entMant" hidden>
-   <h2>Tu empresa ya está en NYXA</h2>
-   <p class="sub">Estamos terminando el panel. Te escribiremos cuando puedas usarlo.</p>
+   <h2 id="mantT"></h2>
+   <p class="sub" id="mantP"></p>
    <p class="sub">¿Dudas? <a href="mailto:hola@holanyxa.com">hola@holanyxa.com</a></p>
-   <div class="act"><button class="btn g" id="mantSalir" type="button">Salir</button></div>
+   <div class="act"><button class="btn" id="mantIr" type="button" hidden></button><button class="btn g" id="mantSalir" type="button">Salir</button></div>
   </div>
  </div></div>
 </section>
@@ -1674,10 +1683,23 @@ const sinEntrar=()=>{const A=APIx();return !conSesion()&&(A&&A.revisado?true:!co
 /* Mantenimiento: con negocio de verdad y sin verificar, el panel no se enseña (ADRIAN 31-dic). */
 /* La guía de la primera vez (ficha, pago, verificación, primer plan) sí se enseña: con ella nos manda lo que hace falta para verificarla. */
 const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&!verificado()&&S.stage=='db';
-function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada());
- $('#entrada').hidden=!cer;$('#entForm').hidden=!anon;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant;
+/* Qué aviso ve una empresa sin verificar (2-ene). El interruptor está en config.js → PANEL_EMPRESAS_ABIERTO. */
+const panelAbierto=()=>!!(window.NEXA&&window.NEXA.PANEL_EMPRESAS_ABIERTO===true);
+const AVISOS={
+ obras:{t:'Tu empresa ya está en NYXA',p:'Estamos terminando el panel. Te escribiremos cuando puedas usarlo.'},
+ verificando:{t:'Estamos verificando tu empresa',p:'Lo revisa una persona, normalmente el mismo día. Te escribimos cuando puedas entrar.'},
+ rechazada:{t:'No hemos podido verificar tu empresa',p:'Revisa tus datos y vuelve a pedirlo.',ir:'Revisar mis datos'},
+ falta:{t:'Falta verificar tu empresa',p:'Danos tu CIF y un enlace público. Lo revisa una persona.',ir:'Verificar mi empresa'}};
+const queAviso=()=>S.verif=='rechazada'?'rechazada':!panelAbierto()?'obras':S.verif=='pendiente'?'verificando':'falta';
+function pintaAviso(){const a=AVISOS[queAviso()],b=$('#mantIr');$('#mantT').textContent=a.t;$('#mantP').textContent=a.p;b.hidden=!a.ir;b.textContent=a.ir||''}
+const noAlta=()=>new URLSearchParams(location.search).get('registro')=='cerrado';
+function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
+ if(mant)pintaAviso();
+ $('#entrada').hidden=!cer;$('#entForm').hidden=!anon||na;$('#entNoAlta').hidden=!na;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant||na;
  $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer;$('#db').hidden=S.stage!='db'||cer;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
+$('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
+$('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
 show();

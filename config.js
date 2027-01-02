@@ -24,6 +24,11 @@ window.NEXA = {
   // (lo frena el servidor en crear_plan_negocio). En false, el panel no crea cuentas ni fichas.
   ALTA_EMPRESAS_ABIERTA: true,
 
+  // 5. ¿Está abierto el panel para las empresas verificadas nuevas? (2-ene-2027)
+  // En false, una empresa sin verificar ve «Estamos terminando el panel».
+  // En true, ve «Estamos verificando tu empresa» hasta que NYXA la apruebe.
+  PANEL_EMPRESAS_ABIERTO: false,
+
 };
 
 /* Mientras estos campos estén vacíos, el formulario sigue funcionando:
