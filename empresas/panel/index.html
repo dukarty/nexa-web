@@ -624,6 +624,18 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob .act .btn,#ob .subir{border-radius:12px}#ob .err:empty{display:none}#ob .ob-r{display:none}
 #ob .gratis{max-width:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#F6F6F7}#ob .gratis b{font:700 14px/1.3 var(--t);letter-spacing:0;text-transform:none;color:var(--ink)}#ob .gratis p{margin-top:2px;font-size:13.5px;color:var(--muted)}#ob .gratis a{color:var(--ink);font-weight:700}
 @media(max-width:700px){#ob{min-height:100vh}#ob .ob-l{padding:24px 24px 32px}#ob h1,#ob .sub{text-align:center}#ob .act .btn{height:52px}#ob .act{margin-top:22px}}
+#ob .estado.oky{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:16px 0 0;padding:28px 20px;border:0;border-radius:12px;background:#F6F6F7;box-shadow:none}
+#ob .estado.oky:before{content:"";width:52px;height:52px;margin-bottom:14px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat}
+#ob .estado.oky b{font:700 17px/1.3 var(--t);color:var(--ink)}#ob .estado.oky p{margin-top:4px;font-size:14px;color:var(--muted)}
+/* Alto mínimo (2-ene): ninguna tarjeta se queda bajita. Los botones van abajo y lo de en medio reparte el hueco. */
+@media(min-width:701px){
+#ob .ob-l{display:flex;flex-direction:column;min-height:min(var(--th),calc(100vh - 108px))}
+#ob .stp:not([hidden]){flex:1;display:flex;flex-direction:column}#ob .stp .act{margin-top:auto;padding-top:18px}
+#ob .pago-como{flex:1;grid-auto-rows:1fr;gap:12px}#ob .pago-como li{padding:12px 18px;gap:16px;font-size:15px}
+#ob .pago-como li:before{width:34px;height:34px;font-size:15px}
+#ob #vEstado:has(.oky){flex:1;display:flex;flex-direction:column}#ob #vEstado .oky{flex:1}
+.ent-card .ent-ic,#entRegistro .cod .ent-ic{width:160px;height:42px;margin-bottom:28px}.ent-f h2{font-size:26px}.ent-f .form{margin-top:28px}.ent-f .act{margin-top:16px}.ent-alt{margin-top:28px}
+}
 /* El registro es una tarjeta más de la entrada (misma página, mismo fondo). */
 #entRegistro{position:absolute;inset:76px 0 0;z-index:2;overflow:auto;background:transparent;min-height:0}#entRegistro[hidden]{display:none}
 #entRegistro .alta-c{min-height:100%}#entRegistro .card{box-shadow:none}
@@ -1130,8 +1142,8 @@ function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesio
  a.hidden=false;a.innerHTML='<span>Para guardar tu ficha y publicar, entra con tu correo. Te mandamos un código, sin contraseñas.</span><button class="btn sm" id="obEntrar">Entrar</button>';
  $('#obEntrar').onclick=()=>{readOB();A.entrar(S.biz.e||'')}}
 function pintaVerif(){const v=S.verif||'',form=$('#vForm');let h='';
- if(verificado()){h='<div class="estado oky"><b>✓ Tu negocio está verificado.</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
- else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan. Cuando te verifiquemos, lo publicas tú desde Planes.</p></div>';form.hidden=true}
+ if(verificado()){h='<div class="estado oky"><b>Tu negocio está verificado</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
+ else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida</b><p>'+(PLAN_EN_GUIA?'Te avisamos en cuanto esté. Mientras, prepara tu primer plan.':'Te avisamos en cuanto esté.')+'</p></div>';form.hidden=true}
  else{if(v=='rechazada')h='<div class="estado ko"><b>La última solicitud no pasó.</b><p>Revisa los datos y vuelve a pedirla. Si tienes dudas, escríbenos a hola@holanyxa.com.</p></div>';form.hidden=false}
  $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación'}
 function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();

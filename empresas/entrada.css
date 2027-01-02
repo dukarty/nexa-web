@@ -10,12 +10,13 @@
 .ent-mos div{display:flex;flex-direction:column;gap:calc(1.25*var(--u))}.ent-mos div:nth-child(even){margin-top:calc(-9*var(--u))}.ent-mos div:nth-child(n+5){display:none}
 .ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:calc(1.25*var(--u));overflow:hidden;background:#eee;flex:none}
 .ent-mos img{width:100%;height:100%;object-fit:cover;display:block}
-:root{--tj:520px} /* ancho de TODAS las tarjetas: entrada, registro, código, guía y avisos */
+:root{--tj:520px;--th:560px;--tb:500px} /* ancho de TODAS las tarjetas, alto mínimo de la guía y de las cortas (entrar, código, avisos) */
 .ent-card{width:100%;max-width:var(--tj);box-sizing:border-box;background:#fff;border-radius:28px;padding:34px 36px 30px;text-align:center}
 .ent-ic{display:block;width:138px;height:36px;margin:0 auto 22px;color:var(--ink)}
 .ent-top .logo{font:900 22px/1 var(--s);letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .ent-top .logo .lg{display:inline-block;vertical-align:-2px}
 .ent-top .logo small{font:700 10px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
+@media(min-width:701px){.ent-card,.alta .card.cod:not([hidden]){display:flex;flex-direction:column;justify-content:center;min-height:min(var(--tb),calc(100vh - 108px))}}
 /* Móvil como Airbnb: sin barra, logo encima del título, todo blanco. */
 @media(max-width:700px){.ent-top{display:none}.ent-mos{display:none}.ent-card{max-width:none;border-radius:0;padding:56px 24px 24px}.ent-ic{width:122px;height:32px;margin-bottom:26px}.ent-card h1,.ent-card h2{font-size:28px}}
 
