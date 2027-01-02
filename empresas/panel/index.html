@@ -1694,13 +1694,20 @@ const queAviso=()=>S.verif=='rechazada'?'rechazada':!panelAbierto()?'obras':S.ve
 function pintaAviso(){const a=AVISOS[queAviso()],b=$('#mantIr');$('#mantT').textContent=a.t;$('#mantP').textContent=a.p;b.hidden=!a.ir;b.textContent=a.ir||''}
 const noAlta=()=>new URLSearchParams(location.search).get('registro')=='cerrado';
 function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
+ /* El panel de ejemplo ya no existe (2-ene): si este navegador lo tenía guardado, se borra. Y el panel solo se
+    enseña a una cuenta con negocio: una sesión sin negocio nunca ve «db» ni «ok». */
+ const A0=APIx(),sinNeg=!!(A0&&A0.error==='sin-negocio');
+ if(!conNegocio()&&(S.demo||(sinNeg&&S.stage!='ob'))&&(anon||sinNeg)){S=blank();S.plan='dentro';save()}
+ const sinPanel=!conNegocio()||!!S.demo;
  if(mant)pintaAviso();
  $('#entrada').hidden=!cer;$('#entForm').hidden=!anon||na;$('#entNoAlta').hidden=!na;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant||na;
- $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer;$('#db').hidden=S.stage!='db'||cer;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer)renderDash();window.scrollTo(0,0)}
+ $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
+/* Al volver con «atrás», el navegador puede enseñar la página tal como la dejó: se repinta con el estado de ahora. */
+addEventListener('pageshow',e=>{if(e.persisted)show()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.stage=='db'&&['resumen','ingresos'].includes(S.view))renderDash()},200)});
 show();
 </script>

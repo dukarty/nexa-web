@@ -2,18 +2,19 @@
    La usan la entrada del panel (/empresas/panel/) y el registro (/empresas/alta/). */
 .ent-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;padding:0 clamp(20px,4vw,48px);background:#fff;border-bottom:1px solid var(--line)}
 .ent-reg{font:700 14px var(--t);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px}.ent-reg:hover{background:#f3f1ee}
-.ent-mos{position:absolute;inset:76px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:0 18px;pointer-events:none}
-.ent-mos div{display:flex;flex-direction:column;gap:18px}.ent-mos div:nth-child(even){margin-top:-120px}
-.ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee}
+/* Fondo (2-ene): todo va en proporción al ancho de la ventana, como una sola imagen. Con el zoom del navegador no cambia.
+   Son 4 columnas, para que la tarjeta caiga entre dos y nunca mida lo mismo que una columna. */
+.ent-mos{position:absolute;inset:76px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25vw;padding:0 1.25vw;pointer-events:none;overflow:hidden}
+.ent-mos div{display:flex;flex-direction:column;gap:1.25vw}.ent-mos div:nth-child(even){margin-top:-9vw}.ent-mos div:nth-child(n+5){display:none}
+.ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:1.25vw;overflow:hidden;background:#eee;flex:none}
 .ent-mos img{width:100%;height:100%;object-fit:cover;display:block}
 .ent-card{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:44px 40px 36px;text-align:center}
-.ent-ic{display:block;margin:0 auto 22px;color:var(--ink)}
-@media(max-width:1100px){.ent-mos{grid-template-columns:repeat(4,minmax(0,1fr))}.ent-mos div:nth-child(n+5){display:none}}
+.ent-ic{display:block;width:138px;height:36px;margin:0 auto 22px;color:var(--ink)}
 .ent-top .logo{font:900 22px/1 var(--s);letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .ent-top .logo .lg{display:inline-block;vertical-align:-2px}
 .ent-top .logo small{font:700 10px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px;vertical-align:middle}
 /* Móvil como Airbnb: sin barra, logo encima del título, todo blanco. */
-@media(max-width:700px){.ent-top{display:none}.ent-mos{display:none}.ent-card{max-width:none;border-radius:0;padding:56px 24px 24px}.ent-ic{margin-bottom:26px}.ent-card h1,.ent-card h2{font-size:28px}}
+@media(max-width:700px){.ent-top{display:none}.ent-mos{display:none}.ent-card{max-width:none;border-radius:0;padding:56px 24px 24px}.ent-ic{width:122px;height:32px;margin-bottom:26px}.ent-card h1,.ent-card h2{font-size:28px}}
 
 /* Código del correo: una casilla por cifra (codigo.js → NYXA_CODIGO.casillas). */
 .cod-cas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
