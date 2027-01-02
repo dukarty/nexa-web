@@ -628,6 +628,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob .estado.oky:before{content:"";width:52px;height:52px;margin-bottom:14px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat}
 #ob .estado.oky b{font:700 17px/1.3 var(--t);color:var(--ink)}#ob .estado.oky p{margin-top:4px;font-size:14px;color:var(--muted)}
 #ob:has(.stp:not([hidden]) .oky) #obLuego{visibility:hidden}
+#ob .acep{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;cursor:pointer}#ob .acep[hidden]{display:none}#ob .acep input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}#ob .acep a{color:var(--blue);font-weight:700}
 /* Alto mínimo (2-ene): ninguna tarjeta se queda bajita. Los botones van abajo y lo de en medio reparte el hueco. */
 @media(min-width:701px){
 #ob .ob-l{display:flex;flex-direction:column;min-height:min(var(--th),calc(100vh - 108px))}
@@ -654,6 +655,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #obLuego[hidden]{display:none!important}
 /* Guía (2-ene): misma flecha del desplegable que el registro y cuadros de texto sin esquina para estirar. */
 #ob .f select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23191417' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+#ob .f select{padding-top:0;padding-bottom:0;line-height:1.5}
 #ob .f textarea{resize:none}
 </style>
 <link rel="stylesheet" href="/empresas/entrada.css">
@@ -719,6 +721,8 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
     <div class="f full" data-req><label for="fd">Qué hacéis</label><textarea id="fd" maxlength="200" placeholder="Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas."></textarea><small>Una frase: qué vive la gente contigo.</small></div>
     <div class="f full" data-req="foto"><label for="ffile">Foto</label><div class="fot"><span class="fot-v" id="fotV" aria-hidden="true"></span><input type="file" id="ffile" accept="image/*"></div><small id="ffmsg">Tu logo o una foto de lo que hacéis. Hasta 8 MB.</small></div>
    </div>
+   <!-- Solo para quien ya tenía cuenta en la app y crea su empresa sin pasar por el registro. -->
+   <label class="acep" id="fAc" hidden><input type="checkbox" id="fAcI"><span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>: sin cuota, y del 10 al 18&nbsp;% por plaza vendida con NYXA.</span></label>
    <p class="err" id="e0" role="alert"></p>
    <div class="act"><button class="btn" id="ob0">Guardar y seguir</button></div>
   </div>
@@ -1199,7 +1203,7 @@ function go(n){n=Math.max(0,Math.min(PASOS_N-1,n|0));if(!PLAN_EN_GUIA&&n==3)n=S.
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
-  $('#ob0').textContent=!conSesion()&&A&&A.entrar?'Entrar para guardarla':(conNegocio()?'Guardar y seguir':'Crear mi ficha');cableaFotoFicha();pintaFoto()}
+  $('#fAc').hidden=!faltaCond();$('#ob0').textContent=!conSesion()&&A&&A.entrar?'Entrar para guardarla':(conNegocio()?'Guardar y seguir':'Crear mi ficha');cableaFotoFicha();pintaFoto()}
  if(n==1)pintaPago();if(n==2)pintaVerif();if(n==3)pintaPlanPaso();if(n==4)pintaResumen();
  marcaFaltas();preview();window.scrollTo(0,0)}
 /* «¿Cómo funciona?»: la visita por el panel o la guía de 4 pasos. */
@@ -1226,9 +1230,11 @@ function motivoHumano(m){const t=String(m||'');
 const VAL=()=>window.NYXA_VALIDAR||{limpio:x=>String(x||'').trim(),nombre:x=>String(x||'').trim().length<2?'Pon el nombre.':'',cif:()=>'',enlace:()=>'',enlaceNormal:x=>x,documento:x=>({valor:String(x||'').toUpperCase()})};
 const ocupado=(b,t)=>{const a=b.textContent;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.textContent=a}};
 /* 1 · La ficha. Con sesión se crea (o se actualiza) de verdad en NYXA. */
+const faltaCond=()=>{let c=null;try{c=(JSON.parse(localStorage.getItem('nyxa_alta_v1')||'null')||{}).cond}catch(e){}return conSesion()&&!conNegocio()&&!(c&&c.v)};
 $('#ob0').onclick=async()=>{readOB();const A=APIx();const mn=VAL().nombre(S.biz.n);if(mn){$('#e0').textContent=mn;$('#fn').focus();return}S.biz.n=VAL().limpio(S.biz.n);S.biz.d=VAL().limpio(S.biz.d).slice(0,200);
  if(!conSesion()){if(A&&A.entrar)A.entrar(S.biz.e||'');else go(1);return}
- const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio();fin();
+ if(faltaCond()&&!$('#fAcI').checked){$('#e0').textContent='Marca la casilla para aceptar las condiciones.';return}
+ const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio({cond:$('#fAcI').checked});fin();
  if(!r||!r.ok){$('#e0').textContent='No hemos podido guardar tu ficha. '+motivoHumano(r&&r.motivo);return}
  if(S.biz.logo&&A.guardarLogo)A.guardarLogo(S.biz.logo);toast(r.creado?'Ficha creada':'Ficha guardada');go(1)};
 /* 2 · La verificación. Los tres datos son los que exige solicitar_verificacion_negocio. */
@@ -1751,9 +1757,10 @@ const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&
 /* ¿Ha entrado? Hasta que conectar.js mira la sesión (API.revisado), basta con ver si Supabase dejó una guardada. */
 const conToken=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}};
 const sinEntrar=()=>{const A=APIx();return !conSesion()&&(A&&A.revisado?true:!conToken())};
-/* Mantenimiento: con negocio de verdad y sin verificar, el panel no se enseña (ADRIAN 31-dic). */
+/* Mantenimiento: con el panel cerrado (config.js → PANEL_EMPRESAS_ABIERTO) no entra ninguna empresa, tampoco las verificadas
+   (ADRIAN 2-ene). Con el panel abierto, solo entran las verificadas. */
 /* La guía de la primera vez (ficha, pago, verificación, primer plan) sí se enseña: con ella nos manda lo que hace falta para verificarla. */
-const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&!verificado()&&S.stage=='db';
+const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&S.stage!='ob'&&!(verificado()&&panelAbierto());
 /* Qué aviso ve una empresa sin verificar (2-ene). El interruptor está en config.js → PANEL_EMPRESAS_ABIERTO. */
 const panelAbierto=()=>!!(window.NEXA&&window.NEXA.PANEL_EMPRESAS_ABIERTO===true);
 const AVISOS={
@@ -1761,7 +1768,8 @@ const AVISOS={
  verificando:{t:'Estamos verificando tu empresa',p:'Lo revisa una persona, normalmente el mismo día. Te escribimos cuando puedas entrar.'},
  rechazada:{t:'No hemos podido verificar tu empresa',p:'Revisa tus datos y vuelve a pedirlo.',ir:'Revisar mis datos'},
  falta:{t:'Falta verificar tu empresa',p:'Danos tu CIF y un enlace público. Lo revisa una persona.',ir:'Verificar mi empresa'}};
-const queAviso=()=>S.verif=='rechazada'?'rechazada':!panelAbierto()?'obras':S.verif=='pendiente'?'verificando':'falta';
+/* Sin pedir la verificación se pide siempre, también con el panel cerrado: si no, nadie la revisaría. */
+const queAviso=()=>S.verif=='rechazada'?'rechazada':!verificado()&&S.verif!='pendiente'?'falta':!panelAbierto()?'obras':'verificando';
 function pintaAviso(){const a=AVISOS[queAviso()],b=$('#mantIr');$('#mantT').textContent=a.t;$('#mantP').textContent=a.p;b.hidden=!a.ir;b.textContent=a.ir||''}
 const noAlta=()=>new URLSearchParams(location.search).get('registro')=='cerrado';
 /* Con sesión guardada y los datos aún en camino no se pinta ninguna tarjeta: solo el fondo. Antes salía un instante la guía

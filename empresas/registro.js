@@ -273,7 +273,8 @@ window.NYXA_REGISTRO = { montar(donde, op) {
         entrar.disabled = true;
         errCod('Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».');
         if (!reenviar.disabled || reenvios < MAX_REENVIOS) { clearInterval(reloj); reenviar.disabled = false; reenviar.textContent = 'Reenviar código'; }
-      } else { entrar.disabled = false; errCod(COD.humano(error, 'comprobar')); campo.select(); }
+      } else { entrar.disabled = false; if (!esRed(error) && !esLimite(error)) { campo.value = ''; entrar.disabled = true; }   // casillas vacías para escribir el bueno
+        errCod(COD.humano(error, 'comprobar')); campo.focus(); }
       return;
     }
     try { localStorage.removeItem(BORRADOR); } catch (e) {}

@@ -105,7 +105,7 @@
     /* El estado de la verificación lo sabe el servidor, no el navegador:
        `verified` en el propio negocio, y si no, el estado de su solicitud. */
     S.verif = n.verified ? 'verificado' : '';
-    API.estadoVerificacion().then(e => {
+    API.verifLeida = API.estadoVerificacion().then(e => {
       const S3 = elEstado(); if (!S3) return;
       if (!n.verified && e) S3.verif = e;
       guardar(); pintar();
@@ -255,10 +255,11 @@
       let error = null;
       try {
         ({ error } = await sb.auth.signInWithOtp({
-          email, options: { shouldCreateUser: ALTA_ABIERTA, emailRedirectTo: location.origin + '/empresas/panel/' }
+          email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/empresas/panel/' }
         }));
       } catch (e) { error = e; }
-      if (error && !ALTA_ABIERTA && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
+      /* «Entrar» no crea cuentas: las empresas nuevas pasan por el registro, donde aceptan las condiciones (2-ene). */
+      if (error && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
         return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA.');
       if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
       pasoCodigo(email);
@@ -331,7 +332,7 @@
     return t || 'valencia';
   };
 
-  API.altaNegocio = async function () {
+  API.altaNegocio = async function (op) {
     const S = elEstado();
     if (!S || !S.biz) return { ok:false, motivo:'El panel no está listo.' };
     const { data:{ session } } = await sb.auth.getSession();
@@ -382,7 +383,7 @@
     /* Las condiciones que aceptó en el alta (versión y fecha), en la ficha. Aparte del alta
        para que, si esto fallase, la ficha quede creada igual: se avisa en consola y ya. */
     const alta = leerAlta();
-    if (alta && alta.cond && alta.cond.v) {
+    if ((alta && alta.cond && alta.cond.v) || (op && op.cond)) {
       try {
         const n0 = await traer();
         const id = n0 && n0.negocio && n0.negocio.id;
@@ -1188,6 +1189,8 @@
         }
       }
     }
+    /* Hay que saber cómo va la verificación antes de elegir la tarjeta (máximo 3 s). */
+    if (API.conectado && API.verifLeida) await Promise.race([API.verifLeida.catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
     API.listo = true;   // ya se sabe qué enseñar: la página puede pintar su tarjeta
     avisar();
     try {
@@ -1198,7 +1201,10 @@
     /* La guía de la primera vez: se abre sola hasta que la ve (o la salta). */
     const S = elEstado();
     const vista = (() => { try { return guiaVista(); } catch (e) { return true; } })();
-    if (S && !vista && (API.conectado || (ALTA_ABIERTA && (session || altaMia)))) {
+    /* Verificada o con la verificación pedida: ya hizo la guía, aunque entre desde otro navegador. */
+    const hecha = !!(S && API.conectado && ['verificado', 'aprobada', 'pendiente'].includes(S.verif));
+    if (hecha) { try { marcarGuia(); } catch (e) {} S.stage = 'db'; guardar(); pintar(); }
+    else if (S && !vista && (API.conectado || (ALTA_ABIERTA && (session || altaMia)))) {
       try { abrirGuia(session && API.conectado && !(API.autoFicha && API.autoFicha.creado) ? undefined : 0); } catch (e) {}
     } else if (S && S.stage === 'ob') pintar();
 
