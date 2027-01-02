@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de Privacidad — NYXA</title>
+<meta name="description" content="Qué datos tratamos en NYXA, para qué, con qué base legal, con quién los compartimos, cuánto los guardamos y cómo ejercer tus derechos.">
+<link rel="canonical" href="https://holanyxa.com/privacidad">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NYXA">
+<meta property="og:url" content="https://holanyxa.com/privacidad">
+<meta property="og:title" content="Política de Privacidad — NYXA">
+<meta property="og:description" content="Qué datos tratamos en NYXA, para qué, con qué base legal, con quién los compartimos, cuánto los guardamos y cómo ejercer tus derechos.">
+<meta property="og:image" content="https://holanyxa.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Política de Privacidad — NYXA">
+<meta name="twitter:description" content="Qué datos tratamos en NYXA, para qué, con qué base legal, con quién los compartimos, cuánto los guardamos y cómo ejercer tus derechos.">
+<meta name="twitter:image" content="https://holanyxa.com/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  /* Escala tipografica. 8 pasos en vez de los 29 que habia:
+     los medios pixeles (11.5, 14.5, 16.5...) eran ajustes a ojo y se leian
+     como acabado descuidado. Ningun texto se movio mas de 1.5px. */
+  --t-xs:12px; --t-sm:13px; --t-base:15px; --t-md:17px; --t-lg:19px; --t-xl:21px; --t-2xl:23px; --t-3xl:26px;
+
+  --az:#A61E3C;--az-h:#861830;--tinta:#1A1216;--gris:#7A6D73;--gris-2:#7A6D73;
+  --linea:#ECE3E5;--papel:#FBF8F6;--card:#ffffff;--blue-soft:#F8E8EC;
+  --f:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(20px,4vw,48px);--e:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--f);background:var(--papel);color:var(--tinta);font-size:var(--t-md, 17px);line-height:1.62;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--az);outline-offset:3px;border-radius:6px}
+
+/* NAV — mismo shell que el resto de la web */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;padding:var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:inline-flex;align-items:center;font-weight:900;font-size:1.28rem;letter-spacing:-.05em;
+  padding:7px 13px;border-radius:999px;border:1.5px solid var(--tinta);color:var(--tinta);background:#fff}
+.marca__x{display:inline-flex;width:.66em;height:.66em;margin:0 .03em}
+.marca__x svg{width:100%;height:100%;overflow:visible}
+.marca__x line{stroke:var(--az);stroke-width:3;stroke-linecap:round}
+.volver{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--az);color:#fff;
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
+.volver:hover{background:var(--az-h)}
+
+/* CONTENIDO */
+.w{max-width:680px;margin:0 auto;padding:0 var(--pad) 120px}
+header.doc{padding:clamp(120px,16vw,180px) 0 40px}
+.doc__k{font-size:.7rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--az-h);margin-bottom:18px}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:.98;text-transform:uppercase;font-variation-settings:normal;text-wrap:balance}
+.fecha{color:var(--gris);margin-top:16px;font-size:.9rem;font-weight:600}
+h2{font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:800;letter-spacing:-.03em;
+  margin:44px 0 14px;padding-top:30px;border-top:1.5px solid var(--linea)}
+h3{font-size:1.02rem;font-weight:800;letter-spacing:-.02em;margin:26px 0 10px}
+p{margin-bottom:16px;color:#4A3E44;text-wrap:pretty}
+ul{margin:0 0 18px 20px}
+li{margin-bottom:9px;color:#4A3E44}
+strong{font-weight:800;color:var(--tinta)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--papel);padding:1px 6px;border-radius:6px}
+a.enl{color:var(--az-h);font-weight:700;border-bottom:1.5px solid rgba(166,30,60,.28)}
+a.enl:hover{border-bottom-color:var(--az)}
+.box{background:var(--papel);border:1px solid var(--linea);border-left:3px solid var(--az);
+  border-radius:0 14px 14px 0;padding:20px 22px;margin:24px 0}
+.box p:last-child{margin-bottom:0}
+/* Tablas legales — contenedor con scroll horizontal en móvil */
+.tabla{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0;border:1px solid var(--linea);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--linea);vertical-align:top;color:#4A3E44}
+th{background:var(--blue-soft);font-weight:800;color:var(--tinta);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+footer.doc{max-width:680px;margin:56px auto 0;padding:28px var(--pad) 80px;border-top:1.5px solid var(--linea);font-size:.9rem;color:var(--gris)}
+footer.doc a{color:var(--az);font-weight:700}
+footer.doc .otros{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap}
+/* Pantallas grandes: el texto legal no se queda diminuto, pero mantiene
+   una medida de lectura cómoda (no se estira a lo ancho). */
+@media (min-width:1700px){  .w{max-width:720px} }
+@media (min-width:2600px){  .w{max-width:720px} }
+
+/* ═══ BARRA ESTILO APPLE: fina, translúcida y con desenfoque, legible sobre CUALQUIER sección ═══ */
+.nav{padding-top:11px;padding-bottom:11px;background:rgba(251,248,246,.72);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid rgba(26,18,22,.07)}
+.nav .marca,.nav .marca__n{color:var(--tinta)!important;background:#fff!important;border-color:var(--tinta)!important}
+.nav__links a,.nav .empr{color:var(--tinta)!important}
+.nav .marca__x line{stroke:var(--az)!important}
+.burger{border-color:rgba(26,18,22,.28)!important;background:#fff!important}
+@media(max-width:840px){.nav__links{background:rgba(251,248,246,.98)!important}}
+
+/* ═══ PULIDO FINAL (detalles Apple) ═══ */
+html{scroll-padding-top:96px}                 /* anclajes del menú no quedan bajo la barra fija */
+::selection{background:var(--az);color:#fff}  /* selección de texto en azul de marca */
+::-moz-selection{background:var(--az);color:#fff}
+body{text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;height:auto}
+/* tablas de etiqueta/valor de los textos legales: la etiqueta puede partirse */
+table.t-def th{white-space:normal;width:34%;min-width:150px}
+@media(max-width:560px){table.t-def{min-width:420px}table.t-def th{width:38%}}
+</style>
+<link rel="stylesheet" href="/pie.css">
+<link rel="stylesheet" href="/legal.css">
+<script src="/legal.js" defer></script>
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body class="legal">
+<div class="version-antigua" style="background:#0A0C11;color:#fff;padding:12px 16px;text-align:center;font:600 15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif">Política de privacidad: copia publicada el 2 de diciembre de 2026. <a href="https://holanyxa.com/privacidad" style="color:#fff;text-decoration:underline">Ver la versión de ahora</a> · <a href="/legal/versiones" style="color:#fff;text-decoration:underline">Todas las versiones</a></div>
+
+<header class="nav" aria-label="Principal">
+  <a class="marca" href="index.html" aria-label="NYXA, inicio"><svg class="lg" width="61" height="16" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></a>
+  <a class="volver" href="index.html">Volver a NYXA</a>
+</header>
+
+<div class="w" role="main">
+  <header class="doc">
+    <p class="doc__k">NYXA · Valencia · 2026</p>
+    <h1>Política de&nbsp;Privacidad.</h1>
+    <p class="fecha">Versión 4 · Última actualización: 2 de diciembre de&nbsp;2026 · entra en vigor el día en que la nueva versión de la app se publica en la App Store · <a href="/legal/versiones">Versiones anteriores</a></p>
+  </header>
+
+  <div class="box"><p>En corto. Tratamos lo necesario para que conozcas gente y quedéis en planes. No vendemos tus datos, no hay publicidad de otras empresas y no te seguimos fuera de NYXA. No te preguntamos tu orientación sexual ni a quién quieres conocer. Las empresas nunca ven quién eres: solo cifras. Puedes descargar tus datos, corregirlos, borrarlos o retirar tu permiso cuando quieras.</p></div>
+  <h2 id="responsable">1 · Quién es el responsable</h2>
+  <div class="tabla"><table class="t-def">
+  <tbody>
+  <tr><th>Responsable</th><td>David Cid Cáceres, persona física promotora de NYXA</td></tr>
+  <tr><th>NIF</th><td>42265700A</td></tr>
+  <tr><th>Domicilio</th><td>Grupo Urbanización Massarrojos, 134, puerta 01, 46112 Massarrojos, Valencia, España</td></tr>
+  <tr><th>Contacto de privacidad</th><td><a href="mailto:privacidad@holanyxa.com">privacidad@holanyxa.com</a></td></tr>
+  <tr><th>Delegado de protección de datos</th><td>No designado. Escribe al contacto anterior</td></tr>
+  </tbody></table></div>
+  <p>La sociedad de NYXA aún no está constituida. Cuando lo esté, te avisaremos del cambio de responsable antes de que ocurra.</p>
+  <p>Esta política vale para la app NYXA para iPhone, la web holanyxa.com (también el panel de empresas) y los avisos y correos que te enviamos.</p>
+  <h2 id="datos">2 · Qué datos tratamos</h2>
+  <h3>2.1 · Tu cuenta</h3>
+  <ul>
+  <li>Correo que nos da Apple o Google al entrar. Si en Apple eliges «Ocultar mi correo», recibimos una dirección de reenvío. Nunca vemos tu contraseña.</li>
+  <li>Nombre y, con Google, la foto de tu cuenta.</li>
+  <li>Fecha de nacimiento, para comprobar que tienes 18 años o más. Nadie la ve (solo tu edad) y no se puede cambiar desde la app.</li>
+  <li>Identificadores técnicos de tu cuenta y, si das permiso, el de las notificaciones de tu iPhone.</li>
+  </ul>
+  <h3>2.2 · Lo que pedimos en el alta</h3>
+  <p>Para entrar hace falta: nombre, fecha de nacimiento, género, ciudad, al menos 4 intereses y 2 fotos.</p>
+  <h3>2.3 · Tu perfil</h3>
+  <ul>
+  <li>Nombre, nombre de usuario, de 2 a 6 fotos, hasta 3 frases, descripción, ciudad y provincia, edad, intereses, hasta 3 deseos, qué buscas en NYXA y los planes que has vivido si eliges mostrarlos.</li>
+  <li>Lo básico (opcional): estatura, estudios y universidad, trabajo, idiomas, hijos, alcohol, tabaco, deporte y mascotas. Puedes ocultar algunos.</li>
+  </ul>
+  <h3>2.4 · Lo que haces en NYXA</h3>
+  <ul>
+  <li>Los NYXAs que envías y recibes (y sobre qué foto, frase, deseo o plan, con su nota), las personas que pasas y los NYXAs aceptados.</li>
+  <li>Las propuestas de plan y los grupos por interés que te proponemos (3 o 4 personas, 48 horas) y lo que respondes.</li>
+  <li>Los planes que creas, a los que te apuntas o pides entrar; las comunidades en las que estás; las empresas que sigues; si marcas «Libre esta noche».</li>
+  <li>Tus chats: mensajes, audios (hasta 5 minutos), fotos, encuestas y votos, reacciones y, si la compartes, una ubicación.</li>
+  <li>Tus respuestas a «¿Fuiste?» y «¿Conociste a…?», y los motivos por los que dejas un chat.</li>
+  <li>Las personas que bloqueas (con el motivo, que solo ves tú), si pausas tu cuenta, cuándo cambiaste de ciudad, si leíste el chat de NYXA y quién te invitó, si llegaste por una invitación.</li>
+  <li>Qué versión de los Términos y de cada permiso aceptaste, y cuándo.</li>
+  </ul>
+  <h3 id="entrada">2.5 · Tu entrada en planes de empresa</h3>
+  <ul>
+  <li>Cuando te apuntas a un plan de una empresa, te damos una entrada NYXA: un código de 6 caracteres y su QR.</li>
+  <li>Si la empresa la valida en la puerta, guardamos que entraste, en qué plan, a qué hora y qué cuenta de la empresa la validó.</li>
+  </ul>
+  <h3 id="datos-ubicacion">2.6 · Ubicación</h3>
+  <ul>
+  <li>Si das permiso: una zona aproximada de 1 km, para decirte a qué distancia están las personas y los planes.</li>
+  <li>Si la compartes en un chat: el punto exacto, durante 24 horas.</li>
+  </ul>
+  <p>Ver <a href="#ubicacion">Ubicación</a>.</p>
+  <h3>2.7 · Verificación del perfil (cuando esté disponible)</h3>
+  <p>Hoy sale como «Muy pronto» y no se recoge nada. Cuando se active será opcional: una foto hecha en el momento con un gesto, que revisa una persona del equipo.</p>
+  <h3>2.8 · Seguridad y moderación</h3>
+  <ul>
+  <li>Las denuncias que haces o que recibes, con copia de lo denunciado, los avisos, las decisiones y el estado de tu cuenta.</li>
+  <li>El resultado de la revisión automática de tus fotos y, si una cara parece de menor, la edad estimada dentro de ese caso.</li>
+  </ul>
+  <h3>2.9 · Datos técnicos y de uso</h3>
+  <ul>
+  <li>Datos de conexión, como la IP, que se registran por seguridad.</li>
+  <li>Cómo se usan las pantallas y funciones (ver <a href="#medicion">Medición del uso</a>).</li>
+  </ul>
+  <h3>2.10 · Si representas a una empresa</h3>
+  <ul>
+  <li>Tu nombre y correo, el nombre comercial, la categoría, la ciudad y el logo.</li>
+  <li>Para verificarla: razón social, NIF y un enlace público.</li>
+  <li>Para facturar: datos fiscales, correo de facturación, facturas y la forma de pago (domiciliación SEPA o tarjeta). La forma de pago la guarda Stripe: NYXA no ve el número completo de la cuenta ni de la tarjeta.</li>
+  </ul>
+  <h3>2.11 · Si te apuntas a la lista de espera o nos escribes</h3>
+  <p>Tu correo, tu ciudad si la das y lo que nos escribes.</p>
+  <p>Lo que no hacemos. No accedemos a tus contactos. No usamos el identificador publicitario del iPhone. No te seguimos en otras apps o webs. No hay publicidad de otras empresas. No usamos reconocimiento facial: nunca identificamos a nadie por su cara ni comparamos caras entre fotos. Lo que sí hacemos es revisar cada foto pública al subirla: que en la primera de tu perfil se vea una cara, y si alguna cara parece de una persona menor de 18 años. Si lo parece, la foto se publica igual y la revisa una persona del equipo, que es quien decide. De la cara no guardamos nada; solo la edad estimada, dentro de ese caso.</p>
+  <h2 id="finalidades">3 · Para qué los usamos y con qué base</h2>
+  <div class="tabla"><table>
+  <thead><tr><th>Para qué</th><th>Qué datos</th><th>Base (RGPD)</th></tr></thead>
+  <tbody>
+  <tr><td>Crear tu cuenta, enseñar tu perfil, enviar y aceptar NYXAs, chats, planes, grupos y comunidades</td><td>Cuenta, perfil, actividad</td><td>Contrato (art. 6.1.b)</td></tr>
+  <tr><td>Impedir que entren menores de 18</td><td>Fecha de nacimiento; si se rechaza el alta, un código irreversible del correo</td><td>Interés legítimo en proteger a menores (art. 6.1.f)</td></tr>
+  <tr><td>Decirte a qué distancia están personas y planes</td><td>Zona aproximada</td><td>Tu consentimiento, al dar el permiso de ubicación (art. 6.1.a)</td></tr>
+  <tr><td>Enseñarte mapas en la app</td><td>Zona del mapa, IP y datos técnicos (los recibe Google)</td><td>Contrato (art. 6.1.b)</td></tr>
+  <tr><td>Ordenar las personas y los planes que ves, y aprender de lo que haces</td><td>Perfil, preferencias, actividad</td><td>Contrato (art. 6.1.b); el aprendizaje, interés legítimo (art. 6.1.f), al que puedes oponerte</td></tr>
+  <tr><td>Limitar el cambio de ciudad a una vez cada 30 días</td><td>Fecha del último cambio</td><td>Contrato (art. 6.1.b)</td></tr>
+  <tr><td>Darte tu entrada y que la empresa la valide en la puerta</td><td>Código, QR, registro de entrada</td><td>Contrato (art. 6.1.b)</td></tr>
+  <tr><td>Calcular la comisión que nos paga cada empresa</td><td>Cuántas personas se apuntaron, entraron o dijeron en la app que no fueron. A la empresa solo le llegan cifras</td><td>Interés legítimo en facturar bien a las empresas (art. 6.1.f)</td></tr>
+  <tr><td>Preguntarte «¿Fuiste?» y enseñar en tu perfil lo que viviste, si quieres</td><td>Respuesta, plan</td><td>Contrato (art. 6.1.b)</td></tr>
+  <tr><td>Revisar automáticamente cada foto pública al subirla (perfil, planes y grupos)</td><td>Foto y, si hace falta, edad estimada</td><td>Interés legítimo en la seguridad y en proteger a menores (art. 6.1.f)</td></tr>
+  <tr><td>Moderar, tramitar denuncias y evitar abusos</td><td>Contenido, denuncias, actividad, datos técnicos</td><td>Obligación legal (art. 6.1.c, Reglamento de Servicios Digitales) e interés legítimo (art. 6.1.f)</td></tr>
+  <tr><td>Avisos del servicio (NYXAs, mensajes, cambios en tus planes, tu entrada, «¿Fuiste?»)</td><td>Cuenta, actividad</td><td>Contrato (art. 6.1.b)</td></tr>
+  <tr><td>Novedades de la propia NYXA por notificación (nunca de otras empresas)</td><td>Identificador de notificaciones</td><td>Interés legítimo (art. 6.1.f y art. 21.2 LSSI). Puedes quitarlas en el alta y en <em>Ajustes &gt; Notificaciones</em></td></tr>
+  <tr><td>Avisarte de los planes de una empresa que sigues</td><td>Empresas que sigues, correo, identificador de notificaciones</td><td>Tu petición al pulsar «Avisarme de sus planes» (art. 6.1.a; art. 21.1 LSSI)</td></tr>
+  <tr><td>Promociones y novedades por correo</td><td>Correo</td><td>Tu consentimiento (art. 6.1.a)</td></tr>
+  <tr><td>Medir el uso sin saber quién eres</td><td>Datos de uso por sesión</td><td>Interés legítimo en mejorar NYXA (art. 6.1.f), al que puedes oponerte</td></tr>
+  <tr><td>Medir el uso unido a tu cuenta</td><td>Datos de uso, identificador en tu iPhone</td><td>Tu consentimiento, en el aviso de medición (art. 6.1.a; art. 22.2 LSSI)</td></tr>
+  <tr><td>Guardar pruebas tras borrar una cuenta o un dato (denuncias, decisiones, aceptación de condiciones y permisos)</td><td>Los de la tabla de plazos</td><td>Interés legítimo y obligación legal (arts. 6.1.c, 6.1.f y 17.3.e)</td></tr>
+  <tr><td>Atender tus derechos y a las autoridades</td><td>Los necesarios</td><td>Obligación legal (art. 6.1.c)</td></tr>
+  <tr><td>Gestionar, verificar y facturar a las empresas</td><td>Datos de la empresa, de su contacto y de facturación</td><td>Contrato con la empresa, obligación legal (facturas) e interés legítimo respecto de la persona de contacto (arts. 6.1.b, 6.1.c y 6.1.f)</td></tr>
+  <tr><td>Lista de espera y responderte</td><td>Correo, ciudad, mensajes</td><td>Consentimiento e interés legítimo (arts. 6.1.a y 6.1.f)</td></tr>
+  </tbody></table></div>
+  <p>Cuando la base es el interés legítimo, hemos comprobado que no pesa más que tus derechos. Puedes oponerte cuando quieras en <a href="mailto:privacidad@holanyxa.com">privacidad@holanyxa.com</a>.</p>
+  <h2 id="sensibles">4 · Datos especialmente protegidos</h2>
+  <p>NYXA no te pregunta tu orientación sexual ni a quién quieres conocer, y no los usa para nada.</p>
+  <p>Si nos los diste antes de esta versión, los hemos borrado. Solo guardamos, sin el dato, la prueba de que diste tu permiso y de cuándo lo borramos, durante 3 años, por si una autoridad nos lo pide.</p>
+  <p>Tus frases y textos los ve la gente. Te recomendamos no poner nada de tu salud, religión o ideas políticas. Si lo haces, lo estás haciendo público tú (art. 9.2.e RGPD).</p>
+  <h2 id="recomendaciones">5 · Cómo elegimos lo que ves</h2>
+  <p>Lo decidimos en nuestros servidores. Lo que más cuenta:</p>
+  <ul>
+  <li>tu ciudad: la de tu perfil, contada por provincia. No usamos el GPS para esto. Si tu ciudad aún tiene pocas personas (menos de 200), ves la ciudad abierta más cercana. También puedes ver gente de otras ciudades cercanas;</li>
+  <li>lo que tenéis en común: intereses, deseos, qué buscáis;</li>
+  <li>tus preferencias (edad, idiomas) y las de la otra persona;</li>
+  <li>la actividad reciente de cada perfil;</li>
+  <li>lo que aprendemos de lo que haces: a quién envías NYXAs, a quién pasas y tus respuestas a «¿Conociste a…?»;</li>
+  <li>a quién ya has visto o pasado hace poco, que no se repite durante un tiempo.</li>
+  </ul>
+  <p>Grupos por interés. A veces te proponemos un grupo de 3 o 4 personas con un interés en común. Las demás ven tu nombre, tu foto y ese interés. La propuesta dura 48 horas.</p>
+  <p>Explorar. Te ponemos en secciones (por ejemplo, tu universidad o «Libre esta noche») solo con datos que tú enseñas en tu perfil.</p>
+  <p>Esto ordena lo que ves, pero no decide nada sobre tu cuenta: no la suspende, no la limita y no pone precios. Para dejar de aprender de tu actividad, ver lo aprendido o borrarlo, escríbenos a <a href="mailto:privacidad@holanyxa.com">privacidad@holanyxa.com</a>.</p>
+  <h2 id="ubicacion">6 · Ubicación</h2>
+  <ul>
+  <li>Es opcional. Sin ella, NYXA funciona igual con la ciudad de tu perfil.</li>
+  <li>Si das permiso, calculamos en nuestros servidores una zona aproximada de 1 km y no guardamos tu posición exacta. Los demás solo ven una distancia en kilómetros.</li>
+  <li>La zona se borra si no se actualiza en 30 días. Puedes quitar el permiso en los ajustes de tu iPhone.</li>
+  <li>Si compartes tu ubicación en un chat, es el punto exacto y lo ven las personas de ese chat. Se borra a las 24 horas: el mensaje queda como «Ubicación caducada».</li>
+  <li>Mapas. En la app del iPhone los mapas son de Google Maps (Google LLC, EE.&nbsp;UU.): Google recibe la zona del mapa que miras, tu IP y datos técnicos del iPhone, nunca tu nombre ni tu correo. En la web, los mapas son de Esri.</li>
+  <li>Buscador de direcciones. Lo pide nuestro servidor a Photon (Komoot, Alemania) con una zona de 1 km. Photon no recibe tu IP ni nada que diga quién eres.</li>
+  <li>Ciudad. La eliges tú. Puedes cambiarla una vez cada 30 días.</li>
+  </ul>
+  <h2 id="visibilidad">7 · Qué ven los demás</h2>
+  <ul>
+  <li>Otras personas ven tu perfil: nombre, usuario, fotos, frases, descripción, ciudad o distancia, edad y lo básico que no ocultes. Nunca ven tu correo ni tu fecha de nacimiento.</li>
+  <li>Las fotos de un chat solo las ven las personas de ese chat.</li>
+  <li>En una comunidad, sus miembros y quien la organiza ven tu perfil y lo que escribes en su chat.</li>
+  <li>Las empresas no ven quién eres. Solo ven cifras: cuántas personas se apuntan a sus planes y cuántas entraron. En la puerta les enseñas tu entrada; al validarla, la app solo les dice si vale. Si pagas a la empresa directamente, los datos que le des los trata ella.</li>
+  </ul>
+  <h2 id="destinatarios">8 · Con quién compartimos datos</h2>
+  <p>No vendemos tus datos. Solo los compartimos en estos casos.</p>
+  <h3>8.1 · Proveedores que trabajan para nosotros (encargados)</h3>
+  <p>Siguen nuestras instrucciones y tienen un contrato que les obliga a proteger tus datos (art. 28 RGPD).</p>
+  <div class="tabla"><table>
+  <thead><tr><th>Proveedor</th><th>Para qué</th><th>Qué datos</th><th>Dónde y garantías</th></tr></thead>
+  <tbody>
+  <tr><td>Supabase</td><td>Base de datos, inicio de sesión, archivos y funciones del servidor</td><td>Todos los del servicio</td><td>UE (Irlanda). Matriz en EE.&nbsp;UU.: cláusulas tipo</td></tr>
+  <tr><td>Vercel</td><td>Alojar la web</td><td>IP y datos de navegación de la web</td><td>EE.&nbsp;UU.: Marco de Privacidad UE-EE.&nbsp;UU. o cláusulas tipo</td></tr>
+  <tr><td>Amazon Web Services (Rekognition)</td><td>Revisar cada foto pública al subirla: contenido, texto escrito y caras (que se vea una y su edad aparente, sin identificar a nadie)</td><td>Solo la imagen, sin tu nombre, correo ni ubicación. No la guarda ni la usa para entrenar</td><td>UE (Fráncfort, Alemania)</td></tr>
+  <tr><td>Komoot (Photon)</td><td>Buscador de direcciones, a través de nuestro servidor</td><td>Texto buscado y zona de 1 km. Sin tu IP</td><td>Alemania (UE)</td></tr>
+  <tr><td>Resend</td><td>Enviar correos</td><td>Correo y contenido del aviso</td><td>EE.&nbsp;UU.: cláusulas tipo</td></tr>
+  <tr><td>Apple (notificaciones)</td><td>Entregar notificaciones en el iPhone</td><td>Identificador de notificaciones y contenido del aviso</td><td>EE.&nbsp;UU.: Marco de Privacidad UE-EE.&nbsp;UU.</td></tr>
+  <tr><td>Stripe</td><td>Solo empresas: domiciliación, cobro y facturas de la comisión</td><td>Datos de la empresa, de su contacto y su forma de pago. Nunca datos de las personas de la app</td><td>UE (Irlanda) y EE.&nbsp;UU.: Marco de Privacidad y cláusulas tipo. Para el fraude y sus obligaciones financieras, Stripe es responsable con su propia política</td></tr>
+  <tr><td>Google (Workspace)</td><td>Correo de atención (@holanyxa.com) y verificación de empresas</td><td>Lo que nos escribes y datos de verificación de empresas</td><td>EE.&nbsp;UU./UE: Marco de Privacidad UE-EE.&nbsp;UU.</td></tr>
+  <tr><td>Esri</td><td>Mapas de la web</td><td>Zona del mapa e IP</td><td>EE.&nbsp;UU.: cláusulas tipo</td></tr>
+  <tr><td>Slack</td><td>Alertas internas (nuevas denuncias, errores), sin datos que te identifiquen</td><td>Tipo de incidencia</td><td>EE.&nbsp;UU.: Marco de Privacidad UE-EE.&nbsp;UU.</td></tr>
+  <tr><td>GitHub</td><td>Tareas programadas del servicio</td><td>Los que tratan esas tareas</td><td>EE.&nbsp;UU.: Marco de Privacidad UE-EE.&nbsp;UU.</td></tr>
+  </tbody></table></div>
+  <h3>8.2 · Otros que tratan datos como responsables</h3>
+  <div class="tabla"><table>
+  <thead><tr><th>Quién</th><th>Cuándo</th><th>Qué recibe</th></tr></thead>
+  <tbody>
+  <tr><td>Otras personas</td><td>Al usar NYXA</td><td>Tu perfil, tus mensajes y tus planes, como se explica arriba</td></tr>
+  <tr><td>Apple y Google</td><td>Al entrar con ellos</td><td>Aplican sus propias políticas. No les contamos lo que haces en NYXA</td></tr>
+  <tr><td>Google Maps (Google LLC)</td><td>Al ver un mapa en la app del iPhone</td><td>Zona del mapa, IP y datos técnicos del iPhone, según la política de privacidad de Google. EE.&nbsp;UU.: Marco de Privacidad UE-EE.&nbsp;UU.</td></tr>
+  <tr><td>Google Maps u otra app de mapas</td><td>Al pulsar «Abrir en mapas»</td><td>La dirección o el punto del plan</td></tr>
+  <tr><td>Empresas</td><td>Si les pagas o les das datos fuera de NYXA</td><td>Lo que tú les des. De NYXA solo reciben cifras</td></tr>
+  <tr><td>Autoridades y tribunales</td><td>Cuando lo exige la ley, o ante un delito que ponga en peligro la vida o la seguridad de alguien</td><td>Solo lo estrictamente necesario</td></tr>
+  </tbody></table></div>
+  <h2 id="transferencias">9 · Transferencias fuera de la UE</h2>
+  <p>La mayoría de tus datos están en la UE. Algunos proveedores tratan datos fuera, como dice la tabla. Entonces nos apoyamos en una decisión de adecuación de la Comisión Europea (como el Marco de Privacidad UE-EE.&nbsp;UU.) o en cláusulas contractuales tipo. Puedes pedirnos más información en <a href="mailto:privacidad@holanyxa.com">privacidad@holanyxa.com</a>.</p>
+  <h2 id="conservacion">10 · Cuánto tiempo guardamos los datos</h2>
+  <div class="tabla"><table>
+  <thead><tr><th>Datos</th><th>Plazo</th></tr></thead>
+  <tbody>
+  <tr><td>Cuenta, perfil y contenido</td><td>Mientras tengas la cuenta</td></tr>
+  <tr><td>Cuenta que pides borrar</td><td>Desapareces al momento para los demás. Tienes 15 días para recuperarla; después se borra</td></tr>
+  <tr><td>Cuenta sin usar</td><td>Si no entras en 1 año, te avisamos por correo. Si no entras en los 30 días siguientes, se borra</td></tr>
+  <tr><td>Fotos que borras</td><td>Dejan de verse al momento y se borran de los servidores en 30 días como máximo</td></tr>
+  <tr><td>Prueba del permiso de orientación o de «a quién quieres conocer» dado antes de esta versión (sin el dato)</td><td>3 años desde que borramos el dato</td></tr>
+  <tr><td>Zona aproximada</td><td>30 días sin actualizarse, o hasta que quites el permiso</td></tr>
+  <tr><td>Ubicación compartida en un chat</td><td>24 horas</td></tr>
+  <tr><td>Mensajes, audios y fotos del chat</td><td>Mientras tengas la cuenta. Las fotos se borran también al borrar su mensaje o el chat. Si borras la cuenta, se borran al acabar los 15 días</td></tr>
+  <tr><td>Entrada NYXA (código y QR)</td><td>Mientras estés apuntado al plan</td></tr>
+  <tr><td>Registro de entrada y «¿Fuiste?» de planes de empresa</td><td>13 meses, para resolver reclamaciones de las empresas. Después se borran solos y solo quedan cifras</td></tr>
+  <tr><td>«Libre esta noche»</td><td>Hasta las 6:00</td></tr>
+  <tr><td>Propuesta de grupo por interés</td><td>Está abierta 48 horas. Si no sale, se borra a los 90 días</td></tr>
+  <tr><td>Empresas que sigues</td><td>Hasta que dejes de seguirlas</td></tr>
+  <tr><td>Personas que pasas</td><td>1 año</td></tr>
+  <tr><td>Perfiles que ya te hemos enseñado</td><td>30 días</td></tr>
+  <tr><td>Lo aprendido de tu actividad</td><td>Señales: 120 días. Gustos aprendidos: 1 año</td></tr>
+  <tr><td>Avisos de la app</td><td>90 días (los que ocultas, 30)</td></tr>
+  <tr><td>Respuestas a «¿Conociste a…?» y motivos para dejar un chat</td><td>3 meses unidas a tu cuenta; después, sin identificarte</td></tr>
+  <tr><td>Foto de verificación (cuando exista)</td><td>Hasta que se decida y, como mucho, 30 días</td></tr>
+  <tr><td>Datos de uso</td><td>Por sesión, sin saber quién eres: 2 años, y después solo cifras. Unidos a tu cuenta (si lo aceptaste): 13 meses</td></tr>
+  <tr><td>Registro de correos enviados</td><td>12 meses. Si te das de baja, guardamos tu correo en la lista de exclusión para no volver a escribirte</td></tr>
+  <tr><td>Prueba de que aceptaste condiciones y permisos</td><td>5 años desde que te vas, sin tu correo en claro</td></tr>
+  <tr><td>Denuncias y decisiones de moderación</td><td>12 meses desde que se cierran (24 como máximo si siguen abiertas), también tras borrar la cuenta</td></tr>
+  <tr><td>Avisos de moderación</td><td>12 meses</td></tr>
+  <tr><td>Registro de acciones del equipo</td><td>12 meses; después se anonimiza</td></tr>
+  <tr><td>Suspensión vigente al borrar la cuenta</td><td>Hasta que acaba, sin tu correo en claro, para que no se esquive con otra cuenta</td></tr>
+  <tr><td>Intento de alta de un menor</td><td>Un código irreversible del correo y la fecha declarada, hasta que esa fecha cumpla 18 años</td></tr>
+  <tr><td>Motivo opcional por el que te vas</td><td>2 años, sin unirlo a tu cuenta</td></tr>
+  <tr><td>Datos de facturación de empresas</td><td>Lo que exigen las leyes mercantil y fiscal (hasta 6 años)</td></tr>
+  <tr><td>Límites de uso</td><td>7 días</td></tr>
+  <tr><td>Copias de seguridad</td><td>Lo borrado sigue en las copias como máximo 7 días y nunca se restaura para otra cosa</td></tr>
+  </tbody></table></div>
+  <h2 id="derechos">11 · Tus derechos</h2>
+  <div class="tabla"><table>
+  <thead><tr><th>Derecho</th><th>Qué es</th><th>Cómo</th></tr></thead>
+  <tbody>
+  <tr><td>Acceso y portabilidad</td><td>Saber qué datos tenemos y llevarte una copia</td><td>En la app: <em>Ajustes &gt; Descargar mis datos</em>. Te preparamos un archivo y te damos un enlace que caduca a las 72 horas. O escríbenos desde el correo de tu cuenta</td></tr>
+  <tr><td>Rectificación</td><td>Corregir datos</td><td>En <em>Editar perfil</em> o por correo. La fecha de nacimiento, como se explica abajo</td></tr>
+  <tr><td>Supresión</td><td>Borrar tus datos</td><td><em>Ajustes &gt; Borrar mi cuenta</em>, o por correo. Ver Eliminar la cuenta</td></tr>
+  <tr><td>Oposición</td><td>Oponerte a lo que hacemos por interés legítimo (aprender de tu actividad, medir el uso…)</td><td>Por correo</td></tr>
+  <tr><td>Limitación</td><td>Que guardemos tus datos sin usarlos mientras se resuelve una reclamación</td><td>Por correo</td></tr>
+  <tr><td>Retirar tu permiso</td><td>Ubicación, medición unida a tu cuenta, avisos de empresas, promociones</td><td>Los ajustes del iPhone · <em>Ajustes &gt; Notificaciones</em> · «Dejar de seguir» · el enlace de baja de cada correo · o por correo</td></tr>
+  <tr><td>No a decisiones solo automáticas</td><td>NYXA no toma decisiones solo automáticas que te afecten de forma importante</td><td>Si la revisión automática no deja subir una foto y no estás de acuerdo, escríbenos y lo mira una persona</td></tr>
+  </tbody></table></div>
+  <p>Pausar tu cuenta. En <em>Ajustes</em> puedes pausarla: no sales en Gente ni en Explorar y tú no ves a nadie. Tus chats y planes siguen.</p>
+  <p>Fecha de nacimiento. Para proteger a los menores, no se cambia desde la app. Si hay un error, escríbenos con la fecha correcta: la comprobamos y, si procede, la corregimos dejando constancia del motivo.</p>
+  <p>Personas fallecidas. Sus herederos o quien ella designara pueden pedir el acceso, la corrección o el borrado de sus datos, salvo que lo hubiera prohibido, acreditando el fallecimiento y su condición.</p>
+  <p>Respondemos en un mes (dos más en casos complejos, avisándote). Es gratis. Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>, C/ Jorge Juan 6, 28001 Madrid).</p>
+  <h2 id="menores">12 · Menores</h2>
+  <p>NYXA es solo para mayores de 18. Si sabemos que un menor ha creado una cuenta, la cerramos y borramos sus datos, salvo lo necesario para que no vuelva a registrarse y, si hace falta, para avisar a las autoridades. Si crees que una cuenta es de un menor, avísanos en <a href="mailto:soporte@holanyxa.com">soporte@holanyxa.com</a>. Ver la Política de protección de menores.</p>
+  <h2 id="seguridad">13 · Seguridad</h2>
+  <p>Ciframos las comunicaciones, controlamos el acceso a cada dato en la propia base de datos, guardamos lo más sensible (audios, fotos de los chats, verificaciones, pruebas) en almacenamiento privado, damos acceso al equipo solo a quien lo necesita, con deber de secreto, y registramos lo que hace el equipo.</p>
+  <p>Tus mensajes no están cifrados de extremo a extremo. Las fotos de los chats no pasan por la revisión automática. El equipo solo mira mensajes o fotos de un chat si alguien los denuncia o si lo exige la ley.</p>
+  <p>Si hubiera una brecha que afectara a tus datos, avisaríamos a la AEPD en 72 horas cuando proceda y, si fuera un riesgo alto para ti, te avisaríamos sin esperar.</p>
+  <h2 id="medicion">14 · Medición del uso y lo que se guarda en tu iPhone</h2>
+  <p>Medimos cómo se usan las pantallas y funciones para saber qué funciona. Lo hacemos nosotros, sin herramientas de analítica ni de publicidad de terceros. Nunca incluye tu correo ni lo que escribes.</p>
+  <ul>
+  <li>Si no aceptas el aviso de medición: contamos por sesión, sin saber quién eres y sin guardar nada en tu iPhone.</li>
+  <li>Si lo aceptas: unimos esos datos a tu cuenta y guardamos un identificador en tu iPhone. Puedes retirarlo cuando quieras.</li>
+  </ul>
+  <p>El mapa de Google funciona con el código de Google dentro de la app, que trata sus propios datos técnicos según la política de Google. Lo que la app y la web guardan en tu dispositivo, y para qué, está en la <a href="/cookies">Política de cookies</a>.</p>
+  <h2 id="comunicaciones">15 · Avisos y correos</h2>
+  <ul>
+  <li>Avisos del servicio: NYXAs, mensajes, cambios en tus planes, tu entrada y «¿Fuiste?». Llegan por notificación y, si no te llega, por correo. Eliges cuáles en <em>Ajustes &gt; Notificaciones</em>.</li>
+  <li>Chat de NYXA: los anuncios de NYXA a todas las personas salen en el chat de NYXA de tu lista. No se puede responder.</li>
+  <li>Novedades de NYXA (notificaciones): lo nuevo de la propia app, nunca publicidad de otras empresas. En el alta te enseñamos el interruptor «Novedades de NYXA», activado: puedes quitarlo ahí mismo y cuando quieras en <em>Ajustes &gt; Notificaciones</em>. También puedes silenciar el chat de NYXA.</li>
+  <li>Planes de empresas que sigues: solo si pulsas «Avisarme de sus planes». Te avisamos por notificación y por correo cuando publican. Cada correo lleva su enlace de baja y puedes dejar de seguir a la empresa cuando quieras.</li>
+  <li>Promociones y novedades por correo: solo si las activas. Se quitan en <em>Ajustes</em> o con el enlace de baja.</li>
+  <li>Avisos de una función nueva: solo si pulsas «Avísame» en ella o tienes activadas las novedades por correo. Te escribimos solo para eso.</li>
+  <li>No enviamos correos de este tipo a cuentas pausadas, bloqueadas, suspendidas o que se están borrando. Los avisos de tu cuenta (por ejemplo, que se va a borrar) sí llegan.</li>
+  </ul>
+  <h2 id="empresas">16 · Empresas y contactos profesionales</h2>
+  <p>Si representas a una empresa, tratamos tus datos de contacto, de verificación y de facturación para la relación, según las <a href="https://holanyxa.com/empresas/condiciones" target="_blank" rel="noopener">Condiciones para empresas</a>. El cobro de la comisión lo gestiona Stripe. Si obtuvimos la dirección de tu empresa de fuentes públicas para presentarle NYXA, puedes oponerte respondiendo al correo o escribiéndonos, y no volveremos a escribirte.</p>
+  <h2 id="cambios">17 · Cambios en esta política</h2>
+  <p>Si la cambiamos de forma importante, te avisamos en la app o por correo antes de que se aplique. Arriba ves la versión y la fecha. Guardamos qué versión de los textos aceptaste.</p>
+
+</div>
+
+<footer class="pie" id="descargar" aria-label="Pie de página">
+ <div class="pie__in">
+  <a class="pie__negocio" href="/empresas/"><span><b>¿Tienes un negocio en Valencia?</b> Publica tus planes en NYXA: sin cuota, solo pagas por plaza vendida.</span><i aria-hidden="true">→</i></a>
+  <div class="pie__arriba">
+   <nav class="pie__col" aria-label="Legal"><h4>Legal</h4>
+    <a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/aviso-legal">Aviso legal</a><a href="/cookies">Cookies</a><a href="/seguridad/">Normas de la comunidad</a>
+   </nav>
+   <nav class="pie__col" aria-label="NYXA"><h4>NYXA</h4>
+    <a href="/producto/">Cómo funciona</a><a href="/nyxas/">Los NYXAs</a><a href="/seguridad/">Seguridad</a><a href="/descarga/">Descarga la app</a>
+   </nav>
+   <nav class="pie__col" aria-label="Para quién"><h4>Para quién</h4>
+    <a href="/empresas/">Empresas</a><a href="/universidades/">Universidades</a><a href="/ayuda/">Ayuda</a><a href="mailto:hola@holanyxa.com">Contacto</a>
+   </nav>
+   <nav class="pie__col" aria-label="Ciudades"><h4>Ciudades</h4>
+    <a href="/conocer-gente-valencia">Valencia</a><a href="/conocer-gente-madrid">Madrid</a><a href="/conocer-gente-barcelona">Barcelona</a>
+   </nav>
+   <div class="pie__col"><h4>Síguenos</h4>
+    <div class="pie__redes"><a href="https://instagram.com/nyxa.app" target="_blank" rel="noopener" aria-label="NYXA en Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@nyxa.app" target="_blank" rel="noopener" aria-label="NYXA en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.1 1.7 3.6 3.9 3.9v3.1c-1.4 0-2.7-.4-3.9-1.1v6.2c0 3.4-2.6 5.9-5.8 5.9S5 18.5 5 15.2c0-3.4 2.8-6 6.3-5.8v3.2c-1.6-.3-3.1.9-3.1 2.6 0 1.4 1.1 2.6 2.6 2.6 1.6 0 2.7-1.1 2.7-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/company/nyxanow" target="_blank" rel="noopener" aria-label="NYXA en LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+    <p class="pie__arroba">@nyxa.app</p>
+   </div>
+   <div class="pie__app"><h4>¡Descarga la app!</h4><p>Tengo amigos, pero no para todo.</p>
+    <div class="pie__bajar">
+     <a class="pie__store" href="https://apps.apple.com/es/app/nyxa/id6800325033" target="_blank" rel="noopener" aria-label="Descargar NYXA en la App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.63 5.98.32 7.11-.61 1.35-1.46 2.7-2.31 3.99l-.06.11M12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25"/></svg><span><small>Descárgala en el</small><b>App Store</b></span></a>
+     <div class="pie__qr"><svg class="pie__qr-img" viewBox="0 0 33 33" role="img" aria-label="Código QR para descargar NYXA en la App Store" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM15 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><span>Escanéalo con<br>la cámara del iPhone</span></div>
+    </div>
+   </div>
+  </div>
+  <p class="pie__texto">NYXA es la app para conocer gente en persona. Alguien propone un plan, tú te apuntas y quedáis: un concierto, una ruta, unas cañas, un partido de pádel. Está pensada para quien tiene amigos, pero no para todo. Nació en Valencia y la puedes descargar en iPhone. ¿Buscas planes? Mira los <a href="/planes-fin-de-semana-valencia">planes de fin de semana en Valencia</a>, cómo <a href="/hacer-amigos-en-valencia">hacer amigos en Valencia</a> o los <a href="/planes-para-conocer-gente-en-valencia">planes para conocer gente</a>.</p>
+  <div class="pie__abajo">
+   <div class="pie__legal"><a href="/ayuda/">Preguntas frecuentes</a><a href="/seguridad/">Consejos de seguridad</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a><a href="/cookies">Cookies</a></div>
+   <div class="pie__marca"><span>© 2026 NYXA · Hecho en Valencia</span></div>
+  </div>
+ </div>
+ <div class="pie__gigante" aria-hidden="true"><svg class="lg lg--gig" width="307" height="80" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></div>
+</footer>
+
+</body>
+</html>
