@@ -58,7 +58,9 @@
 .fld input:hover,.fld select:hover,.fld textarea:hover{box-shadow:inset 0 0 0 1px #cfd6e4}
 .fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{
   outline:3px solid var(--blue);outline-offset:2px;box-shadow:inset 0 0 0 1px var(--blue)}
-.fld textarea{resize:vertical;min-height:86px;line-height:1.5}
+.fld textarea{resize:none;min-height:86px;line-height:1.5}
+/* Flecha propia del desplegable, separada del borde (2-ene). */
+.fld select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23191417' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
 .fld .pie{display:flex;justify-content:space-between;gap:10px;min-height:16px}
 .fld .pie small{color:var(--muted);font-size:12.5px}
 .fld .mal{color:#C0392B;font-size:12.5px}
@@ -97,7 +99,7 @@
 .alta .chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#A61E3C}.alta .chk a{color:#A61E3C;font-weight:700}
 .alta .acepto.ko .chk{color:#c8401c}
 .ya{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}.ya a{color:var(--ink);font-weight:700}
-@media(max-width:700px){.alta-c{padding:0 0 32px}.alta .card{max-width:none;border-radius:0;padding:48px 24px 24px}.row{gap:0}.fld .pie{min-height:0}.cod #cod{letter-spacing:.08em;font-size:20px}}
+@media(max-width:700px){.alta-c{padding:0 0 32px}.alta .card{max-width:none;border-radius:0;padding:48px 24px 48px}.row{gap:0}.fld .pie{min-height:0}.cod #cod{letter-spacing:.08em;font-size:20px}}
 </style>
 <link rel="stylesheet" href="/marca.css">
 <link rel="stylesheet" href="/empresas/entrada.css">

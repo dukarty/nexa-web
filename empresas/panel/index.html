@@ -594,6 +594,9 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 /* «Saltar este paso» arriba (31-dic): gris y pequeño, que no invite. */
 #obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
 #obLuego[hidden]{display:none!important}
+/* Guía (2-ene): misma flecha del desplegable que el registro y cuadros de texto sin esquina para estirar. */
+#ob .f select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23191417' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+#ob .f textarea{resize:none}
 </style>
 <link rel="stylesheet" href="/empresas/entrada.css">
 <link rel="stylesheet" href="/marca.css">
