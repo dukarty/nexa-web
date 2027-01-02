@@ -33,5 +33,6 @@
 ::view-transition-group(ent-fondo),::view-transition-group(ent-barra){animation:none}
 ::view-transition-old(ent-fondo),::view-transition-old(ent-barra){display:none}
 ::view-transition-new(ent-fondo),::view-transition-new(ent-barra){animation:none}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+/* La tarjeta cambia de golpe: mezclar la vieja con la nueva se veía como una tarjeta cortada (2-ene). */
+::view-transition-group(root){animation:none}::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
 .ent-mos figure{background:transparent}
