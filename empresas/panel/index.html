@@ -613,7 +613,8 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 .pago-como{display:grid;list-style:none;counter-reset:p;gap:10px;margin:22px 0 0;padding:0}
 .pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
 .pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
-#entReg{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:3;color-scheme:light}#entReg[hidden]{display:none}
+#entReg{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:3;color-scheme:light}/* Escondido sigue pintado (solo invisible): así al enseñarlo ya tiene letras y medidas, y no hay un instante vacío. */
+#entReg.fuera{visibility:hidden;pointer-events:none}
 #entrada.reg .ent-c{visibility:hidden}
 #obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
 #obLuego[hidden]{display:none!important}
@@ -1734,8 +1735,8 @@ $('#comoBtn').onclick=()=>comoFunciona();
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
 /* REGISTRO SIN CAMBIAR DE PÁGINA (2-ene): «Regístrala» enseña /empresas/alta/ en un marco transparente encima del
    mismo fondo. El fondo no se recarga: no parpadea. La dirección pasa a #registro para que «atrás» funcione. */
-const regMarco=()=>{let f=$('#entReg');if(!f){f=document.createElement('iframe');f.id='entReg';f.title='Registra tu empresa';f.src='/empresas/alta/';f.hidden=true;$('#entrada').append(f)}return f};
-function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true);const f=on?regMarco():$('#entReg');if(f)f.hidden=!on;$('#entrada').classList.toggle('reg',on)}
+const regMarco=()=>{let f=$('#entReg');if(!f){f=document.createElement('iframe');f.id='entReg';f.title='Registra tu empresa';f.src='/empresas/alta/';f.className='fuera';f.tabIndex=-1;f.addEventListener('load',()=>{f.dataset.ok=1;verReg()});$('#entrada').append(f)}return f};
+function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true);const f=on?regMarco():$('#entReg'),ya=on&&!!f.dataset.ok;/* hasta que el marco no ha cargado, se queda la tarjeta de entrar */if(f){f.classList.toggle('fuera',!ya);f.tabIndex=ya?0:-1}$('#entrada').classList.toggle('reg',ya)}
 $('#entAlta a').onclick=e=>{e.preventDefault();history.pushState(null,'','#registro');verReg()};
 addEventListener('popstate',verReg);addEventListener('hashchange',verReg);
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.nyxa==='entrar'){history.replaceState(null,'',location.pathname+location.search);verReg()}});
