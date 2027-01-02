@@ -616,9 +616,11 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 .pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
 .pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
 #fondo[hidden]{display:none}@media(max-width:700px){#fondo{display:none}}
-#entReg{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:3;color-scheme:light}/* Escondido sigue pintado (solo invisible): así al enseñarlo ya tiene letras y medidas, y no hay un instante vacío. */
-#entReg.fuera{visibility:hidden;pointer-events:none}
-#entrada.reg .ent-c{visibility:hidden}
+/* El registro es una tarjeta más de la entrada (misma página, mismo fondo). */
+#entRegistro{position:absolute;inset:76px 0 0;z-index:2;overflow:auto;background:transparent;min-height:0}#entRegistro[hidden]{display:none}
+#entRegistro .alta-c{min-height:100%}#entRegistro .card{box-shadow:none}
+#entrada.reg .ent-c{display:none}
+@media(max-width:700px){#entRegistro{position:static;background:#fff}}
 #obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
 #obLuego[hidden]{display:none!important}
 /* Guía (2-ene): misma flecha del desplegable que el registro y cuadros de texto sin esquina para estirar. */
@@ -644,6 +646,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
  <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt=""></figure><figure><img src="/i/ent/06.webp" alt=""></figure><figure><img src="/i/ent/11.webp" alt=""></figure></div><div><figure><img src="/i/ent/02.webp" alt=""></figure><figure><img src="/i/ent/07.webp" alt=""></figure><figure><img src="/i/ent/12.webp" alt=""></figure></div><div><figure><img src="/i/ent/03.webp" alt=""></figure><figure><img src="/i/ent/08.webp" alt=""></figure><figure><img src="/i/ent/13.webp" alt=""></figure></div><div><figure><img src="/i/ent/04.webp" alt=""></figure><figure><img src="/i/ent/09.webp" alt=""></figure><figure><img src="/i/ent/14.webp" alt=""></figure></div><div><figure><img src="/i/ent/05.webp" alt=""></figure><figure><img src="/i/ent/10.webp" alt=""></figure><figure><img src="/i/ent/15.webp" alt=""></figure></div></div>
 </div>
 <section class="ent" id="entrada" hidden>
+ <div class="alta" id="entRegistro" hidden><div class="alta-c"></div></div>
  <div class="ent-c"><div class="ent-card">
   <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
   <!-- El correo y el código se piden aquí mismo (conectar.js lo repinta). -->
@@ -1743,21 +1746,26 @@ function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_
  $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;$('#fondo').hidden=$('#entrada').hidden&&$('#ob').hidden;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
-/* REGISTRO SIN CAMBIAR DE PÁGINA (2-ene): «Regístrala» enseña /empresas/alta/ en un marco transparente encima del
-   mismo fondo. El fondo no se recarga: no parpadea. La dirección pasa a #registro para que «atrás» funcione. */
-const regMarco=()=>{let f=$('#entReg');if(!f){f=document.createElement('iframe');f.id='entReg';f.title='Registra tu empresa';f.src='/empresas/alta/';f.className='fuera';f.tabIndex=-1;f.addEventListener('load',()=>{f.dataset.ok=1;verReg()});$('#entrada').append(f)}return f};
-function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true);const f=on?regMarco():$('#entReg'),ya=on&&!!f.dataset.ok;/* hasta que el marco no ha cargado, se queda la tarjeta de entrar */if(f){f.classList.toggle('fuera',!ya);f.tabIndex=ya?0:-1}$('#entrada').classList.toggle('reg',ya)}
-$('#entAlta a').onclick=e=>{e.preventDefault();history.pushState(null,'','#registro');verReg()};
+/* REGISTRO SIN CAMBIAR DE PÁGINA (2-ene): «Regístrala» enseña la tarjeta del registro (registro.js) en esta misma página,
+   encima del mismo fondo. La dirección pasa a #registro para que «atrás» vuelva a la tarjeta de entrar. Lo escrito no se pierde. */
+const regAbierto=()=>!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true&&window.NYXA_REGISTRO);
+let regPieza=null;
+function regCaja(){const m=$('#entRegistro');if(m.dataset.ok)return;m.dataset.ok=1;
+ regPieza=NYXA_REGISTRO.montar($('#entRegistro .alta-c'),{aviso:t=>toast(t),
+  /* El código es un paso más: «atrás» vuelve al formulario. */
+  alCodigo:()=>{if(location.hash=='#registro'&&!(history.state&&history.state.reg))history.pushState({reg:'codigo'},'','#registro')},
+  alCambiar:()=>{if(history.state&&history.state.reg)history.back();regPieza.ver('formulario')},
+  alEntrar:()=>{history.replaceState(null,'',location.pathname+location.search);verReg()},
+  /* Registro terminado: se lee la sesión nueva y se pasa de la tarjeta del registro a la guía de un golpe. */
+  alTerminar:()=>{history.replaceState(null,'',location.pathname);const A=APIx();
+   Promise.resolve(A&&A.arrancar?A.arrancar():null).catch(()=>{}).then(()=>{if(!conSesion()){location.reload();return}show();verReg()})}})}
+function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&regAbierto();if(on)regCaja();$('#entRegistro').hidden=!on;$('#entrada').classList.toggle('reg',on);if(on){$('#entRegistro').scrollTop=0;regPieza.ver(history.state&&history.state.reg||'formulario')}}
+$('#entAlta a').onclick=e=>{if(!regAbierto())return;e.preventDefault();history.pushState(null,'','#registro');verReg()};
 addEventListener('popstate',verReg);addEventListener('hashchange',verReg);
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;
- if(e.data.nyxa==='entrar'){history.replaceState(null,'',location.pathname+location.search);verReg()}
- /* Registro terminado: la página no se recarga. Lee la sesión nueva y pasa de la tarjeta del registro a la guía de un golpe. */
- if(e.data.nyxa==='dentro'){history.replaceState(null,'',location.pathname);const A=APIx();
-  Promise.resolve(A&&A.arrancar?A.arrancar():null).catch(()=>{}).then(()=>{if(!conSesion()){location.reload();return}show();verReg()})}});
-/* «Salir» tampoco recarga: estado en blanco, dirección limpia, tarjeta de entrar y un marco de registro nuevo (el viejo guardaba la sesión). */
-window.NYXA_A_LA_ENTRADA=()=>{S=blank();S.plan='dentro';save();history.replaceState(null,'',location.pathname);const f=$('#entReg');if(f)f.remove();show();
- if(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)setTimeout(()=>{regMarco();verReg()},0)};
-if(sinEntrar()&&window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)setTimeout(()=>{regMarco();verReg()},0);
+/* Se prepara al abrir la página: el primer clic ya la tiene lista. Y quien llega con #registro la ve directamente. */
+addEventListener('DOMContentLoaded',()=>{if(sinEntrar()&&regAbierto())regCaja();verReg()});
+/* «Salir» tampoco recarga: estado en blanco, dirección limpia, tarjeta de entrar y un registro nuevo. */
+window.NYXA_A_LA_ENTRADA=()=>{S=blank();S.plan='dentro';save();history.replaceState(null,'',location.pathname);delete $('#entRegistro').dataset.ok;$('#entRegistro .alta-c').innerHTML='';show();verReg()};
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
 /* Al volver con «atrás», el navegador puede enseñar la página tal como la dejó: se repinta con el estado de ahora. */
@@ -1775,6 +1783,7 @@ show();
      nunca en producción, y el panel se quedó siempre en modo ejemplo. -->
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
+<script src="/empresas/registro.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
 <script src="/empresas/panel/conectar.js?v=19"></script>
 <script>
