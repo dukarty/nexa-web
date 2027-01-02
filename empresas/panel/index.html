@@ -608,10 +608,13 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob .form{margin-top:22px}#ob .act{margin-top:24px}#ob .act .btn:not(.g):not(.ln){flex:1}
 #ob .ob-res,#ob .ob-aviso{max-width:none}
 }
+#ob .stepper{grid-template-columns:repeat(4,1fr)}#ob .stepper div:nth-child(4){display:none}
 #ob .ob-prog{display:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}#ob .ob-r:has(#pv:empty){display:none}
 .pago-como{display:grid;list-style:none;counter-reset:p;gap:10px;margin:22px 0 0;padding:0}
 .pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
 .pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
+#entReg{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:3;color-scheme:light}#entReg[hidden]{display:none}
+#entrada.reg .ent-c{visibility:hidden}
 #obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
 #obLuego[hidden]{display:none!important}
 /* Guía (2-ene): misma flecha del desplegable que el registro y cuadros de texto sin esquina para estirar. */
@@ -691,7 +694,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 
   <div class="stp" data-s="2" hidden>
    <h1>Verifica tu <em>negocio</em></h1>
-   <p class="sub">Así sabemos que existes de verdad y nadie publica en tu nombre. Lo revisa una persona, normalmente el mismo día. Mientras, puedes preparar tu primer plan.</p>
+   <p class="sub">Así sabemos que existes de verdad y nadie publica en tu nombre. Lo revisa una persona, normalmente el mismo día.</p>
    <div id="vEstado"></div>
    <div class="form" id="vForm">
     <div class="f full" data-req><label for="vnf">Razón social</label><input id="vnf" maxlength="120" placeholder="Viatges Jet Lag S.L."><small>El nombre que sale en tu CIF o en tu alta de autónomo.</small></div>
@@ -1060,6 +1063,8 @@ function afterFacturacion(){
    publicar) lo hace conectar.js; sin sesión la guía se deja ver, y para
    guardar pide entrar con el código del correo. */
 const GUIA_KEY='nyxa_guia_vista_v1',PASOS_N=5;
+/* El primer plan ya no se pide en el registro (2-ene): se crea dentro del panel. El paso 3 sigue en el molde, pero la guía lo salta. */
+const PLAN_EN_GUIA=false;
 function guiaVista(){try{return localStorage.getItem(GUIA_KEY)==='1'}catch(e){return false}}
 function marcarGuia(){try{localStorage.setItem(GUIA_KEY,'1')}catch(e){}}
 const APIx=()=>window.NYXA_API||null;
@@ -1116,7 +1121,7 @@ function pintaResumen(){const pl=planGuia(),b=S.biz;
  const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
  const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Cuando te verifiquemos, publícalo desde Planes.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
  const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?'Todavía no se cobra nada.':'Sin añadir. Sin ella no se publica.';
- const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2],['Tu primer plan',plan,pasoHecho(3),3]]);
+ const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2]].concat(PLAN_EN_GUIA?[['Tu primer plan',plan,pasoHecho(3),3]]:[]));
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
  $$('#obRes [data-ir]').forEach(x=>x.onclick=()=>go(+x.dataset.ir))}
 const avSt=()=>S.biz.logo?` style="background:center/cover url('${esc(S.biz.logo)}');color:transparent"`:'';
@@ -1145,7 +1150,7 @@ function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),
  else if(S.step==3){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b class="lgb" role="img" aria-label="NYXA"><svg class="lg" width="50" height="13" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
-function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+function go(n){n=Math.max(0,Math.min(PASOS_N-1,n|0));if(!PLAN_EN_GUIA&&n==3)n=S.step>3?2:4;S.step=n;save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
@@ -1727,6 +1732,14 @@ $('#comoBtn').onclick=()=>comoFunciona();
 /* La guía usa el mismo fondo de fotos que la entrada: se copia, no se repite en el HTML. */
 {const m=$('#entrada .ent-mos');if(m&&!$('#ob .ent-mos'))$('#ob').prepend(m.cloneNode(true))}
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
+/* REGISTRO SIN CAMBIAR DE PÁGINA (2-ene): «Regístrala» enseña /empresas/alta/ en un marco transparente encima del
+   mismo fondo. El fondo no se recarga: no parpadea. La dirección pasa a #registro para que «atrás» funcione. */
+const regMarco=()=>{let f=$('#entReg');if(!f){f=document.createElement('iframe');f.id='entReg';f.title='Registra tu empresa';f.src='/empresas/alta/';f.hidden=true;$('#entrada').append(f)}return f};
+function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true);const f=on?regMarco():$('#entReg');if(f)f.hidden=!on;$('#entrada').classList.toggle('reg',on)}
+$('#entAlta a').onclick=e=>{e.preventDefault();history.pushState(null,'','#registro');verReg()};
+addEventListener('popstate',verReg);addEventListener('hashchange',verReg);
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.nyxa==='entrar'){history.replaceState(null,'',location.pathname+location.search);verReg()}});
+if(sinEntrar()&&window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)setTimeout(()=>{regMarco();verReg()},0);
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
 /* Al volver con «atrás», el navegador puede enseñar la página tal como la dejó: se repinta con el estado de ahora. */

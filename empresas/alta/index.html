@@ -3,7 +3,11 @@
 <head>
 <!-- Registro cerrado (config.js → ALTA_EMPRESAS_ABIERTA): aquí no hay nada que hacer; a la entrada del panel, que deja entrar a quien ya tiene cuenta. -->
 <script src="/config.js"></script>
-<script>if(!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true))location.replace('/empresas/panel/?registro=cerrado')</script>
+<script>if(!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true))top.location.replace('/empresas/panel/?registro=cerrado')</script>
+<!-- Dentro de la entrada del panel (2-ene): esta página se carga en un marco encima del fondo de fotos de la entrada.
+     Así el fondo no se vuelve a cargar al pasar de entrar a registrarse y no parpadea. Aquí se esconde su propio fondo. -->
+<script>if(top!==self)document.documentElement.classList.add('dentro')</script>
+<style>html.dentro,html.dentro body,html.dentro .alta{background:transparent!important}html.dentro .ent-mos{display:none!important}html.dentro .ent-top{visibility:hidden}@media(max-width:700px){html.dentro,html.dentro body{background:#fff!important}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Registra tu empresa · NYXA</title>
@@ -137,7 +141,7 @@
 
     <div class="aviso-ses" id="aviso-ses" hidden>
      <p>Has entrado como <b id="ses-correo"></b>. ¿Es tu negocio?</p>
-     <div><a class="btn sm" href="/empresas/panel/">Ir a mi panel</a><button type="button" class="lnk" id="ses-salir">Salir y usar otro correo</button></div>
+     <div><a class="btn sm" href="/empresas/panel/" target="_top">Ir a mi panel</a><button type="button" class="lnk" id="ses-salir">Salir y usar otro correo</button></div>
     </div>
     <form id="f" novalidate>
      <!-- Trampa para robots: una persona no lo ve ni lo rellena. -->
@@ -202,7 +206,7 @@
      <p class="mal mal-env" id="e-enviar" role="alert"></p>
      <p class="nota">Te mandamos un código a ese correo. Cómo tratamos tus datos, en <a href="/privacidad">privacidad</a>.</p>
     </form>
-    <p class="ya">¿Ya tienes cuenta? <a href="/empresas/panel/">Entra</a></p>
+    <p class="ya">¿Ya tienes cuenta? <a href="/empresas/panel/" id="ya-entra" target="_top">Entra</a></p>
    </div>
 
    <div class="card cod" id="codigo-lado" hidden>
@@ -511,8 +515,10 @@
     else if (q.cuentaVieja) msj = 'Este correo ya tiene cuenta en la app de NYXA. Usarás la misma cuenta para tu negocio.';
     try { if (msj) sessionStorage.setItem('nyxa_aviso_panel', msj); } catch (e) {}
     if (msj) { $('#cod-ok').textContent = msj; $('#cod-ok').hidden = false; await espera(1800); }
-    location.href = '/empresas/panel/';
+    top.location.href = '/empresas/panel/';
   });
+  /* Dentro de la entrada: «Entra» no cambia de página, solo avisa a la entrada para que enseñe su tarjeta. */
+  if (top !== self) $('#ya-entra').addEventListener('click', e => { e.preventDefault(); parent.postMessage({ nyxa: 'entrar' }, location.origin); });
 
   reenviar.addEventListener('click', async () => {
     if (reenviar.disabled || !correo) return;
