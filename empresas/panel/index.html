@@ -594,6 +594,24 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob .ob-aviso,#ob .ob-res div{border-radius:12px}
 #ob .ob-prog b{display:none}
 /* «Saltar este paso» arriba (31-dic): gris y pequeño, que no invite. */
+/* GUÍA COMO LA ENTRADA (2-ene): en ordenador, tarjeta blanca centrada sobre el mismo fondo de fotos.
+   Sin panel gris a la derecha y con una sola barra de pasos. En móvil sigue en blanco, a pantalla completa. */
+@media(min-width:701px){
+#ob{display:block;position:relative;min-height:100vh;padding:40px 20px 56px;background:#fff}
+#ob .ent-mos{position:fixed;top:0;z-index:0}
+#ob .ob-r{display:none}
+#ob .ob-l{position:relative;z-index:1;display:block;width:100%;max-width:600px;margin:0 auto;background:#fff;border-radius:28px;padding:30px 40px 34px}
+#ob .ob-l>*{max-width:none}
+#ob .ob-prog{display:none}
+#ob .stepper{margin:24px 0 26px;gap:6px;max-width:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}
+#ob h1{font-size:28px!important;text-align:center}#ob .sub{text-align:center;margin-left:auto;margin-right:auto;max-width:440px}
+#ob .form{margin-top:22px}#ob .act{margin-top:24px}#ob .act .btn:not(.g):not(.ln){flex:1}
+#ob .ob-res,#ob .ob-aviso{max-width:none}
+}
+#ob .ob-prog{display:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}#ob .ob-r:has(#pv:empty){display:none}
+.pago-como{display:grid;list-style:none;counter-reset:p;gap:10px;margin:22px 0 0;padding:0}
+.pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
+.pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
 #obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
 #obLuego[hidden]{display:none!important}
 /* Guía (2-ene): misma flecha del desplegable que el registro y cuadros de texto sin esquina para estirar. */
@@ -665,6 +683,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
   <div class="stp" data-s="1" hidden>
    <h1>Tu forma de <em>pago</em></h1>
    <p class="sub">Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>. Se cobra por domiciliación.</p>
+   <ol class="pago-como"><li>La gente se apunta en NYXA y te paga a ti</li><li>El día 10 te facturamos la comisión del mes anterior</li><li>Se cobra sola, por domiciliación o tarjeta</li></ol>
    <div id="pagoBox"></div>
    <p class="err" id="eP" role="alert"></p>
    <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="obP">Guardar y seguir</button></div>
@@ -1121,7 +1140,7 @@ const gal=S.plans.filter(p=>p.status!='borrador').map(p=>({img:p.img,t:p.t}))
 const np=S.plans.filter(p=>p.status!='borrador').length,went=S.book.filter(x=>x.status=='confirmada'&&(S.plans.find(p=>p.id==x.pid)||{}).status=='pasado').reduce((a,x)=>a+x.seats,0),rv=S.reviews.length?(S.reviews.reduce((a,r)=>a+r.s,0)/S.reviews.length).toFixed(1).replace('.',','):'—';
  return `<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>${user}</b><span>${ic('plus')}${ic('more')}</span></div><div class="ig-prof"><div class="ig-row"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div class="ig-st"><div><b>${np}</b><span>planes</span></div><div><b>${went}</b><span>han ido</span></div></div></div><p class="ig-nm">${nm} ${vf}</p><p class="ig-cat">${esc(sectName(b.s))} · ${esc(b.c||'Valencia')}</p><p class="ig-bio">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><div class="ig-bt"><span>Seguir</span><span>Ver planes</span></div></div><div class="ig-tabs"><span>Planes</span></div>${gal.length?`<div class="ig-grid">${gal.map(x=>`<i style="background-image:url(${x.img})">${x.t?`<em>${esc(x.t)}</em>`:''}</i>`).join('')}</div>`:`<p class="ig-vac">Aquí saldrán tus planes.</p>`}${igTab}</div></div>`}
 function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
- if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>La gente se apunta en NYXA y te paga a ti</span></div><div class="ln2 pasos"><span>2</span><span>El día 10 te facturamos la comisión del mes anterior</span></div><div class="ln2 pasos"><span>3</span><span>Se cobra sola, por domiciliación o tarjeta</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
+ if(S.step==1){h=''} /* el paso de pago ya lo explica dentro de la tarjeta */
  else if(S.step==2){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
  else if(S.step==3){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b class="lgb" role="img" aria-label="NYXA"><svg class="lg" width="50" height="13" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
@@ -1705,6 +1724,8 @@ function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_
  $('#entrada').hidden=!cer;$('#entForm').hidden=!anon||na;$('#entNoAlta').hidden=!na;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant||na;
  $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
+/* La guía usa el mismo fondo de fotos que la entrada: se copia, no se repite en el HTML. */
+{const m=$('#entrada .ent-mos');if(m&&!$('#ob .ent-mos'))$('#ob').prepend(m.cloneNode(true))}
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};

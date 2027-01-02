@@ -288,6 +288,17 @@
     $('#e-enviar').textContent = '';
   });
 
+  /* Un aviso rojo se quita en cuanto el dato queda bien, sin esperar a «Continuar» (2-ene). */
+  const MAL1 = { negocio: v => V.nombre(v.trim()), sector: v => v ? '' : 'x', ciudad: v => (v.trim().length < 2 || !/\p{L}/u.test(v)) ? 'x' : '',
+                 email: v => V.correo(v.trim()), tel: v => V.telefono(v.trim()), que: v => v.trim().length < 10 ? 'x' : '' };
+  const alCorregir = e => {
+    const k = e.target.id, w = $('#w-' + k);
+    if (!w || !w.classList.contains('ko')) return;
+    const bien = k === 'acepto' ? e.target.checked : (MAL1[k] && !MAL1[k](e.target.value));
+    if (bien) { w.classList.remove('ko'); const m = $('#e-' + k); if (m) m.textContent = ''; }
+  };
+  f.addEventListener('input', alCorregir); f.addEventListener('change', alCorregir);
+
   const limpiar = () => {
     document.querySelectorAll('#f .mal').forEach(e => e.textContent = '');
     document.querySelectorAll('#f .fld').forEach(e => e.classList.remove('ko'));
