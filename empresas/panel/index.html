@@ -597,8 +597,10 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 /* GUÍA COMO LA ENTRADA (2-ene): en ordenador, tarjeta blanca centrada sobre el mismo fondo de fotos.
    Sin panel gris a la derecha y con una sola barra de pasos. En móvil sigue en blanco, a pantalla completa. */
 @media(min-width:701px){
-#ob{display:block;position:relative;min-height:100vh;padding:40px 20px 56px;background:#fff}
-#ob .ent-mos{position:fixed;top:0;z-index:0}
+#fondo{position:fixed;inset:0;z-index:0;background:#fff}
+.ent,#ob{z-index:1}.ent{background:transparent;padding-top:76px;box-sizing:border-box}
+#ob{display:block;position:relative;min-height:100vh;padding:116px 20px 56px;background:transparent!important}
+#ob .ob-top .logo{display:none}#ob .ob-top{justify-content:flex-end}
 #ob .ob-r{display:none}
 #ob .ob-l{position:relative;z-index:1;display:block;width:100%;max-width:600px;margin:0 auto;background:#fff;border-radius:28px;padding:30px 40px 34px}
 #ob .ob-l>*{max-width:none}
@@ -613,6 +615,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 .pago-como{display:grid;list-style:none;counter-reset:p;gap:10px;margin:22px 0 0;padding:0}
 .pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
 .pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
+#fondo[hidden]{display:none}@media(max-width:700px){#fondo{display:none}}
 #entReg{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:3;color-scheme:light}/* Escondido sigue pintado (solo invisible): así al enseñarlo ya tiene letras y medidas, y no hay un instante vacío. */
 #entReg.fuera{visibility:hidden;pointer-events:none}
 #entrada.reg .ent-c{visibility:hidden}
@@ -634,9 +637,13 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 <!-- ENTRADA (30-dic). Quien no ha entrado ve esto y nada más: «Entrar» y «Registrar mi empresa».
      Sustituye a «Abrimos muy pronto» y a la vista previa con datos de ejemplo. Con el alta cerrada
      (config.js → ALTA_EMPRESAS_ABIERTA) no hay botón de registro, solo una línea. -->
-<section class="ent" id="entrada" hidden>
+<!-- UN SOLO FONDO (2-ene): la barra y las fotos van aquí, fijas, y no se vuelven a pintar. La entrada, el registro,
+     el código, la guía y los avisos son tarjetas que aparecen y desaparecen encima. -->
+<div id="fondo" hidden>
  <header class="ent-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a></header>
  <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt=""></figure><figure><img src="/i/ent/06.webp" alt=""></figure><figure><img src="/i/ent/11.webp" alt=""></figure></div><div><figure><img src="/i/ent/02.webp" alt=""></figure><figure><img src="/i/ent/07.webp" alt=""></figure><figure><img src="/i/ent/12.webp" alt=""></figure></div><div><figure><img src="/i/ent/03.webp" alt=""></figure><figure><img src="/i/ent/08.webp" alt=""></figure><figure><img src="/i/ent/13.webp" alt=""></figure></div><div><figure><img src="/i/ent/04.webp" alt=""></figure><figure><img src="/i/ent/09.webp" alt=""></figure><figure><img src="/i/ent/14.webp" alt=""></figure></div><div><figure><img src="/i/ent/05.webp" alt=""></figure><figure><img src="/i/ent/10.webp" alt=""></figure><figure><img src="/i/ent/15.webp" alt=""></figure></div></div>
+</div>
+<section class="ent" id="entrada" hidden>
  <div class="ent-c"><div class="ent-card">
   <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
   <!-- El correo y el código se piden aquí mismo (conectar.js lo repinta). -->
@@ -1066,6 +1073,8 @@ function afterFacturacion(){
 const GUIA_KEY='nyxa_guia_vista_v1',PASOS_N=5;
 /* El primer plan ya no se pide en el registro (2-ene): se crea dentro del panel. El paso 3 sigue en el molde, pero la guía lo salta. */
 const PLAN_EN_GUIA=false;
+let volviendoPaso=false;
+addEventListener('popstate',e=>{const h=e.state;if(h&&'paso' in h&&S.stage=='ob'&&!$('#ob').hidden){volviendoPaso=true;try{go(h.paso)}finally{volviendoPaso=false}}});
 function guiaVista(){try{return localStorage.getItem(GUIA_KEY)==='1'}catch(e){return false}}
 function marcarGuia(){try{localStorage.setItem(GUIA_KEY,'1')}catch(e){}}
 const APIx=()=>window.NYXA_API||null;
@@ -1151,7 +1160,10 @@ function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),
  else if(S.step==3){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b class="lgb" role="img" aria-label="NYXA"><svg class="lg" width="50" height="13" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
-function go(n){n=Math.max(0,Math.min(PASOS_N-1,n|0));if(!PLAN_EN_GUIA&&n==3)n=S.step>3?2:4;S.step=n;save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+function go(n){n=Math.max(0,Math.min(PASOS_N-1,n|0));if(!PLAN_EN_GUIA&&n==3)n=S.step>3?2:4;S.step=n;
+ /* «Atrás» del navegador vuelve al paso anterior de la guía: cada paso nuevo se apunta en el historial. */
+ if(S.stage=='ob'&&!volviendoPaso){const h=history.state;if(!(h&&h.paso===n))history[h&&'paso' in h?'pushState':'replaceState']({paso:n},'')}
+ save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
@@ -1728,10 +1740,8 @@ function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_
  const sinPanel=!conNegocio()||!!S.demo;
  if(mant)pintaAviso();
  $('#entrada').hidden=!cer;$('#entForm').hidden=!anon||na;$('#entNoAlta').hidden=!na;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant||na;
- $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
+ $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;$('#fondo').hidden=$('#entrada').hidden&&$('#ob').hidden;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
-/* La guía usa el mismo fondo de fotos que la entrada: se copia, no se repite en el HTML. */
-{const m=$('#entrada .ent-mos');if(m&&!$('#ob .ent-mos'))$('#ob').prepend(m.cloneNode(true))}
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
 /* REGISTRO SIN CAMBIAR DE PÁGINA (2-ene): «Regístrala» enseña /empresas/alta/ en un marco transparente encima del
    mismo fondo. El fondo no se recarga: no parpadea. La dirección pasa a #registro para que «atrás» funcione. */
