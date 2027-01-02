@@ -32,7 +32,8 @@
    Mismo sistema que el resto de la web: el papel, el azul de marca, Archivo
    para los titulares y las entradas .rv. Solo lo propio del formulario. */
 .alta{position:relative;min-height:calc(100vh - 76px);background:#fff}
-.alta .ent-mos{position:fixed;inset:76px 0 0;z-index:0}
+.alta .ent-mos{position:fixed;z-index:0}
+.alta{overflow-x:clip}
 .alta-c{position:relative;z-index:1;display:flex;justify-content:center;padding:48px 20px 64px}
 .alta .card{width:100%;max-width:520px}
 .alta h1{font:900 clamp(36px,4.6vw,58px)/1.05 var(--s);letter-spacing:-.03em;color:var(--ink);max-width:16ch}

@@ -4,9 +4,11 @@
 .ent-reg{font:700 14px var(--t);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px}.ent-reg:hover{background:#f3f1ee}
 /* Fondo (2-ene): todo va en proporción al ancho de la ventana, como una sola imagen. Con el zoom del navegador no cambia.
    Son 4 columnas, para que la tarjeta caiga entre dos y nunca mida lo mismo que una columna. */
-.ent-mos{position:absolute;inset:76px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25vw;padding:0 1.25vw;pointer-events:none;overflow:hidden}
-.ent-mos div{display:flex;flex-direction:column;gap:1.25vw}.ent-mos div:nth-child(even){margin-top:-9vw}.ent-mos div:nth-child(n+5){display:none}
-.ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:1.25vw;overflow:hidden;background:#eee;flex:none}
+/* --u es la medida de todo el fondo: el ancho de la ventana o, si la ventana es estrecha y alta, su alto. Así las fotos
+   siempre llegan abajo; lo que sobra por los lados se recorta. */
+.ent-mos{--u:max(1vw,1.2vh);position:absolute;top:76px;bottom:0;left:50%;width:calc(100*var(--u));transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(1.25*var(--u));padding:0 calc(1.25*var(--u));pointer-events:none;overflow:hidden}
+.ent-mos div{display:flex;flex-direction:column;gap:calc(1.25*var(--u))}.ent-mos div:nth-child(even){margin-top:calc(-9*var(--u))}.ent-mos div:nth-child(n+5){display:none}
+.ent-mos figure{position:relative;margin:0;aspect-ratio:3/4;border-radius:calc(1.25*var(--u));overflow:hidden;background:#eee;flex:none}
 .ent-mos img{width:100%;height:100%;object-fit:cover;display:block}
 .ent-card{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:44px 40px 36px;text-align:center}
 .ent-ic{display:block;width:138px;height:36px;margin:0 auto 22px;color:var(--ink)}
