@@ -540,8 +540,8 @@ body.en-visita{padding-bottom:70vh}
 .como-op b{display:block;font:800 15px var(--t);color:var(--ink)}.como-op span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
 
 /* ═══ PANTALLAS GRANDES (7-dic-2026) ═══ David lo abrió en un Mac grande y «se ve fatal»: estirado y
-   pequeño. El panel no usa el zoom de toda la página de marca.css (html.sin-zoom): se escalan sus tres
-   pantallas (.ob guía, .db panel, .ok listo) y NO la capa de la visita guiada, que va fuera y se
+   pequeño. El panel no usa el zoom de toda la página de marca.css (html.sin-zoom): se escalan
+   .db (panel) y .ok (listo), NO la guía (.ob: tarjeta del mismo tamaño que la entrada, 2-ene) y NO la capa de la visita guiada, que va fuera y se
    coloca con getBoundingClientRect (coordenadas reales de la pantalla). Las alturas en vh se dividen
    por el mismo factor. Hasta 1439 px no cambia nada; hasta 1699 solo se centra. */
 :root{--pz:1}
@@ -554,8 +554,8 @@ body.en-visita{padding-bottom:70vh}
 @media(min-width:2300px){:root{--pz:1.45}}
 @media(min-width:3000px){:root{--pz:1.75}}
 @media(min-width:1700px){
-  .ob,.db,.ok{zoom:var(--pz)}
-  .ob,.db,.ok{min-height:calc((100vh - 38px) / var(--pz))}
+  .db,.ok{zoom:var(--pz)}
+  .db,.ok{min-height:calc((100vh - 38px) / var(--pz))}
   .sb{height:calc((100vh - 38px) / var(--pz))}
 }
 /* Entrada (30-dic): lo que ve quien no ha entrado. Mismas piezas que la guía: logo, h1, .sub, .btn. */
@@ -599,15 +599,19 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 @media(min-width:701px){
 #fondo{position:fixed;inset:0;z-index:0;background:#fff}
 .ent,#ob{z-index:1}.ent{background:transparent;padding-top:76px;box-sizing:border-box}
-#ob{display:block;position:relative;min-height:100vh;padding:116px 20px 56px;background:transparent!important}
+#ob{display:flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;min-height:100vh;padding:92px 20px 16px;background:transparent!important}
 #ob .ob-top .logo{display:none}#ob .ob-top{justify-content:flex-end}
 #ob .ob-r{display:none}
-#ob .ob-l{position:relative;z-index:1;display:block;width:100%;max-width:600px;margin:0 auto;background:#fff;border-radius:28px;padding:30px 40px 34px}
+#ob .ob-l{position:relative;z-index:1;display:block;width:100%;max-width:var(--tj);box-sizing:border-box;margin:0;background:#fff;border-radius:28px;padding:22px 36px 26px}
 #ob .ob-l>*{max-width:none}
 #ob .ob-prog{display:none}
-#ob .stepper{margin:24px 0 26px;gap:6px;max-width:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}
-#ob h1{font-size:28px!important;text-align:center}#ob .sub{text-align:center;margin-left:auto;margin-right:auto;max-width:440px}
-#ob .form{margin-top:22px}#ob .act{margin-top:24px}#ob .act .btn:not(.g):not(.ln){flex:1}
+#ob .stepper{margin:12px 0 20px;gap:6px;max-width:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}
+#ob h1{font-size:24px!important;text-align:center}#ob .sub{font-size:14px;line-height:1.45;margin-top:6px;text-align:center;margin-left:auto;margin-right:auto;max-width:440px}
+#ob .form{margin-top:16px;gap:12px 16px}#ob .f{gap:5px}#ob .f small{line-height:1.35}#ob .act{margin-top:18px}
+#ob .f input:not([type=file]):not([type=checkbox]):not([type=radio]),#ob .f select{height:46px;font-size:15px}#ob .f textarea{min-height:62px;height:62px;padding:10px 14px;font-size:15px;line-height:1.4}
+#ob .fot-v{width:46px;height:46px;font-size:18px}#ob .act .btn{height:50px;box-sizing:border-box}
+.pago-como{margin-top:16px}#ob .pago-como li{padding:12px 14px;font-size:14px}#ob .ob-res{margin-top:16px}
+.ent-f h2{font-size:24px}.ent-f input{height:46px;font-size:15px}.ent-f .act .btn:not(.g){height:50px}#ob .act .btn:not(.g):not(.ln){flex:1}
 #ob .ob-res,#ob .ob-aviso{max-width:none}
 }
 #ob .stepper{grid-template-columns:repeat(4,1fr)}#ob .stepper div:nth-child(4){display:none}
@@ -616,6 +620,10 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 .pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
 .pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
 #fondo[hidden]{display:none}@media(max-width:700px){#fondo{display:none}}
+/* Mismas piezas que la entrada y el registro (2-ene): botones de 12 px, títulos centrados y sin hueco cuando no hay aviso. */
+#ob .act .btn,#ob .subir{border-radius:12px}#ob .err:empty{display:none}#ob .ob-r{display:none}
+#ob .gratis{max-width:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#F6F6F7}#ob .gratis b{font:700 14px/1.3 var(--t);letter-spacing:0;text-transform:none;color:var(--ink)}#ob .gratis p{margin-top:2px;font-size:13.5px;color:var(--muted)}#ob .gratis a{color:var(--ink);font-weight:700}
+@media(max-width:700px){#ob{min-height:100vh}#ob .ob-l{padding:24px 24px 32px}#ob h1,#ob .sub{text-align:center}#ob .act .btn{height:52px}#ob .act{margin-top:22px}}
 /* El registro es una tarjeta más de la entrada (misma página, mismo fondo). */
 #entRegistro{position:absolute;inset:76px 0 0;z-index:2;overflow:auto;background:transparent;min-height:0}#entRegistro[hidden]{display:none}
 #entRegistro .alta-c{min-height:100%}#entRegistro .card{box-shadow:none}
@@ -684,9 +692,9 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
    <h1>Tu <em>ficha</em></h1>
    <p class="sub" id="sub0">Es lo que ve la gente en NYXA antes de apuntarse a tus planes.</p>
    <div class="form">
-    <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"><small>Tal y como lo conoce tu gente.</small></div>
-    <div class="f" data-req><label for="fs">Sector</label><select id="fs"></select><small>Para enseñarte a quien le encaja.</small></div>
-    <div class="f" data-req><label for="fc">Ciudad</label><input id="fc" value="Valencia" maxlength="60"><small>Donde organizas tus planes.</small></div>
+    <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"></div>
+    <div class="f" data-req><label for="fs">Sector</label><select id="fs"></select></div>
+    <div class="f" data-req><label for="fc">Ciudad</label><input id="fc" value="Valencia" maxlength="60"></div>
     <div class="f full" data-req><label for="fd">Qué hacéis</label><textarea id="fd" maxlength="200" placeholder="Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas."></textarea><small>Una frase: qué vive la gente contigo.</small></div>
     <div class="f full" data-req="foto"><label for="ffile">Foto</label><div class="fot"><span class="fot-v" id="fotV" aria-hidden="true"></span><input type="file" id="ffile" accept="image/*"></div><small id="ffmsg">Tu logo o una foto de lo que hacéis. Hasta 8 MB.</small></div>
    </div>
