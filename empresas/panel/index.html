@@ -540,8 +540,8 @@ body.en-visita{padding-bottom:70vh}
 .como-op b{display:block;font:800 15px var(--t);color:var(--ink)}.como-op span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
 
 /* ═══ PANTALLAS GRANDES (7-dic-2026) ═══ David lo abrió en un Mac grande y «se ve fatal»: estirado y
-   pequeño. El panel no usa el zoom de toda la página de marca.css (html.sin-zoom): se escalan sus tres
-   pantallas (.ob guía, .db panel, .ok listo) y NO la capa de la visita guiada, que va fuera y se
+   pequeño. El panel no usa el zoom de toda la página de marca.css (html.sin-zoom): se escalan
+   .db (panel) y .ok (listo), NO la guía (.ob: tarjeta del mismo tamaño que la entrada, 2-ene) y NO la capa de la visita guiada, que va fuera y se
    coloca con getBoundingClientRect (coordenadas reales de la pantalla). Las alturas en vh se dividen
    por el mismo factor. Hasta 1439 px no cambia nada; hasta 1699 solo se centra. */
 :root{--pz:1}
@@ -554,8 +554,8 @@ body.en-visita{padding-bottom:70vh}
 @media(min-width:2300px){:root{--pz:1.45}}
 @media(min-width:3000px){:root{--pz:1.75}}
 @media(min-width:1700px){
-  .ob,.db,.ok{zoom:var(--pz)}
-  .ob,.db,.ok{min-height:calc((100vh - 38px) / var(--pz))}
+  .db,.ok{zoom:var(--pz)}
+  .db,.ok{min-height:calc((100vh - 38px) / var(--pz))}
   .sb{height:calc((100vh - 38px) / var(--pz))}
 }
 /* Entrada (30-dic): lo que ve quien no ha entrado. Mismas piezas que la guía: logo, h1, .sub, .btn. */
@@ -594,10 +594,68 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob .ob-aviso,#ob .ob-res div{border-radius:12px}
 #ob .ob-prog b{display:none}
 /* «Saltar este paso» arriba (31-dic): gris y pequeño, que no invite. */
+/* GUÍA COMO LA ENTRADA (2-ene): en ordenador, tarjeta blanca centrada sobre el mismo fondo de fotos.
+   Sin panel gris a la derecha y con una sola barra de pasos. En móvil sigue en blanco, a pantalla completa. */
+@media(min-width:701px){
+#fondo{position:fixed;inset:0;z-index:0;background:#fff}
+.ent,#ob{z-index:1}.ent{background:transparent;padding-top:76px;box-sizing:border-box}
+#ob{display:flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;min-height:100vh;padding:92px 20px 16px;background:transparent!important}
+#ob .ob-top .logo{display:none}#ob .ob-top{justify-content:flex-end}
+#ob .ob-r{display:none}
+#ob .ob-l{position:relative;z-index:1;display:block;width:100%;max-width:var(--tj);box-sizing:border-box;margin:0;background:#fff;border-radius:28px;padding:22px 36px 26px}
+#ob .ob-l>*{max-width:none}
+#ob .ob-prog{display:none}
+#ob .stepper{margin:12px 0 20px;gap:6px;max-width:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}
+#ob h1{font-size:24px!important;text-align:center}#ob .sub{font-size:14px;line-height:1.45;margin-top:6px;text-align:center;margin-left:auto;margin-right:auto;max-width:440px}
+#ob .form{margin-top:16px;gap:12px 16px}#ob .f{gap:5px}#ob .f small{line-height:1.35}#ob .act{margin-top:18px}
+#ob .f input:not([type=file]):not([type=checkbox]):not([type=radio]),#ob .f select{height:46px;font-size:15px}#ob .f textarea{min-height:62px;height:62px;padding:10px 14px;font-size:15px;line-height:1.4}
+#ob .fot-v{width:46px;height:46px;font-size:18px}#ob .act .btn{height:50px;box-sizing:border-box}
+.pago-como{margin-top:16px}#ob .pago-como li{padding:12px 14px;font-size:14px}#ob .ob-res{margin-top:16px}
+.ent-f h2{font-size:24px}.ent-f input{height:46px;font-size:15px}.ent-f .act .btn:not(.g){height:50px}#ob .act .btn:not(.g):not(.ln){flex:1}
+#ob .ob-res,#ob .ob-aviso{max-width:none}
+}
+#ob .stepper{grid-template-columns:repeat(4,1fr)}#ob .stepper div:nth-child(4){display:none}
+#ob .ob-prog{display:none}#ob .stepper div{font-size:0}#ob .stepper div:before{margin:0}#ob .ob-r:has(#pv:empty){display:none}
+.pago-como{display:grid;list-style:none;counter-reset:p;gap:10px;margin:22px 0 0;padding:0}
+.pago-como li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#F6F6F7;font-size:14.5px;color:var(--ink)}
+.pago-como li:before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--t);color:var(--blue)}
+#fondo[hidden]{display:none}@media(max-width:700px){#fondo{display:none}}
+/* Mismas piezas que la entrada y el registro (2-ene): botones de 12 px, títulos centrados y sin hueco cuando no hay aviso. */
+#ob .act .btn,#ob .subir{border-radius:12px}#ob .err:empty{display:none}#ob .ob-r{display:none}
+#ob .gratis{max-width:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#F6F6F7}#ob .gratis b{font:700 14px/1.3 var(--t);letter-spacing:0;text-transform:none;color:var(--ink)}#ob .gratis p{margin-top:2px;font-size:13.5px;color:var(--muted)}#ob .gratis a{color:var(--ink);font-weight:700}
+@media(max-width:700px){#ob{min-height:100vh}#ob .ob-l{padding:24px 24px 32px}#ob h1,#ob .sub{text-align:center}#ob .act .btn{height:52px}#ob .act{margin-top:22px}}
+#ob .estado.oky{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:16px 0 0;padding:28px 20px;border:0;border-radius:12px;background:#F6F6F7;box-shadow:none}
+#ob .estado.oky:before{content:"";width:52px;height:52px;margin-bottom:14px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat}
+#ob .estado.oky b{font:700 17px/1.3 var(--t);color:var(--ink)}#ob .estado.oky p{margin-top:4px;font-size:14px;color:var(--muted)}
+#ob:has(.stp:not([hidden]) .oky) #obLuego{visibility:hidden}
+#ob .acep{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;cursor:pointer}#ob .acep[hidden]{display:none}#ob .acep input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}#ob .acep a{color:var(--blue);font-weight:700}
+/* Alto mínimo (2-ene): ninguna tarjeta se queda bajita. Los botones van abajo y lo de en medio reparte el hueco. */
+@media(min-width:701px){
+#ob .ob-l{display:flex;flex-direction:column;min-height:min(var(--th),calc(100vh - 108px))}
+#ob .stp:not([hidden]){flex:1;display:flex;flex-direction:column}#ob .stp .act{margin-top:auto;padding-top:18px}
+#ob .pago-como{flex:1;grid-auto-rows:1fr;gap:12px}#ob .pago-como li{padding:12px 18px;gap:16px;font-size:15px}
+#ob .pago-como li:before{width:34px;height:34px;font-size:15px}
+#ob #vEstado:has(.oky){flex:1;display:flex;flex-direction:column}#ob #vEstado .oky{flex:1}
+.ent-card .ent-ic,#entRegistro .cod .ent-ic{width:160px;height:42px;margin-bottom:28px}.ent-f .form{margin-top:28px}.ent-f .act{margin-top:16px}.ent-alt{margin-top:28px}
+}
+#entForm label{position:static;width:auto;height:auto;clip:auto;overflow:visible}
+/* Entrar y código (2-ene): logo arriba, campo en medio y botón abajo, como el resto. El aviso final sigue centrado. */
+@media(min-width:701px){
+.ent-card:has(#entForm:not([hidden])){justify-content:flex-start;padding:74px 36px 66px}
+.ent-card:has(#entForm:not([hidden])) .ent-ic,#entRegistro .cod .ent-ic{width:160px;height:42px;margin-bottom:28px;flex:none}
+#entForm:not([hidden]){flex:1;display:flex;flex-direction:column}#entForm .sub{margin:12px 0 14px}#entForm .form{margin:auto 0 0}#entForm .act{margin-top:auto;padding-top:16px}#entForm~.ent-alt{margin-top:18px}
+#entForm .err{text-align:left;margin-top:6px;min-height:0}#entForm small{text-align:left;margin-top:0}
+}
+/* El registro es una tarjeta más de la entrada (misma página, mismo fondo). */
+#entRegistro{position:absolute;inset:76px 0 0;z-index:2;overflow:auto;background:transparent;min-height:0}#entRegistro[hidden]{display:none}
+#entRegistro .alta-c{min-height:100%}#entRegistro .card{box-shadow:none}
+#entrada.reg .ent-c{display:none}
+@media(max-width:700px){#entRegistro{position:static;background:#fff}}
 #obLuego{color:var(--muted)!important;font-weight:500!important;font-size:13px!important}
 #obLuego[hidden]{display:none!important}
 /* Guía (2-ene): misma flecha del desplegable que el registro y cuadros de texto sin esquina para estirar. */
 #ob .f select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23191417' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+#ob .f select{padding-top:0;padding-bottom:0;line-height:1.5}
 #ob .f textarea{resize:none}
 </style>
 <link rel="stylesheet" href="/empresas/entrada.css">
@@ -612,15 +670,20 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 <!-- ENTRADA (30-dic). Quien no ha entrado ve esto y nada más: «Entrar» y «Registrar mi empresa».
      Sustituye a «Abrimos muy pronto» y a la vista previa con datos de ejemplo. Con el alta cerrada
      (config.js → ALTA_EMPRESAS_ABIERTA) no hay botón de registro, solo una línea. -->
-<section class="ent" id="entrada" hidden>
+<!-- UN SOLO FONDO (2-ene): la barra y las fotos van aquí, fijas, y no se vuelven a pintar. La entrada, el registro,
+     el código, la guía y los avisos son tarjetas que aparecen y desaparecen encima. -->
+<div id="fondo">
  <header class="ent-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a></header>
  <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt=""></figure><figure><img src="/i/ent/06.webp" alt=""></figure><figure><img src="/i/ent/11.webp" alt=""></figure></div><div><figure><img src="/i/ent/02.webp" alt=""></figure><figure><img src="/i/ent/07.webp" alt=""></figure><figure><img src="/i/ent/12.webp" alt=""></figure></div><div><figure><img src="/i/ent/03.webp" alt=""></figure><figure><img src="/i/ent/08.webp" alt=""></figure><figure><img src="/i/ent/13.webp" alt=""></figure></div><div><figure><img src="/i/ent/04.webp" alt=""></figure><figure><img src="/i/ent/09.webp" alt=""></figure><figure><img src="/i/ent/14.webp" alt=""></figure></div><div><figure><img src="/i/ent/05.webp" alt=""></figure><figure><img src="/i/ent/10.webp" alt=""></figure><figure><img src="/i/ent/15.webp" alt=""></figure></div></div>
+</div>
+<section class="ent" id="entrada" hidden>
+ <div class="alta" id="entRegistro" hidden><div class="alta-c"></div></div>
  <div class="ent-c"><div class="ent-card">
   <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
   <!-- El correo y el código se piden aquí mismo (conectar.js lo repinta). -->
   <div class="ent-f" id="entForm">
    <h2>Entra en tu panel</h2>
-   <div class="form"><div class="f full"><label for="emEnt">Correo de tu empresa</label><input id="emEnt" type="email" autocomplete="email" placeholder="Correo de tu empresa"></div></div>
+   <div class="form"><div class="f full"><label for="emEnt">Tu correo de empresa</label><input id="emEnt" type="email" autocomplete="email" placeholder="nombre@tuempresa.com"></div></div>
    <div class="act"><button class="btn" id="pedirAcc">Continuar</button></div>
   </div>
   <p class="ent-alt" id="entAlta">¿Tu empresa aún no está en NYXA? <a href="/empresas/alta/">Regístrala</a></p>
@@ -652,12 +715,14 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
    <h1>Tu <em>ficha</em></h1>
    <p class="sub" id="sub0">Es lo que ve la gente en NYXA antes de apuntarse a tus planes.</p>
    <div class="form">
-    <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"><small>Tal y como lo conoce tu gente.</small></div>
-    <div class="f" data-req><label for="fs">Sector</label><select id="fs"></select><small>Para enseñarte a quien le encaja.</small></div>
-    <div class="f" data-req><label for="fc">Ciudad</label><input id="fc" value="Valencia" maxlength="60"><small>Donde organizas tus planes.</small></div>
+    <div class="f full" data-req><label for="fn">Nombre del negocio</label><input id="fn" autocomplete="organization" maxlength="80" placeholder="Viatges Jet Lag"></div>
+    <div class="f" data-req><label for="fs">Sector</label><select id="fs"></select></div>
+    <div class="f" data-req><label for="fc">Ciudad</label><input id="fc" value="Valencia" maxlength="60"></div>
     <div class="f full" data-req><label for="fd">Qué hacéis</label><textarea id="fd" maxlength="200" placeholder="Viajes en grupo para gente joven que quiere conocer el mundo y a otras personas."></textarea><small>Una frase: qué vive la gente contigo.</small></div>
     <div class="f full" data-req="foto"><label for="ffile">Foto</label><div class="fot"><span class="fot-v" id="fotV" aria-hidden="true"></span><input type="file" id="ffile" accept="image/*"></div><small id="ffmsg">Tu logo o una foto de lo que hacéis. Hasta 8 MB.</small></div>
    </div>
+   <!-- Solo para quien ya tenía cuenta en la app y crea su empresa sin pasar por el registro. -->
+   <label class="acep" id="fAc" hidden><input type="checkbox" id="fAcI"><span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>: sin cuota, y del 10 al 18&nbsp;% por plaza vendida con NYXA.</span></label>
    <p class="err" id="e0" role="alert"></p>
    <div class="act"><button class="btn" id="ob0">Guardar y seguir</button></div>
   </div>
@@ -665,6 +730,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
   <div class="stp" data-s="1" hidden>
    <h1>Tu forma de <em>pago</em></h1>
    <p class="sub">Sin cuota. Solo comisión por plaza vendida: <span class="nw">10–18&nbsp;%</span>. Se cobra por domiciliación.</p>
+   <ol class="pago-como"><li>La gente se apunta en NYXA y te paga a ti</li><li>El día 10 te facturamos la comisión del mes anterior</li><li>Se cobra sola, por domiciliación o tarjeta</li></ol>
    <div id="pagoBox"></div>
    <p class="err" id="eP" role="alert"></p>
    <div class="act"><button class="btn g" data-prev>Atrás</button><button class="btn" id="obP">Guardar y seguir</button></div>
@@ -672,7 +738,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 
   <div class="stp" data-s="2" hidden>
    <h1>Verifica tu <em>negocio</em></h1>
-   <p class="sub">Así sabemos que existes de verdad y nadie publica en tu nombre. Lo revisa una persona, normalmente el mismo día. Mientras, puedes preparar tu primer plan.</p>
+   <p class="sub">Así sabemos que existes de verdad y nadie publica en tu nombre. Lo revisa una persona, normalmente el mismo día.</p>
    <div id="vEstado"></div>
    <div class="form" id="vForm">
     <div class="f full" data-req><label for="vnf">Razón social</label><input id="vnf" maxlength="120" placeholder="Viatges Jet Lag S.L."><small>El nombre que sale en tu CIF o en tu alta de autónomo.</small></div>
@@ -718,6 +784,8 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 <div class="tt" id="tt" role="tooltip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- config.js va ANTES del panel (2-ene): así la primera pintada ya sabe si el registro está abierto y no sale un instante «cerrado». -->
+<script src="/config.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1039,6 +1107,10 @@ function afterFacturacion(){
    publicar) lo hace conectar.js; sin sesión la guía se deja ver, y para
    guardar pide entrar con el código del correo. */
 const GUIA_KEY='nyxa_guia_vista_v1',PASOS_N=5;
+/* El primer plan ya no se pide en el registro (2-ene): se crea dentro del panel. El paso 3 sigue en el molde, pero la guía lo salta. */
+const PLAN_EN_GUIA=false;
+let volviendoPaso=false;
+addEventListener('popstate',e=>{const h=e.state;if(h&&'paso' in h&&S.stage=='ob'&&!$('#ob').hidden){volviendoPaso=true;try{go(h.paso)}finally{volviendoPaso=false}}});
 function guiaVista(){try{return localStorage.getItem(GUIA_KEY)==='1'}catch(e){return false}}
 function marcarGuia(){try{localStorage.setItem(GUIA_KEY,'1')}catch(e){}}
 const APIx=()=>window.NYXA_API||null;
@@ -1083,8 +1155,8 @@ function avisoGuia(){const a=$('#obAviso'),A=APIx();$('#obDemo').hidden=conSesio
  a.hidden=false;a.innerHTML='<span>Para guardar tu ficha y publicar, entra con tu correo. Te mandamos un código, sin contraseñas.</span><button class="btn sm" id="obEntrar">Entrar</button>';
  $('#obEntrar').onclick=()=>{readOB();A.entrar(S.biz.e||'')}}
 function pintaVerif(){const v=S.verif||'',form=$('#vForm');let h='';
- if(verificado()){h='<div class="estado oky"><b>✓ Tu negocio está verificado.</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
- else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida.</b><p>La está revisando una persona, normalmente el mismo día. Te avisamos en cuanto esté. Mientras, prepara tu primer plan. Cuando te verifiquemos, lo publicas tú desde Planes.</p></div>';form.hidden=true}
+ if(verificado()){h='<div class="estado oky"><b>Tu negocio está verificado</b><p>Ya puedes publicar planes en NYXA.</p></div>';form.hidden=true}
+ else if(v=='pendiente'){h='<div class="estado oky"><b>Verificación pedida</b><p>'+(PLAN_EN_GUIA?'Te avisamos en cuanto esté. Mientras, prepara tu primer plan.':'Te avisamos en cuanto esté.')+'</p></div>';form.hidden=true}
  else{if(v=='rechazada')h='<div class="estado ko"><b>La última solicitud no pasó.</b><p>Revisa los datos y vuelve a pedirla. Si tienes dudas, escríbenos a hola@holanyxa.com.</p></div>';form.hidden=false}
  $('#vEstado').innerHTML=h;$('#ob1').textContent=form.hidden?'Seguir':'Pedir verificación'}
 function pintaPlanPaso(){const ver=verificado()&&conNegocio(),ya=planGuia();
@@ -1095,7 +1167,7 @@ function pintaResumen(){const pl=planGuia(),b=S.biz;
  const ver=verificado()?'Hecha. Ya puedes publicar.':S.verif=='pendiente'?'Pedida. La revisa una persona, normalmente el mismo día.':'Sin pedir. Sin ella no se publica nada.';
  const plan=pl?(pl.status=='activo'?'Publicado: «'+pl.t+'».':(pl.bs?(pl.bEst=='fallido'?'No se pudo publicar «'+pl.t+'»: '+(pl.bMotivo||'revísalo')+'. Cámbialo en Planes.':'Guardado en NYXA: «'+pl.t+'». Cuando te verifiquemos, publícalo desde Planes.'):'Guardado como borrador: «'+pl.t+'». Cuando estés verificado, publícalo desde Planes.')):'Sin preparar.';
  const pago=FAC.cobroListo()?'Lista. Ya puedes publicar.':!COBRO_REAL?'Todavía no se cobra nada.':'Sin añadir. Sin ella no se publica.';
- const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2],['Tu primer plan',plan,pasoHecho(3),3]]);
+ const it=[['Tu ficha',ficha,pasoHecho(0),0]].concat(FAC.ver()?[['Forma de pago',pago,pasoHecho(1),1]]:[],[['Verificación',ver,pasoHecho(2),2]].concat(PLAN_EN_GUIA?[['Tu primer plan',plan,pasoHecho(3),3]]:[]));
  $('#obRes').innerHTML=it.map(x=>`<div class="${x[2]?'dn':''}"><i>✓</i><span><b>${x[0]}</b> · ${esc(x[1])}</span>${x[2]?'':`<button class="btn ln" data-ir="${x[3]}">Hacerlo</button>`}</div>`).join('');
  $$('#obRes [data-ir]').forEach(x=>x.onclick=()=>go(+x.dataset.ir))}
 const avSt=()=>S.biz.logo?` style="background:center/cover url('${esc(S.biz.logo)}');color:transparent"`:'';
@@ -1119,16 +1191,19 @@ const gal=S.plans.filter(p=>p.status!='borrador').map(p=>({img:p.img,t:p.t}))
 const np=S.plans.filter(p=>p.status!='borrador').length,went=S.book.filter(x=>x.status=='confirmada'&&(S.plans.find(p=>p.id==x.pid)||{}).status=='pasado').reduce((a,x)=>a+x.seats,0),rv=S.reviews.length?(S.reviews.reduce((a,r)=>a+r.s,0)/S.reviews.length).toFixed(1).replace('.',','):'—';
  return `<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b>${user}</b><span>${ic('plus')}${ic('more')}</span></div><div class="ig-prof"><div class="ig-row"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div class="ig-st"><div><b>${np}</b><span>planes</span></div><div><b>${went}</b><span>han ido</span></div></div></div><p class="ig-nm">${nm} ${vf}</p><p class="ig-cat">${esc(sectName(b.s))} · ${esc(b.c||'Valencia')}</p><p class="ig-bio">${esc(b.d||'Aquí va lo que hacéis, en una frase.')}</p><div class="ig-bt"><span>Seguir</span><span>Ver planes</span></div></div><div class="ig-tabs"><span>Planes</span></div>${gal.length?`<div class="ig-grid">${gal.map(x=>`<i style="background-image:url(${x.img})">${x.t?`<em>${esc(x.t)}</em>`:''}</i>`).join('')}</div>`:`<p class="ig-vac">Aquí saldrán tus planes.</p>`}${igTab}</div></div>`}
 function preview(){const b=S.biz,p=S.draft,ini=esc((b.n||'N')[0].toUpperCase()),nm=esc(b.n||'Tu negocio');let h='';
- if(S.step==1){h=`<div class="sumc" style="width:300px"><small>Cómo cobramos</small><b><span class="nw">10–18&nbsp;%</span></b><p>Solo por plaza vendida. Sin cuota ni permanencia.</p><div class="ln2 pasos"><span>1</span><span>La gente se apunta en NYXA y te paga a ti</span></div><div class="ln2 pasos"><span>2</span><span>El día 10 te facturamos la comisión del mes anterior</span></div><div class="ln2 pasos"><span>3</span><span>Se cobra sola, por domiciliación o tarjeta</span></div></div><p class="cap">Quien dice que no fue, y no entró, no cuenta</p>`}
+ if(S.step==1){h=''} /* el paso de pago ya lo explica dentro de la tarjeta */
  else if(S.step==2){h=`<div class="sumc" style="width:300px"><small>Qué pasa después</small><b>Lo revisa una persona</b><p>Normalmente el mismo día.</p><div class="ln2"><span>1</span><span>Nos llega tu solicitud</span></div><div class="ln2"><span>2</span><span>Comprobamos tu CIF y tu enlace</span></div><div class="ln2"><span>3</span><span>Te avisamos y ya publicas</span></div></div><p class="cap">Sin verificar no se publica nada</p>`}
  else if(S.step==3){h=`<div class="ph"><div class="sc ig">${igBar}<div class="ig-top"><b class="lgb" role="img" aria-label="NYXA"><svg class="lg" width="50" height="13" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></b><span>${ic('heart')}${ic('msg')}</span></div><div class="ig-post"><div class="ig-ph"><span class="ring"><span class="av"${avSt()}>${ini}</span></span><div><b>${nm} ${vf}</b><small>${esc(p.l||b.c||'Valencia')}</small></div>${ic('more')}</div><div class="ig-img" style="background-image:url('${esc(p.img)}')"><span class="chip">${esc(sectName(b.s))}</span><span class="cnt">${p.p} plazas</span></div><div class="ig-act">${ic('heart')}${ic('chat')}${ic('send')}<span class="sv">${ic('save')}</span></div><div class="ig-cap"><p class="ig-ttl">${esc(p.t||'Tu plan aquí')}</p><p class="ig-mt">${p.d?fmtD(p.d)+' · '+esc(p.h):'Fecha por definir'}${p.desc?' · '+esc(p.desc):''}</p></div><div class="ig-buy"><div><small>por persona</small><b>${p.pr?eur(p.pr):'Gratis'}</b></div><span>Me apunto</span></div></div>${igTab}</div></div><p class="cap">Así lo verá la gente</p>`}
  else{h=igProfile()+'<p class="cap">Así te verá la gente</p>'}
  $('#pv').innerHTML=h}
-function go(n){S.step=n=Math.max(0,Math.min(PASOS_N-1,n|0));save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
+function go(n){n=Math.max(0,Math.min(PASOS_N-1,n|0));if(!PLAN_EN_GUIA&&n==3)n=S.step>3?2:4;S.step=n;
+ /* «Atrás» del navegador vuelve al paso anterior de la guía: cada paso nuevo se apunta en el historial. */
+ if(S.stage=='ob'&&!volviendoPaso){const h=history.state;if(!(h&&h.paso===n))history[h&&'paso' in h?'pushState':'replaceState']({paso:n},'')}
+ save();{const l=$('#obLuego');if(l)l.hidden=n>=PASOS_N-1}$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('.stepper div').forEach((s,i)=>s.classList.toggle('on',i<=n));
  $('#obPaso').textContent='Paso '+(n+1)+' de '+PASOS_N;$('#obBar').style.width=((n+1)/PASOS_N*100)+'%';
  $$('#ob .err').forEach(x=>x.textContent='');avisoGuia();
  if(n==0){const A=APIx();$('#sub0').textContent=A&&A.autoFicha&&A.autoFicha.ok?'Ya la hemos creado con lo que nos contaste. Revísala y añade una foto.':(S.biz.n?'La hemos rellenado con lo que nos contaste. Revísala, añade una foto y guárdala.':'Es lo que ve la gente en NYXA antes de apuntarse a tus planes.');
-  $('#ob0').textContent=!conSesion()&&A&&A.entrar?'Entrar para guardarla':(conNegocio()?'Guardar y seguir':'Crear mi ficha');cableaFotoFicha();pintaFoto()}
+  $('#fAc').hidden=!faltaCond();$('#ob0').textContent=!conSesion()&&A&&A.entrar?'Entrar para guardarla':(conNegocio()?'Guardar y seguir':'Crear mi ficha');cableaFotoFicha();pintaFoto()}
  if(n==1)pintaPago();if(n==2)pintaVerif();if(n==3)pintaPlanPaso();if(n==4)pintaResumen();
  marcaFaltas();preview();window.scrollTo(0,0)}
 /* «¿Cómo funciona?»: la visita por el panel o la guía de 4 pasos. */
@@ -1155,9 +1230,11 @@ function motivoHumano(m){const t=String(m||'');
 const VAL=()=>window.NYXA_VALIDAR||{limpio:x=>String(x||'').trim(),nombre:x=>String(x||'').trim().length<2?'Pon el nombre.':'',cif:()=>'',enlace:()=>'',enlaceNormal:x=>x,documento:x=>({valor:String(x||'').toUpperCase()})};
 const ocupado=(b,t)=>{const a=b.textContent;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.textContent=a}};
 /* 1 · La ficha. Con sesión se crea (o se actualiza) de verdad en NYXA. */
+const faltaCond=()=>{let c=null;try{c=(JSON.parse(localStorage.getItem('nyxa_alta_v1')||'null')||{}).cond}catch(e){}return conSesion()&&!conNegocio()&&!(c&&c.v)};
 $('#ob0').onclick=async()=>{readOB();const A=APIx();const mn=VAL().nombre(S.biz.n);if(mn){$('#e0').textContent=mn;$('#fn').focus();return}S.biz.n=VAL().limpio(S.biz.n);S.biz.d=VAL().limpio(S.biz.d).slice(0,200);
  if(!conSesion()){if(A&&A.entrar)A.entrar(S.biz.e||'');else go(1);return}
- const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio();fin();
+ if(faltaCond()&&!$('#fAcI').checked){$('#e0').textContent='Marca la casilla para aceptar las condiciones.';return}
+ const fin=ocupado($('#ob0'),'Guardando…');const r=await A.altaNegocio({cond:$('#fAcI').checked});fin();
  if(!r||!r.ok){$('#e0').textContent='No hemos podido guardar tu ficha. '+motivoHumano(r&&r.motivo);return}
  if(S.biz.logo&&A.guardarLogo)A.guardarLogo(S.biz.logo);toast(r.creado?'Ficha creada':'Ficha guardada');go(1)};
 /* 2 · La verificación. Los tres datos son los que exige solicitar_verificacion_negocio. */
@@ -1680,9 +1757,10 @@ const altaCerrada=()=>!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true)&&
 /* ¿Ha entrado? Hasta que conectar.js mira la sesión (API.revisado), basta con ver si Supabase dejó una guardada. */
 const conToken=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}};
 const sinEntrar=()=>{const A=APIx();return !conSesion()&&(A&&A.revisado?true:!conToken())};
-/* Mantenimiento: con negocio de verdad y sin verificar, el panel no se enseña (ADRIAN 31-dic). */
+/* Mantenimiento: con el panel cerrado (config.js → PANEL_EMPRESAS_ABIERTO) no entra ninguna empresa, tampoco las verificadas
+   (ADRIAN 2-ene). Con el panel abierto, solo entran las verificadas. */
 /* La guía de la primera vez (ficha, pago, verificación, primer plan) sí se enseña: con ella nos manda lo que hace falta para verificarla. */
-const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&!verificado()&&S.stage=='db';
+const enMant=()=>!sinEntrar()&&conNegocio()&&!S.demo&&S.stage!='ob'&&!(verificado()&&panelAbierto());
 /* Qué aviso ve una empresa sin verificar (2-ene). El interruptor está en config.js → PANEL_EMPRESAS_ABIERTO. */
 const panelAbierto=()=>!!(window.NEXA&&window.NEXA.PANEL_EMPRESAS_ABIERTO===true);
 const AVISOS={
@@ -1690,10 +1768,16 @@ const AVISOS={
  verificando:{t:'Estamos verificando tu empresa',p:'Lo revisa una persona, normalmente el mismo día. Te escribimos cuando puedas entrar.'},
  rechazada:{t:'No hemos podido verificar tu empresa',p:'Revisa tus datos y vuelve a pedirlo.',ir:'Revisar mis datos'},
  falta:{t:'Falta verificar tu empresa',p:'Danos tu CIF y un enlace público. Lo revisa una persona.',ir:'Verificar mi empresa'}};
-const queAviso=()=>S.verif=='rechazada'?'rechazada':!panelAbierto()?'obras':S.verif=='pendiente'?'verificando':'falta';
+/* Sin pedir la verificación se pide siempre, también con el panel cerrado: si no, nadie la revisaría. */
+const queAviso=()=>S.verif=='rechazada'?'rechazada':!verificado()&&S.verif!='pendiente'?'falta':!panelAbierto()?'obras':'verificando';
 function pintaAviso(){const a=AVISOS[queAviso()],b=$('#mantIr');$('#mantT').textContent=a.t;$('#mantP').textContent=a.p;b.hidden=!a.ir;b.textContent=a.ir||''}
 const noAlta=()=>new URLSearchParams(location.search).get('registro')=='cerrado';
-function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
+/* Con sesión guardada y los datos aún en camino no se pinta ninguna tarjeta: solo el fondo. Antes salía un instante la guía
+   con los datos de ejemplo (2-ene). Si algo falla o tarda más de 8 s, se pinta con lo que haya. */
+let esperaVencida=false;setTimeout(()=>{if(cargando()){esperaVencida=true;show()}},8000);
+const cargando=()=>{const A=APIx();return !esperaVencida&&!(A&&A.listo)&&conToken()};
+function show(){if(cargando()){['#entrada','#ob','#okv','#db'].forEach(q=>$(q).hidden=true);$('#fondo').hidden=false;return}
+ const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
  /* El panel de ejemplo ya no existe (2-ene): si este navegador lo tenía guardado, se borra. Y el panel solo se
     enseña a una cuenta con negocio: una sesión sin negocio nunca ve «db» ni «ok». */
  const A0=APIx(),sinNeg=!!(A0&&A0.error==='sin-negocio');
@@ -1701,9 +1785,29 @@ function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_
  const sinPanel=!conNegocio()||!!S.demo;
  if(mant)pintaAviso();
  $('#entrada').hidden=!cer;$('#entForm').hidden=!anon||na;$('#entNoAlta').hidden=!na;$('#entMant').hidden=!mant;$('#entAlta').hidden=!(anon&&abierta);$('#entCerr').hidden=abierta||mant||na;
- $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
+ $('#ob').hidden=S.stage!='ob'||cer;$('#okv').hidden=S.stage!='ok'||cer||sinPanel;$('#db').hidden=S.stage!='db'||cer||sinPanel;$('#fondo').hidden=$('#entrada').hidden&&$('#ob').hidden;if(S.stage=='ob'&&!cer){fillOB();go(S.step)}if(S.stage=='db'&&!cer&&!sinPanel)renderDash();window.scrollTo(0,0)}
 $('#comoBtn').onclick=()=>comoFunciona();
 $('#mantIr').onclick=()=>{S.stage='ob';S.step=2;save();show()};
+/* REGISTRO SIN CAMBIAR DE PÁGINA (2-ene): «Regístrala» enseña la tarjeta del registro (registro.js) en esta misma página,
+   encima del mismo fondo. La dirección pasa a #registro para que «atrás» vuelva a la tarjeta de entrar. Lo escrito no se pierde. */
+const regAbierto=()=>!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true&&window.NYXA_REGISTRO);
+let regPieza=null;
+function regCaja(){const m=$('#entRegistro');if(m.dataset.ok)return;m.dataset.ok=1;
+ regPieza=NYXA_REGISTRO.montar($('#entRegistro .alta-c'),{aviso:t=>toast(t),
+  /* El código es un paso más: «atrás» vuelve al formulario. */
+  alCodigo:()=>{if(location.hash=='#registro'&&!(history.state&&history.state.reg))history.pushState({reg:'codigo'},'','#registro')},
+  alCambiar:()=>{if(history.state&&history.state.reg)history.back();regPieza.ver('formulario')},
+  alEntrar:()=>{history.replaceState(null,'',location.pathname+location.search);verReg()},
+  /* Registro terminado: se lee la sesión nueva y se pasa de la tarjeta del registro a la guía de un golpe. */
+  alTerminar:()=>{history.replaceState(null,'',location.pathname);const A=APIx();
+   Promise.resolve(A&&A.arrancar?A.arrancar():null).catch(()=>{}).then(()=>{if(!conSesion()){location.reload();return}show();verReg()})}})}
+function verReg(){const on=location.hash=='#registro'&&sinEntrar()&&regAbierto();if(on)regCaja();$('#entRegistro').hidden=!on;$('#entrada').classList.toggle('reg',on);if(on){$('#entRegistro').scrollTop=0;regPieza.ver(history.state&&history.state.reg||'formulario')}}
+$('#entAlta a').onclick=e=>{if(!regAbierto())return;e.preventDefault();history.pushState(null,'','#registro');verReg()};
+addEventListener('popstate',verReg);addEventListener('hashchange',verReg);
+/* Se prepara al abrir la página: el primer clic ya la tiene lista. Y quien llega con #registro la ve directamente. */
+addEventListener('DOMContentLoaded',()=>{if(sinEntrar()&&regAbierto())regCaja();verReg()});
+/* «Salir» tampoco recarga: estado en blanco, dirección limpia, tarjeta de entrar y un registro nuevo. */
+window.NYXA_A_LA_ENTRADA=()=>{S=blank();S.plan='dentro';save();history.replaceState(null,'',location.pathname);delete $('#entRegistro').dataset.ok;$('#entRegistro .alta-c').innerHTML='';show();verReg()};
 $('#noAltaEntrar').onclick=e=>{e.preventDefault();history.replaceState(null,'','/empresas/panel/');show()};
 $('#mantSalir').onclick=()=>{const A=APIx();if(A&&A.salir)A.salir();else location.reload()};
 /* Al volver con «atrás», el navegador puede enseñar la página tal como la dejó: se repinta con el estado de ahora. */
@@ -1714,7 +1818,6 @@ show();
 
 <!-- Conexion con NYXA: entrar con la cuenta de empresa y traer los datos reales.
      Si falta cualquiera de los tres, el panel sigue en modo ejemplo. -->
-<script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <!-- Ruta ABSOLUTA a propósito. Con `cleanUrls` esta página se sirve en
      /empresas/panel SIN barra final, así que una ruta relativa se
@@ -1722,6 +1825,7 @@ show();
      nunca en producción, y el panel se quedó siempre en modo ejemplo. -->
 <script src="/empresas/codigo.js"></script>
 <script src="/empresas/validar.js"></script>
+<script src="/empresas/registro.js"></script>
 <script src="/empresas/panel/visita.js?v=4"></script>
 <script src="/empresas/panel/conectar.js?v=19"></script>
 <script>

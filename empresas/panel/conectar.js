@@ -23,7 +23,7 @@
   };
   window.NYXA_API = API;
 
-  if (!LISTO) { API.error = 'sin-config'; API.revisado = true; avisar(); return; }
+  if (!LISTO) { API.error = 'sin-config'; API.revisado = true; API.listo = true; avisar(); return; }
 
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -105,7 +105,7 @@
     /* El estado de la verificación lo sabe el servidor, no el navegador:
        `verified` en el propio negocio, y si no, el estado de su solicitud. */
     S.verif = n.verified ? 'verificado' : '';
-    API.estadoVerificacion().then(e => {
+    API.verifLeida = API.estadoVerificacion().then(e => {
       const S3 = elEstado(); if (!S3) return;
       if (!n.verified && e) S3.verif = e;
       guardar(); pintar();
@@ -240,7 +240,7 @@
       (caja() ? '<h2>Entra en tu panel</h2>' : '<h2>Entrar en tu panel</h2><p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>')
       + '<div class="form"><div class="f full">'
       +   '<label for="emEnt">Tu correo de empresa</label>'
-      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="' + (caja() ? 'Correo de tu empresa' : 'hola@tunegocio.com') + '" value="' + esc(valor || '') + '">'
+      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="' + (caja() ? 'nombre@tuempresa.com' : 'hola@tunegocio.com') + '" value="' + esc(valor || '') + '">'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
       + '<div class="act"><button class="btn" id="pedirAcc">' + (caja() ? 'Continuar' : 'Mandarme el código') + '</button></div>'
@@ -255,10 +255,11 @@
       let error = null;
       try {
         ({ error } = await sb.auth.signInWithOtp({
-          email, options: { shouldCreateUser: ALTA_ABIERTA, emailRedirectTo: location.origin + '/empresas/panel/' }
+          email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/empresas/panel/' }
         }));
       } catch (e) { error = e; }
-      if (error && !ALTA_ABIERTA && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
+      /* «Entrar» no crea cuentas: las empresas nuevas pasan por el registro, donde aceptan las condiciones (2-ene). */
+      if (error && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
         return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA.');
       if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
       pasoCodigo(email);
@@ -298,7 +299,10 @@
       catch (e) { error = e; }
       if (error) return pasoCodigo(email, COD.humano(error, 'comprobar'));
       cerrarDrw();
-      location.reload();   // con la sesión puesta, el panel arranca de cero
+      /* Sin recargar (2-ene): se lee la sesión nueva y la página pasa sola de la entrada a lo que toque. */
+      try { await arrancar(); } catch (e) {}
+      if (!API.sesion) { location.reload(); return; }
+      pintar();
     };
     campo.oninput = () => {
       const d = COD.limpiar(campo.value);
@@ -328,7 +332,7 @@
     return t || 'valencia';
   };
 
-  API.altaNegocio = async function () {
+  API.altaNegocio = async function (op) {
     const S = elEstado();
     if (!S || !S.biz) return { ok:false, motivo:'El panel no está listo.' };
     const { data:{ session } } = await sb.auth.getSession();
@@ -379,7 +383,7 @@
     /* Las condiciones que aceptó en el alta (versión y fecha), en la ficha. Aparte del alta
        para que, si esto fallase, la ficha quede creada igual: se avisa en consola y ya. */
     const alta = leerAlta();
-    if (alta && alta.cond && alta.cond.v) {
+    if ((alta && alta.cond && alta.cond.v) || (op && op.cond)) {
       try {
         const n0 = await traer();
         const id = n0 && n0.negocio && n0.negocio.id;
@@ -1129,13 +1133,18 @@
   async function salirYLimpiar() {
     try { await sb.auth.signOut(); } catch (e) {}
     try { localStorage.removeItem('nyxa_panel_v2'); localStorage.removeItem('nyxa_alta_v1'); } catch (e) {}
+    /* Sin recargar la página (2-ene): recargar se veía como un parpadeo. La página vuelve sola a la entrada. */
+    API.sesion = null; API.conectado = false; API.error = null; autoIntentado = false;
+    { const bd = document.querySelector('.demo'); if (bd) bd.hidden = true; }
+    if (typeof window.NYXA_A_LA_ENTRADA === 'function') { try { window.NYXA_A_LA_ENTRADA(); return; } catch (e) {} }
     location.reload();
   }
 
   /* ── Arranque ────────────────────────────────────────────────────────── */
   let enMarcha = null, autoIntentado = false;
+  API.arrancar = () => arrancar();
   function arrancar() {
-    if (!enMarcha) enMarcha = arrancarYa().finally(() => { enMarcha = null; });
+    if (!enMarcha) enMarcha = arrancarYa().finally(() => { enMarcha = null; if (!API.listo) { API.listo = true; pintar(); } });
     return enMarcha;
   }
   async function arrancarYa() {
@@ -1180,6 +1189,9 @@
         }
       }
     }
+    /* Hay que saber cómo va la verificación antes de elegir la tarjeta (máximo 3 s). */
+    if (API.conectado && API.verifLeida) await Promise.race([API.verifLeida.catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+    API.listo = true;   // ya se sabe qué enseñar: la página puede pintar su tarjeta
     avisar();
     try {
       const m = sessionStorage.getItem('nyxa_aviso_panel');
@@ -1189,7 +1201,10 @@
     /* La guía de la primera vez: se abre sola hasta que la ve (o la salta). */
     const S = elEstado();
     const vista = (() => { try { return guiaVista(); } catch (e) { return true; } })();
-    if (S && !vista && (API.conectado || (ALTA_ABIERTA && (session || altaMia)))) {
+    /* Verificada o con la verificación pedida: ya hizo la guía, aunque entre desde otro navegador. */
+    const hecha = !!(S && API.conectado && ['verificado', 'aprobada', 'pendiente'].includes(S.verif));
+    if (hecha) { try { marcarGuia(); } catch (e) {} S.stage = 'db'; guardar(); pintar(); }
+    else if (S && !vista && (API.conectado || (ALTA_ABIERTA && (session || altaMia)))) {
       try { abrirGuia(session && API.conectado && !(API.autoFicha && API.autoFicha.creado) ? undefined : 0); } catch (e) {}
     } else if (S && S.stage === 'ob') pintar();
 
