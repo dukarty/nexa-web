@@ -1136,7 +1136,8 @@
     /* Sin recargar la página (2-ene): recargar se veía como un parpadeo. La página vuelve sola a la entrada. */
     API.sesion = null; API.conectado = false; API.error = null; autoIntentado = false;
     { const bd = document.querySelector('.demo'); if (bd) bd.hidden = true; }
-    if (typeof window.NYXA_A_LA_ENTRADA === 'function') { try { window.NYXA_A_LA_ENTRADA(); return; } catch (e) {} }
+    /* La tarjeta de entrar empieza de cero: antes se quedaba en «Mira tu correo», el último paso de esta cuenta. */
+    if (typeof window.NYXA_A_LA_ENTRADA === 'function') { try { window.NYXA_A_LA_ENTRADA(); pasoCorreo(''); return; } catch (e) {} }
     location.reload();
   }
 
