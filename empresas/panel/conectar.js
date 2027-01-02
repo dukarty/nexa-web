@@ -240,7 +240,7 @@
       (caja() ? '<h2>Entra en tu panel</h2>' : '<h2>Entrar en tu panel</h2><p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>')
       + '<div class="form"><div class="f full">'
       +   '<label for="emEnt">Tu correo de empresa</label>'
-      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="' + (caja() ? 'Correo de tu empresa' : 'hola@tunegocio.com') + '" value="' + esc(valor || '') + '">'
+      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="' + (caja() ? 'nombre@tuempresa.com' : 'hola@tunegocio.com') + '" value="' + esc(valor || '') + '">'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
       + '<div class="act"><button class="btn" id="pedirAcc">' + (caja() ? 'Continuar' : 'Mandarme el código') + '</button></div>'

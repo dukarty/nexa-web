@@ -637,6 +637,14 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
 #ob #vEstado:has(.oky){flex:1;display:flex;flex-direction:column}#ob #vEstado .oky{flex:1}
 .ent-card .ent-ic,#entRegistro .cod .ent-ic{width:160px;height:42px;margin-bottom:28px}.ent-f .form{margin-top:28px}.ent-f .act{margin-top:16px}.ent-alt{margin-top:28px}
 }
+#entForm label{position:static;width:auto;height:auto;clip:auto;overflow:visible}
+/* Entrar y código (2-ene): logo arriba, campo en medio y botón abajo, como el resto. El aviso final sigue centrado. */
+@media(min-width:701px){
+.ent-card:has(#entForm:not([hidden])){justify-content:flex-start;padding:30px 36px 26px}
+.ent-card:has(#entForm:not([hidden])) .ent-ic,#entRegistro .cod .ent-ic{width:138px;height:36px;margin-bottom:16px;flex:none}
+#entForm:not([hidden]){flex:1;display:flex;flex-direction:column}#entForm .form{margin:auto 0 0}#entForm .act{margin-top:auto;padding-top:16px}#entForm~.ent-alt{margin-top:18px}
+#entForm .err{text-align:left;margin-top:6px;min-height:0}#entForm small{text-align:left;margin-top:0}
+}
 /* El registro es una tarjeta más de la entrada (misma página, mismo fondo). */
 #entRegistro{position:absolute;inset:76px 0 0;z-index:2;overflow:auto;background:transparent;min-height:0}#entRegistro[hidden]{display:none}
 #entRegistro .alta-c{min-height:100%}#entRegistro .card{box-shadow:none}
@@ -673,7 +681,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
   <!-- El correo y el código se piden aquí mismo (conectar.js lo repinta). -->
   <div class="ent-f" id="entForm">
    <h2>Entra en tu panel</h2>
-   <div class="form"><div class="f full"><label for="emEnt">Correo de tu empresa</label><input id="emEnt" type="email" autocomplete="email" placeholder="Correo de tu empresa"></div></div>
+   <div class="form"><div class="f full"><label for="emEnt">Tu correo de empresa</label><input id="emEnt" type="email" autocomplete="email" placeholder="nombre@tuempresa.com"></div></div>
    <div class="act"><button class="btn" id="pedirAcc">Continuar</button></div>
   </div>
   <p class="ent-alt" id="entAlta">¿Tu empresa aún no está en NYXA? <a href="/empresas/alta/">Regístrala</a></p>
