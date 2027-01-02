@@ -262,11 +262,20 @@
       if (error && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
         return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA.');
       if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
+      if (caja()) { correoCod = email; history.pushState({ ent: 'codigo' }, ''); }
       pasoCodigo(email);
     };
     boton.onclick = pedir;
     campo.onkeydown = ev => { if (ev.key === 'Enter') pedir(); };
   }
+
+  /* El código es un paso más: «atrás» vuelve al correo y «adelante», al código. */
+  let correoCod = '';
+  addEventListener('popstate', e => {
+    if (!correoCod || API.sesion || !caja()) return;
+    if (e.state && e.state.ent === 'codigo') pasoCodigo(correoCod);
+    else if (document.getElementById('codEnt')) pasoCorreo(correoCod);
+  });
 
   function pasoCodigo(email, aviso) {
     const ok = abrirDrw(
@@ -299,6 +308,8 @@
       catch (e) { error = e; }
       if (error) return pasoCodigo(email, COD.humano(error, 'comprobar'));
       cerrarDrw();
+      correoCod = '';
+      if (history.state && history.state.ent) history.replaceState(null, '');
       /* Sin recargar (2-ene): se lee la sesión nueva y la página pasa sola de la entrada a lo que toque. */
       try { await arrancar(); } catch (e) {}
       if (!API.sesion) { location.reload(); return; }
@@ -310,7 +321,7 @@
       if (d.length === COD.LARGO) ir();
     };
     boton.onclick = ir;
-    otro.onclick  = () => pasoCorreo(email);
+    otro.onclick  = () => { if (history.state && history.state.ent) history.back(); else pasoCorreo(email); };
     campo.onkeydown = ev => { if (ev.key === 'Enter') ir(); };
   }
 
@@ -1136,7 +1147,8 @@
     /* Sin recargar la página (2-ene): recargar se veía como un parpadeo. La página vuelve sola a la entrada. */
     API.sesion = null; API.conectado = false; API.error = null; autoIntentado = false;
     { const bd = document.querySelector('.demo'); if (bd) bd.hidden = true; }
-    if (typeof window.NYXA_A_LA_ENTRADA === 'function') { try { window.NYXA_A_LA_ENTRADA(); return; } catch (e) {} }
+    /* La tarjeta de entrar empieza de cero: antes se quedaba en «Mira tu correo», el último paso de esta cuenta. */
+    if (typeof window.NYXA_A_LA_ENTRADA === 'function') { try { window.NYXA_A_LA_ENTRADA(); pasoCorreo(''); return; } catch (e) {} }
     location.reload();
   }
 
