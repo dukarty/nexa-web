@@ -641,7 +641,7 @@ body:has(#ob:not([hidden])) .demo{display:none!important}
      (config.js → ALTA_EMPRESAS_ABIERTA) no hay botón de registro, solo una línea. -->
 <!-- UN SOLO FONDO (2-ene): la barra y las fotos van aquí, fijas, y no se vuelven a pintar. La entrada, el registro,
      el código, la guía y los avisos son tarjetas que aparecen y desaparecen encima. -->
-<div id="fondo" hidden>
+<div id="fondo">
  <header class="ent-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a></header>
  <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt=""></figure><figure><img src="/i/ent/06.webp" alt=""></figure><figure><img src="/i/ent/11.webp" alt=""></figure></div><div><figure><img src="/i/ent/02.webp" alt=""></figure><figure><img src="/i/ent/07.webp" alt=""></figure><figure><img src="/i/ent/12.webp" alt=""></figure></div><div><figure><img src="/i/ent/03.webp" alt=""></figure><figure><img src="/i/ent/08.webp" alt=""></figure><figure><img src="/i/ent/13.webp" alt=""></figure></div><div><figure><img src="/i/ent/04.webp" alt=""></figure><figure><img src="/i/ent/09.webp" alt=""></figure><figure><img src="/i/ent/14.webp" alt=""></figure></div><div><figure><img src="/i/ent/05.webp" alt=""></figure><figure><img src="/i/ent/10.webp" alt=""></figure><figure><img src="/i/ent/15.webp" alt=""></figure></div></div>
 </div>
@@ -1735,7 +1735,12 @@ const AVISOS={
 const queAviso=()=>S.verif=='rechazada'?'rechazada':!panelAbierto()?'obras':S.verif=='pendiente'?'verificando':'falta';
 function pintaAviso(){const a=AVISOS[queAviso()],b=$('#mantIr');$('#mantT').textContent=a.t;$('#mantP').textContent=a.p;b.hidden=!a.ir;b.textContent=a.ir||''}
 const noAlta=()=>new URLSearchParams(location.search).get('registro')=='cerrado';
-function show(){const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
+/* Con sesión guardada y los datos aún en camino no se pinta ninguna tarjeta: solo el fondo. Antes salía un instante la guía
+   con los datos de ejemplo (2-ene). Si algo falla o tarda más de 8 s, se pinta con lo que haya. */
+let esperaVencida=false;setTimeout(()=>{if(cargando()){esperaVencida=true;show()}},8000);
+const cargando=()=>{const A=APIx();return !esperaVencida&&!(A&&A.listo)&&conToken()};
+function show(){if(cargando()){['#entrada','#ob','#okv','#db'].forEach(q=>$(q).hidden=true);$('#fondo').hidden=false;return}
+ const anon=sinEntrar(),abierta=!!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true),mant=enMant(),cer=anon||mant||(S.stage=='ob'&&altaCerrada()),na=anon&&!abierta&&noAlta();
  /* El panel de ejemplo ya no existe (2-ene): si este navegador lo tenía guardado, se borra. Y el panel solo se
     enseña a una cuenta con negocio: una sesión sin negocio nunca ve «db» ni «ok». */
  const A0=APIx(),sinNeg=!!(A0&&A0.error==='sin-negocio');

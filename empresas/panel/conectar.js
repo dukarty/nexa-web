@@ -23,7 +23,7 @@
   };
   window.NYXA_API = API;
 
-  if (!LISTO) { API.error = 'sin-config'; API.revisado = true; avisar(); return; }
+  if (!LISTO) { API.error = 'sin-config'; API.revisado = true; API.listo = true; avisar(); return; }
 
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -1143,7 +1143,7 @@
   let enMarcha = null, autoIntentado = false;
   API.arrancar = () => arrancar();
   function arrancar() {
-    if (!enMarcha) enMarcha = arrancarYa().finally(() => { enMarcha = null; });
+    if (!enMarcha) enMarcha = arrancarYa().finally(() => { enMarcha = null; if (!API.listo) { API.listo = true; pintar(); } });
     return enMarcha;
   }
   async function arrancarYa() {
@@ -1188,6 +1188,7 @@
         }
       }
     }
+    API.listo = true;   // ya se sabe qué enseñar: la página puede pintar su tarjeta
     avisar();
     try {
       const m = sessionStorage.getItem('nyxa_aviso_panel');
