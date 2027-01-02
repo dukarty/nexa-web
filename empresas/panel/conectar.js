@@ -366,9 +366,14 @@
     });
     if (error) return { ok:false, motivo: error.message };
     /* «Qué hacéis», aparte: si fallase, la ficha queda creada igual y se completa en «Perfil en NYXA». */
+    /* Se busca por el id de la ficha: el servidor no deja filtrar por el dueño y antes esto se perdía. */
     const ab = sobreNosotros();
     if (ab.about) {
-      try { await sb.from('businesses').update(ab).eq('owner_user_id', session.user.id); } catch (e) {}
+      try {
+        const n1 = await traer();
+        const id1 = n1 && n1.negocio && n1.negocio.id;
+        if (id1) await sb.from('businesses').update(ab).eq('id', id1);
+      } catch (e) {}
     }
 
     /* Las condiciones que aceptó en el alta (versión y fecha), en la ficha. Aparte del alta
