@@ -24,3 +24,12 @@
 .ko .cod-cas input{box-shadow:inset 0 0 0 1.5px #C0392B}
 .cod-oculto{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden}
 @media(max-width:400px){.cod-cas{gap:5px}.cod-cas input{height:48px;font-size:19px}}
+/* De la entrada al registro (2-ene): las fotos del fondo no parpadean. El navegador funde una página con la otra
+   y el fondo, que es el mismo, se queda quieto. */
+@view-transition{navigation:auto}
+.ent-mos{view-transition-name:ent-fondo}.ent-top{view-transition-name:ent-barra}
+::view-transition-group(ent-fondo),::view-transition-group(ent-barra){animation:none}
+::view-transition-old(ent-fondo),::view-transition-old(ent-barra){display:none}
+::view-transition-new(ent-fondo),::view-transition-new(ent-barra){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+.ent-mos figure{background:transparent}
