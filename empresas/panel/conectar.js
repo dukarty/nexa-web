@@ -23,7 +23,7 @@
   };
   window.NYXA_API = API;
 
-  if (!LISTO) { API.error = 'sin-config'; avisar(); return; }
+  if (!LISTO) { API.error = 'sin-config'; API.revisado = true; avisar(); return; }
 
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -129,7 +129,7 @@
 
         /* Borradores que solo existen en este navegador (de antes de hoy, o
            guardados sin conexión): si el negocio aún no está verificado, se
-           suben, para que se publiquen solos al verificarlo. */
+           suben, para que la empresa los publique al verificarlo. */
         if (delServidor && !n.verified) {
           for (const x of S2.plans.filter(p => p.status === 'borrador' && !p.bs && !p.remoto)) {
             const r = await API.guardarBorrador(x, S2.biz && S2.biz.c);
@@ -144,6 +144,7 @@
   function avisar() {
     const banda = document.querySelector('.demo');
     if (!banda) return;
+    banda.hidden = false;
     /* Hay una sesión de OTRA cuenta (el alta se hizo con otro correo en este
        navegador): que lo sepa antes de tocar nada. */
     if (API.sesion && API.altaAjena) {
@@ -186,14 +187,14 @@
       return;
     }
 
-    banda.innerHTML = '<b>Vista previa</b> · datos de ejemplo'
-      + '<a class="cta" href="/empresas/alta/">' + (ALTA_ABIERTA ? 'Quiero mi panel' : 'Próximamente') + '</a>'
-      + (API.error === 'sin-config' ? '' : '<button id="entrarEmp">Ya tengo cuenta</button>')
-      + '<button id="reset">Reiniciar</button>';
-    const e = document.getElementById('entrarEmp');
-    if (e) e.onclick = entrar;
-    const r = document.getElementById('reset');
-    if (r) r.onclick = () => { try { localStorage.removeItem('nyxa_panel_v2'); } catch (x) {} location.reload(); };
+    /* Sin sesión no hay banda: la entrada del panel («Entrar» / «Registrar mi
+       empresa») ya lo dice todo. Antes salía «Vista previa · datos de
+       ejemplo · Próximamente · Ya tengo cuenta · Reiniciar», que no se
+       entendía. */
+    banda.hidden = true;
+    banda.innerHTML = '';
+    try { show(); } catch (e) {}
+    try { const f = caja(); if (f && !f.dataset.listo) { f.dataset.listo = '1'; pasoCorreo(''); } } catch (e) {}
   }
 
   API.repintarBanda = () => avisar();
@@ -208,8 +209,23 @@
      El correo de Supabase puede traer un ENLACE, un CÓDIGO de 6 cifras o los
      dos, según la plantilla que haya puesta en Supabase — y eso se cambia sin
      tocar este repo. Así que la ventana acepta las dos vías y lo dice. */
-  const abrirDrw  = h => { try { openDrw(h); return true; } catch (e) { return false; } };
-  const cerrarDrw = () => { try { closeDrw(); } catch (e) {} };
+  /* Sin sesión, el correo y el código se piden DENTRO de la entrada del panel
+     (ADRIAN 30-dic: el panel lateral no gustaba). Con sesión, el cajón de siempre. */
+  const caja = () => { const e = document.getElementById('entrada'), f = document.getElementById('entForm'); return e && !e.hidden && f ? f : null; };
+  const abrirDrw  = h => {
+    const f = caja();
+    if (f) {
+      f.innerHTML = h;
+      f.hidden = false;
+      setTimeout(() => { const x = f.querySelector('input'); x && x.focus(); }, 50);
+      return true;
+    }
+    try { openDrw(h); return true; } catch (e) { return false; }
+  };
+  function cerrarDrw() {
+    if (caja()) return;   // en la entrada el formulario se queda puesto
+    try { closeDrw(); } catch (e) {}
+  }
 
   /* Ayudas compartidas con el alta (/empresas/codigo.js). Si no cargara, se
      sigue funcionando con lo mínimo. */
@@ -221,14 +237,13 @@
 
   function pasoCorreo(valor, aviso) {
     const ok = abrirDrw(
-      '<h2>Entrar en tu panel</h2>'
-      + '<p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>'
+      (caja() ? '<h2>Entra en tu panel</h2>' : '<h2>Entrar en tu panel</h2><p class="sub">Te mandamos un código a tu correo. Sin contraseñas.</p>')
       + '<div class="form"><div class="f full">'
       +   '<label for="emEnt">Tu correo de empresa</label>'
-      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="hola@tunegocio.com" value="' + esc(valor || '') + '">'
+      +   '<input id="emEnt" type="email" autocomplete="email" placeholder="' + (caja() ? 'Correo de tu empresa' : 'hola@tunegocio.com') + '" value="' + esc(valor || '') + '">'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
-      + '<div class="act"><button class="btn" id="pedirAcc">Mandarme el código</button></div>'
+      + '<div class="act"><button class="btn" id="pedirAcc">' + (caja() ? 'Continuar' : 'Mandarme el código') + '</button></div>'
     );
     if (!ok) return;
     const campo = document.getElementById('emEnt');
@@ -244,7 +259,7 @@
         }));
       } catch (e) { error = e; }
       if (error && !ALTA_ABIERTA && /signups? not allowed|otp_disabled/i.test(String(error.message || '') + ' ' + String(error.code || '')))
-        return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA. ' + ALTA_CERRADA);
+        return pasoCorreo(email, 'Ese correo no tiene cuenta en NYXA.');
       if (error) return pasoCorreo(email, COD.humano(error, 'enviar'));
       pasoCodigo(email);
     };
@@ -254,21 +269,22 @@
 
   function pasoCodigo(email, aviso) {
     const ok = abrirDrw(
-      '<h2>Mira tu correo</h2>'
+      (caja() ? '<h2>Mira tu correo</h2>' : '<h2>Mira tu correo</h2>')
       + '<p class="sub">Te hemos mandado un código a <b>' + esc(email) + '</b>.</p>'
       + '<div class="form"><div class="f full">'
-      +   '<label for="codEnt">Pega aquí el código</label>'
+      +   '<label for="codEnt">El código del correo</label>'
       +   '<input id="codEnt" inputmode="numeric" autocomplete="one-time-code" maxlength="24" placeholder="12345678">'
-      +   '<small>8 cifras. El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small>'
+      +   '<small>Si no lo ves, mira en spam.</small>'
       + '</div></div>'
       + (aviso ? '<p class="err" role="alert">' + esc(aviso) + '</p>' : '')
       + '<div class="act">'
       +   '<button class="btn" id="okCod">Entrar</button>'
-      +   '<button class="btn g" id="otroCorreo">¿Correo equivocado? Cámbialo</button>'
+      +   '<button class="btn g" id="otroCorreo">' + (caja() ? 'Cambiar correo' : '¿Correo equivocado? Cámbialo') + '</button>'
       + '</div>'
     );
     if (!ok) return;
     const campo = document.getElementById('codEnt');
+    COD.casillas(campo);
     const boton = document.getElementById('okCod');
     const otro  = document.getElementById('otroCorreo');
     let yendo = false;
@@ -350,9 +366,14 @@
     });
     if (error) return { ok:false, motivo: error.message };
     /* «Qué hacéis», aparte: si fallase, la ficha queda creada igual y se completa en «Perfil en NYXA». */
+    /* Se busca por el id de la ficha: el servidor no deja filtrar por el dueño y antes esto se perdía. */
     const ab = sobreNosotros();
     if (ab.about) {
-      try { await sb.from('businesses').update(ab).eq('owner_user_id', session.user.id); } catch (e) {}
+      try {
+        const n1 = await traer();
+        const id1 = n1 && n1.negocio && n1.negocio.id;
+        if (id1) await sb.from('businesses').update(ab).eq('id', id1);
+      } catch (e) {}
     }
 
     /* Las condiciones que aceptó en el alta (versión y fecha), en la ficha. Aparte del alta
@@ -838,8 +859,8 @@
      Antes de que verifiquemos el negocio, crear_plan_negocio dice que no.
      Hasta hoy ese primer plan se quedaba en ESTE navegador y al aprobar no
      pasaba nada. Ahora se guarda en el servidor (guardar_borrador_plan) y,
-     en cuanto se verifica el negocio, el servidor lo publica solo con las
-     mismas reglas que si lo publicara la empresa (migración 20270322100000).
+     al verificar el negocio NO se publica solo (20270430200000): la empresa
+     lo publica desde Planes con crear_plan_negocio.
      Si el servidor aún no lo tiene, {ok:false, ausente:true}: el panel sigue
      como antes (borrador local). Nunca lanza. */
   API.guardarBorrador = async function (plan, ciudad, id) {
@@ -1104,6 +1125,7 @@
 
   /* Salir borra del navegador lo de esta cuenta (ficha, borradores, datos fiscales): en un ordenador
      compartido, la siguiente empresa no puede ver ni guardar nada de la anterior (4-dic). */
+  API.salir = () => salirYLimpiar();
   async function salirYLimpiar() {
     try { await sb.auth.signOut(); } catch (e) {}
     try { localStorage.removeItem('nyxa_panel_v2'); localStorage.removeItem('nyxa_alta_v1'); } catch (e) {}
@@ -1119,6 +1141,7 @@
   async function arrancarYa() {
     const { data: { session } } = await sb.auth.getSession();
     API.sesion = session;
+    API.revisado = true;
     /* El estado del panel es de UNA cuenta. Si lo dejó otra (sin pulsar «Salir»), se empieza de cero. */
     if (session) {
       const S0 = elEstado();

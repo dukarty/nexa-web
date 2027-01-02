@@ -1,112 +1,569 @@
 <!doctype html>
 <html lang="es">
 <head>
+<!-- Registro cerrado (config.js → ALTA_EMPRESAS_ABIERTA): aquí no hay nada que hacer; a la entrada del panel, que deja entrar a quien ya tiene cuenta. -->
+<script src="/config.js"></script>
+<script>if(!(window.NEXA&&window.NEXA.ALTA_EMPRESAS_ABIERTA===true))location.replace('/empresas/panel/')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Próximamente · NYXA para empresas</title>
-<meta name="description" content="Próximamente abriremos la incorporación de nuevas empresas a NYXA.">
+<title>Registra tu empresa · NYXA</title>
+<meta name="description" content="Da de alta tu negocio en NYXA y entra ya en tu panel. Sin cuota ni permanencia: solo pagas comisión por plaza vendida.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://holanyxa.com/empresas/alta">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NYXA">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://holanyxa.com/empresas/alta">
-<meta property="og:title" content="Próximamente · NYXA para empresas">
-<meta property="og:description" content="Próximamente abriremos la incorporación de nuevas empresas a NYXA.">
+<meta property="og:title" content="Entra en NYXA · Empresas">
+<meta property="og:description" content="Da de alta tu negocio en NYXA y entra ya en tu panel.">
 <meta property="og:image" content="https://holanyxa.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Próximamente · NYXA para empresas">
-<meta name="twitter:description" content="Próximamente abriremos la incorporación de nuevas empresas a NYXA.">
+<meta name="twitter:title" content="Entra en NYXA · Empresas">
+<meta name="twitter:description" content="Da de alta tu negocio en NYXA y entra ya en tu panel.">
 <meta name="twitter:image" content="https://holanyxa.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/s.css">
 <link rel="stylesheet" href="/tinder.css">
 <style>
-/* ─── ALTA DE EMPRESAS · CERRADA TEMPORALMENTE (23-dic-2026, decisión de David) ───
-   Aquí estaba el formulario. Para volver a abrir: revertir este cambio, que devuelve el
-   formulario, y poner ALTA_EMPRESAS_ABIERTA a true en /config.js. */
-.alta{padding:clamp(130px,15vw,210px) 20px clamp(90px,11vw,150px);background:var(--grey)}
-.alta .wrap{max-width:680px;margin:0 auto;text-align:center}
-.alta .lbl{display:block;color:var(--muted);margin-bottom:18px}
-.alta h1{font:900 clamp(36px,5vw,62px)/1.04 var(--s);letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);max-width:14ch;margin-inline:auto}
+/* ─── ALTA DE EMPRESA ─────────────────────────────────────────────────────
+   Mismo sistema que el resto de la web: el papel, el azul de marca, Archivo
+   para los titulares y las entradas .rv. Solo lo propio del formulario. */
+.alta{position:relative;min-height:calc(100vh - 76px);background:#fff}
+.alta .ent-mos{position:fixed;inset:76px 0 0;z-index:0}
+.alta-c{position:relative;z-index:1;display:flex;justify-content:center;padding:48px 20px 64px}
+.alta .card{width:100%;max-width:520px}
+.alta h1{font:900 clamp(36px,4.6vw,58px)/1.05 var(--s);letter-spacing:-.03em;color:var(--ink);max-width:16ch}
 .alta h1 em{font-style:normal;color:var(--blue)}
-.alta .lead{margin:20px auto 0;color:var(--body);font-size:clamp(16px,1.25vw,18px);line-height:1.6;max-width:46ch}
-.alta .acc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
-.alta .btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 var(--t);padding:17px 26px;border-radius:99px;
-  background:var(--blue);color:#fff;text-decoration:none;transition:background .2s,transform .2s var(--e)}
+.alta .lead{margin-top:18px;color:var(--body);font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.55;max-width:48ch}
+
+.gan{margin-top:clamp(28px,3.4vw,42px);display:grid;gap:16px}
+.gan li{display:flex;gap:13px;align-items:flex-start;list-style:none}
+.gan svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px;color:var(--blue)}
+.gan b{display:block;font:800 15.5px var(--t);color:var(--ink)}
+.gan span{color:var(--body);font-size:14.5px;line-height:1.5}
+
+.card{background:#fff;border-radius:28px;padding:44px 40px 32px}
+.card h2{font:800 26px/1.2 var(--t);letter-spacing:-.01em;color:var(--ink);margin-bottom:24px;text-align:center}
+.card .sb{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+.row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.fld label{font:700 13px var(--t);color:var(--ink)}
+.fld input,.fld select,.fld textarea{font:500 15px var(--t);color:var(--ink);background:#fff;
+  padding:14px 15px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);width:100%;
+  transition:box-shadow .2s var(--e)}
+.fld input:hover,.fld select:hover,.fld textarea:hover{box-shadow:inset 0 0 0 1px #cfd6e4}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{
+  outline:3px solid var(--blue);outline-offset:2px;box-shadow:inset 0 0 0 1px var(--blue)}
+.fld textarea{resize:none;min-height:86px;line-height:1.5}
+/* Flecha propia del desplegable, separada del borde (2-ene). */
+.fld select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23191417' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.fld .pie{display:flex;justify-content:space-between;gap:10px;min-height:16px}
+.fld .pie small{color:var(--muted);font-size:12.5px}
+.fld .mal{color:#C0392B;font-size:12.5px}
+.fld.ko input,.fld.ko select,.fld.ko textarea{box-shadow:inset 0 0 0 1.5px #C0392B}
+.enviar{width:100%;justify-content:center;margin-top:8px}
+.enviar[disabled]{opacity:.5;pointer-events:none}
+.nota{margin-top:15px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.55}
+.nota a{color:var(--body);text-decoration:underline}
+
+.alta h1{text-transform:uppercase}
+/* `.btn` no existe en s.css (allí es .pill): sin esto el botón salía gris, de sistema. */
+.alta .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font:700 16px/1 var(--t);padding:18px 26px;border-radius:12px;background:var(--blue);color:#fff;
+  transition:background .2s,transform .2s var(--e)}
 .alta .btn:hover{background:var(--blue2)}.alta .btn:active{transform:scale(.98)}
-.alta .btn:focus-visible,.alta .ya a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.alta .ya{margin-top:26px;color:var(--muted);font-size:14.5px;line-height:1.55}
-.alta .ya a{color:var(--blue);font-weight:700;text-underline-offset:3px}
+.alta .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cod{text-align:center}
+.cod h2{margin-bottom:8px}
+.cod .cod-txt{color:var(--body);line-height:1.55;margin-bottom:22px;overflow-wrap:anywhere}
+.cod form{text-align:left}
+.cod #cod{font:700 24px/1 var(--t);letter-spacing:.22em;text-align:center;padding:16px 12px}
+.cod #cod::placeholder{color:#D8CDD0}
+.cod-mas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:18px}
+.lnk{all:unset;cursor:pointer;color:var(--blue);font:700 14px var(--t);text-decoration:underline;text-underline-offset:3px}
+.lnk:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.lnk[disabled]{color:var(--muted);cursor:default;text-decoration:none}
+.trampa{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.sug{all:unset;cursor:pointer;margin-top:2px;color:var(--blue);font:700 13px var(--t);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.mal-env{margin-top:12px;text-align:center;min-height:0}
+.aviso-ses{margin-bottom:20px;padding:14px 16px;border-radius:14px;background:var(--grey);color:var(--body);font-size:14px;line-height:1.5}
+.aviso-ses p{overflow-wrap:anywhere}.aviso-ses>div{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
+.alta .btn.sm{padding:11px 18px;font-size:14px}
+.cod-ok{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grey);color:var(--ink);font:600 14px/1.5 var(--t)}
+.aviso-ko{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--grey);color:var(--body);font-size:13.5px;line-height:1.5;text-align:left}
+.alta .acepto{margin:6px 0 14px}.alta .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer;color:var(--body,#4A3E44)}
+.alta .chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#A61E3C}.alta .chk a{color:#A61E3C;font-weight:700}
+.alta .acepto.ko .chk{color:#c8401c}
+.ya{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}.ya a{color:var(--ink);font-weight:700}
+@media(max-width:700px){.alta-c{padding:0 0 32px}.alta .card{max-width:none;border-radius:0;padding:48px 24px 48px}.row{gap:0}.fld .pie{min-height:0}.cod #cod{letter-spacing:.08em;font-size:20px}}
 </style>
-<link rel="stylesheet" href="/pie.css">
 <link rel="stylesheet" href="/marca.css">
+<link rel="stylesheet" href="/empresas/entrada.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4Zm-2.6-7.7c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.5Z"/></symbol>
  <symbol id="play" viewBox="0 0 24 24"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l.1.1 9.6-9.6v-.2L3.7 2.1l-.1.1Zm12.9 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2-.1-.1Zm-.1.1-3.3-3.3-9.7 9.7c.4.4 1 .4 1.6.1l11.4-6.5m0-6.6L5 2.1c-.7-.4-1.3-.3-1.6.1l9.7 9.6 3.3-3.3Z"/></symbol>
 </svg>
-<header class="nav" id="nav">
- <div class="l"><a class="logo" href="/" aria-label="NYXA, inicio"><svg class="lg" width="77" height="20" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></a><ul><li><a href="/producto/">Cómo funciona</a></li><li><a href="/nyxas/">NYXAs</a></li><li><a href="/seguridad/">Seguridad</a></li><li><a href="/empresas/">Empresas</a></li><li><a href="/universidades/">Universidades</a></li><li><a href="/ayuda/">Ayuda</a></li></ul></div>
- <a class="login" href="/empresas/panel/?entrar=1">Entrar al panel</a>
- <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
-</header>
-<nav class="mnav" id="mnav" aria-label="Menú"><button class="x2" id="mclose" aria-label="Cerrar menú">✕</button><a href="/producto/">Cómo funciona</a><a href="/nyxas/">NYXAs</a><a href="/seguridad/">Seguridad</a><a href="/empresas/">Empresas</a><a href="/universidades/">Universidades</a><a href="/ayuda/">Ayuda</a><a href="/descarga/">Descarga la app</a><a class="mnav-peq" href="/empresas/panel/?entrar=1">Acceso empresas</a></nav>
+<header class="ent-top"><a class="logo" href="/empresas/"><svg class="lg" width="69" height="18" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg><small>Empresas</small></a></header>
 
 <section class="alta">
- <div class="wrap">
-  <div>
-   <span class="lbl">NYXA para empresas</span>
-   <h1>Abrimos <em>muy pronto.</em></h1>
-   <p class="lead">Próximamente abriremos la incorporación de nuevas empresas. Estamos cuidando cada detalle para que publicar vuestros planes en NYXA sea fácil desde el primer día.</p>
-   <div class="acc"><a class="btn" href="/empresas/">Ver NYXA para empresas</a></div>
-   <p class="ya">¿Tu negocio ya tiene cuenta? <a href="/empresas/panel/?entrar=1">Entra en tu panel</a>.</p>
-  </div>
+ <div class="ent-mos" aria-hidden="true"><div><figure><img src="/i/ent/01.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/06.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/11.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/02.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/07.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/12.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/03.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/08.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/13.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/04.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/09.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/14.webp" alt="" loading="lazy"></figure></div><div><figure><img src="/i/ent/05.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/10.webp" alt="" loading="lazy"></figure><figure><img src="/i/ent/15.webp" alt="" loading="lazy"></figure></div></div>
+ <div class="alta-c">
+   <div class="card" id="form-lado">
+    <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
+    <h2>Registra tu empresa</h2>
+
+    <div class="aviso-ses" id="aviso-ses" hidden>
+     <p>Has entrado como <b id="ses-correo"></b>. ¿Es tu negocio?</p>
+     <div><a class="btn sm" href="/empresas/panel/">Ir a mi panel</a><button type="button" class="lnk" id="ses-salir">Salir y usar otro correo</button></div>
+    </div>
+    <form id="f" novalidate>
+     <!-- Trampa para robots: una persona no lo ve ni lo rellena. -->
+     <div class="trampa" aria-hidden="true"><label for="web_empresa">No rellenes esto</label><input id="web_empresa" name="web_empresa" tabindex="-1" autocomplete="off"></div>
+     <div class="fld" id="w-negocio">
+      <label for="negocio">Nombre del negocio</label>
+      <input id="negocio" name="negocio" autocomplete="organization" maxlength="80" required>
+      <div class="pie"><small></small><div class="mal" id="e-negocio"></div></div>
+     </div>
+
+     <div class="row">
+      <div class="fld" id="w-sector">
+       <label for="sector">Qué ofrecéis</label>
+       <select id="sector" name="sector" required>
+        <option value="">Elige…</option>
+        <option value="viajes">Viajes y escapadas</option>
+        <option value="turismo">Turismo activo</option>
+        <option value="catas">Catas y bodegas</option>
+        <option value="talleres">Talleres</option>
+        <option value="clases">Clases y escuelas</option>
+        <option value="cenas">Restaurantes y cenas</option>
+        <option value="ocio">Ocio nocturno</option>
+        <option value="deporte">Deporte social</option>
+        <option value="otra">Otra cosa</option>
+       </select>
+       <div class="pie"><small></small><div class="mal" id="e-sector"></div></div>
+      </div>
+      <div class="fld" id="w-ciudad">
+       <label for="ciudad">Ciudad</label>
+       <input id="ciudad" name="ciudad" value="Valencia" autocomplete="address-level2" maxlength="60" required>
+       <div class="pie"><small></small><div class="mal" id="e-ciudad"></div></div>
+      </div>
+     </div>
+
+     <div class="row">
+      <div class="fld" id="w-email">
+       <label for="email">Email de contacto</label>
+       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required>
+       <div class="pie"><small></small><div class="mal" id="e-email"></div></div>
+       <button type="button" class="sug" id="sug-email" hidden></button>
+      </div>
+      <div class="fld" id="w-tel">
+       <label for="tel">Teléfono</label>
+       <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required>
+       <div class="pie"><small></small><div class="mal" id="e-tel"></div></div>
+      </div>
+     </div>
+
+     <div class="fld" id="w-que">
+      <label for="que">Qué organizáis, en una línea</label>
+      <textarea id="que" name="que" maxlength="200" minlength="10" required
+       placeholder="Rutas en kayak por la Albufera, grupos de 8 personas, fines de semana."></textarea>
+      <div class="pie"><small><span id="cnt">0</span>/200</small><div class="mal" id="e-que"></div></div>
+     </div>
+
+     <div class="fld acepto" id="w-acepto">
+      <label class="chk"><input type="checkbox" id="acepto" name="acepto" required> <span>Acepto las <a href="/empresas/condiciones/" target="_blank" rel="noopener">condiciones</a>: sin cuota, y del 10 al 18&nbsp;% por plaza vendida con NYXA.</span></label>
+      <div class="mal" id="e-acepto"></div>
+     </div>
+
+     <button class="btn enviar" id="enviar" type="submit">Continuar</button>
+     <p class="mal mal-env" id="e-enviar" role="alert"></p>
+     <p class="nota">Te mandamos un código a ese correo. Cómo tratamos tus datos, en <a href="/privacidad">privacidad</a>.</p>
+    </form>
+    <p class="ya">¿Ya tienes cuenta? <a href="/empresas/panel/">Entra</a></p>
+   </div>
+
+   <div class="card cod" id="codigo-lado" hidden>
+    <svg class="ent-ic" width="92" height="24" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg>
+    <h2>Mira tu correo</h2>
+    <p class="cod-txt">Te hemos mandado un código a <b id="cod-email"></b>.</p>
+    <form id="fcod" novalidate>
+     <div class="fld" id="w-cod">
+      <label for="cod">El código del correo</label>
+      <input id="cod" name="cod" inputmode="numeric" autocomplete="one-time-code" placeholder="El código del correo" maxlength="24" aria-describedby="cod-pista e-cod">
+      <div class="pie"><small id="cod-pista">El asunto es «Tu código para entrar en NYXA». Si no lo ves, mira en spam.</small></div>
+      <div class="mal" id="e-cod" role="alert"></div>
+     </div>
+     <button class="btn enviar" id="entrar" type="submit" disabled>Entrar</button>
+    </form>
+    <div class="cod-mas">
+     <button type="button" class="lnk" id="reenviar">Reenviar código</button>
+     <button type="button" class="lnk" id="cambiar">¿Correo equivocado? Cámbialo</button>
+    </div>
+    <p class="cod-ok" id="cod-ok" role="status" hidden></p>
+   </div>
  </div>
 </section>
 
-<footer class="pie" id="descargar" aria-label="Pie de página">
- <div class="pie__in">
-  <a class="pie__negocio" href="/empresas/"><span><b>¿Tienes un negocio en Valencia?</b> Publica tus planes en NYXA: sin cuota, solo pagas por plaza vendida.</span><i aria-hidden="true">→</i></a>
-  <div class="pie__arriba">
-   <nav class="pie__col" aria-label="Legal"><h4>Legal</h4>
-    <a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/aviso-legal">Aviso legal</a><a href="/cookies">Cookies</a><a href="/seguridad/">Normas de la comunidad</a>
-   </nav>
-   <nav class="pie__col" aria-label="NYXA"><h4>NYXA</h4>
-    <a href="/producto/">Cómo funciona</a><a href="/nyxas/">Los NYXAs</a><a href="/seguridad/">Seguridad</a><a href="/descarga/">Descarga la app</a>
-   </nav>
-   <nav class="pie__col" aria-label="Para quién"><h4>Para quién</h4>
-    <a href="/empresas/">Empresas</a><a href="/universidades/">Universidades</a><a href="/ayuda/">Ayuda</a><a href="mailto:hola@holanyxa.com">Contacto</a>
-   </nav>
-   <nav class="pie__col" aria-label="Ciudades"><h4>Ciudades</h4>
-    <a href="/conocer-gente-valencia">Valencia</a><a href="/conocer-gente-madrid">Madrid</a><a href="/conocer-gente-barcelona">Barcelona</a>
-   </nav>
-   <div class="pie__col"><h4>Síguenos</h4>
-    <div class="pie__redes"><a href="https://instagram.com/nyxa.app" target="_blank" rel="noopener" aria-label="NYXA en Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@nyxa.app" target="_blank" rel="noopener" aria-label="NYXA en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.1 1.7 3.6 3.9 3.9v3.1c-1.4 0-2.7-.4-3.9-1.1v6.2c0 3.4-2.6 5.9-5.8 5.9S5 18.5 5 15.2c0-3.4 2.8-6 6.3-5.8v3.2c-1.6-.3-3.1.9-3.1 2.6 0 1.4 1.1 2.6 2.6 2.6 1.6 0 2.7-1.1 2.7-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/company/nyxanow" target="_blank" rel="noopener" aria-label="NYXA en LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
-    <p class="pie__arroba">@nyxa.app</p>
-   </div>
-   <div class="pie__app"><h4>¡Descarga la app!</h4><p>Tengo amigos, pero no para todo.</p>
-    <div class="pie__bajar">
-     <a class="pie__store" href="https://apps.apple.com/es/app/nyxa/id6800325033" target="_blank" rel="noopener" aria-label="Descargar NYXA en la App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.63 5.98.32 7.11-.61 1.35-1.46 2.7-2.31 3.99l-.06.11M12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25"/></svg><span><small>Descárgala en el</small><b>App Store</b></span></a>
-     <div class="pie__qr"><svg class="pie__qr-img" viewBox="0 0 33 33" role="img" aria-label="Código QR para descargar NYXA en la App Store" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM15 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><span>Escanéalo con<br>la cámara del iPhone</span></div>
-    </div>
-   </div>
-  </div>
-  <p class="pie__texto">NYXA es la app para conocer gente en persona. Alguien propone un plan, tú te apuntas y quedáis: un concierto, una ruta, unas cañas, un partido de pádel. Está pensada para quien tiene amigos, pero no para todo. Nació en Valencia y la puedes descargar en iPhone. ¿Buscas planes? Mira los <a href="/planes-fin-de-semana-valencia">planes de fin de semana en Valencia</a>, cómo <a href="/hacer-amigos-en-valencia">hacer amigos en Valencia</a> o los <a href="/planes-para-conocer-gente-en-valencia">planes para conocer gente</a>.</p>
-  <div class="pie__abajo">
-   <div class="pie__legal"><a href="/ayuda/">Preguntas frecuentes</a><a href="/seguridad/">Consejos de seguridad</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/aviso-legal">Aviso legal</a><a href="/cookies">Cookies</a></div>
-   <div class="pie__marca"><span>© 2026 NYXA · Hecho en Valencia</span></div>
-  </div>
- </div>
- <div class="pie__gigante" aria-hidden="true"><svg class="lg lg--gig" width="307" height="80" aria-hidden="true" focusable="false"><use href="/logo.svg#nyxa"/></svg></div>
-</footer>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/config.js"></script>
 <script src="/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/empresas/codigo.js"></script>
+<script src="/empresas/validar.js"></script>
+<script>
+/* Alta de empresa, sin esperas (1-dic).
+
+   1. Guarda el contacto en leads_organizadores (INSERT público, no deja leer).
+   2. Pide el código de acceso a ese correo (crea la cuenta si no existe).
+   3. La misma tarjeta pasa a «pega aquí el código»; al comprobarlo, el negocio
+      entra en /empresas/panel/ ya con sesión, y el panel monta su ficha con lo
+      que escribió aquí (localStorage nyxa_alta_v1, mismo origen).
+
+   Antes se le decía «te escribimos para montarlo contigo» y se quedaba
+   esperando, aunque el correo ya le traía un código para entrar solo.
+
+   Lo que puede salir mal está cubierto aquí y probado sin tocar producción:
+   correo con erratas o temporal, teléfono raro, robots, doble clic, sin red,
+   contacto repetido, código mal pegado / caducado / demasiados intentos,
+   correo que ya tenía cuenta (con o sin negocio) y sesión de otra persona. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const f = $('#f'), btn = $('#enviar'), C = window.NEXA || {};
+  const COD = window.NYXA_CODIGO, V = window.NYXA_VALIDAR;
+  const aviso = t => (window.NX && NX.toast) ? NX.toast(t) : alert(t);
+  const ESPERA = 60;          // segundos entre un código y el siguiente
+  const MAX_REENVIOS = 3;     // después, que mire en spam o nos escriba
+  const MAX_FALLOS = 5;       // códigos mal puestos antes de pedir uno nuevo
+  const MIN_MS = 3000;        // nadie rellena esto en menos de 3 s; un robot, sí
+  const BORRADOR = 'nyxa_alta_borrador';
+  const CONDICIONES = '2026-12-02-v3';   // versión de /empresas/condiciones/ que acepta
+  const t0 = Date.now();
+  const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  $('#que').addEventListener('input', e => $('#cnt').textContent = e.target.value.length);
+
+  /* ── Lo escrito no se pierde: borrador en el navegador ─────────────── */
+  const CAMPOS = ['negocio', 'sector', 'ciudad', 'email', 'tel', 'que'];
+  const b0 = leer(BORRADOR);
+  if (b0) CAMPOS.forEach(k => { if (b0[k] && $('#' + k)) $('#' + k).value = b0[k]; });
+  /* El enlace de nuestros correos trae el nombre, el tipo y qué hacen, para que solo
+     tenga que repasarlo y poner su correo y su teléfono (estos nunca van en el enlace). */
+  try {
+    const q = new URLSearchParams(location.search);
+    [['negocio', 'negocio'], ['sector', 'sector'], ['que', 'que'], ['ciudad', 'ciudad']].forEach(([p, k]) => {
+      const v = (q.get(p) || '').slice(0, k === 'que' ? 200 : 80);
+      const el = $('#' + k);
+      if (v && el && !(b0 && b0[k])) el.value = v;
+    });
+  } catch (e) {}
+  $('#cnt').textContent = $('#que').value.length;
+  f.addEventListener('input', () => {
+    const b = {}; CAMPOS.forEach(k => b[k] = $('#' + k).value); escribir(BORRADOR, b);
+    $('#e-enviar').textContent = '';
+  });
+
+  const limpiar = () => {
+    document.querySelectorAll('#f .mal').forEach(e => e.textContent = '');
+    document.querySelectorAll('#f .fld').forEach(e => e.classList.remove('ko'));
+  };
+  const fallo = (c, t) => { $('#e-' + c).textContent = t; $('#w-' + c).classList.add('ko'); return false; };
+
+  /* ── «¿Querías decir …?» ───────────────────────────────────────────── */
+  let sugIgnorada = '';
+  const sug = $('#sug-email');
+  function mirarErrata() {
+    const e = V.limpio($('#email').value).toLowerCase(), bueno = V.sugerencia(e);
+    if (bueno && e !== sugIgnorada) { sug.textContent = '¿Querías decir ' + bueno + '?'; sug.dataset.bueno = bueno; sug.hidden = false; return true; }
+    sug.hidden = true; return false;
+  }
+  $('#email').addEventListener('blur', mirarErrata);
+  $('#email').addEventListener('input', () => { sug.hidden = true; });
+  sug.addEventListener('click', () => {
+    $('#email').value = sug.dataset.bueno; sug.hidden = true;
+    $('#e-email').textContent = ''; $('#w-email').classList.remove('ko');
+    f.dispatchEvent(new Event('input'));
+  });
+
+  function valida(d) {
+    limpiar();
+    let ok = true, m;
+    if ((m = V.nombre(d.negocio)))  ok = fallo('negocio', m);
+    if (!d.sectorCod)               ok = fallo('sector', 'Elige qué ofrecéis (o «Otra cosa»).');
+    if (d.ciudad.length < 2 || !/\p{L}/u.test(d.ciudad)) ok = fallo('ciudad', 'Dinos la ciudad.');
+    if ((m = V.correo(d.email)))    ok = fallo('email', m);
+    else if (mirarErrata()) {       // errata probable: se avisa una vez; si vuelve a pulsar, sigue
+      sugIgnorada = d.email;
+      ok = fallo('email', 'Revisa el correo: ahí te llega el código para entrar.');
+    }
+    if ((m = V.telefono(d.tel)))    ok = fallo('tel', m);
+    if (d.que.length < 10)          ok = fallo('que', 'Cuéntanos un poco más (mínimo 10 letras).');
+    if (!d.acepto)                  ok = fallo('acepto', 'Marca la casilla para aceptar las condiciones.');
+    return ok;
+  }
+
+  /* ── Guardar el contacto ───────────────────────────────────────────── */
+  const enviarLead = cuerpo => fetch(C.SUPABASE_URL + '/rest/v1/leads_organizadores', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': C.SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + C.SUPABASE_ANON_KEY,
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify(cuerpo)
+  });
+  /* Repetido (409 / 23505) cuenta como guardado: ya lo teníamos. */
+  async function yaEsta(r) {
+    if (!r) return false;
+    if (r.ok || r.status === 409) return true;
+    try { const j = await r.clone().json(); return j && j.code === '23505'; } catch (e) { return false; }
+  }
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  async function guardarLead(d) {
+    const con = { que_organiza: d.sector + ' · ' + d.que, nombre_negocio: d.negocio, telefono: d.tel,
+                  ciudad: d.ciudad, origen: 'web_empresas', email: d.email };
+    for (let i = 0; i < 2; i++) {               // un reintento si falla la red
+      let r = null;
+      try { r = await enviarLead(con); } catch (e) {}
+      if (await yaEsta(r)) return 'ok';
+      if (r && r.status >= 400 && r.status < 500) {
+        /* Si la columna email aún no estuviera en producción, se reenvía con
+           el correo dentro del texto, antes que perder el contacto. */
+        const sin = { ...con, que_organiza: con.que_organiza + ' · Email: ' + d.email }; delete sin.email;
+        let r2 = null;
+        try { r2 = await enviarLead(sin); } catch (e) {}
+        return (await yaEsta(r2)) ? 'ok' : 'ko';
+      }
+      if (i === 0) await espera(1200);
+    }
+    return 'sin-red';
+  }
+
+  /* ── Supabase ──────────────────────────────────────────────────────── */
+  /* El cliente se crea al usarlo, con `fetch` resuelto en cada llamada: guarda
+     la sesión en el localStorage de este origen, que es el que lee el panel. */
+  let _sb = null;
+  const sb = () => {
+    if (_sb) return _sb;
+    if (!window.supabase || !C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return null;
+    _sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+      global: { fetch: (...a) => window.fetch(...a) }
+    });
+    return _sb;
+  };
+  const esRed = e => /failed to fetch|networkerror|load failed|network/i.test(String((e && e.message) || e || ''));
+  const esLimite = e => e && (Number(e.status) === 429 || /rate.?limit|security purposes|after \d+ seconds/i.test(String(e.message || '') + ' ' + String(e.code || '')));
+
+  async function pedirCodigo(email) {
+    const cli = sb();
+    if (!cli) return { ok: false, motivo: 'No podemos mandarte el código ahora. Escríbenos a hola@holanyxa.com.' };
+    try {
+      const { error } = await cli.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/empresas/panel/' }
+      });
+      if (error) return { ok: false, red: esRed(error), limite: esLimite(error), motivo: COD.humano(error, 'enviar') };
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, red: true, motivo: COD.humano(e, 'enviar') };
+    }
+  }
+
+  /* ── Ya hay una sesión en este navegador ───────────────────────────── */
+  (async () => {
+    const cli = sb(); if (!cli) return;
+    let ses = null;
+    try { ({ data: { session: ses } } = await cli.auth.getSession()); } catch (e) {}   // local, no llama a nadie
+    const correoSes = ses && ses.user && ses.user.email;
+    if (!correoSes) return;
+    $('#ses-correo').textContent = correoSes;
+    $('#aviso-ses').hidden = false;
+  })();
+  $('#ses-salir').addEventListener('click', async () => {
+    const cli = sb();
+    try { await cli.auth.signOut({ scope: 'local' }); } catch (e) {}
+    $('#aviso-ses').hidden = true;
+    const e = $('#email'); e.focus();
+    aviso('Has salido. Escribe el correo de tu negocio.');
+  });
+
+  /* ── La tarjeta del código ─────────────────────────────────────────── */
+  let correo = '', reloj = null, reenvios = 0, fallos = 0, tInicio = 0;
+  const campo = $('#cod'), entrar = $('#entrar'), reenviar = $('#reenviar');
+  COD.casillas(campo);
+  const errCod = t => { $('#e-cod').textContent = t || ''; $('#w-cod').classList.toggle('ko', !!t); };
+
+  function cuentaAtras(seg) {
+    clearInterval(reloj);
+    if (reenvios >= MAX_REENVIOS) {
+      reenviar.disabled = true; reenviar.textContent = 'Ya te hemos mandado varios códigos';
+      return;
+    }
+    let n = seg;
+    const pinta = () => {
+      if (n <= 0) { clearInterval(reloj); reenviar.disabled = false; reenviar.textContent = 'Reenviar código'; return; }
+      reenviar.disabled = true; reenviar.textContent = 'Reenviar código (' + n + ' s)'; n--;
+    };
+    pinta(); reloj = setInterval(pinta, 1000);
+  }
+
+  function aCodigo(email, motivo, seg) {
+    correo = email; fallos = 0; tInicio = Date.now();
+    $('#cod-email').textContent = email;
+    $('#cod-ok').hidden = true;
+    campo.value = ''; campo.disabled = false; entrar.disabled = true; entrar.textContent = 'Entrar'; errCod(motivo || '');
+    $('#form-lado').hidden = true;
+    $('#codigo-lado').hidden = false;
+    cuentaAtras(seg || ESPERA);
+    $('#codigo-lado').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    setTimeout(() => campo.focus({ preventScroll: true }), 350);
+  }
+
+  campo.addEventListener('input', () => {
+    const d = COD.limpiar(campo.value);
+    // Si lo pegan con espacios, guiones o texto, se queda solo con las cifras.
+    if (/\D/.test(campo.value)) campo.value = d;
+    if (fallos >= MAX_FALLOS) { entrar.disabled = true; return; }   // el aviso se queda hasta pedir otro
+    errCod('');
+    entrar.disabled = d.length < COD.MINIMO;
+    if (d.length === COD.LARGO) $('#fcod').requestSubmit();
+  });
+
+  /* Después de entrar: ¿esta cuenta ya existía? ¿ya tenía negocio? */
+  async function queHay(cli, user) {
+    const out = { negocio: false, cuentaVieja: false };
+    try {
+      const { data } = await cli.rpc('panel_datos');
+      out.negocio = !!(data && !data.sin_negocio && data.negocio);
+    } catch (e) {}
+    const creada = user && user.created_at ? Date.parse(user.created_at) : NaN;
+    out.cuentaVieja = !isNaN(creada) && creada < t0 - 5 * 60 * 1000;   // existía antes de abrir esta página
+    return out;
+  }
+
+  let comprobando = false;
+  $('#fcod').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (comprobando) return;
+    if (fallos >= MAX_FALLOS) { errCod('Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».'); return; }
+    const token = COD.limpiar(campo.value);
+    if (token.length < COD.MINIMO) { errCod('Escribe el código entero, tal como llega en el correo.'); campo.focus(); return; }
+    const cli = sb();
+    if (!cli) { errCod('No podemos comprobarlo ahora. Escríbenos a hola@holanyxa.com.'); return; }
+    comprobando = true; entrar.disabled = true; entrar.textContent = 'Comprobando…';
+    let error = null, data = null;
+    try { ({ data, error } = await cli.auth.verifyOtp({ email: correo, token, type: 'email' })); }
+    catch (e) { error = e; }
+    if (error) {
+      comprobando = false;
+      if (!esRed(error) && !esLimite(error)) fallos++;
+      entrar.textContent = 'Entrar';
+      if (fallos >= MAX_FALLOS) {
+        entrar.disabled = true;
+        errCod('Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».');
+        if (!reenviar.disabled || reenvios < MAX_REENVIOS) { clearInterval(reloj); reenviar.disabled = false; reenviar.textContent = 'Reenviar código'; }
+      } else { entrar.disabled = false; errCod(COD.humano(error, 'comprobar')); campo.select(); }
+      return;
+    }
+    try { localStorage.removeItem(BORRADOR); } catch (e) {}
+    entrar.textContent = 'Dentro.';
+    const q = await queHay(cli, data && data.user);
+    let msj = '';
+    if (q.negocio) msj = 'Ya tienes cuenta. Te llevamos a tu panel.';
+    else if (q.cuentaVieja) msj = 'Este correo ya tiene cuenta en la app de NYXA. Usarás la misma cuenta para tu negocio.';
+    try { if (msj) sessionStorage.setItem('nyxa_aviso_panel', msj); } catch (e) {}
+    if (msj) { $('#cod-ok').textContent = msj; $('#cod-ok').hidden = false; await espera(1800); }
+    location.href = '/empresas/panel/';
+  });
+
+  reenviar.addEventListener('click', async () => {
+    if (reenviar.disabled || !correo) return;
+    if (reenvios >= MAX_REENVIOS) return;
+    reenviar.disabled = true; reenviar.textContent = 'Enviando…';
+    if (leadPendiente) { const st = await guardarLead(leadPendiente); if (st === 'ok') leadPendiente = null; }
+    const r = await pedirCodigo(correo);
+    if (r.ok) {
+      reenvios++; fallos = 0; campo.disabled = false; errCod('');
+      aviso('Código nuevo enviado a ' + correo);
+      if (reenvios >= MAX_REENVIOS) errCod('Si no te llega, mira en spam o escríbenos a hola@holanyxa.com.');
+      cuentaAtras(ESPERA);
+    } else { errCod(r.motivo); cuentaAtras(r.limite ? ESPERA : 15); }
+  });
+
+  $('#cambiar').addEventListener('click', () => {
+    clearInterval(reloj); reenvios = 0;
+    $('#codigo-lado').hidden = true;
+    $('#form-lado').hidden = false;
+    btn.disabled = false; btn.textContent = 'Entrar en mi panel';
+    const e = $('#email'); e.focus(); e.select();
+  });
+
+  /* ── Enviar el formulario ──────────────────────────────────────────── */
+  let enviando = false, leadPendiente = null;
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (enviando) return;                           // sin dobles envíos
+    $('#e-enviar').textContent = '';
+    const sel = $('#sector');
+    const d = {
+      negocio: V.limpio($('#negocio').value).slice(0, 80),
+      sector: sel.selectedOptions[0] ? sel.selectedOptions[0].text : '',
+      sectorCod: sel.value,
+      ciudad: V.limpio($('#ciudad').value).slice(0, 60),
+      email: V.limpio($('#email').value).toLowerCase(),
+      tel: $('#tel').value, que: V.limpio($('#que').value).slice(0, 200),
+      acepto: $('#acepto').checked
+    };
+    if (!valida(d)) { document.querySelector('.fld.ko')?.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+    d.tel = V.telefonoNormal(d.tel);
+    $('#tel').value = d.tel;
+
+    /* Robots: la casilla trampa, o rellenarlo todo en menos de 3 segundos. A
+       la trampa no se le dice nada (no se envía nada); a la prisa, sí. */
+    if ($('#web_empresa').value) { aCodigo(d.email, ''); return; }
+    /* Fallo 56: con el formulario relleno solo (enlace de nuestro correo o el navegador) se pulsaba antes de 3 s y salía
+       «Vas muy rápido». Ahora no se dice nada: se espera lo que falte y se envía. La casilla trampa sigue parando a los robots. */
+    const falta = MIN_MS - (Date.now() - t0);
+    if (falta > 0) { enviando = true; btn.disabled = true; await new Promise(r => setTimeout(r, falta)); enviando = false; btn.disabled = false; }
+
+    if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) {
+      $('#e-enviar').textContent = 'No podemos enviarlo ahora. Escríbenos a hola@holanyxa.com.'; return;
+    }
+
+    /* Antes de enviar nada, lo escrito queda guardado: para el panel (que no
+       se lo vuelva a pedir) y por si se corta la red. `e` sirve para no
+       usarlo con otra cuenta en el mismo equipo. */
+    escribir('nyxa_alta_v1', { n: d.negocio, s: d.sectorCod, c: d.ciudad, e: d.email, t: d.tel, d: d.que, at: Date.now(),
+                               cond: { v: CONDICIONES, at: new Date().toISOString() } });
+
+    enviando = true; btn.disabled = true;
+    const antes = btn.textContent;
+    btn.textContent = 'Enviando…';
+    const listo = () => { enviando = false; btn.disabled = false; btn.textContent = antes; };
+
+    const st = await guardarLead(d);
+    leadPendiente = st === 'ok' ? null : d;
+    if (st !== 'ok') console.warn('[NYXA] el contacto no se guardó (' + st + '); se reintenta al reenviar el código.');
+
+    const env = await pedirCodigo(d.email);
+    if (env.ok) { listo(); aCodigo(d.email, ''); return; }
+    if (env.limite) { listo(); aCodigo(d.email, env.motivo); return; }   // probablemente ya tiene uno en el correo
+    listo();
+    $('#e-enviar').textContent = (env.red
+      ? 'No hay conexión. Lo que has escrito está guardado: vuelve a pulsar cuando tengas red.'
+      : env.motivo + ' Lo que has escrito está guardado.');
+  });
+})();
+</script>
 </body>
 </html>
